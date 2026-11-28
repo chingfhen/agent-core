@@ -2,6 +2,7 @@
 
 ## Now
 
+- [Provision an on-demand OpenCode Sprite and harden Agent Builder](2026-11/sprite-workspace/2026-11-29--provision-opencode-sprite-and-harden-agent-builder.md) — Active · Sprite workspace. Direction agreed; next: bounded secure mobile connectivity and scale-to-zero lifecycle experiment plan, with required approvals before provisioning/spend.
 - [Refine Workflow Discovery and Handoff](2026-11/workflow-continuity/2026-11-08__refine-discovery-and-handoff.md) — Blocked · Workflow continuity. Candidate implemented and published on `refine/workflow-continuity`; next: independent human comparison with main and review direction. No merge or harness installation yet.
 - [Synchronize Pi and OpenCode Shortcuts](2026-10/2026-10-28__synchronize-pi-opencode-shortcuts.md) — Active. Next action: test the trial model picker and agent-cycle bindings, F2/F3 and thinking visibility.
 - [Autonomous Task Lifecycle for project-tasks](2026-11/project-tasks-autonomy/2026-11-02__autonomous-task-lifecycle.md) — Active. Human-triggered maintenance is merged; clarify whether the original broader autonomy remains wanted or the task is superseded.
