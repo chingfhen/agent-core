@@ -16,6 +16,8 @@ Ordinary learning, design, implementation, delegation, Git delivery and other wo
 
 ## Resource ownership and conventions
 
+The shared conceptual model (ontology) consists of the entities, relationships, ownership and constraints defined by this root and the applicable references. Capability nouns name maintenance interfaces; workspace projects, tasks and other records are instances, not changes to that model. Use the shared definitions to resolve cross-resource ambiguity: a task's execution state is not settled project meaning, a KB finding is not automatically an accepted decision or instruction, and expected service access is not actual access or permission. Derive project-specific domain meaning from the relevant canonical docs and executable authorities; treat tasks and KB as evidence of appropriate scope, not automatic authority. Ordinary maintenance needs no separate ontology resource, procedure or development-document lookup.
+
 One primary authority per durable claim. Link or state a concise consequence elsewhere, rather than maintaining competing explanations.
 
 | Resource | Authority |

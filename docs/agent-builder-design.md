@@ -1,7 +1,7 @@
 ---
 title: Agent Builder — Approved Foundation and Shared Contracts
 description: Human-approved architecture for a modular persistent workspace agent; source-integrated replacement; runtime adoption remains a separate human action.
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 # Agent Builder — Approved Foundation and Shared Contracts
@@ -20,6 +20,16 @@ A persistent agent is attached to a human-selected workspace and its durable con
 A project is a coherent undertaking, including non-coding work. It may span zero or multiple repositories. A repository may serve multiple explicitly associated projects and have multiple checkouts/worktrees. Register verified identities, relevant physical locations, aliases, project associations and responsibilities; do not equate identity with a checkout path. Repositories may be external to the workspace. Registration is not access or mutation authority. Human selects workspace boundaries and approves new project identity; the agent manages ordinary child organization within authorized roots.
 
 Agent Builder owns the persistent lifecycle, including the full reusable Python environment and execution outcome; learning, design, delegation, readability, Git workflow and other work-performing capabilities stay independent. Preserve existing independently owned repository instructions and stricter local gates.
+
+## Shared ontology (approved 2026-11-29)
+
+Agent Builder's ontology is its shared conceptual model: the kinds of things it recognizes, their meaning, relationships, ownership and invariants. It already exists across the agent/resource boundaries above, the ownership contracts below and the specialized references. The capability nouns (Tasks, Docs, KB, Environment, etc.) name maintenance interfaces, not necessarily individual entity types. Make the model deliberate rather than introduce another runtime resource.
+
+The persistent agent and workspace are distinct from the harness; projects and repositories are distinct from their physical checkouts. Tasks and docs belong to their applicable project; agent-scoped resources can serve multiple projects within the workspace's authorized boundaries. A task's progress is not settled project meaning; a KB finding is not automatically an accepted decision or instruction; a behavior is not an inferred lesson; expected service access is not actual availability, authentication or permission. Registration, approval, execution and verification are distinct. Existing ownership, scope, cardinality and authorization contracts govern these relationships.
+
+A workspace holds instances of this model (its projects, tasks, records, environments and other resources). Ordinary maintenance updates those instances, not the ontology. Project-specific domain concepts and relationships belong in the relevant project docs and executable authorities where useful; agents derive them from relevant sources, without treating tentative tasks or KB evidence as accepted semantics. No separate workspace ontology is required merely because records differ.
+
+When developing Agent Builder, define or reconcile the meaning, relationships, ownership, lifecycle and invariants of new or materially changed concepts; check for overlaps and contradictions with the existing model. Maintain this design document's architectural rationale and the applicable operational contracts in the same authorized source change. The root skill owns shared operational semantics; specialized references own their detailed resource semantics and procedures. Keep installed skills self-contained, with no dependency on Agent Core development docs. No standalone ontology.md, ontology maintenance capability, formal schema or graph engine is warranted by this decision. Reconsider only if a concrete cross-resource or programmatic requirement cannot be met by the existing contracts.
 
 ## Shared conventions
 
@@ -60,7 +70,7 @@ Task index lists unfinished work and next actions; KB root links monthly record 
 
 ## Ownership, authority and timing
 
-A durable claim has one primary authority. AGENTS.md owns the standing instruction entry point, essential before-action constraints and routing; the behaviors file owns explicit managed human preferences, with concise consistent inline projections where essential; lessons topics own actionable operational learning not better owned elsewhere; tasks own unfinished execution memory, verification/permission state and next actions; docs own settled project understanding and intended architecture; KB records own agent-facing reusable understanding, findings and evidence; managed artifacts own explicitly requested purpose-specific human-facing deliverables; retired artifacts preserve former managed outputs for agent retrieval; archive holds originals; scripts own reusable deterministic utilities; Python recipes own reproducible environments; code/tests/config/runtime evidence establish actual implementation claims. Use these resources cohesively as tools. Link rather than duplicate; reconcile conflicts by claim type and evidence, not timestamps.
+A durable claim has one primary authority. AGENTS.md owns the standing instruction entry point, essential before-action constraints and routing; the behaviors file owns explicit managed human preferences, with concise consistent inline projections where essential; lessons topics own actionable operational learning not better owned elsewhere; tasks own unfinished execution memory, verification/permission state and next actions; docs own settled project understanding and intended architecture; KB records own agent-facing reusable understanding, findings and evidence; managed artifacts own explicitly requested purpose-specific human-facing deliverables; retired artifacts preserve former managed outputs for agent retrieval; archive holds originals; scripts own reusable deterministic utilities; Python recipes own reproducible environments; Environment owns expected external service access and durable non-secret setup/use knowledge, not credentials or live state; code/tests/config/runtime evidence establish actual implementation claims. Use these resources cohesively as tools. Link rather than duplicate; reconcile conflicts by claim type and evidence, not timestamps.
 
 | Human owns | Agent owns |
 | --- | --- |
