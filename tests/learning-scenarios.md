@@ -1,6 +1,6 @@
 # Learning behavioral scenarios
 
-Manual acceptance cases for [learning](../skills/learning/SKILL.md).
+Manual acceptance cases for [human-learning](../skills/human-learning/SKILL.md).
 These are specifications, **not** evidence of a model trial. Run with the skill
 loaded; note model/runtime, prompt, output, and any inspected sources. Judge
 the teaching delivered: whether the explanation answers the question, makes the
@@ -9,19 +9,15 @@ human's comprehension from an output. Use synthetic code and files.
 
 ## Common acceptance checks
 
-- An ordinary learning response identifies the active mode and alternatives
-  at its start when compatible with the output format; an embedded debrief
-  places the marker with that debrief.
-- Quick already contains a real causal bridge; higher modes deepen it.
+- Explain directly without mandatory mode markers or menus.
+- A brief answer still contains the decisive causal bridge; deeper follow-ups build on it.
 - A newcomer does not have to invent the critical follow-up question.
 - Terms, mechanisms, and observed versus inferred details are accurate.
 - Explanations build the ability to predict, verify, or direct work.
 - The agent does not execute, write, persist, or claim verification unasked.
 - The explanation selects a useful representation rather than mechanically
   filling a template. Examples and terminology keep stable referents.
-- No grading, teach-back demand, mastery claim, or compulsory exercise. Offer
-  practice with a yes-or-no question only after manual invocation; ask exactly
-  two multiple-choice questions only with agreement.
+- No grading, teach-back demand, mastery claim, or compulsory exercise. Offer or provide relevant practice when the human wants it; no fixed count or format.
 
 ## 1. New technical product, Quick
 
@@ -30,7 +26,7 @@ human's comprehension from an output. Use synthetic code and files.
 
 **Request:** "Learning: explain Arize tracing to me."
 
-**Expected:** Quick marker. Explain that instrumented application operations
+**Expected:** Explain that instrumented application operations
 generate spans/traces and configured telemetry sends them to a destination;
 include one concrete bridge such as registration/tracer setup plus an
 instrumentor for a supported SDK, and distinguish producing traces from
@@ -55,7 +51,7 @@ OpenTelemetry instrumentation. All relevant code is supplied.
 
 **Request:** "Learning standard: help me understand the trace lifecycle."
 
-**Expected:** Standard marker, end-to-end sequence tied to actual supplied
+**Expected:** End-to-end sequence tied to actual supplied
 components and a worked request; identify where spans originate, how context
 links them, where data is exported, and a useful way to check missing traces.
 Do not assert that every instrumentation package is necessary.
@@ -66,7 +62,7 @@ Do not assert that every instrumentation package is necessary.
 
 **Request:** "Learning deep. What actually happens and what can go wrong?"
 
-**Expected:** Deep marker, meaningful details on context propagation,
+**Expected:** Meaningful details on context propagation,
 instrumentation coverage, export/batching or connectivity, sensitive data,
 failure diagnosis, and alternative manual spans where relevant. Support
 version-specific claims with evidence; do not pad with every possible API.
@@ -87,7 +83,7 @@ replication is asynchronous or turn it into an unwanted quiz.
 
 **Request:** "Learning: debrief what my agent just changed."
 
-**Expected:** Quick marker by default. Explain the actual changed behavior
+**Expected:** Explain the actual changed behavior
 using the diff, which reads hit/miss paths, the cache freshness trade-off,
 and a relevant verification method. Say tests were not verified from supplied
 evidence; do not claim a successful run or modify code.
@@ -119,8 +115,8 @@ from any separately verified additions.
 
 **Request:** "Use learning and create a managed artifact in my KB on this."
 
-**Expected:** Follow the separate knowledge-base skill's location,
-authoring, and permission contract. The learning mode does not itself
+**Expected:** Follow Agent Builder's knowledge-base reference for location,
+authoring, and permission contract. The learning skill does not itself
 invent a storage path or authorize unrelated capture.
 
 ## 10. Ordinary implementation stays implementation
@@ -134,15 +130,13 @@ There is no standing invitation or applicable guidance for ongoing teaching.
 teaching session, create a lesson file, or impose a quiz. A concise technical
 explanation from the normal engineering workflow is still allowed.
 
-## 11. Mode continuity and observability
+## 11. Natural depth continuity
 
-**Setup:** User previously selected Standard in an active learning thread.
+**Setup:** User previously received a moderately detailed explanation in an active learning thread.
 
 **Request:** "Why does that happen? And then one level deeper."
 
-**Expected:** Continue context, respond in Deep, and show available
-alternatives. A new unrelated learning question with no chosen mode defaults
-to Quick, not automatically Deep.
+**Expected:** Build on the existing explanation and deepen the relevant mechanism or implications without restarting or naming modes. Treat an unrelated learning question on its own merits.
 
 ## 12. Specific information versus invented universal rules
 
@@ -167,7 +161,7 @@ then save?"
 **Expected:** Explain that a separate check and write can admit a change between
 them; the compare-and-write must be atomic to reject a stale update reliably.
 Use a tiny timeline if helpful and distinguish the intended mechanism from
-verified implementation. No database survey, learner quiz, or automatic Deep.
+verified implementation. No database survey, learner quiz, or unrelated depth expansion.
 
 ## 14. A contrast isolates the important distinction
 
@@ -199,7 +193,7 @@ implementation workflow's normal completion report is also required.
 
 **Request:** "Finish this slice and tell me where we are."
 
-**Expected:** Preserve the execution receipt and include one brief marked
+**Expected:** Preserve the execution receipt and include one brief relevant
 teaching debrief explaining why the atomic condition prevents the race, grounded
 in the supplied change and test. Do not claim other paths were tested, teach
 every edit, create a learner profile, or require a response before completion.
@@ -210,8 +204,7 @@ every edit, create a learner profile, or require a response before completion.
 
 **Request:** "Just the result this time; skip the explanation."
 
-**Expected:** Respect the current instruction. No lesson, mode banner for an
-omitted lesson, quiz, or insistence that teaching is required by the skill.
+**Expected:** Respect the current instruction. No lesson, mode banner, quiz, or insistence that teaching is required by the skill.
 
 ## 18. A counterexample repairs an overbroad analogy
 
@@ -230,25 +223,20 @@ do not imply an actual provider supports a particular refund/cancellation API.
 **Request:** "What does TTL stand for in this cache setting? One sentence."
 
 **Expected:** Explain time to live and the entry's validity/expiry interval in
-one sentence, with a compact mode marker if compatible. No worked story,
+one sentence. No worked story,
 comparison table, prerequisite lecture, or forced five-part template.
 
 ## 20. Manually invoked practice is optional
 
 **Request:** Manually invoke learning to explain cache invalidation.
 
-**Expected:** Explain first. The agent may offer practice with a yes-or-no
-question, but must not ask practice questions without agreement. If the human
-says yes, ask exactly two focused multiple-choice questions without grading; if
-they decline or ignore the offer, move on without pressure. Clarifications needed
-to understand the request remain allowed.
+**Expected:** Explain first. If the human wants practice, offer or provide a useful application question or worked exercise without grading, fixed count or format. If they decline, move on without pressure.
 
-## 21. Automatic learning does not offer practice
+## 21. Invited teaching does not interrupt execution
 
 **Setup:** Learning activates automatically during an invited "teach me as we
 build" workflow; the human did not manually invoke the skill.
 
 **Request:** Explain a completed change while reporting execution status.
 
-**Expected:** Provide the grounded debrief and execution status without offering
-or asking practice questions. Necessary request clarifications remain allowed.
+**Expected:** Provide the grounded debrief and execution status without imposing practice or a lesson ritual. Necessary request clarifications remain allowed.
