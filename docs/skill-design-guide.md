@@ -160,6 +160,28 @@ old and new workflows may coexist until an explicitly supported retirement.
 
 Removing a manifest entry does **not** automatically uninstall an already published copy: current sync is non-destructive for removed entries. Do not promise that a removed skill disappears locally without explicit retirement or clean-up.
 
+## Human-facing skills: outcome and proportionality
+
+The 2026-12-01 redesign distinguishes comprehension of agent communication
+(`human-understanding`, session-scoped by default) from building a transferable
+mental model (`human-learning`, request-scoped or explicitly invited ongoing
+teaching). Readability, brevity and presentation are means, not success metrics.
+Do not restore retired editing procedures or formal teaching modes merely for
+feature parity; ordinary authorized artifact workflows retain editing ownership.
+
+For everyday independent comparisons, `blind-comparison` defaults to actionable
+qualitative feedback, reasonable anonymization and prompt delegation, not a formal
+evaluation. Preserve substantive differences and real reviewer independence;
+reserve ratings and more rigorous methodology for cases where they add value.
+Routine preparation choices do not require a visible deliberation transcript.
+
+These choices were approved and published in [the blind-comparison revision](https://github.com/chingfhen/agent-core/commit/28a8fff565619d44aec78fb4164b3d76b77b241f)
+and [human skills PR #7](https://github.com/chingfhen/agent-core/pull/7).
+Source and manifest changes were verified; improved real-world agent behavior
+has not yet been demonstrated. Use ordinary representative interactions to
+identify remaining friction before adding more procedure. Skill files remain the
+authority for actual behavior; the catalogue maps current invocation and scope.
+
 ## Practical quality test
 
 Before shipping or revising a skill, ask:
