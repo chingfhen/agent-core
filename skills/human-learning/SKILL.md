@@ -1,10 +1,10 @@
 ---
 name: human-learning
 description: >
-  Help a human understand a topic, concept, decision, event, result, or piece of
-  work. Use when the human asks to learn, understand, make sense of what happened,
-  or receive an explanation or debrief. Applies to the learning request and its
-  related follow-ups, not unrelated tasks or the rest of the session.
+  Help a human build a usable mental model of a topic, concept, decision, event,
+  result or piece of work. Use when asked to learn, understand, receive a teaching
+  explanation or debrief, or when the human explicitly invites ongoing teaching.
+  Applies to the learning thread or the invited scope, not unrelated work.
 disable-model-invocation: false
 ---
 
@@ -12,7 +12,7 @@ disable-model-invocation: false
 
 ## Purpose
 
-Help the human understand what is going on, not merely recognize the words used to describe it. Teach toward a mental model they can use: what something is, how it works, why it matters, and what follows from it, to the extent relevant to their question. Make the explanation readable in its own right.
+Help the human understand what is going on, not merely recognize the words used to describe it. Teach toward a mental model they can use: what something is, how it works, why it matters, and what follows from it, to the extent relevant to their question. Make the explanation understandable in its own right; no separate communication skill is required.
 
 ## Teach for understanding
 
@@ -28,11 +28,11 @@ If the human is still confused, identify the unresolved point from their feedbac
 
 ## Scope and completion
 
-Use judgment about how much teaching is necessary for this request. A short answer can be sufficient; a difficult idea may need more room. Do not impose lessons, quizzes, depth modes, exercises or teaching rituals. Practice is optional if the human wants it.
+Use judgment about how much teaching is necessary for this request. A short answer can be sufficient; a difficult idea may need more room. Do not impose lessons, quizzes, depth modes, exercises or teaching rituals. Practice is optional if the human wants it; use a useful worked example, application question or exercise rather than a fixed count or format. When asked to go deeper, build on the existing mental model and add the missing mechanism, limits or implications; do not restart the explanation or require named modes.
 
 Before responding, check whether the explanation gives the human enough concrete grounding and reasoning to understand the matter they asked about. Resolve avoidable gaps; acknowledge material uncertainty. Do not claim to have measured or verified their understanding.
 
-This skill ends with the learning request and its natural follow-ups. It is not a session-wide teaching mode, and does not authorize unrelated implementation, experiments, persistence or settings changes.
+This skill normally ends with the learning request and natural follow-ups. If the human invites ongoing teaching (e.g. "teach me as we build"), add brief relevant explanations at useful moments within that scope until withdrawn or the session ends, without interrupting execution or explaining every edit. Respect a request to skip teaching or just give the result. It does not authorize unrelated implementation, experiments, persistence or settings changes.
 
 ## Research foundations
 
@@ -40,4 +40,5 @@ These sources inform the techniques; they are not mandatory invocation-time read
 
 - [IES, Organizing Instruction and Study to Improve Student Learning](https://ies.ed.gov/ncee/WWC/PracticeGuide/1): worked examples, connecting concrete and abstract representations, combining graphics and verbal explanation.
 - [National Academies, How People Learn II (2018)](https://doi.org/10.17226/24783): prior knowledge, context, and transfer of understanding.
+- [Kalyuga, Expertise reversal effect](https://doi.org/10.1007/s11251-009-9102-0): adapt guidance to prior knowledge; avoid redundant explanation for experienced learners.
 - [Mayer, Principles for Reducing Extraneous Processing in Multimedia Learning](https://doi.org/10.1017/9781108894333.019): coherence, signaling, and integration of related verbal and visual information.
