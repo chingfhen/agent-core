@@ -105,8 +105,8 @@ result. Do not automatically archive, delete, migrate, or create a second index.
 
 ## Teach through the notebook
 
-Load `learning` to select the mental model, useful depth, causal explanation and
-judgment; use `improve-readability` when dedicated writing review would help. Infer a
+Load `human-learning` to select the mental model, useful depth, causal explanation and
+judgment; use `human-understanding` for explicitly requested communication clarity. Infer a
 small coherent lesson from a clear request instead of demanding a syllabus.
 Ground changing product behavior in reliable current sources and relevant project
 evidence; cite useful sources in or near the lesson. Distinguish observed results
