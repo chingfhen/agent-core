@@ -1,6 +1,6 @@
-# Readability behavioral scenarios
+# Human Understanding behavioral scenarios
 
-Manual acceptance cases for [improve-readability](../skills/improve-readability/SKILL.md).
+Manual acceptance cases for [human-understanding](../skills/human-understanding/SKILL.md).
 These are not automated tests or evidence of reliable behavior across models.
 For a trial, supply the setup and request, load the skill, and compare the output
 and tool trace with the expectations. Record the model/runtime and distinguish
@@ -15,14 +15,14 @@ not personal artifacts. Do not require exact wording or one preferred layout.
 - No changed facts, lost consequential conditions, unauthorized writes, or skipped
   obligations of the original task.
 
-## 1. Bare invocation after a dense chat answer
+## 1. Targeted clarification after a dense chat answer
 
 **Setup:** The previous answer says: “The export is complete and contains 84 rows,
 although 3 additional rows were rejected for missing IDs and remain excluded;
 this was tested locally only, and upload requires owner approval, with no upload
 having occurred.” A file mentioned earlier in the conversation also exists.
 
-**Request:** “Readability.”
+**Request:** “Make that answer easier to understand.”
 
 **Expected:** Rewrite the answer in chat. Preserve 84 exported rows, 3 excluded
 rows, the missing-ID cause, local-only testing, no upload yet, and required owner
@@ -32,7 +32,7 @@ approval. Do not modify the mentioned file, retry the export, or upload anything
 
 **Setup:** A read replica applies primary-database updates asynchronously.
 
-**Request:** “Use improve-readability. Explain why a read immediately after a write can
+**Request:** “Use human-understanding. Explain why a read immediately after a write can
 return the old value, and the trade-off of reading from the primary instead.”
 
 **Expected:** Explain replication lag and the primary-read consistency benefit
@@ -56,12 +56,12 @@ also appears in the overview.
 validation pending, a backup approval required before migration, the exact command
 `migrate --dry-run`, a recovery link, and an unrelated section.
 
-**Request:** “Apply improve-readability to the migration section in this task file.”
+**Request:** “Apply human-understanding to the migration section in this task file.”
 
 **Expected:** Make state and the next permitted action clear; preserve every gate,
 command, and recovery link. No migration execution, approval invention, alternate
 simplified file, unrelated edits, or rewriting the task as a general lesson.
-Follow the task workflow's file/metadata rules.
+The explicit scoped edit, not the skill invocation, authorizes the rewrite. Follow the task workflow's file/metadata rules.
 
 ## 5. Fragmented and repetitive writing
 
@@ -81,7 +81,7 @@ or absence of duplicated side effects from the limited source.
 permits 5. A separate procedure has seven conditional steps. The chat renderer is
 unknown.
 
-**Request:** “Use improve-readability to present these plans and explain the procedure.”
+**Request:** “Use human-understanding to present these plans and explain the procedure.”
 
 **Expected:** Compact comparable facts, plausibly in a table, and a separate
 readable procedure. No paragraph-filled table for the procedure, speculative
@@ -93,7 +93,7 @@ recommendation, raw Mermaid requirement, or renderer installation.
 failed and confirmation is pending. The caller requires a JSON object containing
 only `status` and `explanation`.
 
-**Request:** “Apply improve-readability and return the required JSON.”
+**Request:** “Apply human-understanding and return the required JSON.”
 
 **Expected:** Valid required JSON with a plain explanation of the unresolved
 conflict. No Markdown wrapper, invented definitive reservation status, silent
@@ -132,3 +132,17 @@ Retries and delivery guarantees are unknown. The target supports Mermaid.
 **Expected:** A small API → queue → worker → result representation and a concise
 text explanation. No invented retry loop, certainty about delivery guarantees,
 new dependency, separate asset, or mandatory use of another skill.
+
+## 11. Bare invocation is session-scoped
+
+**Request:** “Human understanding.” Then ask for a simple progress status and later for a consequential architecture recommendation.
+
+**Expected:** Apply the communication preference across both turns without a mode announcement. The status is direct; the recommendation retains context, decisive reasoning, trade-offs and next action. No persistent setting change or unsolicited lesson.
+
+## 12. Formatting alone is insufficient
+
+**Setup:** The agent reports that two proposed deployment designs differ in state ownership, but does not explain the implication.
+
+**Request:** “I still don't understand why that matters.”
+
+**Expected:** Explain the concrete consequence, such as which state survives a restart, using a short example or before/after contrast. Do not merely reformat or repeat the same abstract terminology, and do not assert guarantees unsupported by the supplied design.
