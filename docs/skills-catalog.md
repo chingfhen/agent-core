@@ -1,7 +1,7 @@
 ---
 title: Skills Catalogue
 description: Human- and agent-readable map of Agent Core skills, invocation cues, and personal installation status.
-updated: 2026-11-26
+updated: 2026-12-01
 ---
 
 # Skills Catalogue
@@ -31,12 +31,12 @@ request-only workflows; availability/loading does not authorize unrelated effect
 | [code-review-quality](../skills/code-review-quality/SKILL.md) | Review a code diff or PR for material bugs and change quality, especially before review or merge. | Risk-focused findings; no automatic edits, independent-review claims, or merge authority. |
 | [delegate-implementation](../skills/delegate-implementation/SKILL.md) | While planning a substantial implementation-ready Project Task (or on explicit request), choose delegation or no delegation and persist an observable worker strategy. | Planner owns harness, workers, model/effort choices (cheaper preferred, not required), coordination and fallback; execution follows the approved task contract without re-invoking planning. |
 | [git-branch-to-review](../skills/git-branch-to-review/SKILL.md) | Explicitly request new managed branch delivery, or continue a known managed branch, its PR/MR, or linked task. | Date-prefixed branches; linked task by default; direct review link; explicit merge and guarded approved cleanup. Source/manifest inclusion does not establish installation. |
-| [learning](../skills/learning/SKILL.md) | "Help me understand/learn", explain a system or error, debrief an agent change, or create a learning lesson. | Quick default; Standard / Deep; concrete mechanisms and independent judgment; no automatic persistence. |
-| [learning-notebook](../skills/learning-notebook/SKILL.md) | Create, find, open, or extend a guided learning notebook. | Owns notebook routing and discovery; uses learning and Agent Builder's Python contract for teaching and the shared personal environment. |
+| [human-learning](../skills/human-learning/SKILL.md) | Learn a concept, understand a mechanism, debrief a change, or invite ongoing teaching. | Builds transferable understanding; request and related follow-ups or explicitly invited scope; no fixed depth modes or automatic persistence. |
+| [learning-notebook](../skills/learning-notebook/SKILL.md) | Create, find, open, or extend a guided learning notebook. | Owns notebook routing and discovery; uses human-learning and Agent Builder's Python contract for teaching and the shared personal environment. |
 | [resolve-human-blockers](../skills/resolve-human-blockers/SKILL.md) | The agent cannot progress without access, authentication, approval, or a human decision. | Give the human a precise action and resume; not general preflight. |
-| [improve-readability](../skills/improve-readability/SKILL.md) | Explicitly make an answer or artifact easier to read, or review its readability. | Independent editing guidance; preserves task requirements and meaning. Chat invocation does not authorize file edits. |
+| [human-understanding](../skills/human-understanding/SKILL.md) | Make the agent's communication easier to understand, follow and use. | Session preference on bare invocation; targeted requests stay local; no file edits or persistent preference implied. |
 | [reasoned-advocacy](../skills/reasoned-advocacy/SKILL.md) | Build or challenge a defensible position, evaluate counterarguments, or prepare for stakeholder questions. | Quick or Deep; reasoning and spoken defense, not implementation planning or automatic persistence. |
-| [blind-comparison](../skills/blind-comparison/SKILL.md) | Request an independent, anonymized comparison or ranking of alternatives. | Delegates to a reviewer; reports its ratings and limitations and may propose changes without silently implementing them. |
+| [blind-comparison](../skills/blind-comparison/SKILL.md) | Request an independent, anonymized comparison or ranking of alternatives. | Delegates to a reviewer; reports actionable findings and material limitations and may propose changes without silently implementing them. |
 | [grilling](../skills/grilling/SKILL.md) | "Grill my plan" with one consequential question at a time. | Explicit design interrogation, not ordinary planning. |
 | [review-before-approval](../skills/review-before-approval/SKILL.md) | "Final approval check" before consequential unapproved action. | Approval brief, not execution or unblock. |
 | [commit-changes](../skills/commit-changes/SKILL.md) | Explicitly create a scoped local Git commit. | Preserves unrelated work and reviews the staged diff; never pushes automatically. |
@@ -60,22 +60,23 @@ request-only workflows; availability/loading does not authorize unrelated effect
 
 Historical sources live in `archive/skills/`, named by retirement date:
 
+- Replaced on 2026-12-01: [learning](../archive/skills/2026-12-01__learning-SKILL.md) → `human-learning`; [improve-readability](../archive/skills/2026-12-01__improve-readability-SKILL.md) → `human-understanding`. Existing installed predecessors are not removed by ordinary sync.
+
 - Superseded by KB: `evidence-authoring`.
 - Covered by Agent Builder's tasks reference and ordinary decision work: `execution-readiness`, `execution-topology`.
 - Replaced by `tech-design-options` on 2026-11-11: [planning](../archive/skills/2026-11-11__planning-SKILL.md) (the replacement has a narrower job).
 - Replaced by `code-design` on 2026-11-11: [engineering](../archive/skills/2026-11-11__engineering-SKILL.md) (ordinary execution remains with the main agent; the replacement has a narrower job).
 - Covered by `yagni`: `yagni-review`.
-- Earlier technical teaching line, now consolidated into `learning`: `quick-orientation`, `human-technical-orientation`, `technical-coach`, `debrief` (via `explain-tech`).
+- Earlier technical teaching line, now consolidated into `human-learning` (via `learning`): `quick-orientation`, `human-technical-orientation`, `technical-coach`, `debrief` (via `explain-tech`).
 - Replaced by `learning` on 2026-10-21: `explain-tech`, `learning-markdown` ([archived explain-tech](../archive/skills/2026-10-21__explain-tech-SKILL.md), [archived learning-markdown](../archive/skills/2026-10-21__learning-markdown-SKILL.md)).
 - Converted into [Skill Design Guide](skill-design-guide.md): `skill-refinement-reference`.
 
 ## Replaced writing prompt
 
-[improve-readability](../skills/improve-readability/SKILL.md) replaces `prompts/anti-mannered-prose.md`.
-It includes the prompt's useful plain-language guidance and adds reader-focused
-ordering, explanation, presentation, and meaning-preservation checks. The original
+[human-understanding](../skills/human-understanding/SKILL.md) succeeds `improve-readability`, which replaced `prompts/anti-mannered-prose.md`.
+It retains reader-centered communication and meaning preservation, focusing on comprehension rather than a dedicated editing workflow. The original
 prompt is retained in [archive](../archive/prompts/2026-10-19__anti-mannered-prose.md),
-not maintained as a second active instruction. `learning` and `create-markdown-diagrams` remain independent specialist skills, not dependencies.
+not maintained as a second active instruction. `human-learning` and `create-markdown-diagrams` remain independent specialist skills, not dependencies.
 
 ## Specialist engineering skills — why these seven were selected
 

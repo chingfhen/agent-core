@@ -1,7 +1,7 @@
 ---
 title: Skill Design Guide
 description: Canonical criteria for designing, invoking, consolidating, publishing, and retiring Agent Core skills.
-updated: 2026-11-25
+updated: 2026-12-01
 ---
 
 # Skill Design Guide
@@ -65,7 +65,8 @@ Keep these boundaries clear:
 - `tech-design-options`: compare and recommend technical solution designs when requested; ordinary planning does not require it.
 - `code-design`: shape or review a bounded code structure when requested; ordinary execution does not require it.
 - `agent-builder`: maintain a persistent workspace's tasks, docs, KB/archive, behaviors, lessons, scripts, Python environments, external service Environment, routing and explicit persistence/recovery. Select applicable references; ordinary utilization does not require maintenance invocation.
-- `learning`: develop human understanding from mechanisms, examples, and judgment; no automatic KB persistence or code changes.
+- `human-learning`: develop transferable human understanding through mechanisms, examples and judgment; request-led or explicitly invited ongoing teaching, no automatic persistence or code changes.
+- `human-understanding`: improve comprehension of agent communication; session preference on bare invocation, not a dedicated artifact editing or teaching workflow.
 - `review-before-approval`: support a consequential approval.
 - `resolve-human-blockers`: clear a human-owned obstacle during execution.
 
@@ -145,7 +146,8 @@ workflow, not a requirement to delegate to a subagent.
 | `project-docs` | `maintain-project-docs` |
 | `knowledge-base` | `maintain-knowledge-base` |
 | `git-workflow` | `git-branch-to-review` |
-| `readability` | `improve-readability` |
+| `readability`, `improve-readability`, `human-readability` (review candidate) | `human-understanding` |
+| `learning` | `human-learning` |
 | `approval-gate` | `review-before-approval` |
 | `manage-python-env` | `run-and-manage-python` |
 | `commit-with-subagent` | `commit-changes` |
