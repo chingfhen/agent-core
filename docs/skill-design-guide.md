@@ -1,7 +1,7 @@
 ---
 title: Skill Design Guide
 description: Canonical criteria for designing, invoking, consolidating, publishing, and retiring Agent Core skills.
-updated: 2026-12-01
+updated: 2026-12-03
 ---
 
 # Skill Design Guide
@@ -103,6 +103,13 @@ Require verifiable completion where it matters, but do not turn ordinary work in
 For consequential or unfamiliar skill design, investigate the applicable evidence and existing practices once, compare alternatives against the actual problem, and critically select the durable techniques that materially improve the intended outcome. Encode the selected, actionable procedure, gates and limitations in the canonical skill or its selectively loaded references, with useful source links. Do not make future agents redo the same research as a routine invocation prerequisite. Recheck material changing facts, version-specific constraints, new evidence or observed failures when relevant. Do not treat published findings as proof that our skill works; verify representative behavior proportionately. Simple changes need no ceremonial literature review.
 
 ## Observability is part of the deliverable
+
+**Accepted design (2026-12-03; skill rollout not yet implemented).** Observability is a minimal, portable convention embedded in each skill, governed by this guide rather than global AGENTS.md or harness configuration. Put the design burden on the skill author, not the executing agent.
+
+- Universal instruction: briefly acknowledge skills and supporting references actually loaded at the earliest supported opportunity; group acknowledgements where practical, including multiple skills, and acknowledge references loaded later. Let the agent and harness choose the presentation.
+- Authors identify specific completed operations worth a receipt only where useful; encode those outcomes in the owning skill rather than asking the executor to invent reporting criteria. For example, Agent Builder can report tasks/docs updated and lessons captured; commit and Git delivery skills can report commit/branch/PR identifiers. Use readily available counts, otherwise omit the count. No additional retrieval, counting passes, tracking state, computation or reporting-only verification. Skills whose normal output already conveys the outcome need no extra receipt.
+
+Keep the instruction as short as possible and reuse existing reporting provisions rather than adding duplicate rules. Do not prescribe formatting, narration or a separate reporting workflow. Do not weaken the skill's substantive work, verification, or material exception reporting. Handling failed skill retrieval is outside this convention; an unread skill cannot enforce it. No separate observability skill, global guidance change or harness telemetry is needed for the chosen design.
 
 Design skills to make consequential choices and actual outcomes visible to the human in ordinary conversation: what route, action or approach was selected and why; relevant scope/authority, costs or uncertainty; whether the agreed plan was followed, including actual deviations/fallbacks; and what was verified or remains incomplete. Use compact decision statements or existing completion receipts when they add information. The human should be able to spot a wrong direction and revisit evidence without asking for a separate report. Do not require verbose logs, private reasoning, duplicate status lines, automatic dashboards, or a receipt for trivial no-ops. Observability is not evidence of successful execution; retain the checks that establish actual outcomes.
 
