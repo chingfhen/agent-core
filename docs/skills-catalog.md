@@ -1,7 +1,7 @@
 ---
 title: Skills Catalogue
 description: Human- and agent-readable map of Agent Core skills, invocation cues, and personal installation status.
-updated: 2026-12-01
+updated: 2026-12-04
 ---
 
 # Skills Catalogue
@@ -34,7 +34,7 @@ request-only workflows; availability/loading does not authorize unrelated effect
 | [human-learning](../skills/human-learning/SKILL.md) | Learn a concept, understand a mechanism, debrief a change, or invite ongoing teaching. | Builds transferable understanding; request and related follow-ups or explicitly invited scope; no fixed depth modes or automatic persistence. |
 | [learning-notebook](../skills/learning-notebook/SKILL.md) | Create, find, open, or extend a guided learning notebook. | Owns notebook routing and discovery; uses human-learning and Agent Builder's Python contract for teaching and the shared personal environment. |
 | [resolve-human-blockers](../skills/resolve-human-blockers/SKILL.md) | The agent cannot progress without access, authentication, approval, or a human decision. | Give the human a precise action and resume; not general preflight. |
-| [human-understanding](../skills/human-understanding/SKILL.md) | Make the agent's communication easier to understand, follow and use. | Session preference on bare invocation; targeted requests stay local; no file edits or persistent preference implied. |
+| [human-understanding](../skills/human-understanding/SKILL.md) | Re-explain an unclear answer or make the agent's communication easier to understand, follow and use. | Bare invocation repairs the preceding substantive answer when applicable and sets a session preference; targeted requests stay local; no file edits or persistent preference implied. |
 | [reasoned-advocacy](../skills/reasoned-advocacy/SKILL.md) | Build or challenge a defensible position, evaluate counterarguments, or prepare for stakeholder questions. | Quick or Deep; reasoning and spoken defense, not implementation planning or automatic persistence. |
 | [blind-comparison](../skills/blind-comparison/SKILL.md) | Request an independent, anonymized comparison or ranking of alternatives. | Delegates to a reviewer; reports actionable findings and material limitations and may propose changes without silently implementing them. |
 | [grilling](../skills/grilling/SKILL.md) | "Grill my plan" with one consequential question at a time. | Explicit design interrogation, not ordinary planning. |
@@ -74,7 +74,7 @@ Historical sources live in `archive/skills/`, named by retirement date:
 ## Replaced writing prompt
 
 [human-understanding](../skills/human-understanding/SKILL.md) succeeds `improve-readability`, which replaced `prompts/anti-mannered-prose.md`.
-It retains reader-centered communication and meaning preservation, focusing on comprehension rather than a dedicated editing workflow. The original
+It retains reader-centered communication and meaning preservation, explicitly avoids mannered prose, and repairs unclear answers without becoming a dedicated editing workflow. The original
 prompt is retained in [archive](../archive/prompts/2026-10-19__anti-mannered-prose.md),
 not maintained as a second active instruction. `human-learning` and `create-markdown-diagrams` remain independent specialist skills, not dependencies.
 
