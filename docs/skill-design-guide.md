@@ -1,7 +1,7 @@
 ---
 title: Skill Design Guide
 description: Canonical criteria for designing, invoking, consolidating, publishing, and retiring Agent Core skills.
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # Skill Design Guide
@@ -66,7 +66,7 @@ Keep these boundaries clear:
 - `code-design`: shape or review a bounded code structure when requested; ordinary execution does not require it.
 - `agent-builder`: maintain a persistent workspace's tasks, docs, KB/archive, behaviors, lessons, scripts, Python environments, external service Environment, routing and explicit persistence/recovery. Select applicable references; ordinary utilization does not require maintenance invocation.
 - `human-learning`: develop transferable human understanding through mechanisms, examples and judgment; request-led or explicitly invited ongoing teaching, no automatic persistence or code changes.
-- `human-understanding`: improve comprehension of agent communication; session preference on bare invocation, not a dedicated artifact editing or teaching workflow.
+- `human-understanding`: repair unclear agent communication and improve comprehension; bare invocation repairs the preceding substantive answer when applicable and sets a session preference, not a dedicated artifact editing or teaching workflow.
 - `review-before-approval`: support a consequential approval.
 - `resolve-human-blockers`: clear a human-owned obstacle during execution.
 
@@ -177,6 +177,11 @@ mental model (`human-learning`, request-scoped or explicitly invited ongoing
 teaching). Readability, brevity and presentation are means, not success metrics.
 Do not restore retired editing procedures or formal teaching modes merely for
 feature parity; ordinary authorized artifact workflows retain editing ownership.
+The 2026-12-04 refinement treats bare invocation after an unclear answer as a
+request for immediate conversational repair as well as ongoing clarity. It restores
+plain, non-mannered prose and emphasizes the agent-human context gap, consistent
+terminology and explicit connections. These changes address reported friction;
+behavioral effectiveness across harnesses remains unvalidated.
 
 For everyday independent comparisons, `blind-comparison` defaults to actionable
 qualitative feedback, reasonable anonymization and prompt delegation, not a formal
