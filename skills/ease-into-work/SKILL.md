@@ -11,6 +11,8 @@ disable-model-invocation: false
 
 # Ease Into Work
 
+Briefly acknowledge skills and supporting references actually loaded at the earliest supported opportunity, grouping acknowledgements where practical.
+
 ## Job and boundary
 
 **Make meaningful work feel accessible without making it obligatory.** Give the

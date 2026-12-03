@@ -12,6 +12,8 @@ description: >
 
 # Repo Audit
 
+Briefly acknowledge skills and supporting references actually loaded at the earliest supported opportunity, grouping acknowledgements where practical.
+
 One-shot, repo-wide. Answers "where can this system fail, be abused,
 diverge, or rot?" — not "what did this change break?" (that is diff
 review). Output: one markdown report. Remediate nothing.

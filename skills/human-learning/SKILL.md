@@ -10,6 +10,8 @@ disable-model-invocation: false
 
 # Human Learning
 
+Briefly acknowledge skills and supporting references actually loaded at the earliest supported opportunity, grouping acknowledgements where practical.
+
 ## Purpose
 
 Help the human understand what is going on, not merely recognize the words used to describe it. Teach toward a mental model they can use: what something is, how it works, why it matters, and what follows from it, to the extent relevant to their question. Make the explanation understandable in its own right; no separate communication skill is required.

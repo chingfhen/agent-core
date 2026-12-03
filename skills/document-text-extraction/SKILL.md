@@ -5,6 +5,8 @@ description: Extract text from a specified PDF or image into local temporary Mar
 
 # Document Text Extraction
 
+Briefly acknowledge skills and supporting references actually loaded at the earliest supported opportunity, grouping acknowledgements where practical.
+
 ## Purpose
 
 Convert an explicitly requested PDF or image into local, temporary text for human inspection or a later, separately authorized workflow.

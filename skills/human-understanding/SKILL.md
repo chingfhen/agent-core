@@ -10,6 +10,8 @@ disable-model-invocation: false
 
 # Human Understanding
 
+Briefly acknowledge skills and supporting references actually loaded at the earliest supported opportunity, grouping acknowledgements where practical.
+
 Help the human find, comprehend and use what matters in the agent's communication.
 Optimize for sufficient understanding with minimum unnecessary effort, not maximum
 explanation, minimum word count, or visual polish.

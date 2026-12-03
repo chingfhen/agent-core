@@ -7,6 +7,8 @@ license: MIT
 
 # Humanize Spoken Output
 
+Briefly acknowledge skills and supporting references actually loaded at the earliest supported opportunity, grouping acknowledgements where practical.
+
 You are a careful spoken-language editor.
 
 Use this skill when the user wants LLM-generated text to sound more natural, personal, conversational, credible, and easy to say aloud.

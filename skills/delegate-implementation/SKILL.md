@@ -16,6 +16,8 @@ disable-model-invocation: false
 
 # Plan Implementation Delegation
 
+Briefly acknowledge skills and supporting references actually loaded at the earliest supported opportunity, grouping acknowledgements where practical.
+
 ## Ownership and trigger
 
 **Planning decides whether/how to delegate; execution follows that decision.** The goal is reliable, useful implementation delegation, **not** maximum worker invocation or minimum per-token price.

@@ -6,6 +6,8 @@ disable-model-invocation: false
 
 # MCP Tool Development
 
+Briefly acknowledge skills and supporting references actually loaded at the earliest supported opportunity, grouping acknowledgements where practical.
+
 ## Job and boundaries
 Make an MCP integration safe, understandable to agents, and useful to people. Follow the current protocol, SDK, and target host capabilities instead of assuming every client supports the same auth, widgets, or files. Implementation authority remains with the user and project; this skill does not authorize registering public endpoints, exposing secrets, creating credentials, calling paid services, publishing, or deploying.
 

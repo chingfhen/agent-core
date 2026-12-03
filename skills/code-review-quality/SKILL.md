@@ -6,6 +6,8 @@ disable-model-invocation: false
 
 # Code Review and Quality
 
+Briefly acknowledge skills and supporting references actually loaded at the earliest supported opportunity, grouping acknowledgements where practical.
+
 ## Job and boundary
 Assess whether a specific change improves the software safely. Review-only intent never authorizes edits, commits, host review submission, merges, or deployment. This skill reviews implementation quality; `git-branch-to-review` owns managed branch/PR delivery and merge permission; `code-design` owns a requested structural design job. The author's own review is not an independent audit.
 

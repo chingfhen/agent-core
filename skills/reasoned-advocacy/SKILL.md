@@ -10,6 +10,8 @@ disable-model-invocation: false
 
 # Reasoned Advocacy
 
+Briefly acknowledge skills and supporting references actually loaded at the earliest supported opportunity, grouping acknowledgements where practical.
+
 ## Purpose
 
 Help the human reach a justified position, understand why it holds, and explain

@@ -3,6 +3,8 @@ name: grilling
 description: Stress-tests a plan or design through sequential, dependency-aware questioning. Use when the user asks to be grilled, wants deep interrogation before building, or needs unresolved design decisions explored one at a time - typically run early during planning of task. 
 ---
 
+Briefly acknowledge skills and supporting references actually loaded at the earliest supported opportunity, grouping acknowledgements where practical.
+
 Interrogate the plan until we reach shared understanding.
 
 Ask one question at a time. Each question should follow from the current answers, target the highest-value unresolved decision, and include your recommended answer with a brief rationale. Present each question via the host's interactive multiple-choice question tool (e.g. `ask_user_question`), including the recommended option; fall back to a plain-text question if the tool is unavailable.

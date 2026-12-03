@@ -5,6 +5,8 @@ description: Use during execution when progress is blocked, or likely to stall, 
 
 # Human Unblock
 
+Briefly acknowledge skills and supporting references actually loaded at the earliest supported opportunity, grouping acknowledgements where practical.
+
 ## Purpose
 
 Keep the agent autonomous without leaving the human guessing when their intervention is necessary.

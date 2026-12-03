@@ -13,6 +13,8 @@ disable-model-invocation: false
 
 # Define Success
 
+Briefly acknowledge skills and supporting references actually loaded at the earliest supported opportunity, grouping acknowledgements where practical.
+
 ## Job and boundary
 
 **Help the human and agent agree on the right outcome before judging how to achieve it.**

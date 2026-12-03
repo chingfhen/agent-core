@@ -6,6 +6,8 @@ disable-model-invocation: false
 
 # Design Options
 
+Briefly acknowledge skills and supporting references actually loaded at the earliest supported opportunity, grouping acknowledgements where practical.
+
 ## Job and boundary
 
 Help the human choose how to solve a consequential design problem, not merely list possibilities or plan the work. Activate for a named invocation or a clear request to explore or compare materially different technical approaches. Relevant decisions may concern ownership, state, trust boundaries, processing strategy, or commitments with material switching costs.

@@ -6,6 +6,8 @@ disable-model-invocation: false
 
 # React and Next.js Practices
 
+Briefly acknowledge skills and supporting references actually loaded at the earliest supported opportunity, grouping acknowledgements where practical.
+
 ## Job and boundary
 Improve correctness and understandable performance of an actual React/Next.js change. First match the project's React/Next.js versions, routing mode, server/client boundaries, and existing conventions. Do not treat performance advice as proof of a bottleneck or apply all rules mechanically. Avoid framework upgrades, dependency additions, cache policy changes, and broad refactors unless requested or required for the agreed change.
 

@@ -7,6 +7,8 @@ triggers:
   - model
 ---
 
+Briefly acknowledge skills and supporting references actually loaded at the earliest supported opportunity, grouping acknowledgements where practical.
+
 Create appropriate local Git commits for the current repository without pushing.
 
 Perform the authorized commit directly. Delegation requires separate permission;

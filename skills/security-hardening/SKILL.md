@@ -6,6 +6,8 @@ disable-model-invocation: false
 
 # Security Hardening
 
+Briefly acknowledge skills and supporting references actually loaded at the earliest supported opportunity, grouping acknowledgements where practical.
+
 ## Job and authority
 Protect the specific trust boundaries touched by the task. Security review does not authorize probing real user accounts, external systems, production, paid services, changing access controls, adding monitoring that records sensitive data, or deploying. Ask before high-impact security changes outside the approved implementation scope.
 

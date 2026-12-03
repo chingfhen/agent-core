@@ -12,6 +12,8 @@ disable-model-invocation: false
 
 # Git Workflow
 
+Briefly acknowledge skills and supporting references actually loaded at the earliest supported opportunity, grouping acknowledgements where practical.
+
 Manage the approved branch, task and review request as one coherent delivery. The
 PR/MR is the human's review surface; the project task is continuation memory. Use
 ordinary authorized execution or the relevant domain workflow for implementation and checks. One

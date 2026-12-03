@@ -8,6 +8,8 @@ description: >
 
 # Approval Gate
 
+Briefly acknowledge skills and supporting references actually loaded at the earliest supported opportunity, grouping acknowledgements where practical.
+
 Help the user make an informed approval decision. Do not persuade them to approve.
 
 ## When to use

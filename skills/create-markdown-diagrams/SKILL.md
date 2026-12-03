@@ -7,6 +7,8 @@ license: MIT
 
 # Mermaid Markdown
 
+Briefly acknowledge skills and supporting references actually loaded at the earliest supported opportunity, grouping acknowledgements where practical.
+
 ## Purpose
 
 Draw the diagram or chart the human actually needs to understand, then implant it directly into the Markdown file where it belongs.

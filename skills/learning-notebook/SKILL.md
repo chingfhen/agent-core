@@ -10,6 +10,8 @@ disable-model-invocation: false
 
 # Learning Notebook
 
+Briefly acknowledge skills and supporting references actually loaded at the earliest supported opportunity, grouping acknowledgements where practical.
+
 ## Job and boundaries
 
 Help the human learn a subject through a notebook they can read, run, change,

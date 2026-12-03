@@ -6,6 +6,8 @@ disable-model-invocation: false
 
 # Code Design
 
+Briefly acknowledge skills and supporting references actually loaded at the earliest supported opportunity, grouping acknowledgements where practical.
+
 ## Job and boundary
 
 Reduce the knowledge and coordinated edits needed to understand and safely change a specific module, subsystem, or diff. Activate for a named invocation or a clear request for this structural job. Ordinary coding does not need this skill; generic implement, fix, review, or refactor requests and editing skills, docs, or other prose do not activate it. You may flag a material structural concern during ordinary work without silently expanding the assignment.

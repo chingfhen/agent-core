@@ -104,7 +104,7 @@ Close as Completed only when required deliverables and verification are establis
 
 For routine updates read back changed state and index entry. For substantial plans/handoffs/closure, verify required locators, deliverables/acceptance evidence, and consistency of priority/status/direction/permissions/blockers/next action throughout the affected file and index. Can a fresh agent identify what to produce, what to read, what is uncertain and what it may do next without the chat? This content check is not a fresh-agent trial. Match verification to the type of work (policy, approval, artifact, observed behavior, code or runtime as appropriate). No mandatory engineering tests for non-coding tasks.
 
-Report meaningful changes and reasons, exact resolved task/index paths, actual checks, any approval/access gaps or deviations, and next action/closure. Do not report a proposed edit as performed. Preserve useful no-change outcomes without ceremony. Never store secrets, credentials or restricted data in task files; link approved protected sources.
+Report completed task actions using the root's compact receipt, with exact task/index locators when needed for continuation or inspection, material reasons, actual checks, approval/access gaps or deviations, and next action/closure. Do not report a proposed edit as performed. Preserve useful no-change outcomes without ceremony. Never store secrets, credentials or restricted data in task files; link approved protected sources.
 
 ## Research-informed techniques
 

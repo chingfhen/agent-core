@@ -6,6 +6,8 @@ disable-model-invocation: false
 
 # Frontend Design
 
+Briefly acknowledge skills and supporting references actually loaded at the earliest supported opportunity, grouping acknowledgements where practical.
+
 ## Job and limits
 Produce a coherent visual experience that fits the actual product, users, and purpose rather than a generic generated template. Respect approved brand, accessibility, product scope, content, and design constraints. Do not invent product features, replace genuine data with misleading mock facts, or require a redesign when a focused UI adjustment is requested.
 

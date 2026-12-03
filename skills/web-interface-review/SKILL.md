@@ -6,6 +6,8 @@ disable-model-invocation: false
 
 # Web Interface Review
 
+Briefly acknowledge skills and supporting references actually loaded at the earliest supported opportunity, grouping acknowledgements where practical.
+
 ## Job and boundary
 Find observable interface problems that could confuse, exclude, or mislead real users. Review the named screens or changed flows, not the entire application by default. This is distinct from `frontend-design` (creating visual direction), `react-nextjs-practices` (framework implementation), and `code-review-quality` (general diff review).
 

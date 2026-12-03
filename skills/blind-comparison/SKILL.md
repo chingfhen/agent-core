@@ -9,6 +9,8 @@ disable-model-invocation: false
 
 # Blind Comparison
 
+Briefly acknowledge skills and supporting references actually loaded at the earliest supported opportunity, grouping acknowledgements where practical.
+
 **Get an independent second opinion that helps the human make a better decision.**
 Optimize for actionable feedback relative to time, cost and human attention.
 Default to lightweight comparison, not formal evaluation. Blindness reduces bias;
@@ -68,4 +70,4 @@ only within separately authorized scope. A verdict applies to the reviewed versi
 Make consequential scope, permission, cost, safety or method decisions and their
 reasons visible, before acting when authorization depends on them. An explanation
 already given counts. Handle routine anonymization, reviewer assignment and
-preparation autonomously and silently; do not narrate deliberation or add receipts.
+preparation autonomously and silently; do not narrate deliberation or add preparation receipts.

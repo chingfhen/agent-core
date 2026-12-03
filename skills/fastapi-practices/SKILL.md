@@ -6,6 +6,8 @@ disable-model-invocation: false
 
 # FastAPI Practices
 
+Briefly acknowledge skills and supporting references actually loaded at the earliest supported opportunity, grouping acknowledgements where practical.
+
 ## Job and limits
 Make a bounded FastAPI change fit the project's version, public contract, and runtime behavior. Use this during actual FastAPI route, dependency, and schema implementation/review. Do not install packages, change framework versions, move files, or replace the project's chosen ORM/environment solely because an upstream example prefers another tool. Applicable project instructions and existing working conventions take precedence.
 

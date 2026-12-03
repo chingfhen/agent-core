@@ -7,6 +7,8 @@ argument-hint: "[architecture question or decision]"
 
 # ML Architecture Review
 
+Briefly acknowledge skills and supporting references actually loaded at the earliest supported opportunity, grouping acknowledgements where practical.
+
 Analyze the following decision:
 
 $ARGUMENTS

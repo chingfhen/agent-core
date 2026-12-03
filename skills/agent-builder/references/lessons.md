@@ -83,7 +83,7 @@ Use a direct conditional pointer for a particularly important discoverability ga
 
 ## Verify and stop
 
-Identify applicable AGENTS.md location(s) from current evidence; report if not established. For edits, verify changed topic content, index entry/links, affected inline projections, preserved unrelated guidance, scope and constraints. Use a relevant example and plausible interference case for consequential changes; a small behavior check only if useful, feasible and authorized. Reuse write/readback evidence; do not require a test suite, reread all topics or claim loading/compliance/improvement unless demonstrated. Report meaningful changes and exact locations, relevant AGENTS.md changed/unchanged when lessons maintenance was performed, material blockers and verification limits, or a brief no-op. Stop when the improvement is established; no separate reflection report.
+Identify applicable AGENTS.md location(s) from current evidence; report if not established. For edits, verify changed topic content, index entry/links, affected inline projections, preserved unrelated guidance, scope and constraints. Use a relevant example and plausible interference case for consequential changes; a small behavior check only if useful, feasible and authorized. Reuse write/readback evidence; do not require a test suite, reread all topics or claim loading/compliance/improvement unless demonstrated. Report completed lesson changes using the root's compact receipt, with locators needed for inspection, relevant AGENTS.md changed/unchanged when lessons maintenance was performed, material blockers and verification limits, or a brief no-op. Stop when the improvement is established; no separate reflection report.
 
 ## Design basis
 
