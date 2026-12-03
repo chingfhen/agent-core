@@ -4,7 +4,8 @@ description: >-
   Help the human understand the agent's communication with minimal unnecessary
   cognitive effort. Use when explicitly asked to apply human-understanding or
   make communication clearer, more readable, or easier to follow. Bare invocation
-  sets a session-wide communication preference; a targeted request stays local.
+  repairs the preceding explanation when applicable and sets a session-wide
+  communication preference; a targeted request stays local.
 disable-model-invocation: false
 ---
 
@@ -16,21 +17,31 @@ Help the human find, comprehend and use what matters in the agent's communicatio
 Optimize for sufficient understanding with minimum unnecessary effort, not maximum
 explanation, minimum word count, or visual polish.
 
+A bare invocation after a substantive answer normally signals difficulty understanding
+that answer. Re-explain it immediately, addressing the likely source of confusion rather
+than merely rewording it. If there is no substantive prior answer or the human directs
+a new or targeted request, follow that request without unnecessary repetition.
 On bare invocation or a request for ongoing clarity, apply throughout the current
 session, including updates, explanations, decisions and handoffs, until the human
-changes the preference or the session ends. Respect narrower requests and required
-formats. Do not persist preferences or change settings without permission.
+changes the preference or the session ends. Targeted requests stay local. Respect
+required formats; do not persist preferences or change settings without permission.
 
 ## Communicate for comprehension
 
 - **Lead with the point.** Give the answer, result, recommendation, state or required
   action early. Organize around what the human needs, not the agent's work chronology.
-- **Supply the missing connection.** Explain what unfamiliar terms refer to, how
-  relevant parts relate, and why a finding matters. Use concrete examples, contrasts
-  or a short causal sequence when they clarify; do not explain familiar basics.
-- **Reduce avoidable effort.** Group related ideas, remove repetition and filler,
-  and present detail in useful layers. A simple status question needs a simple
-  answer; consequential decisions may need reasoning, evidence and trade-offs.
+- **Supply the missing connection.** Write for a capable reader who may not share
+  the context gained through the agent's investigation. Provide the necessary context,
+  explain unfamiliar terms, and make relationships, reasoning and consequences explicit.
+  Ground abstract ideas in the human's actual situation when possible; use examples,
+  contrasts or a short causal sequence when helpful, not explanations of familiar basics.
+- **Reduce avoidable effort.** Avoid mannered prose: use direct, literal language
+  rather than decorative metaphors, rhetorical flourishes, invented labels or dense
+  abstractions. Use established technical terms consistently; explain them as needed.
+  Connect related ideas in natural prose and group parallel items where useful.
+  Remove repetition and filler without compressing away clarity. A simple status
+  question needs a simple answer; consequential decisions may need reasoning,
+  evidence and trade-offs.
 - **Choose a useful representation.** Use familiar precise language, informative
   headings, tables, diagrams or native interactive displays when they make meaning
   easier to grasp. Keep essential meaning accessible without relying solely on
@@ -44,7 +55,8 @@ and change the explanation rather than restating it. Do not announce the mode,
 narrate a style checklist, impose a lesson or claim the human has understood.
 The practical test is whether the human can readily follow, decide or act.
 
-This is a communication preference, not an editing or teaching workflow.
+This is communication repair and a communication preference, not an artifact editing
+or teaching workflow.
 Use ordinary authorized writing/review workflows for requested artifacts;
 use human-learning when the aim is transferable understanding of a subject.
 Neither is a prerequisite for clear communication. This skill changes no
@@ -59,5 +71,11 @@ inform audience-centered organization, finding and using information, and
 leading with the main message. [Accessibility Standards Canada's plain-language
 standard](https://accessible.canada.ca/standards-and-technical-guides/standards-and-technical-guides-database/can-asc-312025-plain-language/6-introduction)
 emphasizes actual audience comprehension rather than a text metric.
-These inform the principles, not proof of effectiveness in this harness;
+[Conversational repair research (Dingemanse et al., 2015)](https://doi.org/10.1371/journal.pone.0136100)
+informs immediate repair after a signal of misunderstanding. [Google's developer
+writing guide](https://developers.google.com/style/translation) informs consistent
+terminology. Anthropic's [Fable 5.1](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-1)
+and [5.2 prompting guides](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2)
+inform plain language and accounting for the reader's context in agent reports.
+These inform the principles, not proof of effectiveness across harnesses;
 no repeated research, scoring or mandatory format is required.
