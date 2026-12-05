@@ -14,17 +14,16 @@
 
 **Chosen Direction:** Accepted by the human in the 2026-12-05 design discussion. Independent work-performing skill paired with an Agent Builder maintenance reference. Markdown Operations resource, explicit sync, narrow contextual activation, Environment consolidation for new setups, legacy compatibility, and destination-first lesson routing. Implementation details are delegated within these boundaries.
 
-**Current State:** Design discussion completed; this task is the handoff. No production skills, manifests, maintenance references, consumer workspace resources or infrastructure have been changed by this initiative. Research and implementation remain pending.
+**Current State:** Canonical implementation published on main in [6a9d827](https://github.com/chingfhen/agent-core/commit/6a9d827f65e9e2ca078f739166b68588817d02ac) (14 files). Changed-file scope, committed content, registration, and integration references inspected; branch-head readback verified. Design-basis links are included in the new skill/reference; no independent literature audit, executable harness test or real-workplace pilot was demonstrated in this session. Existing workspace records and installed copies have not been migrated or synced.
 
-**Next Action:** When the human explicitly resumes implementation, read the current authorities below, research the proposed techniques, reconcile any source drift and implement the approved design. This session is task authoring only; do not execute implementation now.
+**Next Action:** On a human-started pilot, sync the selected harness, start a fresh session, and assess a representative authorized operational task using the acceptance conditions below. Verify relevant context retrieval, command compatibility, direct execution versus human-assisted pacing, explicit sync, and reuse in a later session. Review any material gaps before proposing targeted changes. Do not repeat source implementation.
 
-**Blockers:** None for saving the plan. Implementation awaits a human-started continuation; no real enterprise environment or harness behavior has been verified.
+**Blockers:** None at canonical source scope. Remaining behavioral validation requires the human's selected harness and an authorized workspace/use case. No live checks, installation or workspace migration authorized by this closeout.
 
 ## Permission boundary
 
 - Human approved the design, the new skill name/scope, explicit persistence, the Agent Builder pairing and refinements, destination-first lesson handling, and migration guidance without forced migration. Preserve those choices; do not reopen them absent material conflicting evidence.
-- This request authorizes only creation of this task and its index entry. It is not a request to implement, dispatch workers, run live diagnostics, install skills, modify a consumer workspace or migrate existing records now.
-- On an explicit implementation request, make the coherent canonical changes necessary for this design within the approved scope, respecting repository gates. Obtain separate authority for materially expanded scope, external changes, live workplace tests, migration of actual workspaces, tool configuration/installation, spending, Git delivery or harness synchronization where required. Do not assume a task's existence is permission.
+- The human explicitly authorized canonical implementation on main after saving the task; source delivery is complete. The subsequent docs/tasks sync authorizes only those maintenance changes. Further production edits, installation, live workplace diagnostics, workspace changes/migration, tool configuration, spending and external execution retain their applicable authorization gates. Do not assume a task's existence is permission.
 - Main-agent implementation is preferred: the skill, resource ownership, compatibility and sync routing are tightly coupled; a split implementation would create reconciliation overhead. No delegated workers or independent external execution authorized by this task.
 - Keep the canonical skill and examples provider-neutral. No employer-specific internal endpoints, topology, credentials, raw logs, policies or workplace records may be copied to a personal repository. Use fictional examples and authorized local context. No workplace access is granted by skill invocation.
 
@@ -116,7 +115,9 @@ Retain autonomous identification of valuable reusable learning during authorized
 
 Retain existing lesson files, their discovery and applicable guidance; no mass relocation/deletion, automatic consolidation or loss of old instructions. If a genuinely general procedural lesson has no more appropriate existing owner, retain the existing mechanism as a compatible fallback, with narrow scope and useful discovery. Do not create a new default general Lessons collection just to collect all learning. Clarify this destination-first policy in root, lessons reference, and relevant routing/migration guidance. A broader cleanup of existing bloated lesson collections and general work-performing skill/maintenance pairings is separate future work.
 
-## Implementation plan (for the resumed session)
+## Historical implementation plan (source delivery complete; not active instructions)
+
+The original plan below preserves the approved implementation scope. The source delivery above supersedes its implementation imperatives; use the acceptance scenarios for the remaining pilot. Do not infer that every proposed check or research activity was actually performed.
 
 1. **Research and source audit.** Read required sources below. Research authoritative SRE/systematic troubleshooting and networking diagnostic guidance, runbook/operational knowledge practices, and agent context/tool collaboration. Extract durable, actionable principles that prevent actual failure modes (wrong execution environment, speculative or repeated probes, incompatible shells, missing copy-ready instructions, stale knowledge). Include useful stable links in owning skill/reference; no repeated research on every invocation and no claim of measured effectiveness from citations. Inspect current live references to Environment/Lessons and existing verification boundaries; distinguish current guidance from historical task/archive mentions.
 2. **Author `skills/system-operations/SKILL.md`.** Use concise principles, meaningful activation and stop conditions, required read-side retrieval, cumulative modelling, autonomous execution, human-assisted pacing, scope/approval safeguards and evidence visibility. Include brief universal skill/reference acknowledgement per Skill Design Guide. Avoid a mandatory checklist, output template or unnecessary steps; the copy-ready command/location/purpose/return information is substantive, not cosmetic formatting.
@@ -147,10 +148,11 @@ These are design-level behavior expectations, not claims that trials have been r
 
 Repository: `chingfhen/agent-core`, branch `main`. Read actual current versions; historical task references are not current skill authorities.
 
-Required before implementation:
+Relevant authorities for pilot and any later approved refinement:
 - [AGENTS.md](../../../AGENTS.md) — steward authority, task/production skill gates.
 - [Skill Design Guide](../../../docs/skill-design-guide.md) — concise skills, evidence-led design and observability.
 - [Agent Builder](../../../skills/agent-builder/SKILL.md) and [Tasks](../../../skills/agent-builder/references/tasks.md) — resource ownership, scope, maintenance and task continuation.
+- [System Operations](../../../skills/system-operations/SKILL.md) and [Operations](../../../skills/agent-builder/references/operations.md) — implemented execution and persistence contract.
 - [Environment](../../../skills/agent-builder/references/environment.md), [Lessons](../../../skills/agent-builder/references/lessons.md), [Behaviors](../../../skills/agent-builder/references/behaviors.md), [Migration](../../../skills/agent-builder/references/migration.md), [Docs](../../../skills/agent-builder/references/docs.md) — preserve existing capabilities and reconcile affected ownership/routing.
 - [Resolve Human Blockers](../../../skills/resolve-human-blockers/SKILL.md), [Review Before Approval](../../../skills/review-before-approval/SKILL.md), [Human Learning](../../../skills/human-learning/SKILL.md) — related workflow boundaries.
 - [Personal skill manifest](../../../personal-skills.toml), [Skills catalogue](../../../docs/skills-catalog.md), [Workspace configuration](../../../docs/workspace-configuration.md), [Operating manual](../../../docs/agent-core-operating-manual.md), [Distribution contract](../../../docs/consumer-repo-enrollment.md) — affected routing, publication and compatibility as applicable.
@@ -165,4 +167,4 @@ No compulsory live workplace test, secrets/credential vault, access bypass, perm
 
 ## Handoff
 
-Resume on explicit human request to implement this task. No need to re-litigate accepted design choices; research and choose routine details independently. Surface material deviations or unresolved human-owned choices. Before delivery distinguish canonical source changes from verified behavior, local installation and migration.
+Resume on explicit human request or relevant authorized pilot feedback. The canonical source is delivered; keep this task open for behavioral acceptance rather than marking it completed on static evidence alone. Preserve approved decisions, investigate specific observed failures and distinguish source, installed skill, actual invocation, behavior and persistence. No compulsory live workplace trial, migration or further implementation.

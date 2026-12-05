@@ -1,7 +1,7 @@
 ---
 title: Agent Builder — Approved Foundation and Shared Contracts
 description: Human-approved architecture for a modular persistent workspace agent; source-integrated replacement; runtime adoption remains a separate human action.
-updated: 2026-11-29
+updated: 2026-12-05
 ---
 
 # Agent Builder — Approved Foundation and Shared Contracts
@@ -12,6 +12,14 @@ updated: 2026-11-29
 - This document is the approved design rationale. On 2026-11-26 the human authorized final source integration, manifest selection, named safe retirement on their next selected-harness sync, and closure of Task 08 at source scope; they elected real usage in their own OCBC workspace instead of further synthetic evaluation. Current operating guidance is [workspace configuration](workspace-configuration.md) and Agent Builder source. Existing installed copies and workspace guidance remain unchanged until the human acts. Runtime validation is not established.
 - The human works normally, chooses when to trigger context maintenance (typically wrap-up), and the agent chooses how to maintain and subsequently utilize relevant context. The human is not expected to identify missed context or operational lessons.
 - Follow the [Skill Design Guide](skill-design-guide.md): research as reusable expertise, concise consequential decision/outcome observability, selective loading, and proportionate verification. YAGNI: ordinary Git/Markdown/native uv; no speculative service or registry.
+
+## System Operations pilot (approved and source-delivered 2026-12-05)
+
+[System Operations](../skills/system-operations/SKILL.md) is an independent work-performing skill: operational discovery, model building, troubleshooting and direct or paced human-assisted execution. Invocation requires retrieving relevant operational knowledge and applicable standing authority before dependent actions; ordinary read-side utilization remains available without loading Agent Builder. Agent Builder's [Operations reference](../skills/agent-builder/references/operations.md) reconciles durable findings only on explicit maintenance. Sync does not initiate new live investigation solely to save context. The pilot intentionally does not redesign other resource pairings.
+
+For new workspaces, Operations (system-oriented Markdown in the confirmed context root, conventionally operations/) owns operational relationships, execution contexts, access/setup/recovery knowledge, working procedures and system-specific lessons. It absorbs Environment's capabilities, while existing Environment records and cues remain authoritative in scope until approved migration. Standing human grants are scoped, revocable and maintained by Behaviors or an existing authoritative human permission source on explicit sync; technical capability and access are not authorization. Lesson identification remains autonomous during maintenance, but learning belongs at its appropriate owner; the former indexed Lessons collection is retained for existing or justified general topics, not the default destination. This supersedes the earlier Environment and Lessons storage defaults below; no forced migration or automatic relocation.
+
+Source delivery: [6a9d827](https://github.com/chingfhen/agent-core/commit/6a9d827f65e9e2ca078f739166b68588817d02ac), with selected manifest, compatibility and migration guidance. Source readback and routing inspected; actual harness installation, invocation, workplace behavior and cross-session reuse remain unvalidated. [Current workspace contract](workspace-configuration.md) and the skill/reference files govern operation; earlier sections below preserve original design rationale.
 
 ## Agent and resource boundaries
 
