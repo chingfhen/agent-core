@@ -62,6 +62,7 @@ actual discovery/loading separately from permission to perform the workflow.
 Use **one skill per job**. Similar *steps* do not imply duplicate skills when outcomes differ.
 
 Keep these boundaries clear:
+- `intent-and-success`: discover, challenge and refine what is worth achieving, help form preferences, and agree on meaningful success when requested; no automatic persistence or execution.
 - `tech-design-options`: compare and recommend technical solution designs when requested; ordinary planning does not require it.
 - `code-design`: shape or review a bounded code structure when requested; ordinary execution does not require it.
 - `agent-builder`: maintain a persistent workspace's tasks, docs, KB/archive, behaviors, lesson identification and destination-first routing, scripts, Python environments, Operations (including legacy Environment), routing and explicit persistence/recovery. Select applicable references; ordinary utilization does not require maintenance invocation.
@@ -148,6 +149,7 @@ workflow, not a requirement to delegate to a subagent.
 
 | Former name | Current source name |
 | --- | --- |
+| `define-success` | `intent-and-success` |
 | `design-options` | `tech-design-options` |
 | `agent-lessons` | `improve-agent-workflows` |
 | `human-unblock` | `resolve-human-blockers` |
