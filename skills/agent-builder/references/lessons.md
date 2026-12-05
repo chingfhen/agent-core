@@ -1,6 +1,6 @@
 # Agent Lessons
 
-Read after Agent Builder root for "capture lessons", "agent lessons", "learn from this session", "improve future agent behavior" or a justified operational-learning intervention during authorized maintenance. Applying a lesson or reading supporting material does not activate maintenance. Root owns shared timing, scope, permissions, routing, persistence and reporting. This module owns future behavioral improvement, not storage volume.
+Read after Agent Builder root for "capture lessons", "agent lessons", "learn from this session", "improve future agent behavior" or a justified operational-learning intervention during authorized maintenance. Applying a lesson or reading supporting material does not activate maintenance. Root owns shared timing, scope, permissions, routing, persistence and reporting. This module identifies reusable learning and routes it to its appropriate owner, not a default collection. General sync autonomously notices valuable lessons within its authorized scope; do not require the human to enumerate them.
 
 ## Discover and admit
 
@@ -26,7 +26,8 @@ Select only justified outcomes, potentially combined:
 | --- | --- |
 | Existing adequate tool, rule or procedure | Reuse; fix its discovery cue at the owner if needed |
 | Essential before-action constraint or high-value always-visible lesson | Concise inline AGENTS.md rule, qualified by scope |
-| Reusable procedural learning without another canonical home | Current topic lesson; conditional cue if necessary |
+| System-specific access, execution context, procedures or operational learning | Operations; link existing executable authorities or retained legacy records |
+| General reusable procedural learning without a better canonical home | Existing applicable topic lesson or specifically justified fallback topic; conditional cue if necessary |
 | Settled project invariant, procedure or decision | Project docs; point to the canonical heading if useful |
 | Technical discovery, evidence, rationale, uncertainty | KB record or existing authoritative evidence; not a new instruction |
 | Stable mechanical work with worthwhile future savings | Small personal utility/check via scripts.md |
@@ -36,9 +37,9 @@ Select only justified outcomes, potentially combined:
 
 Use external stable authoritative references with enough local context to identify when and why they matter; links alone rarely change behavior. Do not script judgments or package an already adequate command. For another owned resource, give its module a bounded problem, facts, desired future behavior, confirmed scope, permission and observable outcome; read only that applicable reference, respect its admission and verification, accept no-op. Pending/unavailable modules are gaps, not permission to invent substitutes. No mandatory chain of outputs, recursive handoff, sweeping review, commits/pushes, worker launches or live external effects. A script's safe fixture testing is not permission to run it on real data.
 
-## Living topic collection
+## Existing topic collection and optional fallback
 
-Default agent-scoped location: `.work-context/lessons/`, with `index.md` and descriptive undated lowercase kebab-case topic files. Use existing compatible confirmed paths/index casing and root initialization approval; no competing root or implicit migration. Create only useful files, not sample topics or empty sections. Use recognizable topics based on actual learning, not a fixed taxonomy (e.g. python-environments.md, verification.md, tool-utilization.md). A topic holds a coherent collection of related actionable lessons, not one file per incident or chronological notes. Split only when independent retrieval or significant growth warrants it; prefer updating, narrowing or consolidating existing topics over appending. Keep paths stable, repair affected links if a justified split/merge is authorized. No registry, IDs, scores, mandatory lesson log, separate historical archive, embeddings or scheduled reflection.
+Do not create a general Lessons collection by default. Existing collections remain readable and maintainable; a specifically justified general topic with no better owner may use the established collection or a separately approved fallback location. The former agent-scoped default is `.work-context/lessons/`, with `index.md` and descriptive undated lowercase kebab-case topic files. Use existing compatible confirmed paths/index casing and root initialization approval; no competing root or implicit migration. Create only useful files, not sample topics or empty sections. Use recognizable topics based on actual learning, not a fixed taxonomy (e.g. python-environments.md, verification.md, tool-utilization.md). A topic holds a coherent collection of related actionable lessons, not one file per incident or chronological notes. Split only when independent retrieval or significant growth warrants it; prefer updating, narrowing or consolidating existing topics over appending. Keep paths stable, repair affected links if a justified split/merge is authorized. No registry, IDs, scores, mandatory lesson log, separate historical archive, embeddings or scheduled reflection.
 
 Index is lightweight navigation: each existing topic appears once with link, concise subject, concrete when-to-read triggers and recognizable aliases or error terms when useful. Do not put lesson bodies or a second catalogue in AGENTS.md. Use exact known topic first, then index and bounded filename/content search in the confirmed root if an imperfect reference or index miss occurs. Read actual relevant headings, not just the index; stop once sufficient. Report material coverage/access gaps; absence from index is not proof of absence. If a missing index needs initialization during authorized maintenance, inventory its actual scope proportionately and disclose incomplete coverage.
 
@@ -55,6 +56,8 @@ Illustrative topic shape (not mandatory metadata or seeded content):
 Only verified applicable guidance and curated owned topics are agent operating guidance in their scope; linked KB/evidence is not. Resolve conflicts by authority, actual evidence and applicability, not recency alone. Human-directed preferences remain human-owned. If a lesson would change an existing human-owned instruction, use behaviors.md only with explicit human authority.
 
 ## Maintain at the point of use
+
+Prefer integrating the learning into the relevant owned resource (Operations, Docs, KB, Behaviors, Tasks, scripts or executable authority). Essential universal constraints may need a concise inline projection, not an indiscriminate AGENTS.md append. Existing lesson records and cues remain authoritative until an approved reconciliation; do not move, delete or bulk consolidate them during ordinary sync. Do not create a duplicate lesson for knowledge saved at its natural owner.
 
 Within authorized maintenance inspect affected topic(s), guidance and likely existing references, not the whole collection. Consolidate overlapping lessons; rewrite vague, stale or overbroad instructions. Narrow, correct or retire when evidence establishes obsolescence, incorrectness, redundancy or interference, not simply because a rule was unused today. Preserve relevant rationale and links; no implicit destructive actions, migration or deletion of legacy companions. Remove obsolete active instructions/navigation within authorized scope; retain useful historical evidence at its owner. If physical deletion or relocation is needed, obtain the applicable separate authorization. Never shorten the only useful source before verifying a replacement. Do not store secrets, personal/customer data or restricted employer information in guidance or unapproved resources.
 

@@ -1,7 +1,7 @@
 ---
 title: Skill Design Guide
 description: Canonical criteria for designing, invoking, consolidating, publishing, and retiring Agent Core skills.
-updated: 2026-12-04
+updated: 2026-12-05
 ---
 
 # Skill Design Guide
@@ -64,7 +64,8 @@ Use **one skill per job**. Similar *steps* do not imply duplicate skills when ou
 Keep these boundaries clear:
 - `tech-design-options`: compare and recommend technical solution designs when requested; ordinary planning does not require it.
 - `code-design`: shape or review a bounded code structure when requested; ordinary execution does not require it.
-- `agent-builder`: maintain a persistent workspace's tasks, docs, KB/archive, behaviors, lessons, scripts, Python environments, external service Environment, routing and explicit persistence/recovery. Select applicable references; ordinary utilization does not require maintenance invocation.
+- `agent-builder`: maintain a persistent workspace's tasks, docs, KB/archive, behaviors, lesson identification and destination-first routing, scripts, Python environments, Operations (including legacy Environment), routing and explicit persistence/recovery. Select applicable references; ordinary utilization does not require maintenance invocation.
+- `system-operations`: discover, understand and operate technical systems; required relevant model/authority retrieval, evidence-driven investigation, direct or human-assisted execution; Agent Builder owns explicit Operations persistence. The pairing is a pilot, not a general redesign of other resources.
 - `human-learning`: develop transferable human understanding through mechanisms, examples and judgment; request-led or explicitly invited ongoing teaching, no automatic persistence or code changes.
 - `human-understanding`: repair unclear agent communication and improve comprehension; bare invocation repairs the preceding substantive answer when applicable and sets a session preference, not a dedicated artifact editing or teaching workflow.
 - `review-before-approval`: support a consequential approval.

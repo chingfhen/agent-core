@@ -1,7 +1,7 @@
 ---
 title: Skills Catalogue
 description: Human- and agent-readable map of Agent Core skills, invocation cues, and personal installation status.
-updated: 2026-12-04
+updated: 2026-12-05
 ---
 
 # Skills Catalogue
@@ -17,7 +17,8 @@ request-only workflows; availability/loading does not authorize unrelated effect
 
 | Skill | Reach for it when… | Boundary |
 | --- | --- | --- |
-| [agent-builder](../skills/agent-builder/SKILL.md) | Set up or recover a workspace agent; sync tasks/docs/KB, remember behavior, capture lessons, maintain scripts, Python environments or external service Environment, hand off or close out. | Request-scoped maintenance; selective reference loading, proactive read/use, existing paths and narrower gates preserved. |
+| [agent-builder](../skills/agent-builder/SKILL.md) | Set up or recover a workspace agent; sync tasks/docs/KB, remember behavior, capture lessons, maintain scripts, Python environments or Operations (including legacy Environment access), hand off or close out. | Request-scoped maintenance; selective reference loading, proactive read/use, existing paths and narrower gates preserved. |
+| [system-operations](../skills/system-operations/SKILL.md) | Investigate or operate a system, test an endpoint, obtain a runnable operational command, or show the current operational model. | Required relevant model/authority retrieval; direct authorized execution or paced human-assisted execution; no automatic context writes. Agent Builder owns explicit Operations sync. |
 | [ease-into-work](../skills/ease-into-work/SKILL.md) | "Help me get into TripVerge", "I have ten minutes to reconnect", or "what could I explore tonight?" | Read-only, choice-preserving re-entry using saved project tasks; execution and stopping remain with their owning workflows. |
 | [define-success](../skills/define-success/SKILL.md) | "Let's define the goal/success", "what would good look like?", or challenge incomplete success criteria together. | Request-led collaborative outcome discovery and selective questioning; no automatic task writes, implementation, or tests. |
 | [tech-design-options](../skills/tech-design-options/SKILL.md) | Request a comparison of materially different technical approaches to a consequential design choice. | Request-led; recommends a leader or a bounded discriminator, without reopening approved work or authorizing execution. |
@@ -84,7 +85,7 @@ On 2026-11-18, the user reviewed 15 recommended Claude/developer skills and rese
 
 The seven have distinct jobs: framework-specific backend patterns, MCP tool construction, React/Next.js practices, visual frontend design, UI/accessibility review, security boundaries, and diff/PR code quality. They are deliberately bounded: no fixed MCP evaluation quota, automatic redesign, all-70-React-rules checklist, exhaustive security audit, generic review ceremony, or new permission to deploy/commit. The upstream reference for each is in its skill file.
 
-**Not adopted in this pass:** browser-testing specialization, systematic debugging, test-driven development, verification-before-completion, Vercel deployment, standalone code simplification, CI/CD automation, and performance optimization. These remain usable upstream references or later candidates; a separate [Agent-Led Verification design task](../tasks/2026-11/verification-design/2026-11-11__evaluate-agent-led-verification.md) is still unresolved. The user explicitly deferred auto-invocation tuning and skill A/B experiments.
+**Not adopted in this pass:** browser-testing specialization, standalone generic systematic debugging, test-driven development, verification-before-completion, Vercel deployment, standalone code simplification, CI/CD automation, and performance optimization. These remain usable upstream references or later candidates; a separate [Agent-Led Verification design task](../tasks/2026-11/verification-design/2026-11-11__evaluate-agent-led-verification.md) is still unresolved. The user explicitly deferred auto-invocation tuning and skill A/B experiments.
 
 **Evidence limit:** [SkillsBench](https://arxiv.org/abs/2602.12670), [SWE-Skills-Bench](https://arxiv.org/abs/2603.15401) (including its October 2026 revision), and [Agent Skills Can Be Harmful](https://arxiv.org/abs/2608.11888) show benefits vary and overly prescriptive skills may worsen results. The `fastapi-patterns` benchmark result motivated scrutiny of version-matched FastAPI guidance, **not a measured improvement by our adapted `fastapi-practices` skill**. No TripVerge runtime, fresh-session routing, local harness installation, or skill-effectiveness tests were performed. For future admissions and refinements, use the [Skill Design Guide's evidence criteria](skill-design-guide.md#evidence-led-selection-of-specialist-engineering-skills). Manifest selection alone is not local installation.
 
