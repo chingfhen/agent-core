@@ -42,7 +42,7 @@ Prefer narrowly activated, version-compatible, outcome-specific guidance and exe
 
 ## Naming and invocation
 
-Choose a literal, memorable name that makes the job and relevant scope clear to a human deciding when to use it. Prefer explicit, plain-language wording over brevity or an internal implementation detail; keep the name as concise as that clarity permits. For example, a technical design comparison should say both that it is technical and that it compares options. Keep useful familiar shorthand as an invocation cue when appropriate, rather than requiring it in the name.
+Choose a literal, memorable name that makes the job and relevant scope clear to a human deciding when to use it. Prefer explicit, plain-language wording over brevity or an internal implementation detail; keep the name as concise as that clarity permits. For example, `technical-design` names the broader job of exploring and developing technical solutions; its description distinguishes it from intent discovery and code structure. Keep useful familiar shorthand as an invocation cue when appropriate, rather than requiring it in the name.
 
 Avoid internal implementation terminology that the human would never naturally reach for. A name is a user interface, not just a directory.
 
@@ -63,7 +63,7 @@ Use **one skill per job**. Similar *steps* do not imply duplicate skills when ou
 
 Keep these boundaries clear:
 - `intent-and-success`: discover, challenge and refine what is worth achieving, help form preferences, and agree on meaningful success when requested; no automatic persistence or execution.
-- `tech-design-options`: compare and recommend technical solution designs when requested; ordinary planning does not require it.
+- `technical-design`: discover, compare and develop technical solutions when requested; Explore is lightweight by default, Develop deepens a chosen direction. Ordinary planning does not require it.
 - `code-design`: shape or review a bounded code structure when requested; ordinary execution does not require it.
 - `agent-builder`: maintain a persistent workspace's tasks, docs, KB/archive, behaviors, lesson identification and destination-first routing, scripts, Python environments, Operations (including legacy Environment), routing and explicit persistence/recovery. Select applicable references; ordinary utilization does not require maintenance invocation.
 - `system-operations`: discover, understand and operate technical systems; required relevant model/authority retrieval, evidence-driven investigation, direct or human-assisted execution; Agent Builder owns explicit Operations persistence. The pairing is a pilot, not a general redesign of other resources.
@@ -150,7 +150,7 @@ workflow, not a requirement to delegate to a subagent.
 | Former name | Current source name |
 | --- | --- |
 | `define-success` | `intent-and-success` |
-| `design-options` | `tech-design-options` |
+| `design-options`, `tech-design-options` | `technical-design` (Explore) |
 | `agent-lessons` | `improve-agent-workflows` |
 | `human-unblock` | `resolve-human-blockers` |
 | `mermaid-markdown` | `create-markdown-diagrams` |

@@ -34,7 +34,7 @@ For a specifically requested API/interface design or review, apply the same owne
 
 This is not a second API-design workflow: it is a targeted lens within `code-design`. During actual FastAPI or MCP implementation, `fastapi-practices` and `mcp-tool-development` provide narrower implementation techniques; neither inherits this skill's request-only design authority.
 
-Local design alternatives do not require `tech-design-options`, which compares consequential solution approaches when requested. Minimal code is not necessarily the lowest reasoning burden; `yagni` is a separate requested minimalism lens. Neither skill is a prerequisite for ordinary execution or for the other.
+Local design alternatives do not require `technical-design`, which explores and develops consequential solution approaches when requested. Minimal code is not necessarily the lowest reasoning burden; `yagni` is a separate requested minimalism lens. Neither skill is a prerequisite for ordinary execution or for the other.
 
 ## Decision visibility
 

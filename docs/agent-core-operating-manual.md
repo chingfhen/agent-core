@@ -178,7 +178,7 @@ The file intentionally contains only one string array:
 ```toml
 skills = [
     "agent-builder",
-    "tech-design-options",
+    "technical-design",
     "<skill-name>",
 ]
 ```

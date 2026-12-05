@@ -111,7 +111,7 @@ score, format or approval ceremony. On explicit request use Agent Builder
 or the relevant owning workflow to persist it. An early task can be saved
 without invoking this skill.
 
-**Nearby work:** `tech-design-options` compares technical approaches;
+**Nearby work:** `technical-design` explores and develops technical approaches;
 Agent Builder owns durable execution state; approval review supports
 consequential authorization; verification determines evidence against agreed
 claims. This skill owns none of their files, actions or checks.
