@@ -9,7 +9,7 @@ disable-model-invocation: false
 Briefly acknowledge skills and supporting references actually loaded at the earliest supported opportunity, grouping acknowledgements where practical.
 
 ## Job and boundary
-Assess whether a specific change improves the software safely. Review-only intent never authorizes edits, commits, host review submission, merges, or deployment. This skill reviews implementation quality; `git-branch-to-review` owns managed branch/PR delivery and merge permission; `code-design` owns a requested structural design job. The author's own review is not an independent audit.
+Assess whether a specific change improves the software safely. Review-only intent never authorizes edits, commits, host review submission, merges, or deployment. This skill reviews implementation quality; `git-branch-to-review` owns managed branch/PR delivery and merge permission; `technical-design` handles requested consequential design decisions; ordinary structural judgment belongs to implementation and review. The author's own review is not an independent audit.
 
 ## Review the evidence
 1. Read the objective, affected contracts, repository conventions, changed files, and diff against the actual target. Look first at tests and observable behavior claimed by the change; do not infer success from a green status without examining what it checks.

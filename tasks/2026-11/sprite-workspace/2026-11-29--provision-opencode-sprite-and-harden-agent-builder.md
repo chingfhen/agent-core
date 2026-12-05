@@ -109,7 +109,7 @@ Read before next action:
 - `skills/agent-builder/SKILL.md`, `references/tasks.md` and `references/environment.md` under that skill — task continuation, environment, scope and permissions.
 - `docs/agent-builder-design.md` and `docs/workspace-configuration.md` — accepted agent context architecture; preserve existing ownership.
 - `docs/agent-core-operating-manual.md` — fixed checkout and explicit OpenCode sync; check actual Linux support.
-- `skills/tech-design-options/SKILL.md` — compare only materially unresolved connectivity/lifecycle options.
+- `skills/technical-design/SKILL.md` and its Explore reference — compare only materially unresolved connectivity/lifecycle options.
 - Prior deferred task `tasks/2026-11/task-execution-service/2026-11-05__design-trustworthy-cross-project-executor.md` — historical context only; do not resume its queue/dispatch/KB synthesis design.
 
 Conditional: read actual relevant TripVerge docs/KB and approved work-context locators before onboarding; read `docs/skill-design-guide.md` and applicable current references before proposing skill changes; use current Git Workflow for branch/publication gates. Check official Sprite and OpenCode documentation (start from https://sprites.dev/ and https://opencode.ai/) and actual versions for API, services, sleep semantics, mobile pairing/auth and pricing. Previous conversational commands/capabilities are candidates, not runtime-verified evidence. Keep required source access explicit; do not substitute guessed private context.

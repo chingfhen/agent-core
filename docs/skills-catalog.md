@@ -22,7 +22,6 @@ request-only workflows; availability/loading does not authorize unrelated effect
 | [ease-into-work](../skills/ease-into-work/SKILL.md) | "Help me get into TripVerge", "I have ten minutes to reconnect", or "what could I explore tonight?" | Read-only, choice-preserving re-entry using saved project tasks; execution and stopping remain with their owning workflows. |
 | [intent-and-success](../skills/intent-and-success/SKILL.md) | "Help me refine this idea/intent", "let’s define success", or challenge an incomplete goal together. | Request-led intent discovery, preference formation and observable success definition; no automatic persistence, implementation or verification. |
 | [technical-design](../skills/technical-design/SKILL.md) | Explore and compare technical directions, or develop a chosen design. | Request-led; Explore (default) and Develop (also “deepen”) selectively load their references. No automatic deep dive, reopening approved work, or execution. |
-| [code-design](../skills/code-design/SKILL.md) | Design or review a bounded code area's ownership, API/interface contracts, and changeability. | Request-led structure and contract judgment; actual FastAPI/MCP implementation uses its specialist guidance. Source/manifest inclusion does not establish installation. |
 | [fastapi-practices](../skills/fastapi-practices/SKILL.md) | Implement or review actual FastAPI routes, Pydantic models, dependencies, and endpoint contracts. | Version-matched framework patterns; no framework upgrade, automatic dependency changes, or blanket refactor. |
 | [mcp-tool-development](../skills/mcp-tool-development/SKILL.md) | Build or review agent-facing MCP tools and host integration. | Tool usability, typed contracts, consent, failure behavior and actual host evidence; no implied deployment or registration. |
 | [react-nextjs-practices](../skills/react-nextjs-practices/SKILL.md) | Write or review React/Next.js code with relevant data, state, rendering and bundle considerations. | Focused rules, not the full performance checklist; preserves project cache/security decisions. |
@@ -61,6 +60,7 @@ request-only workflows; availability/loading does not authorize unrelated effect
 
 Historical sources live in `archive/skills/`, named by retirement date:
 
+- Retired on 2026-12-05: [code-design](../archive/skills/2026-12-05__code-design-SKILL.md) and its [review scenarios](../archive/skills/2026-12-05__code-design-SCENARIOS.md). Routine structure belongs to the implementing agent; requested consequential design belongs to `technical-design`. No separate replacement skill or automatic installed-copy removal.
 - Replaced on 2026-12-05: [tech-design-options](../archive/skills/2026-12-05__tech-design-options-SKILL.md) → `technical-design` (Explore and Develop). The old name remains an Explore cue; ordinary sync does not uninstall previously published copies.
 
 - Replaced on 2026-12-01: [learning](../archive/skills/2026-12-01__learning-SKILL.md) → `human-learning`; [improve-readability](../archive/skills/2026-12-01__improve-readability-SKILL.md) → `human-understanding`. Existing installed predecessors are not removed by ordinary sync.
@@ -68,7 +68,7 @@ Historical sources live in `archive/skills/`, named by retirement date:
 - Superseded by KB: `evidence-authoring`.
 - Covered by Agent Builder's tasks reference and ordinary decision work: `execution-readiness`, `execution-topology`.
 - Replaced by `tech-design-options` on 2026-11-11 (now `technical-design`): [planning](../archive/skills/2026-11-11__planning-SKILL.md) (the replacement has a narrower job).
-- Replaced by `code-design` on 2026-11-11: [engineering](../archive/skills/2026-11-11__engineering-SKILL.md) (ordinary execution remains with the main agent; the replacement has a narrower job).
+- Replaced by `code-design` on 2026-11-11 (itself retired 2026-12-05): [engineering](../archive/skills/2026-11-11__engineering-SKILL.md) (ordinary execution remains with the main agent; the replacement has a narrower job).
 - Covered by `yagni`: `yagni-review`.
 - Earlier technical teaching line, now consolidated into `human-learning` (via `learning`): `quick-orientation`, `human-technical-orientation`, `technical-coach`, `debrief` (via `explain-tech`).
 - Replaced by `learning` on 2026-10-21: `explain-tech`, `learning-markdown` ([archived explain-tech](../archive/skills/2026-10-21__explain-tech-SKILL.md), [archived learning-markdown](../archive/skills/2026-10-21__learning-markdown-SKILL.md)).
@@ -83,7 +83,7 @@ not maintained as a second active instruction. `human-learning` and `create-mark
 
 ## Specialist engineering skills — why these seven were selected
 
-On 2026-11-18, the user reviewed 15 recommended Claude/developer skills and research on both skill effectiveness and skill-induced regressions. The aim was to fill Agent Core's **engineering-execution blind spots** for TripVerge (FastAPI, Next.js/React, MCP, private data and cross-client approval), not grow the catalogue for its own sake. The user approved seven focused specialists in this selected section; API/interface design was incorporated into `code-design` instead of adding an overlapping skill.
+On 2026-11-18, the user reviewed 15 recommended Claude/developer skills and research on both skill effectiveness and skill-induced regressions. The aim was to fill Agent Core's **engineering-execution blind spots** for TripVerge (FastAPI, Next.js/React, MCP, private data and cross-client approval), not grow the catalogue for its own sake. The user approved seven focused specialists in this selected section; API/interface design was initially incorporated into `code-design`; since its retirement, consequential design is handled by `technical-design` and ordinary implementation by the agent and relevant specialists.
 
 The seven have distinct jobs: framework-specific backend patterns, MCP tool construction, React/Next.js practices, visual frontend design, UI/accessibility review, security boundaries, and diff/PR code quality. They are deliberately bounded: no fixed MCP evaluation quota, automatic redesign, all-70-React-rules checklist, exhaustive security audit, generic review ceremony, or new permission to deploy/commit. The upstream reference for each is in its skill file.
 

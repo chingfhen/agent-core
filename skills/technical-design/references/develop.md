@@ -17,8 +17,13 @@ implementation plan. Apply these principles selectively and iteratively.
   synthesize compatible strengths and check interactions between components.
   A hybrid must earn its complexity. Prefer the smallest coherent arrangement,
   including existing capabilities or no change. Explain how the design behaves,
-  who owns the work and why the arrangement solves the problem. Delegate
-  bounded code structure to code-design when that separate job is requested.
+  who owns the work and why the arrangement solves the problem. For consequential
+  structural choices, trace a real caller or change scenario to expose hidden
+  coordination, duplicated rules or leaked representations; compare with leaving
+  the code alone. For public contracts, clarify ownership, authorization, side
+  effects, failure/conflict behavior and compatibility. Keep routine code
+  organization with the implementing agent; design claims do not establish
+  runtime correctness.
 - **Consider the economics of evolution.** Account for development, operations,
   maintenance, debugging, coordination, migration and opportunity costs.
   Distinguish cheap reversible choices from costly commitments. Where a

@@ -57,9 +57,10 @@ This is request-led design discussion, not an automatic prerequisite for
 coding, generic review, task writing or implementing approved work. Briefly
 flag consequential unresolved choices during ordinary work without silently
 expanding scope. `intent-and-success` owns discovery of what is worth achieving;
-`code-design` owns bounded code structure and interface design. Technical
-discoveries may motivate reconsideration of intent, but do not redefine it
-without agreement. Neither neighboring skill is a prerequisite. Planning,
+routine code structure and local implementation decisions belong to the
+implementing agent. Use this skill for requested consequential structural or
+interface decisions, not routine refactoring. Technical discoveries may motivate
+reconsideration of intent, but do not redefine it without agreement. Planning,
 implementation, verification and Agent Builder persistence retain their own
 authority.
 

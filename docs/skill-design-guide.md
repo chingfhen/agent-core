@@ -63,8 +63,7 @@ Use **one skill per job**. Similar *steps* do not imply duplicate skills when ou
 
 Keep these boundaries clear:
 - `intent-and-success`: discover, challenge and refine what is worth achieving, help form preferences, and agree on meaningful success when requested; no automatic persistence or execution.
-- `technical-design`: discover, compare and develop technical solutions when requested; Explore is lightweight by default, Develop deepens a chosen direction. Ordinary planning does not require it.
-- `code-design`: shape or review a bounded code structure when requested; ordinary execution does not require it.
+- `technical-design`: discover, compare and develop technical solutions when requested; Explore is lightweight by default, Develop deepens a chosen direction. Routine code structure belongs to the implementing agent; consequential structural or interface choices can be discussed here when requested. Ordinary planning does not require it.
 - `agent-builder`: maintain a persistent workspace's tasks, docs, KB/archive, behaviors, lesson identification and destination-first routing, scripts, Python environments, Operations (including legacy Environment), routing and explicit persistence/recovery. Select applicable references; ordinary utilization does not require maintenance invocation.
 - `system-operations`: discover, understand and operate technical systems; required relevant model/authority retrieval, evidence-driven investigation, direct or human-assisted execution; Agent Builder owns explicit Operations persistence. The pairing is a pilot, not a general redesign of other resources.
 - `human-learning`: develop transferable human understanding through mechanisms, examples and judgment; request-led or explicitly invited ongoing teaching, no automatic persistence or code changes.
@@ -151,6 +150,7 @@ workflow, not a requirement to delegate to a subagent.
 | --- | --- |
 | `define-success` | `intent-and-success` |
 | `design-options`, `tech-design-options` | `technical-design` (Explore) |
+| `code-design` | Ordinary implementation/review; `technical-design` (Develop) for requested consequential design |
 | `agent-lessons` | `improve-agent-workflows` |
 | `human-unblock` | `resolve-human-blockers` |
 | `mermaid-markdown` | `create-markdown-diagrams` |
@@ -171,6 +171,10 @@ not remove installed copies merely because their old names left the manifest;
 old and new workflows may coexist until an explicitly supported retirement.
 
 Removing a manifest entry does **not** automatically uninstall an already published copy: current sync is non-destructive for removed entries. Do not promise that a removed skill disappears locally without explicit retirement or clean-up.
+
+## Technical design: progressive commitment
+
+Accepted and implemented 2026-12-05: `technical-design` replaces `tech-design-options` with selectively loaded Explore (default) and Develop modes. Explore discovers credible approaches at the cheapest useful depth; Develop refines a selected direction on request. Do not automatically deepen every candidate or treat a provisional recommendation as approval. Both modes are independently accessible. Routine code structure is agent-owned; `code-design` was retired because the human does not need a separate structural-design discussion and its marginal value over normal coding agents was unestablished. Preserve consequential contract and ownership judgment in Develop without imposing a new coding workflow. Source verification does not establish behavioral improvement or token savings.
 
 ## Human-facing skills: outcome and proportionality
 

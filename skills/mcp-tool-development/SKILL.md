@@ -20,7 +20,7 @@ Make an MCP integration safe, understandable to agents, and useful to people. Fo
 6. Report observed tool behavior, identity/authorization limits, side effects, supported hosts, and validation that remains pending.
 
 ## Ownership
-Project API and data contracts remain authoritative. Use `code-design` for a requested general structure/contract design and `security-hardening` for a focused security investigation. Neither is a mandatory planning ceremony before every small tool change.
+Project API and data contracts remain authoritative. Use `technical-design` for requested consequential structure/contract decisions and `security-hardening` for a focused security investigation. Neither is a mandatory planning ceremony before every small tool change.
 
 ## Source
 Adapted from [Anthropic MCP Builder](https://github.com/anthropics/skills/tree/main/skills/mcp-builder); deliberately omits a fixed ten-question evaluation quota and blanket infrastructure setup.
