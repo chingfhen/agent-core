@@ -4,7 +4,7 @@
 **Created:** 2026-12-06
 **Last Updated:** 2026-12-06
 **Priority:** Now
-**Status:** Active
+**Status:** Closed (Completed)
 
 **Goal:** Restore the human's clarity about current work, the next decision and who needs to act, at any point in a conversation or undertaking, without reconstructing the underlying work themselves.
 
@@ -14,9 +14,9 @@
 
 **Chosen Direction:** Human approved the name Action Clarity and the developed design on 2026-12-06. Replace rather than add a parallel skill. Adapt presentation to the harness; consistent semantic hierarchy, not fixed headings. Use established archive and publication conventions.
 
-**Current State:** Design accepted; implementation pending.
-**Next Action:** Implement canonical source and reconcile active references on main; verify committed content and affected navigation, then close this audit task.
-**Blockers:** None known.
+**Current State:** Canonical source delivered on main in [3144c1c](https://github.com/chingfhen/agent-core/commit/3144c1c85575fba56085e76282e8c18bc76032eb). Source, archive, selected manifest, catalogue and design-guide reconciliation verified.
+**Next Action:** None for this source-delivery audit. On a future human-requested selected-harness sync/use, assess actual fresh-session behavior; no additional task or installation authorized.
+**Blockers:** None for canonical source delivery. Existing installed ease-into-work copies are not removed by ordinary sync; actual harness availability and behavior remain unverified.
 
 ## Permission boundary
 
@@ -26,8 +26,8 @@ Human explicitly authorized one audit task and direct implementation on main. Ma
 
 Read [Skill Design Guide](../../../docs/skill-design-guide.md), [Agent Builder](../../../skills/agent-builder/SKILL.md) and [Tasks](../../../skills/agent-builder/references/tasks.md) for maintenance. Former canonical source at [pre-change main](https://github.com/chingfhen/agent-core/blob/0d17c7c88dd55cd2e05968e8ee906d8774c73f77/skills/ease-into-work/SKILL.md). The design was developed through Intent and Success and Technical Design (Explore/Develop). Preserve the distinction from human-understanding (communication repair), resolve-human-blockers (execution-time intervention), and Agent Builder (durable maintenance). Research-informed principles: bottom line first, action ownership and contingencies, situational awareness and selective disclosure; effectiveness not yet demonstrated.
 
-## Verification
+## Verification and closure
 
-- Inspect scope and final committed skill against the approved behavior.
-- Verify manifest selection, active catalogue links, archive and affected design guidance; ensure the obsolete canonical path is removed.
-- Record source verification separately from installation or fresh-session behavioral validation.
+- Read back main and the committed skill; inspected approved behavior, including current-conversation-first retrieval, action ownership, authorization/readiness, explicit no-human-action outcome, single-turn stop and no redundant reporting.
+- Checked the complete committed tree: all 26 manifest-selected skill paths exist; action-clarity is selected, ease-into-work is not; former canonical path removed and archive exactly matches pre-change source; affected catalogue links and design guide checked. Unrelated task index entries preserved.
+- Closed as Completed for the requested canonical source scope. No runtime, harness installation or behavioral evaluation performed; no claim of demonstrated effectiveness. Ordinary sync does not remove predecessor copies; no cleanup machinery added.
