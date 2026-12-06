@@ -2,12 +2,13 @@
 
 ## Now
 
-- [Provision an on-demand OpenCode Sprite and harden Agent Builder](2026-11/sprite-workspace/2026-11-29--provision-opencode-sprite-and-harden-agent-builder.md) — Active · Sprite workspace. Direction agreed; next: bounded secure mobile connectivity and scale-to-zero lifecycle experiment plan, with required approvals before provisioning/spend.
 - [Refine Workflow Discovery and Handoff](2026-11/workflow-continuity/2026-11-08__refine-discovery-and-handoff.md) — Blocked · Workflow continuity. Candidate implemented and published on `refine/workflow-continuity`; next: independent human comparison with main and review direction. No merge or harness installation yet.
 - [Synchronize Pi and OpenCode Shortcuts](2026-10/2026-10-28__synchronize-pi-opencode-shortcuts.md) — Active. Next action: test the trial model picker and agent-cycle bindings, F2/F3 and thinking visibility.
 - [Autonomous Task Lifecycle for project-tasks](2026-11/project-tasks-autonomy/2026-11-02__autonomous-task-lifecycle.md) — Active. Human-triggered maintenance is merged; clarify whether the original broader autonomy remains wanted or the task is superseded.
 
 ## Next
+
+- [Trustworthy Git and continuation workflows](2026-12/agent-observability/2026-12-03--trustworthy-git-and-continuation.md) — On Hold · OpenCode Mobile Git trust, canonical context visibility and agent-owned operations; problem captured, resume on human request. Design/implementation not approved.
 
 - [Introduce System Operations and cumulative operational knowledge](2026-12/system-operations/2026-12-05--introduce-system-operations.md) — Active · System Operations. Source published on main; next: human-started selected-harness pilot and fresh-session operational knowledge reuse validation. Installation/migration not performed.
 - [Evaluate Agent-Led Verification](2026-11/verification-design/2026-11-11__evaluate-agent-led-verification.md) — Active · Verification design. Another human-started session should evaluate the proposal and Tripverge pilot with the human; implementation is not approved.
@@ -15,8 +16,9 @@
 
 ## Later
 
+- [Provision an on-demand OpenCode Sprite and harden Agent Builder](2026-11/sprite-workspace/2026-11-29--provision-opencode-sprite-and-harden-agent-builder.md) — On Hold · Infra implementation delivered separately; residual Agent Builder-specific improvement only on concrete evidence and human request.
+
 - [Validate minimal skill observability](2026-12/agent-observability/2026-12-03--validate-minimal-skill-observability.md) — On Hold · Canonical rollout complete; representative fresh-session validation in normal use pending.
-- [Trustworthy Git and continuation workflows](2026-12/agent-observability/2026-12-03--trustworthy-git-and-continuation.md) — On Hold · Resume after workspace readiness and human request; design and implementation not approved.
 - [Audit Define Success Adoption](2026-11/define-success/2026-11-15__evaluate-define-success.md) — On Hold · Outcome discovery. On human request, evaluate the new skill's effectiveness and questioning/scope discipline; no trial performed yet.
 - [Unified Task Execution + KB Background Synthesis](2026-11/task-execution-service/2026-11-05__design-trustworthy-cross-project-executor.md) — On Hold (deferred). Resume: design one job/queue/dispatch/audit pipeline, with GitHub-triggered Sprite wake-up and KB synthesis as possible first workload. No implementation approved.
 - [ChatGPT Native Thin Skill Loaders](2026-11/chatgpt-skill-loaders/2026-11-05__evaluate-thin-native-skill-loaders.md) — On Hold (deferred). Resume on request: validate canonical GitHub-backed native skill discovery against full-package and GitHub-only options; no implementation approved.

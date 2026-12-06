@@ -2,9 +2,9 @@
 
 **File:** `tasks/2026-11/sprite-workspace/2026-11-29--provision-opencode-sprite-and-harden-agent-builder.md`
 **Created:** 2026-11-29
-**Last Updated:** 2026-11-29
-**Priority:** Now
-**Status:** Active
+**Last Updated:** 2026-12-06
+**Priority:** Later
+**Status:** On Hold
 
 **Goal:** Enable the human to develop personal projects (first pilot: TripVerge) from Android and laptop against one persistent remote agent workspace, with the laptop switched off when desired, minimal supervision, reproducible setup, and scale-to-zero idle compute.
 
@@ -15,9 +15,9 @@
 **Success Bar:** Secure mobile access with laptop off; manually wake on demand (automatic optional); no idle always-on compute; work continues safely when client disconnects; persistent workspace/session recovery; laptop can access same sessions and frontend previews; actual authenticated project tooling works; provisioning is repeatable and non-destructive; observed Agent Builder gaps are evaluated, scoped fixes approved, implemented and verified, or explicitly deferred with rationale.
 
 **Chosen Direction:** Accepted design constraints and separation below. Exact connection and lifecycle implementation remain experimental.
-**Current State:** Design discussion completed 2026-11-29. No new Sprite, repository, provisioning scripts, authentication, runtime experiment or production skill changes performed in this discussion. Existing account/Sprite availability and installed OpenCode version are unverified. Current Agent Builder already includes an external-service environment module.
-**Next Action:** In the next session, read required sources, inspect existing Sprite state and current vendor interfaces, present a bounded connectivity/lifecycle experiment with exact commands, required human actions, spend limits and stop conditions; obtain any outstanding authorization before provisioning or spending. Human wants to learn the execution plan, not just receive a black-box result.
-**Blockers:** Secure direct mobile connection through Sprite authentication; tunnel lifecycle and idle billing; disconnected agent work survival; Docker compatibility; Linux Agent Core bootstrap; actual credentials and access. These are investigation gates, not proof of incompatibility.
+**Current State:** Workspace infrastructure delivery now lives in [agent-workspace-infra](https://github.com/chingfhen/agent-workspace-infra); [PR #5](https://github.com/chingfhen/agent-workspace-infra/pull/5) merged and regression CI passed. Human reports working prior Mobile reconnection and explicitly closes the infrastructure implementation initiative; new rollout and residual runtime validation remain tracked in that repository. Agent Core Git trust and context-continuity problem now owned by the [existing trustworthy Git task](../../2026-12/agent-observability/2026-12-03--trustworthy-git-and-continuation.md). Broader Agent Builder improvement is not claimed complete.
+**Next Action:** On human request, resume only genuinely remaining Agent Builder-specific improvement from actual workspace evidence; use the linked Git-trust task for Git/continuation concerns, and infra tasks for runtime rollout. Do not repeat old provisioning or create a new Sprite merely to resume this historical task.
+**Blockers:** New live rollout, security/billing/recovery evidence are owned by infra; any further Agent Builder changes need concrete observations and explicit skill-edit approval.
 
 ## Permission boundary
 
