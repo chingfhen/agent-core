@@ -19,7 +19,7 @@ request-only workflows; availability/loading does not authorize unrelated effect
 | --- | --- | --- |
 | [agent-builder](../skills/agent-builder/SKILL.md) | Set up or recover a workspace agent; sync tasks/docs/KB, remember behavior, capture lessons, maintain scripts, Python environments or Operations (including legacy Environment access), hand off or close out. | Request-scoped maintenance; selective reference loading, proactive read/use, existing paths and narrower gates preserved. |
 | [system-operations](../skills/system-operations/SKILL.md) | Investigate or operate a system, test an endpoint, obtain a runnable operational command, or show the current operational model. | Required relevant model/authority retrieval; direct authorized execution or paced human-assisted execution; no automatic context writes. Agent Builder owns explicit Operations sync. |
-| [ease-into-work](../skills/ease-into-work/SKILL.md) | "Help me get into TripVerge", "I have ten minutes to reconnect", or "what could I explore tonight?" | Read-only, choice-preserving re-entry using saved project tasks; execution and stopping remain with their owning workflows. |
+| [action-clarity](../skills/action-clarity/SKILL.md) | "Action clarity", "What do I need to do now?", "Who needs to do what?" or a request to regain orientation in a conversation/project. | Single-turn read-only briefing: decision-relevant status, action ownership, dependencies and next move; selective context retrieval, no automatic execution or persistence. |
 | [intent-and-success](../skills/intent-and-success/SKILL.md) | "Help me refine this idea/intent", "let’s define success", or challenge an incomplete goal together. | Request-led intent discovery, preference formation and observable success definition; no automatic persistence, implementation or verification. |
 | [technical-design](../skills/technical-design/SKILL.md) | Explore and compare technical directions, or develop a chosen design. | Request-led; Explore (default) and Develop (also “deepen”) selectively load their references. No automatic deep dive, reopening approved work, or execution. |
 | [fastapi-practices](../skills/fastapi-practices/SKILL.md) | Implement or review actual FastAPI routes, Pydantic models, dependencies, and endpoint contracts. | Version-matched framework patterns; no framework upgrade, automatic dependency changes, or blanket refactor. |
@@ -59,6 +59,8 @@ request-only workflows; availability/loading does not authorize unrelated effect
 ## Archived — not active
 
 Historical sources live in `archive/skills/`, named by retirement date:
+
+- Replaced on 2026-12-06: [ease-into-work](../archive/skills/2026-12-06__ease-into-work-SKILL.md) → `action-clarity`. Decision-ready status and action ownership at any point, not motivational re-entry. Ordinary sync does not uninstall the previously published copy.
 
 - Retired on 2026-12-05: [code-design](../archive/skills/2026-12-05__code-design-SKILL.md) and its [review scenarios](../archive/skills/2026-12-05__code-design-SCENARIOS.md). Routine structure belongs to the implementing agent; requested consequential design belongs to `technical-design`. No separate replacement skill or automatic installed-copy removal.
 - Replaced on 2026-12-05: [tech-design-options](../archive/skills/2026-12-05__tech-design-options-SKILL.md) → `technical-design` (Explore and Develop). The old name remains an Explore cue; ordinary sync does not uninstall previously published copies.

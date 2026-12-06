@@ -70,6 +70,7 @@ Keep these boundaries clear:
 - `human-understanding`: repair unclear agent communication and improve comprehension; bare invocation repairs the preceding substantive answer when applicable and sets a session preference, not a dedicated artifact editing or teaching workflow.
 - `review-before-approval`: support a consequential approval.
 - `resolve-human-blockers`: clear a human-owned obstacle during execution.
+- `action-clarity`: request-scoped, read-only status and action-ownership briefing, using existing context to identify the next move and what actually needs human attention; no maintenance or execution.
 
 Docs and KB remain independently usable resources under Agent Builder. Tasks may coordinate their use and lessons review
 for a requested handoff/closeout; lessons may use their owning workflows for detail.
@@ -148,6 +149,7 @@ workflow, not a requirement to delegate to a subagent.
 
 | Former name | Current source name |
 | --- | --- |
+| `ease-into-work` | `action-clarity` (coordination briefing, not motivational re-entry) |
 | `define-success` | `intent-and-success` |
 | `design-options`, `tech-design-options` | `technical-design` (Explore) |
 | `code-design` | Ordinary implementation/review; `technical-design` (Develop) for requested consequential design |
