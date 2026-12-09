@@ -8,7 +8,8 @@
 
 ## Next
 
-- [Trustworthy Git and continuation workflows](2026-12/agent-observability/2026-12-03--trustworthy-git-and-continuation.md) — On Hold · OpenCode Mobile Git trust, canonical context visibility and agent-owned operations; problem captured, resume on human request. Design/implementation not approved.
+- [Design trustworthy Git delivery from OpenCode Mobile](2026-12/agent-observability/2026-12-03--trustworthy-git-and-continuation.md) — Active · Compare skill approaches for per-task delivery agreements, meaningful checkpoints and mobile review. Design only.
+- [Make Agent Builder project context discoverable across branches](2026-12/agent-builder/2026-12-09--discover-project-context-across-branches.md) — Active · Compare how a fresh agent finds approved task context and current Git/PR state from another branch or a stale checkout. Design only.
 
 - [Introduce System Operations and cumulative operational knowledge](2026-12/system-operations/2026-12-05--introduce-system-operations.md) — Active · System Operations. Source published on main; next: human-started selected-harness pilot and fresh-session operational knowledge reuse validation. Installation/migration not performed.
 - [Evaluate Agent-Led Verification](2026-11/verification-design/2026-11-11__evaluate-agent-led-verification.md) — Active · Verification design. Another human-started session should evaluate the proposal and Tripverge pilot with the human; implementation is not approved.
