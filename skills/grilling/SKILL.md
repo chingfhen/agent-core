@@ -7,7 +7,11 @@ Briefly acknowledge skills and supporting references actually loaded at the earl
 
 Interrogate the plan until we reach shared understanding.
 
-Ask one question at a time. Each question should follow from the current answers, target the highest-value unresolved decision, and include your recommended answer with a brief rationale. Present each question via the host's interactive multiple-choice question tool (e.g. `ask_user_question`), including the recommended option; fall back to a plain-text question if the tool is unavailable.
+Ask one question at a time. Each question should follow from the current answers, target the highest-value unresolved decision, and include a recommended answer with a brief rationale.
+
+Present each question using the host's **interactive question or choice tool**, with selectable options. Before falling back to plain text, check the tools available in the current session for a tool that asks the user questions or presents choices. Its name may differ by host—for example, `question` or `ask_user_question`. Follow the tool's instructions for recommendations, free-text responses, and option limits.
+
+If no suitable tool is available, ask in plain text. If a tool call fails, briefly say so and ask the question in plain text so the conversation can continue.
 
 Explore the codebase instead of asking when the answer can be discovered from available evidence.
 
