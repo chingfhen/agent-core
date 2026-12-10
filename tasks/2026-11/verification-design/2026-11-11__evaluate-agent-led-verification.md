@@ -2,23 +2,23 @@
 
 **File:** `tasks/2026-11/verification-design/2026-11-11__evaluate-agent-led-verification.md`
 **Created:** 2026-11-11
-**Last Updated:** 2026-11-11
+**Last Updated:** 2026-12-10
 **Priority:** Next
 **Status:** Active
 
-**Goal:** With the human, decide how agents should proactively own credible verification, failure discovery, and the observation paths needed to do that work; determine whether a separate `verification` skill is justified.
+**Goal:** Establish whether capability-oriented agent-led verification would materially improve the human's actual workflows, and, if justified, determine the smallest way to let agents independently establish credible evidence and correct in-scope failures.
 
-**Why:** The human often has to lead efforts to run the product, find failure cases, and establish whether an agent's changes actually work. They want bounded, managed initiative comparable to their other core workflows. They remain unsure of the proposed verification skill and requested only a detailed handoff for another session.
+**Why:** The human often has to lead efforts to run the product, find failure cases, and establish whether an agent's changes actually work. They want bounded, managed initiative comparable to their other core workflows. On 2026-12-10 the human reported not yet understanding how agent-led verification fits into or benefits their current workflow, but authorized revisiting this task on the agent's recommendation. The estimated 9.5/10 opportunity score is a design judgment, not demonstrated value.
 
 **Deliverables:** An evidence-grounded, human-reviewable recommendation: chosen ownership model, activation and stop conditions, boundaries, a concrete Tripverge pilot, and success criteria. If the human subsequently approves implementation, record its exact authorized scope before editing production skills or consumer projects.
 
 **Success Bar:** The human can judge what the capability adds beyond ordinary execution and current guidance, who remains accountable, what causes it to run, what it may change, when it stops, and how a real feature would demonstrate its value. A polished skill file alone is not the desired outcome.
 
-**Chosen Direction:** Unresolved. The previous agent proposed a focused `verification` skill connected to the former engineering workflow; this is not an approved design or implementation instruction.
+**Chosen Direction:** Unresolved. Explore a capability-first approach under the approved Agent Core guiding principles: better observation paths, runnable environments, synthetic test data and feedback before more instructions. A separate skill is only one candidate; no architecture or implementation is approved.
 
 **Current State:** No verification skill, consumer guidance, runtime instrumentation, or pilot has been implemented by this work. The former engineering skill has been retired; its archived instructions are historical evidence, not current execution ownership. The main agent and applicable guidance remain responsible for ordinary delivery and verification. Tripverge's inspected docs describe intended behavior; no working application or browser-testing setup was established in this assessment.
 
-**Next Action:** In a human-started follow-up session, read the context below, inspect relevant current execution guidance and Tripverge evidence, and present/refine a bounded recommendation with the human. Use `design-options` only if the human requests a substantive comparison of technical approaches. Do not create the skill or begin the pilot without subsequent explicit approval.
+**Next Action:** In a human-started follow-up session, first explain the concrete value in terms of the human's actual workflow and determine where they currently have to intervene in checking or correcting agent work. Inspect relevant current guidance and a representative task; distinguish missing knowledge, capabilities, feedback and judgment. Compare ordinary execution, project-level runnable/observable capabilities, targeted guidance and a separate skill. Recommend the minimum valuable next step (including no change) before any implementation or pilot. Use `technical-design` when the human requests substantive design exploration.
 
 **Blockers:** None for discussion/read-only investigation. Implementation is gated on the human selecting and approving a direction; missing runtime capability must be established rather than assumed.
 
@@ -29,6 +29,12 @@
 - The next session may read and discuss relevant local sources and maintain this task when asked to resume/manage it. Production skill edits, Tripverge changes, tools/infrastructure installation, spending, internet exposure, deployment, Git publication, and harness sync require their own explicit scope approval.
 - The human deferred acting on the broader critique of their memory/governance skills. Do not reopen a general simplification or policy cleanup under this task.
 - Human teaching is a separate capability. Its approved revision is recorded in [the learning task](../learning-design/2026-11-11__strengthen-learning-teaching-method.md). Do not make verification responsible for assessing or proving human understanding.
+
+## Capability-first reframing (2026-12-10)
+
+Apply the [approved guiding principles](../../../docs/skill-design-guide.md#guiding-principles). The human has not committed to another skill or even established that this problem warrants work now. Start with concrete examples: an agent implementing a TripVerge approval flow may need a supported browser, reproducible run command, synthetic identities, accessible API responses and a read-only way to inspect saved state. Having these means the agent can choose its own checks, rather than ask the human to run the application and inspect results. A mocked UI or green test does not prove actual persistence or authorization. The example is illustrative, not a verified current TripVerge feature or a mandatory pilot.
+
+Identify the human's actual checking burden and relevant constraints first; the appropriate pilot may be smaller or in another authorized workflow. Compare the baseline (ordinary capable agent with existing tests/tools) with targeted provision of missing capabilities. Evaluate whether the human has to lead failure discovery, whether important claims are independently evidenced, whether errors are corrected within scope, and whether the additional work pays for itself. Prefer reusable project-owned run/test/inspection paths where useful, not a mandatory verification report or new infrastructure. Only recommend a new skill if a distinctive missing behavior remains. The earlier proposal below is useful design input, not an approved workflow.
 
 ## Problem and prior proposal
 
@@ -53,7 +59,7 @@ Observability is supporting infrastructure: logs, request traces, state inspecti
 - A separate skill could own evidence planning and failure-discovery execution while using the same agent and existing tools.
 - Relevant verification should shape substantial runtime work early enough to avoid an untestable design, then continue through completion. Trivial changes retain lightweight checks.
 - Existing project tasks preserve real unfinished gaps; established project docs can hold settled run/inspection instructions under their own authorization. No new verification registry, mandatory report for every change, or competing task system.
-- `learning` may explain the consequential mechanism using the same evidence at an invited debrief. It neither certifies software nor measures the human.
+- `human-learning` may explain the consequential mechanism using the same evidence at an invited debrief. It neither certifies software nor measures the human.
 
 ## Decisions the next session must resolve
 
@@ -105,10 +111,11 @@ At a natural checkpoint ask whether the human still had to lead discovery, wheth
 ## Context and evidence for resumption
 
 Read first:
+- [Approved guiding principles](../../../docs/skill-design-guide.md#guiding-principles) — capability-first design and minimum necessary prescription.
 - [Agent Core guidance](../../../AGENTS.md) — canonical ownership and explicit edit/publication gates.
 - [Skill design guide](../../../docs/skill-design-guide.md) — burden of proof for a separate skill and standalone scope.
 - [Former engineering skill](../../../archive/skills/2026-11-11__engineering-SKILL.md) — historical delivery and verification proposal evidence, not active guidance; inspect current execution guidance separately.
-- [Learning](../../../skills/learning/SKILL.md) and [teaching-revision audit](../learning-design/2026-11-11__strengthen-learning-teaching-method.md) — separate teaching responsibility and its actual implementation state.
+- [Human Learning](../../../skills/human-learning/SKILL.md) — separate teaching responsibility, only if relevant.
 - [Git workflow task](../git-workflow/2026-11-08__design-implement-and-validate-git-workflow.md) — only if resolving the prior scoped exclusion or delivery ownership.
 
 Use the absolute Tripverge paths above for product-specific decisions; do not treat this summary as canonical product authority. No Tripverge files were changed by this handoff.
@@ -124,4 +131,4 @@ The human uses OpenCode and reported roughly S$30/month for a ChatGPT subscripti
 
 Read back this task and checked relative links and authority consistency on 2026-11-11. The task preserves an actionable discussion/investigation step, unresolved design, and the approval boundary before implementation. This was an author review, not an independent fresh-session trial. No verification-skill implementation, model trial, browser run, or new research is claimed by creating this task. No additional KB/docs/agent-lessons persistence is needed for this bounded proposal: unresolved design remains here; the teaching behavior belongs in its canonical skill.
 
-**Resume cue:** "Resume the agent-led verification design task in Agent Core. Evaluate the proposal with me before implementing it."
+**Resume cue:** "Resume the agent-led verification design task in Agent Core. Help me understand where it actually benefits my workflow, explore capability-first alternatives, and recommend whether it is worth pursuing before implementing anything."
