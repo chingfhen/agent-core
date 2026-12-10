@@ -12,8 +12,15 @@
 - [Make Agent Builder project context discoverable across branches](2026-12/agent-builder/2026-12-09--discover-project-context-across-branches.md) — Active · Compare how a fresh agent finds approved task context and current Git/PR state from another branch or a stale checkout. Design only.
 
 - [Introduce System Operations and cumulative operational knowledge](2026-12/system-operations/2026-12-05--introduce-system-operations.md) — Active · System Operations. Source published on main; next: human-started selected-harness pilot and fresh-session operational knowledge reuse validation. Installation/migration not performed.
-- [Evaluate Agent-Led Verification](2026-11/verification-design/2026-11-11__evaluate-agent-led-verification.md) — Active · Verification design. Another human-started session should evaluate the proposal and Tripverge pilot with the human; implementation is not approved.
+- [Evaluate Agent-Led Verification](2026-11/verification-design/2026-11-11__evaluate-agent-led-verification.md) — Active · Verification design. Establish concrete workflow value first, compare capability-first alternatives and decide whether work is warranted; no pilot or implementation approved.
 - [Durable Learning Mechanism for Operational Constraints](2026-10-23__durable-agent-constraint-learning-bookmark.md) — Active. Next action: human evaluates durable options outside this repository; resume when that evaluation identifies a direction or requests further investigation.
+
+- [Make implementation delegation usable and adaptive](2026-12/delegation/2026-12-10--adaptive-implementation-delegation.md) — Active · Diagnose adoption friction and design bounded runtime delegation; design only.
+- [Redesign YAGNI around total simplicity](2026-12/skill-design/2026-12-10--redesign-yagni.md) — Active · Design a principle-first replacement focused on total complexity; redesign direction approved, source edit pending.
+- [Review and retire unused personal skills](2026-12/skill-design/2026-12-10--retire-unused-skills.md) — Active · Review Mermaid and Commit Changes first; propose keep/unselect/archive and safe installed-copy handling.
+- [Improve System Operations through reusable operational capabilities](2026-12/system-operations/2026-12-10--capability-oriented-system-operations.md) — Active · Review real operational friction and reusable capabilities; preserve existing pilot and authorization boundaries.
+- [Reduce Agent Builder maintenance burden through executable capabilities](2026-12/agent-builder/2026-12-10--capability-oriented-agent-builder.md) — Active · Investigate repeat maintenance costs and small deterministic helpers without duplicating continuity work.
+- [Refine Grilling for high-value human decisions](2026-12/skill-design/2026-12-10--refine-grilling.md) — Active · Review frequent-use interrogation workflow and whether flexible question pacing improves it.
 
 ## Later
 
