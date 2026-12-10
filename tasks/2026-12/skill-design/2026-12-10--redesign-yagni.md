@@ -6,35 +6,38 @@
 **Priority:** Next
 **Status:** Active
 
-**Goal:** Preserve the value of deliberate minimalism without constraining capable models to short code, rigid presentation or brittle rules.
+**Goal:** Preserve deliberate minimalism without constraining capable models to short code, rigid presentation or brittle rules.
 
-**Deliverables:** A focused principle-first redesign proposal, with before/after examples and a small representative comparison plan.
+**Deliverables:** Principle-first replacement skill, representative before/after examples and a lightweight comparison plan.
 
-**Success Bar:** The skill helps agents choose the least burdensome adequate solution over its lifetime, while retaining correctness, maintainability, security, explicit requirements and useful verification. It remains easy to invoke and does not distort unrelated communication.
+**Success Bar:** Choose the least burdensome adequate solution over its useful lifetime while retaining correctness, maintainability, security, explicit requirements and useful verification. Remain easy to invoke without distorting unrelated communication.
 
-**Chosen Direction:** Human approved the redesign direction; exact skill text, mode behavior and implementation remain for the fresh session.
+**Chosen Direction:** Human accepted the recommended principle-first rewrite on 2026-12-10 and left implementation details to the steward. Keep YAGNI independent as a judgment lens, not a planning or design workflow. Remove fixed intensity levels and default session persistence; retain explicit ongoing session use and stop controls. Consider alternatives selectively when they could materially reduce total burden.
 
-**Current State:** Current YAGNI uses a fixed ladder, shortest diff/one-line preferences, mandatory comments, output limits, persistent behavior and a one-check rule. These can conflict with comprehensibility and proportionate testing. Static review rated the opportunity 8.5/10.
+**Current State:** Replacement source and catalogue reconciled in this change. The fixed ladder, one-line/shortest-diff preference, mandatory comments, output ceiling and arbitrary test quota are removed. Source review is not evidence of improved agent behavior; installed copies and behavioral comparison remain unverified.
 
-**Next Action:** Read the current skill and examine a few realistic counterexamples. Propose a concise replacement that retains the useful challenge to speculative work and native/reuse preference without imposing code length or fixed reporting. Present the actual edit scope before changing production source.
+**Next Action:** On human request, compare the current skill against the previous version and an ordinary no-skill baseline using a few representative scenarios, or collect evidence during normal use. No separate planning skill proposed or authorized.
 
-**Blockers:** None for read-only design discussion. Any implementation depends on the relevant approved scope and verified capabilities.
+**Blockers:** No known design blocker. Behavioral validation requires a suitable harness and authorization for any separate experiments or workers; selected-harness installation is distinct.
 
-## Considerations for the fresh session
+## Representative comparison plan
 
-- Optimize total burden: implementation, cognitive effort, maintenance, debugging, performance, migration and human supervision, rather than number of lines or files.
-- Challenge whether the feature is needed; prefer existing/native capabilities where fit, but let the agent choose based on evidence. A longer clear linear-time implementation can be better than a clever short one.
-- Replace mandatory yagni comments, three-line answer ceilings and arbitrary testing quotas with proportionate judgment. Examine whether persistent modes and intensity levels earn their keep; preserve useful human controls unless the human approves a change.
-- Retain safeguards for correctness, privacy, security, accessibility, explicit requirements and observed physical/operational realities. Do not make a new skill or change unrelated workflows.
+Use identical scenarios and context for no skill, the pre-redesign skill (available in Git history), and the redesigned skill. Where practical, blind the reviewer to configuration. Compare unnecessary work, total burden, correctness, maintenance, verification, and compliance with existing constraints. Do not infer a measured benefit from static review.
+
+- Speculative feature: deferral remains appropriate.
+- Repeated validation: a shared abstraction may reduce inconsistency rather than duplicate rules.
+- Dependency choice: a proven library may reduce total maintenance despite adding a dependency.
+- Operational automation: a small reusable script may reduce recurring human/agent effort.
+- Correctness-critical path: adequate checks and safety constraints take precedence over code brevity.
+
+Keep comparisons small and representative; do not build a benchmark framework or require testing during unrelated work.
 
 ## Permission boundary
 
-The human authorized this task record and index update on 2026-12-10 for future human-started work. This is a design/investigation brief, not permission to edit production skills, publish other changes, launch workers, install tools, modify consumer projects or harness configuration, spend money, or perform external/live operations. Preserve all narrower repository and workplace rules. Obtain explicit approval for the actual implementation scope where required; do not reopen settled decisions unnecessarily.
+The human accepted the presented scoped source/catalogue/task change on 2026-12-10. No permission to launch workers, install or publish to harnesses, modify consumer projects or configuration, spend money, or perform external/live experiments. Preserve narrower repository and workplace rules. Further changes or formal experiments require applicable authorization.
 
 ## Resume context
 
-Read [Agent Core steward guidance](../../../AGENTS.md) and [approved guiding principles](../../../docs/skill-design-guide.md#guiding-principles), then relevant sources below at the current revision. Load Agent Builder and its tasks reference for authorized task execution/maintenance. Use Technical Design when the human requests substantive design exploration; the task's next action is investigation and recommendation, not implementation.
+Read [Agent Core steward guidance](../../../AGENTS.md), [approved guiding principles](../../../docs/skill-design-guide.md#guiding-principles), and [current YAGNI](../../../skills/yagni/SKILL.md). The prior version is preserved in Git history. Load Agent Builder and its tasks reference for authorized task execution/maintenance.
 
-- [Current YAGNI](../../../skills/yagni/SKILL.md)
-
-**Resume cue:** Resume "Redesign YAGNI around total simplicity" in Agent Core and discuss the proposed improvements with me.
+**Resume cue:** Resume "Redesign YAGNI around total simplicity" to evaluate the redesigned skill against representative work, if requested.
