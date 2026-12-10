@@ -1,7 +1,7 @@
 ---
 title: Skill Design Guide
 description: Canonical criteria for designing, invoking, consolidating, publishing, and retiring Agent Core skills.
-updated: 2026-12-05
+updated: 2026-12-10
 ---
 
 # Skill Design Guide
@@ -15,6 +15,75 @@ It must be discoverable by two users:
 - **Agent:** Does its description identify the circumstances when it should activate?
 
 A good skill is easy to reach, scoped enough to trust, and cheap to maintain. More skills are not automatically better.
+
+## Guiding principles
+
+Accepted 2026-12-10. These principles govern the design and maintenance of
+Agent Core across models and harnesses. They complement the detailed
+skill-design criteria below; they are not a mandatory executor workflow or
+instructions to repeat in every skill.
+
+1. **Enable intelligence rather than prescribe it.** Give agents freedom to
+   reason, adapt and choose their approach. Do not decide in advance what a
+   capable model can decide better using runtime information. Prescribe
+   procedures where they add demonstrated or credibly justified value, not
+   merely because they can be described.
+2. **Design around outcomes.** Define what must be achieved, what success
+   looks like and what constraints apply. A workflow is a means, not the
+   outcome; completing its steps is not proof of success.
+3. **Build capabilities, not just instructions.** Prefer useful tools,
+   accessible data, reusable scripts, execution environments and feedback to
+   additional behavioral instructions where they address the actual problem.
+   When an agent struggles, distinguish limitations of model capability,
+   knowledge, available tools and feedback before changing its prompt.
+4. **Supply knowledge the model cannot be expected to know.** Invest in
+   durable project context, researched domain expertise, operational knowledge,
+   human preferences and previous decisions. Make relevant information
+   discoverable and selectively retrievable rather than loading everything.
+5. **Every skill must earn its existence.** Require meaningful additional
+   value over ordinary execution by a capable model. Avoid encoding generic
+   competence, familiar best practices or unnecessary workflows. Consolidate
+   or retire skills when their marginal value diminishes, preserving useful
+   unique capabilities and established ownership.
+6. **Prefer simplicity and clear ownership.** Apply YAGNI. Keep one primary
+   authority for each responsibility, decision or durable fact. Prefer
+   existing capabilities, small extensions and composable resources over
+   speculative systems, abstractions or overlapping skills.
+7. **Autonomy within explicit boundaries.** Let the agent own investigation,
+   reasoning and execution strategy within authorized scope. Preserve human
+   authority over consequential decisions, permissions and commitments.
+   Enforce critical safety and correctness constraints programmatically where
+   practical rather than relying solely on model compliance.
+8. **Evidence over confidence.** Make success independently verifiable where
+   practical. Give agents tests, execution results and feedback to detect and
+   correct mistakes. Make consequential decisions, deviations, actual outcomes
+   and uncertainty visible without unnecessary reporting ceremony.
+9. **Improve through evidence and experience.** Learn from actual failures,
+   representative evaluations, human feedback and credible research. Address
+   underlying causes instead of accumulating instructions for isolated
+   failures. Reassess guidance as models and harnesses improve.
+10. **Optimize the human-agent relationship.** Reduce unnecessary supervision,
+    cognitive effort, repeated explanations and administrative work. Reserve
+    human attention for meaningful decisions, learning and direction-setting
+    while agents handle work they can reliably perform.
+
+The aim is **minimum necessary prescription**, not minimum instruction length.
+Detailed domain knowledge, operational contracts, repeatable safety-critical
+procedures and permission gates remain valuable. Guidance should be
+proportionate to the model, task, risk and evidence; weaker models may need
+more scaffolding. Prefer providing objectives, relevant knowledge, capabilities,
+constraints and feedback, and leaving intermediate reasoning and execution
+strategy to the agent wherever reliable.
+
+**Rationale and evidence:** This extends the existing marginal-benefit,
+ownership, proportionality and observability philosophy with insights from
+[Freehand](https://arxiv.org/abs/2612.02442), whose reported experiments
+suggest that some prescribed harness mechanisms can constrain stronger models
+while supporting weaker models. The ten principles are Agent Core's approved
+design synthesis, not individually validated research findings. Apply them
+as a lens for future design and targeted reviews; adoption does not authorize
+a wholesale rewrite of existing skills or a harness migration, nor establish
+improved runtime behavior.
 
 ## Before creating a skill
 
