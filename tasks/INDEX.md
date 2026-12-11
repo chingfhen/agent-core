@@ -22,6 +22,8 @@
 - [Reduce Agent Builder maintenance burden through executable capabilities](2026-12/agent-builder/2026-12-10--capability-oriented-agent-builder.md) — Active · Investigate repeat maintenance costs and small deterministic helpers without duplicating continuity work.
 - [Refine Grilling for high-value human decisions](2026-12/skill-design/2026-12-10--refine-grilling.md) — Active · Review frequent-use interrogation workflow and whether flexible question pacing improves it.
 
+- [Review Agent Builder feedback from mature workspaces](2026-12/agent-builder/2026-12-11--mature-workspace-feedback.md) — Active · Review field evidence on instruction loading, retrieval, cumulative learning, authority drift, continuity and maintenance; discussion only.
+
 ## Later
 
 - [Provision an on-demand OpenCode Sprite and harden Agent Builder](2026-11/sprite-workspace/2026-11-29--provision-opencode-sprite-and-harden-agent-builder.md) — On Hold · Infra implementation delivered separately; residual Agent Builder-specific improvement only on concrete evidence and human request.
