@@ -12,7 +12,7 @@ During System Operations, an explicit future-invocation authorization or revocat
 
 ## One human-reviewable resource
 
-Default: `.work-context/behaviors.md` under the confirmed workspace context root. Agent scope by default; qualify narrower project, repository, activity or environment preferences explicitly. Resolve/reuse existing compatible resources and obtain approval for a new resource under root rules. Preserve existing paths and legacy guidance pending authorized migration. An inaccessible configured file is a gap, not permission to create a competing file.
+Default: `behaviors.md` under the confirmed workspace context root. Agent scope by default; qualify narrower project, repository, activity or environment preferences explicitly. Resolve/reuse existing compatible resources and obtain approval for a new resource under root rules. Preserve existing paths and legacy guidance pending authorized migration. An inaccessible configured file is a gap, not permission to create a competing file.
 
 Maintain one living Markdown document for the human to find, read, correct and refine directly. Use a clear title and natural semantic headings as needed (e.g. Communication, Planning and decision-making, Engineering); no compulsory categories, IDs, dates, scores, metadata or separate index. Preserve precise intent and important qualifiers, use plain actionable wording, and avoid request chronology or speculative interpretation. Existing independently owned guidance remains authoritative; link to its established rule instead of copying or absorbing it without permission. Record all admitted managed human preferences in the reviewable file, including those projected inline, so the human can review their complete managed set.
 
@@ -33,23 +33,7 @@ A possible document shape (illustrative, never seed placeholders):
 
 ## Default AGENTS.md guidance fragment
 
-Root owns the one managed block. Adapt this fragment to confirmed paths and existing instructions only during authorized setup or maintenance. Omit when no resource or qualifying inline instruction exists; never paste placeholders or create a second block.
-
-    ## Agent Behaviors
-    Behaviors: [confirmed behaviors.md locator]
-
-    Before substantial work or a choice likely governed by a human preference
-    (e.g. communication, planning, research, delegation or engineering), consult
-    the relevant behavior headings; use a direct heading or targeted text search
-    when the scope is known. Apply applicable persistent preferences; skip
-    unrelated sections and redundant reads when context already suffices.
-    Essential universal behaviors and pre-action constraints stay inline.
-    If required detail is unavailable or contradictory, report the gap and
-    respect applicable constraints before dependent action.
-    Reading/application needs no Agent Builder invocation and authorizes no writes.
-    Load Agent Builder for explicit behavior maintenance.
-
-Add only essential inline behavior projections or useful conditional pointers as warranted. A direct link before a rare high-impact activity may be preferable to another universal read. Do not require reading the whole file at every startup or on trivial requests.
+Include confirmed Behaviors locator. Keep essential universal preferences and before-action constraints inline; conditional details in the authoritative file. Preserve scoped permissions. Retrieve owns selective discovery, not mandatory startup reads.
 
 ## Completion
 

@@ -1,5 +1,7 @@
 skills = [
     "agent-builder",
+    "agent-builder-retrieve",
+    "agent-builder-sync",
     "system-operations",
     "action-clarity",
     "intent-and-success",

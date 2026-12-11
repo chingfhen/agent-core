@@ -63,6 +63,8 @@ Record each material choice as accepted/locked, executor-owned routine detail, o
 
 ### Resume context
 
+For substantial tasks and handoffs, maintain a selective Relevant context or Resume context section as the durable entry point for Retrieve. Keep exact usable locators and short purpose/authority/conditional-use cues for sources likely to materially help a later agent. The current working set is not a permanent list; add useful new links, replace redundant/superseded ones and remove those no longer useful, preserving necessary constraints and unresolved evidence. Do not list every source read or search for historical references just to populate the section. A task reference does not require updating the source. Retrieve should read the actual relevant task first, then follow useful references before further search; stop when sufficient.
+
 On creation, substantial handoff or resumption, consult relevant canonical docs and selectively recall KB findings when material. Link rather than copy project truth. Retain exact usable paths/headings or remote locators, what they provide, and when to read them. Identify accepted design, observed evidence, procedure or unresolved investigation; include confirmed working system/repository and prerequisite tasks' specific outputs when relevant. Distinguish required-before-next-action from conditional later references. Verify links; an inaccessible required source is a readiness gap, not permission to guess. Preserve essential consequences in the task itself so it remains supervisable.
 
 ## Implementation delegation contract
@@ -116,17 +118,4 @@ These inform design, not proof of behavior on our harnesses. Reassess material c
 
 ## Default AGENTS.md guidance fragment
 
-Root owns the single managed block. Use confirmed task root/index, preserve legacy index names and shared task surfaces; omit absent locators.
-
-    Tasks: [confirmed task root and index locator] — unfinished work and next actions.
-    For continuation read the actual task: known path, index or bounded search
-    across months, workstreams and aliases. An index miss is not absence.
-    Reconcile required sources, current evidence, blockers and next permitted action.
-    For 'let us continue', resume clearly established work; if materially different
-    tracks remain, orient briefly, recommend a next task and let the human choose.
-    Priority/status are not permission. Ordinary discovery and status do not need
-    Agent Builder or authorize writes. Load Agent Builder + tasks.md for maintenance
-    or saved-task execution; honor human timing and local gates. Handoff/closeout
-    may coordinate relevant modules; routine checkpoints need no full pass.
-
-Keep changing priorities and state in tasks/index. Root integrates common cues without weakening constraints.
+Root/workspace.md owns the single managed block. Include only the confirmed task root/index locator, preserving existing names; e.g. Tasks: projects/product/tasks/index.md. Retrieve owns detailed continuation discovery. Keep local execution/permission constraints inline.

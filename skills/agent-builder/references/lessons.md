@@ -25,7 +25,7 @@ Select only justified outcomes, potentially combined:
 | Cause or need | Intervention |
 | --- | --- |
 | Existing adequate tool, rule or procedure | Reuse; fix its discovery cue at the owner if needed |
-| Essential before-action constraint or high-value always-visible lesson | Concise inline AGENTS.md rule, qualified by scope |
+| Essential before-action constraint (not routine learning) | Concise inline AGENTS.md rule, qualified by scope |
 | System-specific access, execution context, procedures or operational learning | Operations; link existing executable authorities or retained legacy records |
 | General reusable procedural learning without a better canonical home | Existing applicable topic lesson or specifically justified fallback topic; conditional cue if necessary |
 | Settled project invariant, procedure or decision | Project docs; point to the canonical heading if useful |
@@ -39,11 +39,11 @@ Use external stable authoritative references with enough local context to identi
 
 ## Existing topic collection and optional fallback
 
-Do not create a general Lessons collection by default. Existing collections remain readable and maintainable; a specifically justified general topic with no better owner may use the established collection or a separately approved fallback location. The former agent-scoped default is `.work-context/lessons/`, with `index.md` and descriptive undated lowercase kebab-case topic files. Use existing compatible confirmed paths/index casing and root initialization approval; no competing root or implicit migration. Create only useful files, not sample topics or empty sections. Use recognizable topics based on actual learning, not a fixed taxonomy (e.g. python-environments.md, verification.md, tool-utilization.md). A topic holds a coherent collection of related actionable lessons, not one file per incident or chronological notes. Split only when independent retrieval or significant growth warrants it; prefer updating, narrowing or consolidating existing topics over appending. Keep paths stable, repair affected links if a justified split/merge is authorized. No registry, IDs, scores, mandatory lesson log, separate historical archive, embeddings or scheduled reflection.
+Use compartmentalized Lessons for genuinely general agent execution learning without a better owner; create only when useful and authorized, not as an empty default collection. Existing collections remain readable and maintainable. New default is workspace-root `lessons/`, with `index.md` and descriptive undated lowercase kebab-case topic files. Use existing compatible confirmed paths/index casing and root initialization approval; no competing root or implicit migration. Create only useful files, not sample topics or empty sections. Use recognizable topics based on actual learning, not a fixed taxonomy (e.g. python-environments.md, verification.md, tool-utilization.md). A topic holds a coherent collection of related actionable lessons, not one file per incident or chronological notes. Split only when independent retrieval or significant growth warrants it; prefer updating, narrowing or consolidating existing topics over appending. Keep paths stable, repair affected links if a justified split/merge is authorized. No registry, IDs, scores, mandatory lesson log, separate historical archive, embeddings or scheduled reflection.
 
 Index is lightweight navigation: each existing topic appears once with link, concise subject, concrete when-to-read triggers and recognizable aliases or error terms when useful. Do not put lesson bodies or a second catalogue in AGENTS.md. Use exact known topic first, then index and bounded filename/content search in the confirmed root if an imperfect reference or index miss occurs. Read actual relevant headings, not just the index; stop once sufficient. Report material coverage/access gaps; absence from index is not proof of absence. If a missing index needs initialization during authorized maintenance, inventory its actual scope proportionately and disclose incomplete coverage.
 
-A topic file is curated current operating knowledge: lead with scope/applicability, then concise descriptive headings and when + do/avoid guidance, with the reason, limitations, recheck conditions and stable evidence/authority links when they materially aid correct application. Version/environment-dependent rules retain qualifications. Distinguish observed findings from predictions and proposed changes. Keep long incident histories, raw logs and rich explanatory evidence in the relevant owned resource. Do not use topics as a second KB or duplicate project docs, skills or executable authorities. Preserve sufficient evidence to revisit consequential or uncertain learning when valuable; no separate record for every lesson. Essential inline rules can stand alone when no useful topic detail is needed; if also backed by a topic, inline text is a consistent concise projection, not a competing authority.
+A topic file is curated current operating knowledge: lead with scope/applicability, then concise descriptive headings and when + do/avoid guidance, with the reason, limitations, recheck conditions and stable evidence/authority links when they materially aid correct application. Version/environment-dependent rules retain qualifications. Distinguish observed findings from predictions and proposed changes. Keep long incident histories, raw logs and rich explanatory evidence in the relevant owned resource. Do not use topics as a second KB or duplicate project docs, skills or executable authorities. Preserve sufficient evidence to revisit consequential or uncertain learning when valuable; no separate record for every lesson. Essential before-action constraints may stand alone; if backed by a topic, inline text is a concise consistent projection. Routine lessons never accumulate in AGENTS.md.
 
 Illustrative topic shape (not mandatory metadata or seeded content):
 
@@ -61,28 +61,11 @@ Prefer integrating the learning into the relevant owned resource (Operations, Do
 
 Within authorized maintenance inspect affected topic(s), guidance and likely existing references, not the whole collection. Consolidate overlapping lessons; rewrite vague, stale or overbroad instructions. Narrow, correct or retire when evidence establishes obsolescence, incorrectness, redundancy or interference, not simply because a rule was unused today. Preserve relevant rationale and links; no implicit destructive actions, migration or deletion of legacy companions. Remove obsolete active instructions/navigation within authorized scope; retain useful historical evidence at its owner. If physical deletion or relocation is needed, obtain the applicable separate authorization. Never shorten the only useful source before verifying a replacement. Do not store secrets, personal/customer data or restricted employer information in guidance or unapproved resources.
 
-AGENTS.md is the standing discovery entry point; keep critical gates inline even when supporting detail is conditional. Put long recipes and project procedures in their authoritative home and link stable headings. For a missed lesson, distinguish failed retrieval, stale navigation, weak instruction, noncompliance or legitimate exception before choosing a fix. No fixed line quota; evaluate marginal value and recurring cost. Avoid generic instructions, broad preflight checklists and mandatory whole-file reads. Update only affected navigation, topic and inline projection; reuse sufficient evidence already available. Respect root marker, reread, concurrent-edit and partial failure safeguards. Existing independently owned lessons sections remain intact until approved transition.
+AGENTS.md is the standing discovery entry point; keep critical gates inline even when supporting detail is conditional. Put long recipes and project procedures in their authoritative home and link stable headings. For a missed lesson, distinguish failed retrieval, stale navigation, weak instruction, noncompliance or legitimate exception before choosing a fix. Do not add routine lessons inline even if individually useful; evaluate whether the learning earns retrieval attention or a better executable intervention. Avoid generic instructions, broad preflight checklists and mandatory whole-file reads. Update only affected navigation, topic and inline projection; reuse sufficient evidence already available. Respect root marker, reread, concurrent-edit and partial failure safeguards. Existing independently owned lessons sections remain intact until approved transition.
 
 ## Default AGENTS.md guidance fragment
 
-Root owns the single managed block. Use confirmed paths only, preserve customized wording and stricter constraints, omit unused section, and avoid a second index. Example:
-
-    ## Agent Lessons
-    Lessons: [confirmed lessons/index.md locator]
-
-    Before a non-obvious, unfamiliar, complex or repeated operation where prior
-    operational learning could avoid meaningful rediscovery or error, or when
-    encountering a recognizable recurring problem, check relevant lesson topics.
-    Use a known topic/heading first, otherwise the index and bounded search on
-    misses; read and apply the actual relevant guidance in its scope. Skip
-    unrelated topics and unnecessary reads when context is sufficient.
-    Keep essential before-action constraints inline; consult specific conditional
-    references before dependent action. If essential guidance is inaccessible or
-    conflicts with applicable policy, respect binding constraints and report the gap.
-    Reading/application requires no Agent Builder and authorizes no maintenance.
-    Load Agent Builder for human-triggered lessons maintenance.
-
-Use a direct conditional pointer for a particularly important discoverability gap, not every topic. No mandatory startup scan, no automatic lesson writes. Apply findings during ordinary work even without this reference.
+Include the confirmed lessons index locator only if configured. Use Retrieve and direct conditional pointers where genuinely necessary. Never accumulate lesson bodies or a second catalogue inline; essential before-action constraints remain visible.
 
 ## Verify and stop
 

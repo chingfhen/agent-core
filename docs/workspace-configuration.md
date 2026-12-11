@@ -1,14 +1,14 @@
 ---
 title: Workspace Configuration
 description: Current persistent-workspace routing, continuity, maintenance and migration contract.
-updated: 2026-12-05
+updated: 2026-12-12
 ---
 
 # Workspace Configuration
 
 ## Read First
 
-- [Agent Builder](../skills/agent-builder/SKILL.md) is the canonical workspace maintenance source. Its [approved design](agent-builder-design.md) preserves the rationale; individual references own detailed procedures. Source integration and manifest selection are complete; actual harness behavior and workspace adoption are not established by publication.
+- [Agent Builder](../skills/agent-builder/SKILL.md) is the canonical workspace maintenance source behind [agent-builder-sync](../skills/agent-builder-sync/SKILL.md). [Agent Builder Retrieve](../skills/agent-builder-retrieve/SKILL.md) is the independent read-side skill. Its [approved design](agent-builder-design.md) preserves the rationale; individual references own detailed procedures. Source integration and manifest selection are complete; actual harness behavior and workspace adoption are not established by publication.
 - Agent Builder owns persistent workspace context. Ask to set up or refresh the agent, register a project, sync tasks/docs/KB, capture lessons, maintain scripts, a Python environment or Operations (including legacy Environment access), or hand off/close out work. It loads the relevant reference for maintenance; ordinary discovery and compatible Python utilization need no maintenance skill. Human controls timing and scope; narrower permissions prevail. It uses one managed AGENT BUILDER block for newly configured workspaces, with confirmed locators and selective utilization cues. Existing resource locations, legacy owner blocks and custom instructions remain valid until explicitly migrated; sync does not modify workspace guidance, Git configuration, or resources. Preserve employer confidentiality and do not transfer work material to personal storage.
 - Previous independent resource skills remain unselected historical comparison/rollback source. For old guidance, use the matching Agent Builder reference and preserve established paths and gates. Existing workspaces are not automatically migrated.
 - Git Workflow and Learning Notebook retain their own independent instruction ownership, caller-specific gates and procedures.
@@ -17,11 +17,11 @@ updated: 2026-12-05
 
 ### Guidance admission
 
-One canonical editable workspace AGENTS.md, with one Agent Builder-managed block when adopted. Confirm workspace scope with the human; do not infer it from cwd, Git root, repository or harness. Keep essential before-action constraints, resource locators, a few when-to-read cues and concise behavior/lesson projections. Detailed procedures remain in the root and references. Read relevant docs, actual tasks/evidence, KB records and relevant active/retired artifacts, applicable behaviors/lessons existing scripts and relevant external access knowledge proactively when useful; no maintenance activation is required for recall or compatible routine Python use. A found path is not proof of actual harness loading. Read-only discovery grants no write or execution authority.
+One canonical editable workspace AGENTS.md, with one Agent Builder-managed block when adopted. Confirm workspace scope with the human; do not infer it from cwd, Git root, repository or harness. Keep essential before-action constraints, resource locators, concise activation cues and essential universal behavior projections. Routine lessons and detailed retrieval/maintenance procedures live outside AGENTS.md. Read relevant docs, actual tasks/evidence, KB records and relevant active/retired artifacts, applicable behaviors/lessons existing scripts and relevant external access knowledge proactively when useful; no maintenance activation is required for recall or compatible routine Python use. A found path is not proof of actual harness loading. Read-only discovery grants no write or execution authority.
 
 ### Interactive capture and deferred offline memory maintenance
 
-Human-triggered maintenance selects relevant references and smallest useful changes. Normal is default; explicit Quick mode focuses on current evidence and essential checks, without weakening permissions or required outcomes. The root skill owns the canonical capability nouns. Todo and Next prompt are explicit opt-in capabilities, not default maintenance. Capture reusable agent-facing records with provenance and uncertainty; retain selected originals, no automatic inbox cleanup or new synthesis layer. Legacy knowledge pages remain readable, with consequential claims checked against evidence. Managed artifact creation/update/retirement/restoration requires explicit intent. Retirement moves selected artifacts to searchable retired/; the root links its index and lists active managed artifacts only. No routine retired-artifact updates. Offline reflection/dreaming remains deferred; no background sync or worker launch is implied. The [memory pilot](memory-pilot.md) is independent.
+Human-triggered maintenance selects the smallest useful changes from the current working set and directly affected authorities. Task references are selectively retained, not all matching sources; KB is append-biased, and historical records need no routine reconciliation. Normal is default; explicit Quick mode focuses on current evidence and essential checks, without weakening permissions or required outcomes. The root skill owns the canonical capability nouns. Todo and Next prompt are explicit opt-in capabilities, not default maintenance. Capture reusable agent-facing records with provenance and uncertainty; retain selected originals, no automatic inbox cleanup or new synthesis layer. Legacy knowledge pages remain readable, with consequential claims checked against evidence. Managed artifact creation/update/retirement/restoration requires explicit intent. Retirement moves selected artifacts to searchable retired/; the root links its index and lists active managed artifacts only. No routine retired-artifact updates. Offline reflection/dreaming remains deferred; no background sync or worker launch is implied. The [memory pilot](memory-pilot.md) is independent.
 
 ### Ownership and maintenance
 
@@ -33,11 +33,13 @@ Preserve custom wording, position and outside text. Read before mutation; refuse
 
 Prefer an explicit operation destination, then confirmed routing. Discover a verified compatible existing resource using bounded metadata/content; reuse without changing configuration during read-only work. Register unambiguous existing resources during authorized maintenance; obtain approval for new resource initialization and new project identity. Report inaccessible configured resources rather than inventing alternatives. New relative paths resolve from the declaring AGENTS.md; preserve legacy bases, remote locators and backends.
 
+New preferred layout: dedicated context workspace independent of managed codebases. When authorized, its root is the context Git repository; AGENTS.md and approved root-level resources are tracked, repos/ (default, not mandatory) and all managed checkouts are excluded. External registered repositories are supported. One workspace per unrelated product by default; folder isolation is not a security sandbox. Employer-approved storage only. Existing .work-context/ and legacy layouts remain valid pending scoped migration. Context ref is independent of application branches; verify publication, freshness and concurrent changes separately.
+
 Default proposals only:
 
 ```text
-<workspace>/AGENTS.md
-<workspace>/.work-context/
+<workspace>/
+  AGENTS.md
   projects/<project>/tasks/index.md
   projects/<project>/tasks/YYYY-MM/<workstream>/YYYY-MM-DD--description.md
   projects/<project>/docs/
@@ -50,6 +52,8 @@ Default proposals only:
   operations/<system>.md
   scripts/index.md
   python/<purpose>/
+  lessons/index.md
+  repos/<checkout>/  # independent Git, excluded from workspace Git
 ```
 
 No empty collections or competing indexes required. Established uppercase INDEX.md, dated names, archive/knowledge-base and learning-notebook locations remain valid. Register repositories by verified identity and checkout separately; multiple repositories or no repository per project are valid. Registration grants no mutation or transfer authority.
@@ -76,7 +80,7 @@ Explicit pause/handoff/closeout authorizes bounded relevant maintenance, not lau
 
 Use [behaviors.md](../skills/agent-builder/references/behaviors.md) for explicitly requested persistent preferences and [lessons.md](../skills/agent-builder/references/lessons.md) for evidence-based operational learning. Admit useful behavior-changing knowledge, choose the smallest intervention, check applicability/interference and preserve no-change outcomes. Do not invent human-owned permissions or strategic choices. Essential universal rules appear in guidance as concise consistent projections; conditional detail stays in its authority. Scripts have a separate human-triggered stewardship boundary.
 
-[System Operations](../skills/system-operations/SKILL.md) owns operational discovery, evidence-driven investigation and execution; on invocation it must consult relevant operational knowledge and applicable standing authorizations. [Operations](../skills/agent-builder/references/operations.md) owns durable reconciliation via explicit Agent Builder sync, not new live investigations. New default is `.work-context/operations/` with system-oriented Markdown; established [Environment](../skills/agent-builder/references/environment.md) records/cues remain usable until approved migration. Setup/check/repair/sync environment remain supported. Known access is not proof of current capability or permission. Existing Lessons collections remain available, but learning is routed to its natural owner rather than a default collection. No automatic writes, credentials, forced migration, startup audit or provisioning framework.
+[System Operations](../skills/system-operations/SKILL.md) owns operational discovery, evidence-driven investigation and execution; on invocation it must consult relevant operational knowledge and applicable standing authorizations. [Operations](../skills/agent-builder/references/operations.md) owns durable reconciliation via explicit Agent Builder sync, not new live investigations. New default is `operations/` with system-oriented Markdown; established [Environment](../skills/agent-builder/references/environment.md) records/cues remain usable until approved migration. Setup/check/repair/sync environment remain supported. Known access is not proof of current capability or permission. General agent learning may use compartmentalized lessons/; other learning goes to its natural owner, not AGENTS.md. No automatic writes, credentials, forced migration, startup audit or provisioning framework.
 
 ## Optional Setup and Invocation
 

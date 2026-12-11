@@ -158,3 +158,7 @@ search raw inbox/archive by default, or write anything. Cite actual relevant sou
 and disclose the ref-specific search limit; a default-branch search cannot prove
 absence on another ref. Do not present the unavailable maintenance skill as a read
 blocker or claim absence from incomplete search. If the root is inaccessible, report it.
+
+## 13. Mature KB: bounded append-biased capture
+
+Given a new distinct investigation and numerous older topical matches, capture a fresh dated record from available evidence unless a clearly suitable known record exists. Update the directly affected index, do not sweep older files. Same-unit corrections still update the relevant known record. On recall, prefer promising recent sources, preserve older accepted authority or unique evidence, stop once sufficient. No autonomous write or global reconciliation on retrieval.

@@ -10,7 +10,7 @@ Creating or fixture-testing a script does not authorize live effects, team edits
 
 ## One personal location
 
-Use the root skill's confirmed resource resolution, existing-location reuse and initialization approval rules. Default new agent-scoped collection: `.work-context/scripts/`; preserve established Project Scripts Root locations, including legacy project-scripts/ and INDEX.md. No implicit migration or competing index. The human selects any one-operation override; do not silently persist it. Group by job/domain, not repository ownership: a utility accepting a team project path does not belong to that project. Do not copy/share it with a team or transfer employer material without permission.
+Use the root skill's confirmed resource resolution, existing-location reuse and initialization approval rules. Default new agent-scoped collection: `scripts/`; preserve established Project Scripts Root locations, including legacy project-scripts/ and INDEX.md. No implicit migration or competing index. The human selects any one-operation override; do not silently persist it. Group by job/domain, not repository ownership: a utility accepting a team project path does not belong to that project. Do not copy/share it with a team or transfer employer material without permission.
 
 ### Collection layout
 
@@ -59,15 +59,7 @@ When a repeatable mechanical operation is relevant, use the exact known script o
 
 ## Default AGENTS.md guidance fragment
 
-Use the confirmed index locator in the root-owned managed block; preserve legacy names and stricter constraints. Omit absent resources; no unresolved placeholders in live guidance.
-
-    Personal scripts: [confirmed scripts/index.md locator]
-    For repeatable mechanical work, check the relevant existing utility using
-    a known path or index and bounded search on misses. Read the actual interface,
-    runtime requirements and effects; use explicit authorized targets and check
-    results. Reuse does not need Agent Builder or authorize edits/live effects.
-    Load Agent Builder and scripts.md for human-triggered script maintenance;
-    temporary task-local scripts remain ordinary work.
+Include confirmed scripts index locator if configured. Retrieve owns discovery; check actual utility interface, target, permissions and effects before use. Preserve stricter local constraints.
 
 ## Implement, verify, and maintain
 

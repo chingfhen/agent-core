@@ -6,6 +6,18 @@ updated: 2026-12-05
 
 # Agent Builder — Approved Foundation and Shared Contracts
 
+## Current architecture: Retrieve, Sync and independent context (approved 2026-12-12)
+
+This section supersedes conflicting historical design defaults below; older rationale is retained for context. Current operating authority is [Retrieve](../skills/agent-builder-retrieve/SKILL.md), [Sync](../skills/agent-builder-sync/SKILL.md), the [canonical maintenance implementation](../skills/agent-builder/SKILL.md) and [workspace configuration](workspace-configuration.md). See the [detailed redesign task](../tasks/2026-12/agent-builder/2026-12-12--redesign-agent-builder-retrieve-sync.md) for scope, rationale and acceptance scenarios.
+
+- Retrieval is human/agent initiated, read-only and task-first for ongoing work; standalone recall uses the appropriate resource directly. Select by marginal value, stop when sufficient, prefer promising recent KB matches without overriding authority.
+- Sync is human-triggered; working-set maintenance focuses on current outcomes and directly affected authorities. Search candidates, useful context, future task references and resources needing edits are distinct; no durable working-set manifest. Preserve selectively useful task references, append-biased KB captures, and compartmentalized learning at the natural owner. No blanket historical reconciliation.
+- AGENTS.md is a small standing entry point with identity, resource locators, activation and essential constraints; no routine lesson accumulation. Keep critical before-action, Python and operational safeguards.
+- New context lives independently of managed codebases, preferably in an approved workspace-root Git repository with flat root directories and ignored repos/ as the default checkout location. Multiple projects/repos and external checkouts are supported; unrelated workspaces separate by default. Existing paths remain valid pending approved migration.
+- Retain agent-builder as the canonical maintenance implementation/compatibility invocation; agent-builder-sync is its explicit entry point, with no duplicate authority. Both new entries are selected via the shared manifest; System Operations remains independent. Source delivery is not harness installation, workspace adoption or proven performance.
+- No new indexing dependency, background maintenance, registry or speculative utilities. Validate representative actual context use, cost and continuity as harnesses allow.
+
+
 ## Read First
 
 - **Consolidation without regression.** The human approved the foundation on 2026-11-25, including deliberate changes to maintenance autonomy, Python activation, naming and knowledge synthesis. Module design, implementation, publication, installation and migration are NOT approved by this decision.

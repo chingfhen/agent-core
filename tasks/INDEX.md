@@ -8,7 +8,7 @@
 
 ## Next
 
-- [Redesign Agent Builder around selective retrieval, sync and independent workspaces](2026-12/agent-builder/2026-12-12--redesign-agent-builder-retrieve-sync.md) — Active · Architecture approved; detailed implementation brief captured. Next: human-started implementation planning/execution; no source edits or migration yet.
+- [Redesign Agent Builder around selective retrieval, sync and independent workspaces](2026-12/agent-builder/2026-12-12--redesign-agent-builder-retrieve-sync.md) — Active · Source redesign delivered to main; next: separately authorized harness adoption and representative fresh-session validation; no consumer migration yet.
 
 - [Design trustworthy Git delivery from OpenCode Mobile](2026-12/agent-observability/2026-12-03--trustworthy-git-and-continuation.md) — Active · Compare skill approaches for per-task delivery agreements, meaningful checkpoints and mobile review. Design only.
 - [Make Agent Builder project context discoverable across branches](2026-12/agent-builder/2026-12-09--discover-project-context-across-branches.md) — Active · Compare how a fresh agent finds approved task context and current Git/PR state from another branch or a stale checkout. Design only.

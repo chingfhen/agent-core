@@ -236,3 +236,14 @@ contradictions; a shorter answer or lower token count alone is not success.
 Automated [contract checks](test_workspace_contracts.py) cover source metadata,
 real reference paths/anchors, declared names, and balanced owner template markers.
 They do not execute these scenarios or prove customization preservation in a harness.
+
+## Retrieve/Sync redesign — representative fresh sessions
+
+These are human/authorized harness trials, not proof from static checks. Compare with the prior workflow when usage evidence is available; record actual reads, tool calls, elapsed time, tokens and human intervention where exposed, without arbitrary thresholds.
+
+- Resume an active task with high-value references plus many redundant KB matches. Read the actual task/relevant references, stop when sufficient, reconcile current permission and Git state. Standalone KB recall goes directly to KB, preferring promising recent hits without treating them as more authoritative.
+- Sync a distinct new discovery in a mature KB; new record and affected index, no historical duplicate hunt. Correct a known same-unit error, leave unrelated records alone. A no-op on trivial work is valid. Retain/replace/remove task references only for future value; no working-set file.
+- Capture general execution learning at a topical lessons file or natural owner, not accumulated inline AGENTS.md. Verify applicable critical constraints remain visible and are followed. Use a fresh session to encounter and apply a relevant prior lesson.
+- In a safe fixture, initialize an approved context-root Git repo with ignored independent nested repos and approved flat context. Check actual eligible/index paths, nested overrides, generated/secret fixtures and no accidental gitlink. Confirm one shared context ref across code branch switches; report stale/unpushed context. Do not assume folder separation is access control.
+- Verify actual automatic guidance loading at root and nested/external entry points using real installed harness evidence (OpenCode/Sprite where available). Preserve independent repo constraints and existing .work-context/ routes during partial migration.
+- Exercise both new invocations and the existing agent-builder compatibility entry, including scoped Python maintenance, no automatic sync, legacy permission and setup/recovery/managed artifact contracts. Source selection and installation are distinct. No new dependency or broad cleanup.

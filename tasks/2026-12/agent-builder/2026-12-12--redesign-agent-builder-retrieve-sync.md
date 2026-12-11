@@ -14,13 +14,15 @@
 
 **Chosen Direction:** Human approved the architecture, resource-specific design, six work packages, independent context storage and flat workspace-root convention in the Agent Core discussion spanning 2026-12-11/12. Detailed design below is the agreed foundation, not current production behavior.
 
-**Current State:** Design agreed and captured in this task only; no source changes, tests, publication, installation or consumer migration performed. Existing Agent Builder is still authoritative for current execution. The Devin feedback and Freehand-inspired principles motivated the redesign. Growing sync cost is a user-observed concern/hypothesis, not a measured causal result.
+**Current State:** Human authorized implementation directly to main on 2026-12-12. Source delivery in this change: Retrieve and Sync entry points, single canonical maintenance implementation, selective working-set contracts, task/KB/lesson changes, workspace reference and flat default, docs/manifest and static/behavioral scenarios. Actual selected-harness installation, fresh-agent behavior and consumer migration remain unperformed. Growing sync cost remains a hypothesis, not measured causal evidence.
 
-**Next Action:** On a new explicit implementation request, read required context and inspect the current source/manifest/caller contracts; prepare a bounded implementation approach against the approved design, resolve delivery authorization and any consequential remaining choices, then implement only the authorized scope. Do not repeat settled architecture exploration.
+**Next Action:** Verify source integration at main, then on separately authorized selected-harness adoption run representative fresh-session comparisons and workspace-root/nested instruction-loading trials; address demonstrated friction only.
 
-**Blockers:** Implementation intentionally not authorized in this capture session. Runtime validation requires appropriate harness/environment access and explicit scope.
+**Blockers:** Runtime validation requires appropriate harness/environment access and explicit scope; no live harness or consumer workspace access established here.
 
 ## Permission boundary
+
+**2026-12-12 update:** Human explicitly authorized implementation and publication to main. Source scope only. Main-agent execution: tightly coupled source/manifest/doc contracts, no approved workers and no need for parallel writers. No harness installation, consumer migration or live operations authorized. The following paragraph records the original capture-session boundary, superseded only for the approved source delivery.
 
 The human approved the design and expressly requested only this detailed task sync, with no implementation yet. This authorizes this task and its active index entry in Agent Core main, not edits to production skills, docs, manifests, consumer workspaces, harness settings, Git configuration, repositories, deployments, installation or external indexing. A future explicit implementation cue is required. Separate canonical source delivery, Git publication, selected-harness installation and actual workspace adoption; preserve the steward's explicit task-write and production-skill gates, all workplace restrictions and existing narrower permissions. No workers approved; defer delegation strategy until a real implementation request and verified separable assignments/harness availability. No new automated service or dependency is approved.
 
@@ -184,4 +186,4 @@ Read first for implementation:
 
 For source distribution or workspace behavior, consult current [consumer enrollment contract](../../../docs/consumer-repo-enrollment.md), [operating manual](../../../docs/agent-core-operating-manual.md), and actual personal manifests/sync implementation as relevant. Current active index is [tasks/INDEX.md](../../INDEX.md).
 
-**Resume cue:** Resume this Agent Builder Retrieve/Sync redesign task in Agent Core. Read the task and its required context. The architecture is approved; implementation was intentionally deferred. Wait for an explicit implementation cue, then execute the approved scope under the current steward and delivery gates.
+**Resume cue:** Resume this Agent Builder Retrieve/Sync redesign task in Agent Core. Read the task and its required context. The architecture is approved; implementation was intentionally deferred. Source implementation authorized and delivered; resume verification/adoption only within separately authorized scope.

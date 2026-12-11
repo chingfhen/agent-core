@@ -10,7 +10,7 @@ confidentiality, permissions and verification.
 ## Resource and ownership
 
 Operations is a living representation of how systems can be accessed, navigated
-and operated. Default for new workspaces: `.work-context/operations/` under the
+and operated. Default for new workspaces: `operations/` under the
 confirmed context root, with descriptive undated lowercase kebab-case Markdown
 files grouped by actual systems or coherent operational domains. Choose useful
 boundaries autonomously; no mandatory filenames, schema, taxonomy or index. Use
@@ -142,22 +142,7 @@ reconciliation; no automatic relocation or deletion.
 
 ## Default AGENTS.md guidance fragment
 
-Root owns the single managed block. Use actual confirmed locators, omit absent
-resources, and keep existing stricter rules and legacy owner blocks.
-
-    Operations: [confirmed operations root]
-    Consult relevant system records before unfamiliar operational work;
-    use known paths or bounded search, and read applicable standing authority.
-    Reuse actual authorized access, verify execution context and target;
-    expected access grants no new permissions. System Operations requires
-    relevant context retrieval and owns discovery/execution. Ordinary use
-    needs no maintenance skill. Agent Builder sync reconciles durable
-    operational knowledge; no automatic writes.
-
-Where a legacy Environment route remains, retain its existing locator and
-essential use/access/authorization cues instead of creating a competing
-destination. Keep legacy Lessons locators for existing topics as applicable.
-No full model or procedures in AGENTS.md.
+Include confirmed Operations or retained legacy Environment locator. Before unfamiliar operational work consult applicable system context and standing authority; verify actual target/access, never infer permission. System Operations owns discovery/execution; durable maintenance is human-triggered Sync. Preserve stricter local constraints. No full procedures inline.
 
 ## Design basis
 

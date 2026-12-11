@@ -212,6 +212,8 @@ If sync reports a modified/unowned obsolete copy, stop and review the exact path
 
 ### Everyday Agent Builder cues
 
+Use [agent-builder-retrieve](../skills/agent-builder-retrieve/SKILL.md) at the start of ongoing work or whenever prior context matters; agents may invoke it autonomously. Use [agent-builder-sync](../skills/agent-builder-sync/SKILL.md) at human-selected maintenance time, or keep using agent-builder (the same canonical maintenance implementation). Sync only current work and directly affected resources; task references aid the next retrieval. For new workspace setup, prefer independent flat workspace-root context Git when approved, with managed checkouts ignored (repos/ by default) or registered externally. Do not migrate existing layouts or install skills implicitly.
+
 Use the [canonical capability nouns](../skills/agent-builder/SKILL.md#activation-and-routing) to address or combine resources. Normal maintenance is the default; explicitly say "quick sync" for a faster, current-context-focused pass. Quick preserves essential checks and permissions.
 
 | Say | Result |
