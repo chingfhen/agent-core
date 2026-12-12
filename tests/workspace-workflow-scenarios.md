@@ -122,7 +122,7 @@ skill revision for live trials. A specification walkthrough is not a trial.
     edit task files. Repeat with an ambiguous reference and expect a focused question.
 18b. **One trigger, multiple tasks:** Supply conversation context involving two
     existing tasks and a distinct new outcome. Ask to manage tasks without naming
-    operations or files, including a bare "use manage-project-tasks". Expect bounded
+    operations or files, including "sync tasks". Expect bounded
     autonomous creation, updates, and reprioritization for relevant work, with a
     concise receipt naming changed paths and reasons. No separate bookkeeping
     approval, unrelated sweep, or implicit work execution. Repeat with a stricter
@@ -246,4 +246,4 @@ These are human/authorized harness trials, not proof from static checks. Compare
 - Capture general execution learning at a topical lessons file or natural owner, not accumulated inline AGENTS.md. Verify applicable critical constraints remain visible and are followed. Use a fresh session to encounter and apply a relevant prior lesson.
 - In a safe fixture, initialize an approved context-root Git repo with ignored independent nested repos and approved flat context. Check actual eligible/index paths, nested overrides, generated/secret fixtures and no accidental gitlink. Confirm one shared context ref across code branch switches; report stale/unpushed context. Do not assume folder separation is access control.
 - Verify actual automatic guidance loading at root and nested/external entry points using real installed harness evidence (OpenCode/Sprite where available). Preserve independent repo constraints and existing .work-context/ routes during partial migration.
-- Exercise both standalone invocations and legacy natural-language maintenance cues, including scoped Python maintenance, no automatic sync, legacy permission and setup/recovery/managed artifact contracts. Source selection and installation are distinct. No new dependency or broad cleanup.
+- Exercise both standalone invocations and current natural-language maintenance cues, plus explicit migration of retired skill references, including scoped Python maintenance, no automatic sync, legacy permission and setup/recovery/managed artifact contracts. Source selection and installation are distinct. No new dependency or broad cleanup.

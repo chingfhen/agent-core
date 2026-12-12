@@ -235,7 +235,7 @@ workflow, not a requirement to delegate to a subagent.
 | `manage-python-env` | `run-and-manage-python` |
 | `commit-with-subagent` | `commit-changes` |
 
-The former Agent Builder skill, seven original predecessors and their exact known aliases now route to `agent-builder-sync` and its appropriate references. The former sources remain retained, unselected comparison/rollback material pending observed adoption; do not treat them as parallel current authorities. Named retirement during selected-harness sync follows the distribution contract.
+The former Agent Builder skill, seven original predecessors and their historical aliases are retired invocation names. Use `agent-builder-retrieve` for substantive read-side discovery and `agent-builder-sync` for authorized maintenance. Historical source is retained for comparison/rollback; explicit workspace migration reconciles obsolete live guidance without dropping binding constraints. Named retirement during selected-harness sync follows the distribution contract.
 
 This maps canonical source identities, not installed state. A normal sync does
 not remove installed copies merely because their old names left the manifest;

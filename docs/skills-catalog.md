@@ -55,7 +55,7 @@ request-only workflows; availability/loading does not authorize unrelated effect
 
 ## Superseded — retained source for comparison and rollback, not selected
 
-The former [`agent-builder` skill](../archive/skills/2026-12-12--agent-builder/SKILL.md) and the earlier `manage-project-tasks`, `maintain-project-docs`, `maintain-knowledge-base`, `improve-agent-workflows`, `project-scripts`, `run-and-manage-python`, and `workspace-setup` are replaced by Agent Builder Sync. Legacy maintenance wording routes to Sync; the old slash command is retired. Their source remains recoverable in the repository; do not install or invoke them alongside the replacement. Selected-harness sync retires exact fingerprint-owned installed predecessors; existing workspace resources are not migrated automatically.
+The former [`agent-builder` skill](../archive/skills/2026-12-12--agent-builder/SKILL.md) and the earlier `manage-project-tasks`, `maintain-project-docs`, `maintain-knowledge-base`, `improve-agent-workflows`, `project-scripts`, `run-and-manage-python`, and `workspace-setup` are replaced by Agent Builder Sync. Use current Retrieve/Sync names and capabilities; retired names are historical references, not invocation aliases. Their source remains recoverable in the repository; do not install or invoke them alongside the replacement. Selected-harness sync retires exact fingerprint-owned installed predecessors; existing workspace resources are not migrated automatically.
 
 ## Archived — not active
 
