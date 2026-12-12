@@ -15,7 +15,7 @@
 - `agent-core sync` defaults to Pi-native publication. `agent-core sync --harness devin` explicitly publishes shared skills and declared Devin agents under `%APPDATA%\devin\`; `--harness opencode` publishes shared skills under `~/.config/opencode/skills/`. Global guidance and harness settings stay unmanaged.
 - Do not hand-maintain managed copies. Sync owns exact declared per-harness resources recorded in `~/.agent-core-state/ownership.json`; verified previously managed `.agents/` copies and registered Claude aliases are safely retired only by Pi migration.
 - `docs/agent-core-operating-manual.md` is the canonical human command reference.
-- Before editing `tasks/`, read Agent Builder and `references/tasks.md`; before editing docs, README or explicitly owned guidance read Agent Builder and `references/docs.md`. Preserve independent owners and this repository's explicit task-write gate. Former skill names in legacy guidance route to Agent Builder's corresponding procedures.
+- Before editing `tasks/`, read Agent Builder Sync and `references/tasks.md`; before editing docs, README or explicitly owned guidance read Agent Builder Sync and `references/docs.md`. Preserve independent owners and this repository's explicit task-write gate. Former skill names in legacy guidance route to Agent Builder's corresponding procedures.
 - Prefer durable guidance updates in `AGENTS.md`, `docs/`, and `prompts/` over production skill edits. `global/AGENTS.md` is retained but no longer published by sync.
 
 ## Autonomous State And Memory Routing
@@ -48,7 +48,7 @@ explicitly select their accessible checkout or the remote repository, branch,
 and directory above; verify remote hits at that ref.
 
 Reading does not require loading Agent Builder or authorize writes. Load
-`agent-builder` and `references/knowledge-base.md` for capture, selected-source or legacy inbox requests, managed artifact creation/update/retirement/restoration or routing maintenance; read applicable backend references for mutations. No automatic inbox cleanup or synthesis.
+`agent-builder-sync` and `references/knowledge-base.md` for capture, selected-source or legacy inbox requests, managed artifact creation/update/retirement/restoration or routing maintenance; read applicable backend references for mutations. No automatic inbox cleanup or synthesis.
 <!-- END KNOWLEDGE BASE -->
 
 <!-- BEGIN PROJECT TASKS -->
@@ -66,7 +66,7 @@ permission conflicts. Ask when materially different matches remain; report
 material access/search limits. Reading needs no Agent Builder invocation and
 authorizes neither edits nor execution.
 
-Load Agent Builder and tasks.md for requested maintenance or saved-task execution. Task writes
+Load Agent Builder Sync and tasks.md for requested maintenance or saved-task execution. Task writes
 remain explicitly opt-in under this repository's steward rules; maintain only the
 authorized task(s) and affected index entries, reporting meaningful changes.
 <!-- END PROJECT TASKS -->
@@ -107,7 +107,7 @@ Installed or generated surfaces include:
 - Require every configured skill source to match tracked committed content. Do not require `global/AGENTS.md` for sync.
 - Preflight each configured skill, harness-specific agent/template, and ownership record. OpenCode publication is shared-skills-only. Do not inspect or modify global system guidance or harness settings.
 - The committed manifests are authoritative for exactly declared destinations in the selected harness: overwrite different installed files/directories, even if unmanaged or locally edited. Refuse unsupported file types and unsafe parents. Legacy `.agents/` migration still requires verified fingerprints and remains Pi-only.
-- Preserve unrelated files under every parent directory. Selecting `agent-builder` triggers the named Agent Builder consolidation: for the selected harness only, retire exact unchanged fingerprint-owned predecessors (the seven original workflows and the known historical names `project-tasks`, `project-docs`, `knowledge-base`, `agent-lessons`, `manage-python-env`, `manage-python-agent-envs`, `manage-python-uv`). Modified, unowned, or unsafe copies block with exact paths before publication; do not delete them automatically. Pi additionally handles its verified legacy `.agents/` copies and registered Claude aliases. Retirement and publication share the existing rollback transaction; unrelated skills and other harnesses are untouched. The prior named Python-only migration remains supported when `run-and-manage-python` alone is selected. Ordinary manifest removal still does not prune.
+- Preserve unrelated files under every parent directory. Selecting `agent-builder-sync` triggers the named Agent Builder consolidation: for the selected harness only, retire exact unchanged fingerprint-owned predecessors (the former `agent-builder` skill, the seven original workflows and the known historical names `project-tasks`, `project-docs`, `knowledge-base`, `agent-lessons`, `manage-python-env`, `manage-python-agent-envs`, `manage-python-uv`). Modified, unowned, or unsafe copies block with exact paths before publication; do not delete them automatically. Pi additionally handles its verified legacy `.agents/` copies and registered Claude aliases. Retirement and publication share the existing rollback transaction; unrelated skills and other harnesses are untouched. The prior named Python-only migration remains supported when `run-and-manage-python` alone is selected. Ordinary manifest removal still does not prune.
 - Stage, fingerprint and verify selected resources; migrate verified legacy-owned copies and registered aliases through the same rollback transaction; atomically publish ownership last. Preserve unrelated, unowned and unselected resources.
 - Default sync publishes selected files only under `~/.pi/agent/{skills,agents,prompts}/`. The explicit Devin harness publishes only under `%APPDATA%\devin\{skills,agents}\`; explicit OpenCode sync publishes only under `~/.config/opencode/skills/`; never target another harness implicitly.
 - Never modify project `.gitignore`, project source, credentials, MCP settings, or harness security configuration during global sync.
@@ -126,7 +126,7 @@ Canonical details: `docs/consumer-repo-enrollment.md`.
 
 The canonical contract is [workspace configuration](docs/workspace-configuration.md). Source, selected-harness publication and workspace adoption are distinct.
 
-- Agent Builder owns persistent workspace context. Use agent-builder-retrieve for selective context retrieval (human or agent initiated) and agent-builder-sync for human-requested maintenance; agent-builder remains its canonical implementation and compatibility cue. No autonomous general sync. Ask to set up or refresh the agent, register a project, sync tasks/docs/KB, capture lessons, maintain scripts or a Python environment, or hand off/close out work. It loads the relevant reference for maintenance; ordinary discovery and compatible Python utilization need no maintenance skill. Human controls timing and scope; narrower permissions prevail. It uses one managed AGENT BUILDER block for newly configured workspaces, with confirmed locators and selective utilization cues. Existing resource locations, legacy owner blocks and custom instructions remain valid until explicitly migrated; sync does not modify workspace guidance, Git configuration, or resources. Preserve employer confidentiality and do not transfer work material to personal storage.
+- Agent Builder owns persistent workspace context. Use agent-builder-retrieve for selective context retrieval (human or agent initiated) and agent-builder-sync for human-requested maintenance; agent-builder-sync is the standalone maintenance implementation; legacy agent-builder wording routes to Sync, not a third installed skill. No autonomous general sync. Ask to set up or refresh the agent, register a project, sync tasks/docs/KB, capture lessons, maintain scripts or a Python environment, or hand off/close out work. It loads the relevant reference for maintenance; ordinary discovery and compatible Python utilization need no maintenance skill. Human controls timing and scope; narrower permissions prevail. It uses one managed AGENT BUILDER block for newly configured workspaces, with confirmed locators and selective utilization cues. Existing resource locations, legacy owner blocks and custom instructions remain valid until explicitly migrated; sync does not modify workspace guidance, Git configuration, or resources. Preserve employer confidentiality and do not transfer work material to personal storage.
 - Agent Core's canonical docs/ and tasks/ remain its explicitly owned steward surfaces. Existing PROJECT TASKS and KNOWLEDGE BASE blocks above are preserved legacy routing with updated activation cues; no automatic migration of this repository or external workspaces.
 - The new preferred layout is independent flat workspace-root context (approved Git if appropriate); repos/ is the default excluded checkout location. Existing .work-context/ and code-coupled steward paths remain authoritative until explicitly migrated. Confirm actual destinations; initialize absent resources only with approval. Legacy relative bases and remote KB identity/ref remain authoritative.
 - All canonical skills permit model invocation. Natural-language activation does not broaden permissions.
@@ -137,7 +137,7 @@ The canonical contract is [workspace configuration](docs/workspace-configuration
 - Route steward-ledger operations through `uv run scripts/memory.py`, not direct ledger edits.
 - New ledger topic creation requires explicit human approval. Existing active ledger topics may be updated autonomously within scope.
 - Memory tooling is steward-only. Global sync does not create or infer project memory configuration.
-- The canonical knowledge-base workflow is `skills/agent-builder/SKILL.md` plus `references/knowledge-base.md`. It owns reusable Markdown records and explicitly requested artifacts, not the steward memory ledger. Recall may be proactive; writes require authorized maintenance. Existing KB paths remain intact; no automatic inbox cleanup or new synthesis layer.
+- The canonical knowledge-base workflow is `skills/agent-builder-sync/SKILL.md` plus `references/knowledge-base.md`. It owns reusable Markdown records and explicitly requested artifacts, not the steward memory ledger. Recall may be proactive; writes require authorized maintenance. Existing KB paths remain intact; no automatic inbox cleanup or new synthesis layer.
 
 ## Steward Rules
 

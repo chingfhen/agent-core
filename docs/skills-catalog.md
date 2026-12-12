@@ -18,8 +18,7 @@ request-only workflows; availability/loading does not authorize unrelated effect
 | Skill | Reach for it when… | Boundary |
 | --- | --- | --- |
 | [agent-builder-retrieve](../skills/agent-builder-retrieve/SKILL.md) | Fetch relevant prior context, orient or resume ongoing work. | Human or agent initiated, read-only, task-first when applicable, selective working set and sufficient-context stopping. |
-| [agent-builder-sync](../skills/agent-builder-sync/SKILL.md) | Human-requested selective context maintenance. | Loads the single canonical agent-builder implementation; no autonomous general sync. |
-| [agent-builder](../skills/agent-builder/SKILL.md) | Compatibility invocation and canonical maintenance implementation: setup, registration, sync, handoff, recovery and specialized context maintenance. | Human timing, working-set scope, existing paths and narrower gates preserved. |
+| [agent-builder-sync](../skills/agent-builder-sync/SKILL.md) | Human-requested selective context maintenance. | Owns the canonical maintenance implementation and references, including setup, registration, handoff, recovery and specialized capabilities; no autonomous general sync. |
 | [system-operations](../skills/system-operations/SKILL.md) | Investigate or operate a system, test an endpoint, obtain a runnable operational command, or show the current operational model. | Required relevant model/authority retrieval; direct authorized execution or paced human-assisted execution; no automatic context writes. Agent Builder owns explicit Operations sync. |
 | [action-clarity](../skills/action-clarity/SKILL.md) | "Action clarity", "What do I need to do now?", "Who needs to do what?" or a request to regain orientation in a conversation/project. | Single-turn read-only briefing: decision-relevant status, action ownership, dependencies and next move; selective context retrieval, no automatic execution or persistence. |
 | [intent-and-success](../skills/intent-and-success/SKILL.md) | "Help me refine this idea/intent", "let’s define success", or challenge an incomplete goal together. | Request-led intent discovery, preference formation and observable success definition; no automatic persistence, implementation or verification. |
@@ -56,7 +55,7 @@ request-only workflows; availability/loading does not authorize unrelated effect
 
 ## Superseded — retained source for comparison and rollback, not selected
 
-`manage-project-tasks`, `maintain-project-docs`, `maintain-knowledge-base`, `improve-agent-workflows`, `project-scripts`, `run-and-manage-python`, and `workspace-setup` are replaced by Agent Builder. Their source remains recoverable in the repository; do not install or invoke them alongside the replacement. Selected-harness sync retires exact fingerprint-owned installed predecessors; existing workspace resources are not migrated automatically.
+The former [`agent-builder` skill](../archive/skills/2026-12-12--agent-builder/SKILL.md) and the earlier `manage-project-tasks`, `maintain-project-docs`, `maintain-knowledge-base`, `improve-agent-workflows`, `project-scripts`, `run-and-manage-python`, and `workspace-setup` are replaced by Agent Builder Sync. Legacy maintenance wording routes to Sync; the old slash command is retired. Their source remains recoverable in the repository; do not install or invoke them alongside the replacement. Selected-harness sync retires exact fingerprint-owned installed predecessors; existing workspace resources are not migrated automatically.
 
 ## Archived — not active
 

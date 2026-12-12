@@ -21,8 +21,13 @@ class WorkspaceContractTests(unittest.TestCase):
     def test_agent_builder_replaces_predecessors_in_manifest(self):
         from agent_core.sync import RETIRED_AGENT_BUILDER_SKILLS
         selected = set(load_skill_names(ROOT / "personal-skills.toml"))
-        self.assertTrue({"agent-builder", "agent-builder-retrieve", "agent-builder-sync"}.issubset(selected))
+        self.assertTrue({"agent-builder-retrieve", "agent-builder-sync"}.issubset(selected))
         self.assertFalse(selected.intersection(RETIRED_AGENT_BUILDER_SKILLS))
+        self.assertFalse((ROOT / "skills" / "agent-builder").exists())
+        sync_root = ROOT / "skills" / "agent-builder-sync"
+        self.assertTrue((sync_root / "references" / "tasks.md").is_file())
+        self.assertTrue((sync_root / "references" / "python.md").is_file())
+        self.assertNotIn("../agent-builder/SKILL.md", (sync_root / "SKILL.md").read_text(encoding="utf-8"))
 
     def test_all_canonical_skills_allow_model_invocation(self):
         for source in (ROOT / "skills").glob("*/SKILL.md"):
@@ -49,7 +54,7 @@ class WorkspaceContractTests(unittest.TestCase):
             ROOT / "tasks/INDEX.md",
             ROOT / "tasks/2026-10/2026-10-29__skill-owned-agents-sections.md",
         ]
-        for skill in ("agent-builder", "agent-builder-retrieve", "agent-builder-sync", "manage-project-tasks", "maintain-project-docs", "maintain-knowledge-base",
+        for skill in ("agent-builder-retrieve", "agent-builder-sync", "manage-project-tasks", "maintain-project-docs", "maintain-knowledge-base",
                        "run-and-manage-python", "improve-agent-workflows", "workspace-setup",
                        "git-branch-to-review", "learning-notebook", "blind-comparison"):
             files.extend((ROOT / "skills" / skill).rglob("*.md"))

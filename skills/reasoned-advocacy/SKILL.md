@@ -150,7 +150,7 @@ second summary. Do not produce a lengthy word-for-word script unless requested.
 
 - Do not implement a decision, create task plans, edit files, or persist content
   solely because this skill was invoked.
-- `human-understanding` and `agent-builder` with `references/knowledge-base.md` may be used separately but are not
+- `human-understanding` and `agent-builder-sync` with `references/knowledge-base.md` may be used separately but are not
   dependencies. If a managed artifact is requested, its owning workflow handles
   saving, identity, links, and lifecycle.
 - Never send employer-confidential or customer information to unauthorized tools.

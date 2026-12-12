@@ -34,9 +34,10 @@ LEGACY_PI_BASES = {"agents": Path(".agents/agents"), "prompts": Path(".agents/pr
 RETIRED_PI_RESOURCES = {"prompts": {"commit-with-subagent"}}
 PYTHON_SKILL_REPLACEMENT = "run-and-manage-python"
 RETIRED_PYTHON_SKILLS = ("manage-python-agent-envs", "manage-python-uv")
-AGENT_BUILDER_REPLACEMENT = "agent-builder"
+AGENT_BUILDER_REPLACEMENT = "agent-builder-sync"
 # Exact known predecessor identities only; never scan or prune other skills.
 RETIRED_AGENT_BUILDER_SKILLS = (
+    "agent-builder",
     "manage-project-tasks", "maintain-project-docs", "maintain-knowledge-base",
     "improve-agent-workflows", "project-scripts", "run-and-manage-python",
     "workspace-setup", "project-tasks", "project-docs", "knowledge-base",

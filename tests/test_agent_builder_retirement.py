@@ -53,7 +53,8 @@ class AgentBuilderRetirementTests(unittest.TestCase):
 
     def replace_manifest(self):
         write_skill(self.checkout, sync.AGENT_BUILDER_REPLACEMENT, "new workflow")
-        write_config(self.checkout, [sync.AGENT_BUILDER_REPLACEMENT])
+        write_skill(self.checkout, "agent-builder-retrieve", "read-only retrieval")
+        write_config(self.checkout, [sync.AGENT_BUILDER_REPLACEMENT, "agent-builder-retrieve"])
         commit_all(self.checkout, "consolidate Agent Builder")
 
     def test_selected_harness_only_owned_predecessors_retired_and_idempotent(self):
@@ -65,6 +66,8 @@ class AgentBuilderRetirementTests(unittest.TestCase):
                 result = self.publish(harness)
                 self.assertEqual(len(result.legacy), len(BASELINE_SKILLS))
                 self.assertTrue(self.target(harness, sync.AGENT_BUILDER_REPLACEMENT).is_dir())
+                self.assertTrue(self.target(harness, "agent-builder-retrieve").is_dir())
+                self.assertFalse(self.target(harness, "agent-builder").exists())
                 self.assertTrue(self.target(harness, "unrelated").is_dir())
                 for old in BASELINE_SKILLS:
                     self.assertFalse(self.target(harness, old).exists())

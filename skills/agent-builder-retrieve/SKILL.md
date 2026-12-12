@@ -14,7 +14,7 @@ Resolve the human-selected workspace and project from the request, applicable AG
 
 ## Choose entry points by objective
 
-For identifiable ongoing work, prefer the known task; otherwise the active unfinished task index (Now/Next/Later), then targeted filename/content search across workstreams, dates and aliases. An index miss is not absence. Read the actual task and relevant continuation references before broad search. Task references are curated by Sync for future value, not a mandatory inventory. Read required sources before dependent action; follow conditional links only when relevant. Reconcile actual task status, decisions, blockers, permission and next permitted action with current evidence. If multiple materially different tracks remain, orient briefly and recommend a next task with rationale; let the human choose. A natural continuation can proceed with the next already permitted action within the request; saved-task execution uses agent-builder and tasks.md. Priority and saved plans are not approval.
+For identifiable ongoing work, prefer the known task; otherwise the active unfinished task index (Now/Next/Later), then targeted filename/content search across workstreams, dates and aliases. An index miss is not absence. Read the actual task and relevant continuation references before broad search. Task references are curated by Sync for future value, not a mandatory inventory. Read required sources before dependent action; follow conditional links only when relevant. Reconcile actual task status, decisions, blockers, permission and next permitted action with current evidence. If multiple materially different tracks remain, orient briefly and recommend a next task with rationale; let the human choose. A natural continuation can proceed with the next already permitted action within the request; saved-task execution uses agent-builder-sync and tasks.md. Priority and saved plans are not approval.
 
 For standalone questions or new work, go directly to the appropriate resource; do not invent a task or scan all active tasks:
 
@@ -29,7 +29,7 @@ For standalone questions or new work, go directly to the appropriate resource; d
 | Scripts/Python | Existing utility interface, effects and compatible purpose recipes; use actual verified runtime, not folder names |
 | Code/config/tests/runtime | Actual implementation and observed behavior |
 
-System Operations retains its own specialized discovery and execution. Required operational context and applicable authority must be consulted before dependent work; no compulsory extra skill activation. Respect Python's verified interpreter/no-fallback contract and route necessary authorized maintenance to agent-builder + python.md.
+System Operations retains its own specialized discovery and execution. Required operational context and applicable authority must be consulted before dependent work; no compulsory extra skill activation. Respect Python's verified interpreter/no-fallback contract and route necessary authorized maintenance to agent-builder-sync + python.md.
 
 ## Select a working set, not a catalogue
 

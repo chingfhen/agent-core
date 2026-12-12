@@ -123,7 +123,7 @@ Successful output is intentionally brief. For example:
 ```text
 agent-core sync: OK (abcdef012345)
 Harness: pi
-Skills (...): agent-builder, ..., commit-changes
+Skills (...): agent-builder-retrieve, agent-builder-sync, ..., commit-changes
 Agents (1): commit-agent
 Prompts (0): none
 Migrated legacy entries: 14
@@ -177,7 +177,8 @@ The file intentionally contains only one string array:
 
 ```toml
 skills = [
-    "agent-builder",
+    "agent-builder-retrieve",
+    "agent-builder-sync",
     "technical-design",
     "<skill-name>",
 ]
@@ -198,36 +199,36 @@ agent-core sync
 
 Agent Core refuses ignored, untracked, missing, linked, or uncommitted files inside configured sources.
 
-Removing a name from any personal manifest normally stops future updates without deleting its installed copy or record. Selecting `agent-builder` triggers the named Agent Builder consolidation: for the selected harness only, retire exact unchanged fingerprint-owned predecessors (the seven original workflows and the known historical names `project-tasks`, `project-docs`, `knowledge-base`, `agent-lessons`, `manage-python-env`, `manage-python-agent-envs`, `manage-python-uv`). Modified, unowned, or unsafe copies block with exact paths before publication; do not delete them automatically. Pi additionally handles its verified legacy `.agents/` copies and registered Claude aliases. Retirement and publication share the existing rollback transaction; unrelated skills and other harnesses are untouched. The prior named Python-only migration remains supported when `run-and-manage-python` alone is selected. Ordinary manifest removal still does not prune. The existing Pi prompt-to-skill migration remains supported. No global force/prune command.
+Removing a name from any personal manifest normally stops future updates without deleting its installed copy or record. Selecting `agent-builder-sync` triggers the named Agent Builder consolidation: for the selected harness only, retire exact unchanged fingerprint-owned predecessors (the former `agent-builder` skill, the seven original workflows and the known historical names `project-tasks`, `project-docs`, `knowledge-base`, `agent-lessons`, `manage-python-env`, `manage-python-agent-envs`, `manage-python-uv`). Modified, unowned, or unsafe copies block with exact paths before publication; do not delete them automatically. Pi additionally handles its verified legacy `.agents/` copies and registered Claude aliases. Retirement and publication share the existing rollback transaction; unrelated skills and other harnesses are untouched. The prior named Python-only migration remains supported when `run-and-manage-python` alone is selected. Ordinary manifest removal still does not prune. The existing Pi prompt-to-skill migration remains supported. No global force/prune command.
 
 ## Set Up Or Refresh A Workspace
 
 1. Run `agent-core sync` (Pi), `agent-core sync --harness devin`, or `agent-core sync --harness opencode`, matching your actual harness. Confirm the printed commit and selected skills; restart the session.
-2. Open the normal workspace root and ask Agent Builder to inspect existing routing, read applicable guidance and confirm the current resources. Existing legacy blocks and paths stay authoritative. For an established workspace, say "Assess migration to Agent Builder and recommend only useful changes." The agent reads [migration.md](../skills/agent-builder/references/migration.md), proposes a concise scope and obtains approval before migration. Prioritize broken live cues and missing Python utilization guidance; full block consolidation and extraction of behaviors/lessons are optional. Approved partial adoption is valid; retain usable legacy routes without competing authority.
+2. Open the normal workspace root and ask Agent Builder to inspect existing routing, read applicable guidance and confirm the current resources. Existing legacy blocks and paths stay authoritative. For an established workspace, say "Assess migration to Agent Builder and recommend only useful changes." The agent reads [migration.md](../skills/agent-builder-sync/references/migration.md), proposes a concise scope and obtains approval before migration. Prioritize broken live cues and missing Python utilization guidance; full block consolidation and extraction of behaviors/lessons are optional. Approved partial adoption is valid; retain usable legacy routes without competing authority.
 3. Verify only affected capabilities and guidance after approved repairs. Try ordinary context discovery, a narrow maintenance cue or a fresh-session handoff as relevant; confirm the correct interpreter before Python execution. Distinguish static checks from actual behavior, and resume normal work without requiring a complete migration. Report real issues rather than treating skill installation as proof of compliance.
 
 Agent Builder owns persistent workspace context. Ask to set up or refresh the agent, register a project, sync tasks/docs/KB, capture lessons, maintain scripts, a Python environment or Operations (including legacy Environment access), or hand off/close out work. It loads the relevant reference for maintenance; ordinary discovery and compatible Python utilization need no maintenance skill. Human controls timing and scope; narrower permissions prevail. It uses one managed AGENT BUILDER block for newly configured workspaces, with confirmed locators and selective utilization cues. Existing resource locations, legacy owner blocks and custom instructions remain valid until explicitly migrated; sync does not modify workspace guidance, Git configuration, or resources. Preserve employer confidentiality and do not transfer work material to personal storage.
 
-If sync reports a modified/unowned obsolete copy, stop and review the exact path; preserve custom work and decide manually how to resolve the conflict. Do not force-delete or hand-copy managed skills. For rollback, restore the previous approved canonical manifest/source revision in the canonical checkout through an authorized Git operation and sync the selected harness. Ordinary removal of agent-builder does not uninstall it: after restoring originals, explicitly resolve that exact installed copy with ownership verification, without pruning unrelated skills. Transaction rollback on publication failure is automatic; rollback of a successful adoption is separate.
+If sync reports a modified/unowned obsolete copy, stop and review the exact path; preserve custom work and decide manually how to resolve the conflict. Do not force-delete or hand-copy managed skills. For rollback, restore the previous approved canonical manifest/source revision in the canonical checkout through an authorized Git operation and sync the selected harness. Ordinary manifest removal does not uninstall a skill. Rolling back a successful pair adoption requires explicitly resolving the new installed copies with ownership verification, without pruning unrelated skills. Transaction rollback on publication failure is automatic; rollback of a successful adoption is separate.
 
 ### Everyday Agent Builder cues
 
-Use [agent-builder-retrieve](../skills/agent-builder-retrieve/SKILL.md) at the start of ongoing work or whenever prior context matters; agents may invoke it autonomously. Use [agent-builder-sync](../skills/agent-builder-sync/SKILL.md) at human-selected maintenance time, or keep using agent-builder (the same canonical maintenance implementation). Sync only current work and directly affected resources; task references aid the next retrieval. For new workspace setup, prefer independent flat workspace-root context Git when approved, with managed checkouts ignored (repos/ by default) or registered externally. Do not migrate existing layouts or install skills implicitly.
+Use [agent-builder-retrieve](../skills/agent-builder-retrieve/SKILL.md) at the start of ongoing work or whenever prior context matters; agents may invoke it autonomously. Use [agent-builder-sync](../skills/agent-builder-sync/SKILL.md) at human-selected maintenance time, as the standalone maintenance implementation. Sync only current work and directly affected resources; task references aid the next retrieval. For new workspace setup, prefer independent flat workspace-root context Git when approved, with managed checkouts ignored (repos/ by default) or registered externally. Do not migrate existing layouts or install skills implicitly.
 
-Use the [canonical capability nouns](../skills/agent-builder/SKILL.md#activation-and-routing) to address or combine resources. Normal maintenance is the default; explicitly say "quick sync" for a faster, current-context-focused pass. Quick preserves essential checks and permissions.
+Use the [canonical capability nouns](../skills/agent-builder-sync/SKILL.md#activation-and-routing) to address or combine resources. Normal maintenance is the default; explicitly say "quick sync" for a faster, current-context-focused pass. Quick preserves essential checks and permissions.
 
 | Say | Result |
 | --- | --- |
-| `/agent-builder sync` | Normal maintenance of relevant core resources, including operational findings and explicitly approved standing grants when applicable. |
+| `/agent-builder-sync sync` | Normal maintenance of relevant core resources, including operational findings and explicitly approved standing grants when applicable. |
 | `/system-operations` | Investigate, navigate or operate a system; retrieve operational context and authority, execute directly or provide paced copy-ready commands. No automatic persistent writes. |
-| `/agent-builder sync operations` | Reconcile durable operational knowledge; no new live investigations solely for sync. |
-| `/agent-builder quick sync tasks, docs and KB` | Fast pass with those named capabilities primary. |
-| `/agent-builder setup environment` | Establish or restore expected external access within approved scope; check existing connections first. |
-| `/agent-builder check environment` | Read-only comparison of expected and actual access. |
-| `/agent-builder sync environment` | Legacy access/setup subset of Operations maintenance; preserve existing record ownership. |
-| `/agent-builder update my todo` | Refresh the optional Human / Agent / Waiting Markdown action list. |
-| `/agent-builder give me the next prompt` | Copy-ready continuation prompt, without implicit persistence. |
-| `/agent-builder sync and give me the next prompt` | Maintain context first, then produce the prompt. |
+| `/agent-builder-sync sync operations` | Reconcile durable operational knowledge; no new live investigations solely for sync. |
+| `/agent-builder-sync quick sync tasks, docs and KB` | Fast pass with those named capabilities primary. |
+| `/agent-builder-sync setup environment` | Establish or restore expected external access within approved scope; check existing connections first. |
+| `/agent-builder-sync check environment` | Read-only comparison of expected and actual access. |
+| `/agent-builder-sync sync environment` | Legacy access/setup subset of Operations maintenance; preserve existing record ownership. |
+| `/agent-builder-sync update my todo` | Refresh the optional Human / Agent / Waiting Markdown action list. |
+| `/agent-builder-sync give me the next prompt` | Copy-ready continuation prompt, without implicit persistence. |
+| `/agent-builder-sync sync and give me the next prompt` | Maintain context first, then produce the prompt. |
 
 Todo and Next prompt are opt-in, not automatic during general sync. They can be combined with other explicit requests. No separate tool or installation is needed.
 
@@ -237,7 +238,7 @@ Say "hand this off to a fresh session" or "close this task". Agent Builder reads
 
 ## Knowledge Base Workflow
 
-Use [Agent Builder](../skills/agent-builder/SKILL.md) and its [KB reference](../skills/agent-builder/references/knowledge-base.md). "Sync to KB" captures reusable records; "capture these files" selects originals without moving them; legacy inbox cues explain the changed workflow without deleting inputs. Managed artifacts require explicit intent. Ask to "retire/deprecate these artifacts" to move approved files into searchable retired/ without losing their contents, or "restore this artifact" to return it to managed/. Retired artifacts stay available for recall but out of the active human list; discard is separate. Existing KB roots, archives, records and legacy knowledge pages remain in place. Ordinary recall is read-only and can occur without loading the maintenance skill. No new synthesis layer, automatic cleanup, remote transfer or backend substitution.
+Use [Agent Builder](../skills/agent-builder-sync/SKILL.md) and its [KB reference](../skills/agent-builder-sync/references/knowledge-base.md). "Sync to KB" captures reusable records; "capture these files" selects originals without moving them; legacy inbox cues explain the changed workflow without deleting inputs. Managed artifacts require explicit intent. Ask to "retire/deprecate these artifacts" to move approved files into searchable retired/ without losing their contents, or "restore this artifact" to return it to managed/. Retired artifacts stay available for recall but out of the active human list; discard is separate. Existing KB roots, archives, records and legacy knowledge pages remain in place. Ordinary recall is read-only and can occur without loading the maintenance skill. No new synthesis layer, automatic cleanup, remote transfer or backend substitution.
 
 The former Drive workflow is not canonical. Remote use requires confirmed repository/ref/directory and scoped access. Publication does not configure connectors or migrate existing resources.
 

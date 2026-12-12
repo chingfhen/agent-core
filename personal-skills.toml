@@ -1,5 +1,4 @@
 skills = [
-    "agent-builder",
     "agent-builder-retrieve",
     "agent-builder-sync",
     "system-operations",

@@ -131,7 +131,7 @@ them; update the notebook when requested, distinguishing findings from expectati
 
 ## Environment, verification, and opening
 
-1. Follow the confirmed workspace Python guidance for compatible routine use. If guidance is missing or the environment requires initialization, repair, dependency changes or other maintenance, load `agent-builder` and `references/python.md` before proceeding. Follow its root resolution, approval, compatibility, coordination, package-policy and execution rules. Do not use a potentially mutating uv command as a routine probe. Use one designated personal
+1. Follow the confirmed workspace Python guidance for compatible routine use. If guidance is missing or the environment requires initialization, repair, dependency changes or other maintenance, load `agent-builder-sync` and `references/python.md` before proceeding. Follow its root resolution, approval, compatibility, coordination, package-policy and execution rules. Do not use a potentially mutating uv command as a routine probe. Use one designated personal
    purpose project across learning notebooks: use the purpose recorded in the
    collection index if compatible; otherwise reuse a suitable existing compatible
    purpose project when available, or use the name `learning-notebooks` under the
