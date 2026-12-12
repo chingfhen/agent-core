@@ -14,11 +14,11 @@
 
 **Chosen Direction:** Keep YAGNI as an independent, composable, proactive challenger of potentially unjustified complexity in technical solutions, execution plans and implementations. The human approved the behavioral design discussed below and delegated description wording and routine authoring decisions to the steward. No mandatory selectable questions, new modes, fixed ladders or additional workflows.
 
-**Current State:** The initial principle-first rewrite and catalogue update were published in commit [536467c](https://github.com/chingfhen/agent-core/commit/536467c6137a66b20389e8b8a34f16422ffa2f37). The fixed ladder, one-line/shortest-diff preference, mandatory comments, output ceiling, arbitrary test quota, intensity levels and automatic session persistence were removed. The subsequent runtime-behavior refinements are agreed and saved here for audit only; the production skill has not been changed for this phase. Behavioral effectiveness and installed copies remain unverified.
+**Current State:** The initial principle-first rewrite and catalogue update were published in commit [536467c](https://github.com/chingfhen/agent-core/commit/536467c6137a66b20389e8b8a34f16422ffa2f37). The fixed ladder, one-line/shortest-diff preference, mandatory comments, output ceiling, arbitrary test quota, intensity levels and automatic session persistence were removed. The approved runtime-behavior refinements were implemented in the canonical skill and catalogue in the 2026-12-12 implementation change. Source review against the approved design and scoped publication checks are the verification for this phase. Behavioral effectiveness, fresh-session discovery and installed copies remain unverified.
 
-**Next Action:** Await the human's explicit implementation cue. Then implement the agreed refinement in `skills/yagni/SKILL.md`, update its catalogue entry if needed, verify source and task/index consistency, and report actual changes. Do not reopen agreed decisions or introduce unrelated workflows.
+**Next Action:** Observe activation, decision quality and visibility during normal use after authorized harness adoption. On separate human authorization, conduct the representative comparison below if useful. Do not reopen agreed decisions or introduce unrelated workflows.
 
-**Blockers:** Implementation permission deliberately withheld until the next human cue. Separate harness adoption and behavioral experiments require applicable authorization.
+**Blockers:** No source implementation blocker. Separate harness adoption and behavioral experiments require applicable authorization.
 
 ## Approved behavioral design (2026-12-12)
 
@@ -67,10 +67,10 @@ Compare activation relevance, decision quality, correctness, maintainability, ve
 
 ## Permission boundary
 
-The 2026-12-10 authorization covered the first rewrite, already published. The 2026-12-12 request authorizes only saving this plan and the affected task index to Agent Core for audit. The human explicitly reserved implementation for a subsequent message. Approval of design is not authorization to change production source. No workers, experiments, spending, harness installation, consumer migration or other external changes are authorized. Preserve narrower repository and workplace rules.
+The 2026-12-10 authorization covered the first rewrite. The 2026-12-12 audit-only sync preserved the agreed refinement, followed by the human's explicit instruction to implement YAGNI into main. That instruction authorizes the scoped source, catalogue and task/index reconciliation and publication to main. No workers, experiments, spending, harness installation, consumer migration or other external changes are authorized. Preserve narrower repository and workplace rules.
 
 ## Resume context
 
 Read [Agent Core steward guidance](../../../AGENTS.md), [approved guiding principles](../../../docs/skill-design-guide.md#guiding-principles), [current YAGNI](../../../skills/yagni/SKILL.md), and [skills catalogue](../../../docs/skills-catalog.md). Relevant ownership contracts: [Intent and Success](../../../skills/intent-and-success/SKILL.md) and [Technical Design](../../../skills/technical-design/SKILL.md). Load Agent Builder and tasks.md for authorized execution/maintenance, and docs.md if updating the catalogue. The preceding source versions are recoverable from Git history.
 
-**Resume cue:** Resume the YAGNI redesign task and implement the agreed runtime-behavior refinement only after the human explicitly directs execution.
+**Resume cue:** Resume the YAGNI redesign task to review observed behavior or perform separately authorized representative validation.
