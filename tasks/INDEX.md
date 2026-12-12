@@ -11,7 +11,7 @@
 - [Retire redundant skills and consolidate session handoff](2026-12/skill-design/2026-12-10--retire-unused-skills.md) — Active · Approved skill-improvement sequence 1: design safe automatic retirement in normal sync; source skill changes delivered.
 - [Design trustworthy Git delivery from OpenCode Mobile](2026-12/agent-observability/2026-12-03--trustworthy-git-and-continuation.md) — Active · Sequence 2: develop the per-task Git delivery workflow; design only.
 - [Make implementation delegation usable and adaptive](2026-12/delegation/2026-12-10--adaptive-implementation-delegation.md) — Active · Sequence 3: diagnose friction and design bounded runtime delegation; design only.
-- [Refine Grilling for high-value human decisions](2026-12/skill-design/2026-12-10--refine-grilling.md) — Active · Sequence 4: refine question pacing and human decision quality; design only.
+- [Refine Grilling for high-value human decisions](2026-12/skill-design/2026-12-10--refine-grilling.md) — Active · Sequence 4: proactive selectable-question design agreed; next: separately authorize skill revision and runtime validation.
 
 - [Redesign Agent Builder around selective retrieval, sync and independent workspaces](2026-12/agent-builder/2026-12-12--redesign-agent-builder-retrieve-sync.md) — Active · Source redesign delivered to main; next: separately authorized harness adoption and representative fresh-session validation; no consumer migration yet.
 
