@@ -23,6 +23,8 @@ Grilling supports the ongoing work; it does not own investigation, intent discov
 
 ## Ask well
 
+Prefix questions asked through Grilling with `Grilling:` in the user-visible question or interactive question title.
+
 - Ask questions worth the human's attention. Make the decision or issue concrete, explain meaningful consequences, offer credible options and a grounded recommendation with brief reasoning where appropriate. Challenge assumptions constructively; allow the human to disagree or express a different preference.
 - Use the host's native interactive question or choice tool for selectable questions whenever available and suitable. Discover the tools actually available in this session before falling back; names and capabilities differ across harnesses (e.g. `question` or `ask_user_question`). Follow the tool's actual schema and interaction rules. Support free-text or other answers where the tool permits. If no suitable tool is available, use plain text; if a call fails, briefly disclose the failure and fall back. Prefer natural open discussion when selection would constrain the answer unhelpfully.
 - Default to one question at a time for substantial or dependent decisions, adapting to the answers. Group independent questions only when genuinely easier for the human. Maintain momentum; stop when further questions are unlikely to add worthwhile value. Zero questions is a valid outcome. An explicit grilling request can warrant sustained interrogation, not exhaustive or endless questioning.
