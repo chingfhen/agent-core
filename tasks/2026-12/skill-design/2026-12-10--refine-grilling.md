@@ -2,41 +2,52 @@
 
 **File:** `tasks/2026-12/skill-design/2026-12-10--refine-grilling.md`
 **Created:** 2026-12-10
-**Last Updated:** 2026-12-12
+**Last Updated:** 2026-12-13
 **Priority:** Next
 **Status:** Active
 
-**Goal:** Improve a frequently used interactive design-interrogation skill so the agent resolves discoverable questions independently and makes human deliberation productive rather than unnecessarily sequential.
+**Goal:** Make human-agent collaboration more productive and enjoyable through well-timed, high-quality, selectable questions, particularly on mobile.
 
-**Deliverables:** A focused review of actual interaction friction, a proposed interaction policy preserving Grilling's distinctive purpose, and representative comparison scenarios.
+**Deliverables:** A concise revised Grilling skill and proportionate representative interaction validation, subject to separate implementation/validation authorization.
 
-**Success Bar:** The human gets meaningful recommended questions in an appropriate sequence, with fewer avoidable turns, enough context to form preferences, and no loss of depth, challenge, or control of consequential decisions.
+**Success Bar:** The agent recognizes worthwhile opportunities without explicit invocation, asks useful questions with meaningful selectable answers and grounded recommendations, and preserves momentum, human control and autonomous execution. Zero questions is a valid outcome. Avoid incessant questioning, artificial completeness, and new approval gates.
 
-**Chosen Direction:** Human wants deeper review of Grilling, reaffirmed on 2026-12-12 as fourth in the skill-improvement sequence, after adaptive delegation. Grouping independent questions is a hypothesis; one-at-a-time interaction may be a valued feature and must not be removed blindly.
+**Chosen Direction:** On 2026-12-13 the human accepted approach C (proactive selective interrogation) and endorsed the subsequent refinement proposal. Grilling owns the interaction technique, not codebase investigation, intent discovery, technical design or execution. The author defines purpose, phase boundaries and interaction preferences; the executing agent judges the appropriate timing, question, depth and frequency in context.
 
-**Current State:** Current skill requires one question at a time, recommended answers and interactive choice tools when available. It already instructs agents to inspect the codebase instead of asking discoverable questions. Static review rated the improvement opportunity 6/10, but frequent usage raises practical relevance.
+**Current State:** Design agreed; production skill unchanged. Existing skill mandates sequential questions, codebase investigation, selectable tools when available, and continued interrogation until important branches resolve. Human reported a previous OpenCode Mobile session failed to produce selectable questions due to cross-harness compatibility issues; actual cause and current tool behavior remain unverified.
 
-**Next Action:** Explore with the human what they value in Grilling and where it stalls. Compare existing dependency-aware single questions with selective batching of independent decisions or agent-led resolution of routine unknowns. Recommend a narrow change only where it improves actual experience.
+**Next Action:** On explicit skill-edit approval, draft a narrow revision to Grilling and reconcile its directly affected catalogue entry. Preserve explicit invocation and native selectable interaction. Validate representative behavior and OpenCode Mobile tool compatibility only within separately authorized scope.
 
-**Blockers:** None for read-only design discussion. Any implementation depends on the relevant approved scope and verified capabilities.
+**Blockers:** Production edit approval and runtime validation authorization/capability evidence remain outstanding; no blocker to reviewing the saved design.
 
-## Considerations for the fresh session
+## Agreed design and rationale
 
-- Preserve explicit interrogation intent, constructive challenge, concrete recommendations and human ownership of consequential choices. Do not convert Grilling into a questionnaire, generic planning skill or automatic implementation workflow.
-- Distinguish questions requiring human judgment from facts discoverable in docs/code/tools. Ask sequentially where answers depend on each other, consider grouping when independent and genuinely less burdensome, and use the host's suitable interface without forcing choices where open discussion works better.
-- Contrast the job with Intent and Success and Technical Design; do not create overlap or remove the distinctive interaction mode for the sake of brevity.
-- Evaluate a few real or representative planning interactions before approving exact edits.
+- Proactively recognize opportunities during collaborative exploration, design and pre-execution alignment. Do not make the human remember skill names; avoid mandatory invocation or planning gates.
+- Do not initiate grilling during authorized autonomous execution (e.g. the human says proceed and leaves for lunch). Genuine blockers and required permissions remain the underlying workflow's responsibility.
+- Remove Grilling's codebase-investigation instruction; investigation belongs to the underlying work. Do not duplicate Intent and Success or Technical Design, or hardcode cross-skill dependencies. Use a discoverable description and concise body so the agent recognizes relevant situations naturally.
+- Ask questions worth the human's attention, helping form preferences and improving decisions. Offer concrete recommendations and meaningful selectable options; preserve natural discussion when it is more suitable. Prefer host-native selectable-question tools when available and appropriate, discovering actual capabilities rather than assuming tool names; gracefully fall back to text if unsupported.
+- Preserve one-at-a-time as a useful default for substantial or dependent questions, not a rigid rule. Group independent questions only when genuinely easier. Do not require exhaustive interrogation; stop naturally once further questions add little value. Explicit grilling can support sustained dialogue without endless questioning.
+- No new infrastructure, modes framework, global guidance, cross-skill orchestration or additional approval gates. Keep scope to Grilling and directly affected metadata.
+
+## Representative validation (not yet performed)
+
+- Collaborative consequential product/design discussion: proactively offer a useful selectable question with a grounded recommendation.
+- Clear routine work or no valuable question: continue without grilling.
+- Approved autonomous execution: no Grilling interruption; existing genuine-blocker/permission handling remains.
+- Explicit grilling: adapt sequence and stop without needless turns.
+- OpenCode Mobile and other applicable harnesses: verify actual native selectable interaction and honest fallback; source review alone does not demonstrate runtime behavior.
 
 ## Permission boundary
 
-The human authorized this task record and index update on 2026-12-10 for future human-started work. This is a design/investigation brief, not permission to edit production skills, publish other changes, launch workers, install tools, modify consumer projects or harness configuration, spend money, or perform external/live operations. Preserve all narrower repository and workplace rules. Obtain explicit approval for the actual implementation scope where required; do not reopen settled decisions unnecessarily.
+The human authorized task/index maintenance on 2026-12-10 and this audit checkpoint on 2026-12-13. Design agreement is not authorization to edit production skills, publish unrelated changes, run experiments, launch workers, install tools, modify consumer projects or harness configuration, or spend money. Obtain explicit approval for production edits and applicable validation; preserve narrower repository/workplace rules. No implementation or runtime verification has occurred.
 
 ## Resume context
 
-Read [Agent Core steward guidance](../../../AGENTS.md) and [approved guiding principles](../../../docs/skill-design-guide.md#guiding-principles), then relevant sources below at the current revision. Load Agent Builder Sync and its tasks reference for authorized task execution/maintenance. Use Technical Design when the human requests substantive design exploration; the task's next action is investigation and recommendation, not implementation.
+- [Agent Core steward guidance](../../../AGENTS.md) — production skill and task-write boundaries.
+- [Approved guiding principles](../../../docs/skill-design-guide.md#guiding-principles) — marginal value, selective activation and autonomy.
+- [Current Grilling](../../../skills/grilling/SKILL.md) — required before proposed edit.
+- [YAGNI](../../../skills/yagni/SKILL.md) — precedent for selective proactive activation, not a dependency.
+- [Intent and Success](../../../skills/intent-and-success/SKILL.md) and [Technical Design](../../../skills/technical-design/SKILL.md) — adjacent ownership, consult when needed to avoid overlap.
+- [Skill catalogue](../../../docs/skills-catalog.md) — reconcile the affected entry only when the production revision is authorized.
 
-- [Grilling](../../../skills/grilling/SKILL.md)
-- [Intent and Success](../../../skills/intent-and-success/SKILL.md)
-- [Technical Design](../../../skills/technical-design/SKILL.md)
-
-**Resume cue:** Resume "Refine Grilling for high-value human decisions" in Agent Core and discuss the proposed improvements with me.
+**Resume cue:** Resume the agreed proactive Grilling redesign in Agent Core; use this task as the audit and continuation brief. Do not reopen settled design decisions without material new evidence.
