@@ -2,7 +2,7 @@
 
 **File:** tasks/2026-12/agent-observability/2026-12-03--trustworthy-git-and-continuation.md
 **Created:** 2026-12-03
-**Last Updated:** 2026-12-09
+**Last Updated:** 2026-12-12
 **Priority:** Next
 **Status:** Active
 
@@ -12,9 +12,11 @@
 
 **Success Bar:** Before edits, the human knows the repository, starting and working branches, destination, and approved commit/push/PR steps. At meaningful checkpoints and handoff, the agent reports the verified branch, what is published (with a GitHub link when available), what remains local, and the next action. A fresh agent can recover the agreement and reconcile it against live Git state without asking for discoverable identifiers or repeating unchanged approvals.
 
+**Chosen Direction:** On 2026-12-12 the human reaffirmed this initiative as second in the approved skill-improvement sequence, after safe skill retirement. Commit Changes is now archived; ordinary scoped commit responsibilities remain. Preserve the earlier per-task delivery agreement and review boundaries; no specific new Git skill design has been selected.
+
 **Next Action:** Compare extending the existing Git skills with adding a thin workflow for clients with limited Git controls. Propose rules of thumb for choosing routes, what the initial agreement authorizes, and when to report (candidate points: before work, first meaningful publication, pause/blocker, and delivery). Walk through a small direct update, a development-branch push, and a multi-session draft PR. Keep target integration separate for PR work.
 
-**Permission boundary:** Direct publication of this task record was approved once. No standing direct-push permission, production skill edits, installation or live trial is approved. Preserve unrelated work and honor explicit publication and integration gates; an unfinished pause alone does not authorize pushing to a shared target.
+**Permission boundary:** Direct publication of this task record was approved once. The 2026-12-12 approval covers pursuing the redesign and this task sync, not a standing direct-push permission, production skill edits, installation or live trial. Preserve unrelated work and honor explicit publication and integration gates; an unfinished pause alone does not authorize pushing to a shared target.
 
 **Related tracks:** [Agent Builder context across branches](../agent-builder/2026-12-09--discover-project-context-across-branches.md) owns where the delivery agreement and other project context can be found. [Workspace startup Git verification](https://github.com/chingfhen/agent-workspace-infra/blob/main/tasks/2026-12/terra/2026-12-09--verify-startup-repository-sync.md) owns the mechanical startup path and its visibility.
 

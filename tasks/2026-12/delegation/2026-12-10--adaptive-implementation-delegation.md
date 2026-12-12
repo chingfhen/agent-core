@@ -2,7 +2,7 @@
 
 **File:** `tasks/2026-12/delegation/2026-12-10--adaptive-implementation-delegation.md`
 **Created:** 2026-12-10
-**Last Updated:** 2026-12-10
+**Last Updated:** 2026-12-12
 **Priority:** Next
 **Status:** Active
 
@@ -12,7 +12,7 @@
 
 **Success Bar:** The human can see when delegation helps, how to authorize it without designing every worker, what decisions the executor can make independently, what costs and risks are bounded, and how to establish a net benefit over main-agent execution.
 
-**Chosen Direction:** Human approved pursuing adaptive delegation; exact execution envelope, activation, model selection, approval and fallback rules are unresolved.
+**Chosen Direction:** Human approved pursuing adaptive delegation, reaffirmed on 2026-12-12 as the third workstream after safe skill retirement and Git redesign; exact execution envelope, activation, model selection, approval and fallback rules are unresolved.
 
 **Current State:** The current delegate-implementation skill and Agent Builder tasks reference require a preapproved worker strategy, model/effort and fallback; unplanned delegation is barred. The human reports difficulty integrating this skill into their workflow. Static review rated this opportunity 9/10 (judgment, not measurement).
 
@@ -33,10 +33,10 @@ The human authorized this task record and index update on 2026-12-10 for future 
 
 ## Resume context
 
-Read [Agent Core steward guidance](../../../AGENTS.md) and [approved guiding principles](../../../docs/skill-design-guide.md#guiding-principles), then relevant sources below at the current revision. Load Agent Builder and its tasks reference for authorized task execution/maintenance. Use Technical Design when the human requests substantive design exploration; the task's next action is investigation and recommendation, not implementation.
+Read [Agent Core steward guidance](../../../AGENTS.md) and [approved guiding principles](../../../docs/skill-design-guide.md#guiding-principles), then relevant sources below at the current revision. Load Agent Builder Sync and its tasks reference for authorized task execution/maintenance. Use Technical Design when the human requests substantive design exploration; the task's next action is investigation and recommendation, not implementation.
 
 - [Delegate Implementation](../../../skills/delegate-implementation/SKILL.md)
-- [Agent Builder task contract](../../../skills/agent-builder/references/tasks.md)
+- [Agent Builder task contract](../../../skills/agent-builder-sync/references/tasks.md)
 - [Trustworthy Git delivery](../../../tasks/2026-12/agent-observability/2026-12-03--trustworthy-git-and-continuation.md)
 
 **Resume cue:** Resume "Make implementation delegation usable and adaptive" in Agent Core and discuss the proposed improvements with me.

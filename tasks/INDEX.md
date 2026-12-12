@@ -8,21 +8,22 @@
 
 ## Next
 
+- [Retire redundant skills and consolidate session handoff](2026-12/skill-design/2026-12-10--retire-unused-skills.md) — Active · Approved skill-improvement sequence 1: design safe automatic retirement in normal sync; source skill changes delivered.
+- [Design trustworthy Git delivery from OpenCode Mobile](2026-12/agent-observability/2026-12-03--trustworthy-git-and-continuation.md) — Active · Sequence 2: develop the per-task Git delivery workflow; design only.
+- [Make implementation delegation usable and adaptive](2026-12/delegation/2026-12-10--adaptive-implementation-delegation.md) — Active · Sequence 3: diagnose friction and design bounded runtime delegation; design only.
+- [Refine Grilling for high-value human decisions](2026-12/skill-design/2026-12-10--refine-grilling.md) — Active · Sequence 4: refine question pacing and human decision quality; design only.
+
 - [Redesign Agent Builder around selective retrieval, sync and independent workspaces](2026-12/agent-builder/2026-12-12--redesign-agent-builder-retrieve-sync.md) — Active · Source redesign delivered to main; next: separately authorized harness adoption and representative fresh-session validation; no consumer migration yet.
 
-- [Design trustworthy Git delivery from OpenCode Mobile](2026-12/agent-observability/2026-12-03--trustworthy-git-and-continuation.md) — Active · Compare skill approaches for per-task delivery agreements, meaningful checkpoints and mobile review. Design only.
 - [Make Agent Builder project context discoverable across branches](2026-12/agent-builder/2026-12-09--discover-project-context-across-branches.md) — Active · Compare how a fresh agent finds approved task context and current Git/PR state from another branch or a stale checkout. Design only.
 
 - [Introduce System Operations and cumulative operational knowledge](2026-12/system-operations/2026-12-05--introduce-system-operations.md) — Active · System Operations. Source published on main; next: human-started selected-harness pilot and fresh-session operational knowledge reuse validation. Installation/migration not performed.
 - [Evaluate Agent-Led Verification](2026-11/verification-design/2026-11-11__evaluate-agent-led-verification.md) — Active · Verification design. Establish concrete workflow value first, compare capability-first alternatives and decide whether work is warranted; no pilot or implementation approved.
 - [Durable Learning Mechanism for Operational Constraints](2026-10-23__durable-agent-constraint-learning-bookmark.md) — Active. Next action: human evaluates durable options outside this repository; resume when that evaluation identifies a direction or requests further investigation.
 
-- [Make implementation delegation usable and adaptive](2026-12/delegation/2026-12-10--adaptive-implementation-delegation.md) — Active · Diagnose adoption friction and design bounded runtime delegation; design only.
 - [Redesign YAGNI around total simplicity](2026-12/skill-design/2026-12-10--redesign-yagni.md) — Active · Runtime-behavior refinement implemented on main; next: observe activation and decision behavior after harness adoption, or separately authorize representative validation.
-- [Retire redundant skills and consolidate session handoff](2026-12/skill-design/2026-12-10--retire-unused-skills.md) — Active · Canonical source change; next: separately authorized harness adoption, safe obsolete-copy handling and fresh-session validation.
 - [Improve System Operations through reusable operational capabilities](2026-12/system-operations/2026-12-10--capability-oriented-system-operations.md) — Active · Review real operational friction and reusable capabilities; preserve existing pilot and authorization boundaries.
 - [Reduce Agent Builder maintenance burden through executable capabilities](2026-12/agent-builder/2026-12-10--capability-oriented-agent-builder.md) — Active · Investigate repeat maintenance costs and small deterministic helpers without duplicating continuity work.
-- [Refine Grilling for high-value human decisions](2026-12/skill-design/2026-12-10--refine-grilling.md) — Active · Review frequent-use interrogation workflow and whether flexible question pacing improves it.
 
 - [Review Agent Builder feedback from mature workspaces](2026-12/agent-builder/2026-12-11--mature-workspace-feedback.md) — Active · Review field evidence on instruction loading, retrieval, cumulative learning, authority drift, continuity and maintenance; discussion only.
 

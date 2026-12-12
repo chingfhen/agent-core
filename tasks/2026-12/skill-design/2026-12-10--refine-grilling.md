@@ -2,7 +2,7 @@
 
 **File:** `tasks/2026-12/skill-design/2026-12-10--refine-grilling.md`
 **Created:** 2026-12-10
-**Last Updated:** 2026-12-10
+**Last Updated:** 2026-12-12
 **Priority:** Next
 **Status:** Active
 
@@ -12,7 +12,7 @@
 
 **Success Bar:** The human gets meaningful recommended questions in an appropriate sequence, with fewer avoidable turns, enough context to form preferences, and no loss of depth, challenge, or control of consequential decisions.
 
-**Chosen Direction:** Human wants deeper review of Grilling. Grouping independent questions is a hypothesis; one-at-a-time interaction may be a valued feature and must not be removed blindly.
+**Chosen Direction:** Human wants deeper review of Grilling, reaffirmed on 2026-12-12 as fourth in the skill-improvement sequence, after adaptive delegation. Grouping independent questions is a hypothesis; one-at-a-time interaction may be a valued feature and must not be removed blindly.
 
 **Current State:** Current skill requires one question at a time, recommended answers and interactive choice tools when available. It already instructs agents to inspect the codebase instead of asking discoverable questions. Static review rated the improvement opportunity 6/10, but frequent usage raises practical relevance.
 
@@ -33,7 +33,7 @@ The human authorized this task record and index update on 2026-12-10 for future 
 
 ## Resume context
 
-Read [Agent Core steward guidance](../../../AGENTS.md) and [approved guiding principles](../../../docs/skill-design-guide.md#guiding-principles), then relevant sources below at the current revision. Load Agent Builder and its tasks reference for authorized task execution/maintenance. Use Technical Design when the human requests substantive design exploration; the task's next action is investigation and recommendation, not implementation.
+Read [Agent Core steward guidance](../../../AGENTS.md) and [approved guiding principles](../../../docs/skill-design-guide.md#guiding-principles), then relevant sources below at the current revision. Load Agent Builder Sync and its tasks reference for authorized task execution/maintenance. Use Technical Design when the human requests substantive design exploration; the task's next action is investigation and recommendation, not implementation.
 
 - [Grilling](../../../skills/grilling/SKILL.md)
 - [Intent and Success](../../../skills/intent-and-success/SKILL.md)
