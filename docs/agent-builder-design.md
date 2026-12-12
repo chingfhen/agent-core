@@ -152,7 +152,6 @@ skills/agent-builder-sync/
     python.md
     migration.md
     todo.md         # opt-in
-    next-prompt.md  # opt-in
 ```
 
 Root owns architecture, setup/project/repository registration, AGENTS.md management, continuity/handoff, permissions, routing, shared conventions, coordination and verification. No separate workspace.md or continuity.md by default. Keep root thin; retain specialist KB authoring/backend, script craft or other references only where progressive loading materially helps; extract further setup/recovery detail only if justified. Module-level procedures retain source expertise, not merely summaries.
@@ -169,7 +168,7 @@ Root owns architecture, setup/project/repository registration, AGENTS.md managem
 | Create, change or repair Python purpose environment | SKILL.md then python.md |
 | Handoff / closeout / general maintenance | SKILL.md, then agent-selected relevant references (tasks.md for task handoff/closeout) |
 | Update/show my todo | SKILL.md then todo.md (explicit request only) |
-| Give me the next prompt | SKILL.md then next-prompt.md (explicit request only) |
+| Give me the next prompt / Session Handoff | Independent [session-handoff](../skills/session-handoff/SKILL.md); after requested Sync when combined |
 
 A maintenance cue must lead to actual reading of the root and named specialized reference, not merely a claim of activation. Additional references are agent-selected when material; named cue is primary scope, not a mandatory all-module pass. Explicit "load Agent Builder" alone makes it available, not permission to write absent maintenance intent. Ordinary discovery/utilization needs neither root nor references. Preserve familiar natural language cues and test real activation. If necessary retain a thin compatibility entry point referencing one canonical procedure; no duplicate authority.
 
@@ -180,7 +179,7 @@ Coordinate one pass: establish relevant findings once; identify primary authorit
 - Stable capability nouns and natural-language cues are canonical in [Agent Builder's routing table](../skills/agent-builder-sync/SKILL.md). Multiple named capabilities can be combined; narrower gates prevail. No new skills or tooling.
 - Normal is the default maintenance mode. Explicit Quick mode prioritizes current evidence and obvious useful changes, skips optional discovery/hygiene and redundant checks, and preserves required outcomes, safety, permission and verification. Depth is request-scoped and independent of task-authoring depth; no deep mode.
 - Optional [Todo](../skills/agent-builder-sync/references/todo.md) is a stable, plain Markdown list with Human / Agent / Waiting headings. It can contain small standalone actions and links to authoritative tasks; write for ten-second human comprehension. Update only on an explicit Todo cue, using available evidence and minimal investigation. No default refresh, mandatory global dashboard or new task/index.
-- Optional [Next prompt](../skills/agent-builder-sync/references/next-prompt.md) returns a copy-ready prompt after any requested maintenance, pointing to actual saved state or providing minimal self-contained context when no task exists. It does not itself imply sync, new persistence or execution permission. Ordinary handoff still returns a short resume cue.
+- The original optional Next prompt capability was superseded on 2026-12-12 by independent [Session Handoff](../skills/session-handoff/SKILL.md). It produces a concise human-readable next-steps briefing and a copy-ready prompt, using saved task context when available. Invoke after Sync or independently; no implied persistence or execution. Sync-only handoff maintenance still returns a short resume cue.
 
 These are approved source-level workflow additions, not demonstrated runtime behavior. Existing permissions, ownership, migration and distribution boundaries remain unchanged.
 

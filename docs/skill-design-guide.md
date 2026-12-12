@@ -1,7 +1,7 @@
 ---
 title: Skill Design Guide
 description: Canonical criteria for designing, invoking, consolidating, publishing, and retiring Agent Core skills.
-updated: 2026-12-10
+updated: 2026-12-12
 ---
 
 # Skill Design Guide
@@ -137,9 +137,9 @@ Keep these boundaries clear:
 - `system-operations`: discover, understand and operate technical systems; required relevant model/authority retrieval, evidence-driven investigation, direct or human-assisted execution; Agent Builder owns explicit Operations persistence. The pairing is a pilot, not a general redesign of other resources.
 - `human-learning`: develop transferable human understanding through mechanisms, examples and judgment; request-led or explicitly invited ongoing teaching, no automatic persistence or code changes.
 - `human-understanding`: repair unclear agent communication and improve comprehension; bare invocation repairs the preceding substantive answer when applicable and sets a session preference, not a dedicated artifact editing or teaching workflow.
-- `review-before-approval`: support a consequential approval.
+- Consequential approval is ordinary agent responsibility within the applicable workflow; preserve explicit authority, material risks and blockers.
 - `resolve-human-blockers`: clear a human-owned obstacle during execution.
-- `action-clarity`: request-scoped, read-only status and action-ownership briefing, using existing context to identify the next move and what actually needs human attention; no maintenance or execution.
+- `session-handoff`: final, read-only human briefing plus copy-ready next-agent prompt; consume saved context when available, remain independently usable. Sync owns persistence; Retrieve owns substantive discovery.
 
 Docs and KB remain independently usable resources under Agent Builder. Tasks may coordinate their use and lessons review
 for a requested handoff/closeout; lessons may use their owning workflows for detail.
@@ -213,27 +213,27 @@ The manifest reflects skills the human actively uses **or deliberately wants ava
 
 The following source names were renamed for human clarity. In older guidance or
 task history, interpret the former name as a historical reference; use the new
-name for the current canonical skill. `commit-changes` is the general commit
-workflow, not a requirement to delegate to a subagent.
+name for the current canonical skill when there is one. Ordinary safe Git
+execution and consequential approval do not require standalone skills.
 
 | Former name | Current source name |
 | --- | --- |
-| `ease-into-work` | `action-clarity` (coordination briefing, not motivational re-entry) |
+| `ease-into-work`, `action-clarity` | `session-handoff` (end-of-session briefing and prompt) |
 | `define-success` | `intent-and-success` |
 | `design-options`, `tech-design-options` | `technical-design` (Explore) |
 | `code-design` | Ordinary implementation/review; `technical-design` (Develop) for requested consequential design |
 | `agent-lessons` | `improve-agent-workflows` |
 | `human-unblock` | `resolve-human-blockers` |
-| `mermaid-markdown` | `create-markdown-diagrams` |
+| `mermaid-markdown`, `create-markdown-diagrams` | Archived; ordinary diagramming |
 | `project-tasks` | `manage-project-tasks` |
 | `project-docs` | `maintain-project-docs` |
 | `knowledge-base` | `maintain-knowledge-base` |
 | `git-workflow` | `git-branch-to-review` |
 | `readability`, `improve-readability`, `human-readability` (review candidate) | `human-understanding` |
 | `learning` | `human-learning` |
-| `approval-gate` | `review-before-approval` |
+| `approval-gate`, `review-before-approval` | Retired; applicable authorization boundaries remain |
 | `manage-python-env` | `run-and-manage-python` |
-| `commit-with-subagent` | `commit-changes` |
+| `commit-with-subagent`, `commit-changes` | Retired; ordinary scoped Git execution (separate delegation permission) |
 
 The former Agent Builder skill, seven original predecessors and their historical aliases are retired invocation names. Use `agent-builder-retrieve` for substantive read-side discovery and `agent-builder-sync` for authorized maintenance. Historical source is retained for comparison/rollback; explicit workspace migration reconciles obsolete live guidance without dropping binding constraints. Named retirement during selected-harness sync follows the distribution contract.
 

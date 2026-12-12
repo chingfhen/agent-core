@@ -104,7 +104,7 @@ Three allowlists select what is published:
 
 OpenCode uses the shared-skill allowlist only; this repository has no OpenCode-specific agent or command manifest.
 
-Pi and Devin discover their native locations automatically, as does OpenCode for skills. Install `pi-subagents`, enable Devin subagents where required, and configure model credentials separately; sync never installs extensions, changes settings, or manages cloud Playbooks/plugins. Devin has no file-based prompt-template destination, so cross-harness reusable commands such as `commit-changes` are installed as skills. They are model-callable; committing still requires an explicit human request.
+Pi and Devin discover their native locations automatically, as does OpenCode for skills. Install `pi-subagents`, enable Devin subagents where required, and configure model credentials separately; sync never installs extensions, changes settings, or manages cloud Playbooks/plugins. Devin has no file-based prompt-template destination, so cross-harness reusable workflows can be installed as skills. Local commits and publication remain subject to actual authorization.
 
 The first sync upgrades older ownership records (versions 2 through 5). For **selected** resources, an unchanged previously managed `~/.agents/` copy is moved to Pi by the guarded transaction. A previously managed Claude skill alias pointing exactly to that old copy can also be retired. Pi-native declared skills, agents and templates are overwritten when they differ, regardless of previous ownership or local edits; identical content is adopted without rewriting. Legacy managed `.agents/` copies must still be unchanged to qualify for automatic removal. Unselected or unowned old resources are preserved.
 
@@ -123,7 +123,7 @@ Successful output is intentionally brief. For example:
 ```text
 agent-core sync: OK (abcdef012345)
 Harness: pi
-Skills (...): agent-builder-retrieve, agent-builder-sync, ..., commit-changes
+Skills (...): agent-builder-retrieve, agent-builder-sync, ..., session-handoff
 Agents (1): commit-agent
 Prompts (0): none
 Migrated legacy entries: 14
@@ -227,10 +227,10 @@ Use the [canonical capability nouns](../skills/agent-builder-sync/SKILL.md#activ
 | `/agent-builder-sync check environment` | Read-only comparison of expected and actual access. |
 | `/agent-builder-sync sync environment` | Legacy access/setup subset of Operations maintenance; preserve existing record ownership. |
 | `/agent-builder-sync update my todo` | Refresh the optional Human / Agent / Waiting Markdown action list. |
-| `/agent-builder-sync give me the next prompt` | Copy-ready continuation prompt, without implicit persistence. |
-| `/agent-builder-sync sync and give me the next prompt` | Maintain context first, then produce the prompt. |
+| `/session-handoff` | Readable next steps and copy-ready handoff prompt, without implicit persistence. |
+| Sync, then `/session-handoff` (or request both together) | Maintain context first, then brief the human and provide the next-agent prompt. |
 
-Todo and Next prompt are opt-in, not automatic during general sync. They can be combined with other explicit requests. No separate tool or installation is needed.
+Todo and Session Handoff are opt-in, not automatic during general sync. Session Handoff is an independent selected skill; invoke both together when you want a final handoff after maintenance.
 
 ### Hand Work to the Next Session or Close It Out
 

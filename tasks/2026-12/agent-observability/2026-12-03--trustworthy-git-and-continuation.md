@@ -24,7 +24,7 @@
 - [Original Sprite/Agent Builder initiative](../../2026-11/sprite-workspace/2026-11-29--provision-opencode-sprite-and-harden-agent-builder.md).
 - [Infrastructure readiness handoff PR #4](https://github.com/chingfhen/agent-workspace-infra/pull/4) merged; [implementation PR #5](https://github.com/chingfhen/agent-workspace-infra/pull/5) merged.
 - [Infrastructure Git workflow handoff](https://github.com/chingfhen/agent-workspace-infra/blob/main/tasks/2026-12/terra/2026-12-01--trusted-git-workflows.md) and [current workspace commands](https://github.com/chingfhen/agent-workspace-infra/blob/main/README.md#phone-workflows).
-- Read [git-branch-to-review](../../../skills/git-branch-to-review/SKILL.md) and [commit-changes](../../../skills/commit-changes/SKILL.md). The managed workflow already supports PR review and handoff, but explicitly does not start for ordinary engineering.
+- Read [git-branch-to-review](../../../skills/git-branch-to-review/SKILL.md). [Commit Changes](../../../archive/skills/2026-12-12__commit-changes-SKILL.md) was retired on 2026-12-12; consult only as historical evidence. The managed workflow already supports PR review and handoff, but explicitly does not start for ordinary engineering.
 
 ## Historical problem statement — December 6
 

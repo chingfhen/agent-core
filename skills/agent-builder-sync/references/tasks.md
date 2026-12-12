@@ -26,7 +26,7 @@ Select routine priorities autonomously during authorized maintenance using estab
 
 ## Optional human-facing aids
 
-Tasks and their index remain authoritative for detailed execution, readiness and permissions. Todo is a separate opt-in aid ([todo.md](todo.md)), not a second task index; never refresh it automatically during task maintenance or execution. A Next prompt ([next-prompt.md](next-prompt.md)) is generated only on request, after any requested persistence, using existing task locators rather than duplicating state. Normal handoff retains its short resume cue. Quick/Normal maintenance mode is independent of task-authoring depth; do not omit essential task context to make a sync faster.
+Tasks and their index remain authoritative for detailed execution, readiness and permissions. Todo is a separate opt-in aid ([todo.md](todo.md)), not a second task index; never refresh it automatically during task maintenance or execution. Normal handoff maintenance retains its short resume cue. The independent Session Handoff skill owns the human-facing briefing and copy-ready next-agent prompt; when requested together, finish authorized maintenance first and let it use the saved task locators. Quick/Normal maintenance mode is independent of task-authoring depth; do not omit essential task context to make a sync faster.
 
 ## Author a useful brief
 

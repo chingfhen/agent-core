@@ -123,8 +123,10 @@ and pass it to Agent Builder Behaviors (or the existing authoritative human
 permission source) on explicit sync. Once/session grants do not become
 standing grants. Respect revocation immediately; reconcile the durable
 record at the next authorized maintenance. Do not auto-save grants during
-ordinary execution. Use Review Before Approval and Resolve Human Blockers
-where their responsibilities apply, without repeating an already valid gate.
+ordinary execution. For consequential unapproved actions, give a concise neutral approval brief
+with scope, effects, material risks and blockers; obtain explicit approval
+before acting. Use Resolve Human Blockers where appropriate; never repeat an
+already valid gate.
 
 ## Completion
 

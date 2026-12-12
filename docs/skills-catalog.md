@@ -1,7 +1,7 @@
 ---
 title: Skills Catalogue
 description: Human- and agent-readable map of Agent Core skills, invocation cues, and personal installation status.
-updated: 2026-12-05
+updated: 2026-12-12
 ---
 
 # Skills Catalogue
@@ -20,7 +20,7 @@ request-only workflows; availability/loading does not authorize unrelated effect
 | [agent-builder-retrieve](../skills/agent-builder-retrieve/SKILL.md) | Fetch relevant prior context, orient or resume ongoing work. | Human or agent initiated, read-only, task-first when applicable, selective working set and sufficient-context stopping. |
 | [agent-builder-sync](../skills/agent-builder-sync/SKILL.md) | Human-requested selective context maintenance. | Owns the canonical maintenance implementation and references, including setup, registration, handoff, recovery and specialized capabilities; no autonomous general sync. |
 | [system-operations](../skills/system-operations/SKILL.md) | Investigate or operate a system, test an endpoint, obtain a runnable operational command, or show the current operational model. | Required relevant model/authority retrieval; direct authorized execution or paced human-assisted execution; no automatic context writes. Agent Builder owns explicit Operations sync. |
-| [action-clarity](../skills/action-clarity/SKILL.md) | "Action clarity", "What do I need to do now?", "Who needs to do what?" or a request to regain orientation in a conversation/project. | Single-turn read-only briefing: decision-relevant status, action ownership, dependencies and next move; selective context retrieval, no automatic execution or persistence. |
+| [session-handoff](../skills/session-handoff/SKILL.md) | End a work session, ask for next steps or the next-agent prompt, especially after Sync. | Two outputs: human-readable next steps and a copy-ready prompt. Read-only; no extra maintenance or execution. |
 | [intent-and-success](../skills/intent-and-success/SKILL.md) | "Help me refine this idea/intent", "let’s define success", or challenge an incomplete goal together. | Request-led intent discovery, preference formation and observable success definition; no automatic persistence, implementation or verification. |
 | [technical-design](../skills/technical-design/SKILL.md) | Explore and compare technical directions, or develop a chosen design. | Request-led; Explore (default) and Develop (also “deepen”) selectively load their references. No automatic deep dive, reopening approved work, or execution. |
 | [fastapi-practices](../skills/fastapi-practices/SKILL.md) | Implement or review actual FastAPI routes, Pydantic models, dependencies, and endpoint contracts. | Version-matched framework patterns; no framework upgrade, automatic dependency changes, or blanket refactor. |
@@ -39,9 +39,6 @@ request-only workflows; availability/loading does not authorize unrelated effect
 | [reasoned-advocacy](../skills/reasoned-advocacy/SKILL.md) | Build or challenge a defensible position, evaluate counterarguments, or prepare for stakeholder questions. | Quick or Deep; reasoning and spoken defense, not implementation planning or automatic persistence. |
 | [blind-comparison](../skills/blind-comparison/SKILL.md) | Request an independent, anonymized comparison or ranking of alternatives. | Delegates to a reviewer; reports actionable findings and material limitations and may propose changes without silently implementing them. |
 | [grilling](../skills/grilling/SKILL.md) | "Grill my plan" with one consequential question at a time. | Explicit design interrogation, not ordinary planning. |
-| [review-before-approval](../skills/review-before-approval/SKILL.md) | "Final approval check" before consequential unapproved action. | Approval brief, not execution or unblock. |
-| [commit-changes](../skills/commit-changes/SKILL.md) | Explicitly create a scoped local Git commit. | Preserves unrelated work and reviews the staged diff; never pushes automatically. |
-| [create-markdown-diagrams](../skills/create-markdown-diagrams/SKILL.md) | Add or improve a Mermaid diagram or chart in Markdown. | Visualization of understood material, not architecture decisions. |
 | [yagni](../skills/yagni/SKILL.md) | Proactively assess suspected overengineering in technical solutions, execution plans or implementations; explicit YAGNI/simplification requests. | Contribute materially simpler alternatives, choose autonomously within delegated scope, preserve settled decisions and make selected alternatives visible. No extra approval gate. |
 | [humanize-spoken-output](../skills/humanize-spoken-output/SKILL.md) | Rewrite spoken scripts, narration, and interview answers naturally. | Content editing, not technical teaching. |
 
@@ -61,7 +58,10 @@ The former [`agent-builder` skill](../archive/skills/2026-12-12--agent-builder/S
 
 Historical sources live in `archive/skills/`, named by retirement date:
 
-- Replaced on 2026-12-06: [ease-into-work](../archive/skills/2026-12-06__ease-into-work-SKILL.md) → `action-clarity`. Decision-ready status and action ownership at any point, not motivational re-entry. Ordinary sync does not uninstall the previously published copy.
+- Replaced on 2026-12-12: [action-clarity](../archive/skills/2026-12-12__action-clarity-SKILL.md) and [Agent Builder Next prompt](../archive/skills/2026-12-12__agent-builder-sync-next-prompt.md) → [session-handoff](../skills/session-handoff/SKILL.md). One read-only end-of-session skill, with a human-facing briefing and copy-ready agent prompt by default.
+- Retired on 2026-12-12: [review-before-approval](../archive/skills/2026-12-12__review-before-approval-SKILL.md), [commit-changes](../archive/skills/2026-12-12__commit-changes-SKILL.md) and [create-markdown-diagrams](../archive/skills/2026-12-12__create-markdown-diagrams-SKILL.md). Ordinary approval judgment, safe Git execution and useful diagramming remain available without dedicated skills. Manifest deselection does not uninstall existing copies.
+
+- Replaced on 2026-12-06: [ease-into-work](../archive/skills/2026-12-06__ease-into-work-SKILL.md) → `action-clarity` (now superseded by `session-handoff`). Decision-ready status and action ownership at any point, not motivational re-entry. Ordinary sync does not uninstall the previously published copy.
 
 - Retired on 2026-12-05: [code-design](../archive/skills/2026-12-05__code-design-SKILL.md) and its [review scenarios](../archive/skills/2026-12-05__code-design-SCENARIOS.md). Routine structure belongs to the implementing agent; requested consequential design belongs to `technical-design`. No separate replacement skill or automatic installed-copy removal.
 - Replaced on 2026-12-05: [tech-design-options](../archive/skills/2026-12-05__tech-design-options-SKILL.md) → `technical-design` (Explore and Develop). The old name remains an Explore cue; ordinary sync does not uninstall previously published copies.
@@ -82,7 +82,7 @@ Historical sources live in `archive/skills/`, named by retirement date:
 [human-understanding](../skills/human-understanding/SKILL.md) succeeds `improve-readability`, which replaced `prompts/anti-mannered-prose.md`.
 It retains reader-centered communication and meaning preservation, explicitly avoids mannered prose, and repairs unclear answers without becoming a dedicated editing workflow. The original
 prompt is retained in [archive](../archive/prompts/2026-10-19__anti-mannered-prose.md),
-not maintained as a second active instruction. `human-learning` and `create-markdown-diagrams` remain independent specialist skills, not dependencies.
+not maintained as a second active instruction. `human-learning` remains an independent specialist skill, not a dependency. Diagramming is ordinary agent work.
 
 ## Specialist engineering skills — why these seven were selected
 

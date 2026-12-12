@@ -2,7 +2,7 @@ skills = [
     "agent-builder-retrieve",
     "agent-builder-sync",
     "system-operations",
-    "action-clarity",
+    "session-handoff",
     "intent-and-success",
     "technical-design",
     "fastapi-practices",
@@ -21,9 +21,6 @@ skills = [
     "reasoned-advocacy",
     "blind-comparison",
     "grilling",
-    "review-before-approval",
-    "commit-changes",
-    "create-markdown-diagrams",
     "yagni",
     "humanize-spoken-output"
 ]

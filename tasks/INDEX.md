@@ -19,7 +19,7 @@
 
 - [Make implementation delegation usable and adaptive](2026-12/delegation/2026-12-10--adaptive-implementation-delegation.md) — Active · Diagnose adoption friction and design bounded runtime delegation; design only.
 - [Redesign YAGNI around total simplicity](2026-12/skill-design/2026-12-10--redesign-yagni.md) — Active · Runtime-behavior refinement implemented on main; next: observe activation and decision behavior after harness adoption, or separately authorize representative validation.
-- [Review and retire unused personal skills](2026-12/skill-design/2026-12-10--retire-unused-skills.md) — Active · Review Mermaid and Commit Changes first; propose keep/unselect/archive and safe installed-copy handling.
+- [Retire redundant skills and consolidate session handoff](2026-12/skill-design/2026-12-10--retire-unused-skills.md) — Active · Canonical source change; next: separately authorized harness adoption, safe obsolete-copy handling and fresh-session validation.
 - [Improve System Operations through reusable operational capabilities](2026-12/system-operations/2026-12-10--capability-oriented-system-operations.md) — Active · Review real operational friction and reusable capabilities; preserve existing pilot and authorization boundaries.
 - [Reduce Agent Builder maintenance burden through executable capabilities](2026-12/agent-builder/2026-12-10--capability-oriented-agent-builder.md) — Active · Investigate repeat maintenance costs and small deterministic helpers without duplicating continuity work.
 - [Refine Grilling for high-value human decisions](2026-12/skill-design/2026-12-10--refine-grilling.md) — Active · Review frequent-use interrogation workflow and whether flexible question pacing improves it.

@@ -1,43 +1,35 @@
-# Task: Review and retire unused personal skills
+# Task: Retire redundant skills and consolidate session handoff
 
 **File:** `tasks/2026-12/skill-design/2026-12-10--retire-unused-skills.md`
 **Created:** 2026-12-10
-**Last Updated:** 2026-12-10
+**Last Updated:** 2026-12-12
 **Priority:** Next
 **Status:** Active
 
-**Goal:** Reduce unnecessary selected skills and context/maintenance burden based on actual usefulness to the human, while keeping valuable capabilities recoverable.
+**Goal:** Reduce unnecessary skill overhead and make end-of-session continuation easy to understand and use.
 
-**Deliverables:** A recommended keep/unselect/archive list, exact affected dependencies, an approved retirement plan and proportionate checks.
+**Deliverables:** Archive the three approved redundant skills; replace Action Clarity and Agent Builder Next Prompt with Session Handoff; reconcile selected manifest, canonical guidance and direct dependencies. Distinguish source delivery from installed-copy retirement and actual behavior.
 
-**Success Bar:** The human can see what would disappear from discovery versus what remains reusable, whether ordinary model execution covers the job, and how to remove obsolete installed copies safely without touching unrelated resources.
+**Success Bar:** The human can read a concise next-steps briefing and copy a separate prompt to the next agent without reviewing the prompt itself. The prompt identifies itself as a prior-agent handoff and points to accessible saved task context rather than duplicating it. Safe approval and Git responsibilities survive skill retirement.
 
-**Chosen Direction:** Human explicitly reports rarely using create-markdown-diagrams and commit-changes and wants a retirement review. They are initial candidates, not approved removals. Other unused skills may be suggested only with a reason.
+**Chosen Direction:** On 2026-12-12 the human approved retirement of review-before-approval, commit-changes and create-markdown-diagrams, and explicitly approved the independent session-handoff replacement and direct implementation on main. Session Handoff produces both outputs by default, consumes Sync results when invoked together, remains read-only and works independently. No redesign of Git or System Operations in this initiative; only reconcile references to retired skills. Keep the Operations maintenance reference unchanged.
 
-**Current State:** Both candidates are selected in personal-skills.toml. Mermaid root is ~1,040 lines and contains useful specialized expertise, but the human does not prioritize restructuring it. Commit Changes may duplicate normal Git execution; verify any special contract, subagent or consumer references. No removals performed.
+**Current State:** Canonical source change includes archived originals, selected manifest reduction (27 to 24 skills), Session Handoff, removal of Sync's Next Prompt reference, and dependent skill/docs reconciliation. Separate Pi/Devin commit-agent definitions remain untouched. Source delivery and actual harness adoption are distinct; no installed-copy removal or fresh-session trial in this change.
 
-**Next Action:** Check the manifest, catalogue, canonical skills and actual direct references. Ask for usage input only where the decision depends on it. Compare keeping, unselecting, archiving or integrating genuinely unique knowledge. Propose a small candidate-specific retirement plan for approval.
+**Next Action:** On separately authorized selected-harness adoption, inspect exact existing installed copies and ownership, preserve modified/unowned resources, and agree safe cleanup of obsolete copies. Verify Session Handoff with Sync and independently in a representative fresh session. No new global prune mechanism.
 
-**Blockers:** None for read-only design discussion. Any implementation depends on the relevant approved scope and verified capabilities.
-
-## Considerations for the fresh session
-
-- Do not make low usage alone proof of no value: rare specialist skills can be retained unselected. Prioritize the two named candidates; no automatic catalogue-wide purge, arbitrary numeric target or Mermaid rewrite.
-- Distinguish source archive, manifest deselection, catalogue status and installed-copy removal. Normal sync is non-destructive for removed manifest entries; follow existing ownership/fingerprint safeguards and propose explicit cleanup only where authorized. Check Pi/Devin/OpenCode references, commit-agent relationship, and stale copies without assuming they exist.
-- Preserve recoverable history and needed unique contracts. Verify references and selected skill paths after any separately approved change. No deletion, manifest edit, archive move or harness sync in this task-authoring pass.
+**Blockers:** Installed state and actual invocation behavior are unverified. Normal manifest deselection does not uninstall previously published copies.
 
 ## Permission boundary
 
-The human authorized this task record and index update on 2026-12-10 for future human-started work. This is a design/investigation brief, not permission to edit production skills, publish other changes, launch workers, install tools, modify consumer projects or harness configuration, spend money, or perform external/live operations. Preserve all narrower repository and workplace rules. Obtain explicit approval for the actual implementation scope where required; do not reopen settled decisions unnecessarily.
+The human approved canonical source implementation directly on main on 2026-12-12. No permission for consumer migration, local harness installation or cleanup, worker launch, or unrelated Git workflow/System Operations redesign. Existing scoped repository and workplace gates prevail.
 
 ## Resume context
 
-Read [Agent Core steward guidance](../../../AGENTS.md) and [approved guiding principles](../../../docs/skill-design-guide.md#guiding-principles), then relevant sources below at the current revision. Load Agent Builder and its tasks reference for authorized task execution/maintenance. Use Technical Design when the human requests substantive design exploration; the task's next action is investigation and recommendation, not implementation.
+- [Steward guidance](../../../AGENTS.md) and [Skill Design Guide](../../../docs/skill-design-guide.md)
+- [Personal manifest](../../../personal-skills.toml), [Skills catalogue](../../../docs/skills-catalog.md), [Session Handoff](../../../skills/session-handoff/SKILL.md)
+- [Distribution contract](../../../docs/consumer-repo-enrollment.md) — exact ownership and non-pruning behavior
+- Archived originals and Next Prompt reference are linked in the Skills catalogue.
+- [Trustworthy Git delivery](../agent-observability/2026-12-03--trustworthy-git-and-continuation.md) and [System Operations refinement](../system-operations/2026-12-10--capability-oriented-system-operations.md) remain separate initiatives.
 
-- [Personal manifest](../../../personal-skills.toml)
-- [Skills catalogue](../../../docs/skills-catalog.md)
-- [Mermaid skill](../../../skills/create-markdown-diagrams/SKILL.md)
-- [Commit Changes](../../../skills/commit-changes/SKILL.md)
-- [Distribution contract](../../../docs/consumer-repo-enrollment.md)
-
-**Resume cue:** Resume "Review and retire unused personal skills" in Agent Core and discuss the proposed improvements with me.
+**Resume cue:** Resume the skill retirement and Session Handoff initiative. Source work is approved; inspect adoption and cleanup only within separately authorized scope.

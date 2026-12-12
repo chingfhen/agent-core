@@ -83,7 +83,7 @@ When the agent cannot appropriately execute an operation, retain responsibility 
 
 Pace human assistance: one meaningful operation or small safe batch per turn by default. Combine independent checks where it reduces interaction cost; defer checks that depend on results not yet seen. When output arrives, interpret what it establishes/does not establish, update the working model and proactively continue with the next useful action. Do not require the human to ask for each command. Keep explanations practical rather than forcing a lesson.
 
-When blocked by ownership, approval, access or unavailable tools, use a precise human action or platform-owner request; distinguish a technical failure from an organizational restriction. Respect Resolve Human Blockers and Review Before Approval boundaries; do not bypass controls, broaden privileges, access secrets, run unapproved destructive or costly operations, or make live changes merely to test a hypothesis. Bound retries and conclude honestly when evidence is insufficient.
+When blocked by ownership, approval, access or unavailable tools, use a precise human action or platform-owner request; distinguish a technical failure from an organizational restriction. Respect Resolve Human Blockers and applicable explicit approval boundaries; do not bypass controls, broaden privileges, access secrets, run unapproved destructive or costly operations, or make live changes merely to test a hypothesis. Bound retries and conclude honestly when evidence is insufficient.
 
 ### 5. Standing authorizations
 
@@ -154,7 +154,7 @@ Relevant authorities for pilot and any later approved refinement:
 - [Agent Builder](../../../skills/agent-builder/SKILL.md) and [Tasks](../../../skills/agent-builder/references/tasks.md) — resource ownership, scope, maintenance and task continuation.
 - [System Operations](../../../skills/system-operations/SKILL.md) and [Operations](../../../skills/agent-builder/references/operations.md) — implemented execution and persistence contract.
 - [Environment](../../../skills/agent-builder/references/environment.md), [Lessons](../../../skills/agent-builder/references/lessons.md), [Behaviors](../../../skills/agent-builder/references/behaviors.md), [Migration](../../../skills/agent-builder/references/migration.md), [Docs](../../../skills/agent-builder/references/docs.md) — preserve existing capabilities and reconcile affected ownership/routing.
-- [Resolve Human Blockers](../../../skills/resolve-human-blockers/SKILL.md), [Review Before Approval](../../../skills/review-before-approval/SKILL.md), [Human Learning](../../../skills/human-learning/SKILL.md) — related workflow boundaries.
+- [Resolve Human Blockers](../../../skills/resolve-human-blockers/SKILL.md), [Review Before Approval (historical; retired)](../../../archive/skills/2026-12-12__review-before-approval-SKILL.md), [Human Learning](../../../skills/human-learning/SKILL.md) — related workflow boundaries.
 - [Personal skill manifest](../../../personal-skills.toml), [Skills catalogue](../../../docs/skills-catalog.md), [Workspace configuration](../../../docs/workspace-configuration.md), [Operating manual](../../../docs/agent-core-operating-manual.md), [Distribution contract](../../../docs/consumer-repo-enrollment.md) — affected routing, publication and compatibility as applicable.
 
 Related, not dependencies or authorization:

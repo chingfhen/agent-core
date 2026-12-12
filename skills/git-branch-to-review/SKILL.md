@@ -149,16 +149,16 @@ staged changes. Use coherent checkpoints, not empty or ceremonial commits.
 A local commit counts as a checkpoint here, not a second required
 commit; the approved Git boundary governs managed work. Use commit delegation
 only when requested/permitted and available, never as a dependency of this skill.
-Routine commits authorized by a managed-work request do not by themselves invoke
-`commit-changes`; when the human explicitly asks to commit, honor that
-skill's trigger without inferring permission to spawn another agent.
+Perform authorized local commits directly; preserve unrelated work, inspect the
+staged diff and whitespace, and report the commit hash and message. A commit
+request alone does not authorize pushing or launching another agent.
 Before handing over for review or pause, account for all agent-created changes:
 publish the scoped, verified work and task state when authorized, or report exactly
 what remains local, why and how to resume. Never label a dirty or unpushed state
 clean. Preserve pre-existing or ambiguous work; do not reset, stash, discard or
 include it merely to make the checkout clean. A missing optional commit helper must
-not by itself strand authorized work: follow the commit skill's scoped instructions,
-without inventing an agent or exceeding delegation permissions.
+not by itself strand authorized work: perform the scoped commit directly, without inventing an agent or exceeding
+delegation permissions.
 
 ## 4. Task, checkpoint and publish
 
