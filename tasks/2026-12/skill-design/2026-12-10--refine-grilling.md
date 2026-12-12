@@ -8,17 +8,17 @@
 
 **Goal:** Make human-agent collaboration more productive and enjoyable through well-timed, high-quality, selectable questions, particularly on mobile.
 
-**Deliverables:** A concise revised Grilling skill and proportionate representative interaction validation, subject to separate implementation/validation authorization.
+**Deliverables:** A concise revised Grilling skill (source delivered) and proportionate representative interaction validation (pending separate authorization).
 
 **Success Bar:** The agent recognizes worthwhile opportunities without explicit invocation, asks useful questions with meaningful selectable answers and grounded recommendations, and preserves momentum, human control and autonomous execution. Zero questions is a valid outcome. Avoid incessant questioning, artificial completeness, and new approval gates.
 
 **Chosen Direction:** On 2026-12-13 the human accepted approach C (proactive selective interrogation) and endorsed the subsequent refinement proposal. Grilling owns the interaction technique, not codebase investigation, intent discovery, technical design or execution. The author defines purpose, phase boundaries and interaction preferences; the executing agent judges the appropriate timing, question, depth and frequency in context.
 
-**Current State:** Design agreed; production skill unchanged. Existing skill mandates sequential questions, codebase investigation, selectable tools when available, and continued interrogation until important branches resolve. Human reported a previous OpenCode Mobile session failed to produce selectable questions due to cross-harness compatibility issues; actual cause and current tool behavior remain unverified.
+**Current State:** Revised production skill and catalogue published on `main` on 2026-12-13. Source commits: `032649f267bd51de7bb35572a307463bd0e54629` (skill), `2bc04a58c00a27daa9a701ddeffe1659cd45516b` (catalogue). Both verified by remote readback; checked proactive activation, execution boundary, native choice-tool handling, zero-question outcome, removal of codebase-investigation instruction and model discoverability. No harness installation or runtime trial. Human previously reported missing selectable questions in OpenCode Mobile; actual cause and current behavior remain unverified.
 
-**Next Action:** On explicit skill-edit approval, draft a narrow revision to Grilling and reconcile its directly affected catalogue entry. Preserve explicit invocation and native selectable interaction. Validate representative behavior and OpenCode Mobile tool compatibility only within separately authorized scope.
+**Next Action:** Observe real use after selected-harness adoption, or separately authorize representative fresh-session validation of activation, non-interruption and OpenCode Mobile native question handling.
 
-**Blockers:** Production edit approval and runtime validation authorization/capability evidence remain outstanding; no blocker to reviewing the saved design.
+**Blockers:** None for source delivery; actual harness adoption and runtime validation remain unverified and require appropriate access/authorization.
 
 ## Agreed design and rationale
 
@@ -39,15 +39,15 @@
 
 ## Permission boundary
 
-The human authorized task/index maintenance on 2026-12-10 and this audit checkpoint on 2026-12-13. Design agreement is not authorization to edit production skills, publish unrelated changes, run experiments, launch workers, install tools, modify consumer projects or harness configuration, or spend money. Obtain explicit approval for production edits and applicable validation; preserve narrower repository/workplace rules. No implementation or runtime verification has occurred.
+The human authorized task/index maintenance and the audit checkpoint, then explicitly authorized implementation on `main` on 2026-12-13. That scoped source revision is delivered. No authorization to publish unrelated changes, run experiments, launch workers, install tools, modify consumer projects or harness configuration, or spend money. Preserve narrower repository/workplace rules. Runtime validation remains pending.
 
 ## Resume context
 
 - [Agent Core steward guidance](../../../AGENTS.md) — production skill and task-write boundaries.
 - [Approved guiding principles](../../../docs/skill-design-guide.md#guiding-principles) — marginal value, selective activation and autonomy.
-- [Current Grilling](../../../skills/grilling/SKILL.md) — required before proposed edit.
+- [Current Grilling](../../../skills/grilling/SKILL.md) — current production source; consult before validation.
 - [YAGNI](../../../skills/yagni/SKILL.md) — precedent for selective proactive activation, not a dependency.
 - [Intent and Success](../../../skills/intent-and-success/SKILL.md) and [Technical Design](../../../skills/technical-design/SKILL.md) — adjacent ownership, consult when needed to avoid overlap.
-- [Skill catalogue](../../../docs/skills-catalog.md) — reconcile the affected entry only when the production revision is authorized.
+- [Skill catalogue](../../../docs/skills-catalog.md) — affected entry reconciled.
 
-**Resume cue:** Resume the agreed proactive Grilling redesign in Agent Core; use this task as the audit and continuation brief. Do not reopen settled design decisions without material new evidence.
+**Resume cue:** Resume Grilling behavioral validation in Agent Core when authorized; source revision is delivered. Do not reopen settled design decisions without material new evidence.
