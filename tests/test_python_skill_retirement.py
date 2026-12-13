@@ -57,7 +57,7 @@ class PythonSkillRetirementTests(unittest.TestCase):
                 result = self.publish(harness)
                 self.assertEqual(len(result.legacy), 2)
                 self.assertTrue(self.target(harness, sync.PYTHON_SKILL_REPLACEMENT).is_dir())
-                self.assertTrue(self.target(harness, "unrelated").is_dir())
+                self.assertFalse(self.target(harness, "unrelated").exists())
                 for old in sync.RETIRED_PYTHON_SKILLS:
                     self.assertFalse(self.target(harness, old).exists())
                 if harness == "pi":
@@ -66,7 +66,7 @@ class PythonSkillRetirementTests(unittest.TestCase):
                 self.assertEqual(self.publish(harness).legacy, [])
         state = json.loads(sync.global_state_path(self.home).read_text())
         for key in ("skills", "devin_skills", "opencode_skills"):
-            self.assertIn("unrelated", state[key])
+            self.assertNotIn("unrelated", state[key])
             self.assertNotIn(sync.RETIRED_PYTHON_SKILLS[0], state[key])
 
     def test_modified_owned_predecessor_blocks_before_publication(self):
@@ -118,14 +118,14 @@ class PythonSkillRetirementTests(unittest.TestCase):
         state = json.loads(sync.global_state_path(self.home).read_text())
         self.assertNotIn(sync.RETIRED_PYTHON_SKILLS[0], state["skills"])
 
-    def test_removed_names_are_not_pruned_without_replacement_selected(self):
+    def test_removed_owned_names_are_pruned_without_replacement_selected(self):
         self.publish("pi")
         write_config(self.checkout, ["unrelated"])
         commit_all(self.checkout, "deselect only")
         self.publish("pi")
-        self.assertTrue(self.target("pi", sync.RETIRED_PYTHON_SKILLS[0]).is_dir())
+        self.assertFalse(self.target("pi", sync.RETIRED_PYTHON_SKILLS[0]).exists())
 
-    def test_previous_python_skill_name_is_not_pruned_by_rename(self):
+    def test_previous_owned_python_skill_is_pruned_by_deselection(self):
         previous_name = "manage-python-env"
         write_skill(self.checkout, previous_name, "previous Python workflow")
         write_config(self.checkout, [previous_name, *sync.RETIRED_PYTHON_SKILLS])
@@ -133,7 +133,7 @@ class PythonSkillRetirementTests(unittest.TestCase):
         self.publish("pi")
         self.replace_manifest()
         self.publish("pi")
-        self.assertTrue(self.target("pi", previous_name).is_dir())
+        self.assertFalse(self.target("pi", previous_name).exists())
         self.assertTrue(self.target("pi", sync.PYTHON_SKILL_REPLACEMENT).is_dir())
         for old in sync.RETIRED_PYTHON_SKILLS:
             self.assertFalse(self.target("pi", old).exists())
