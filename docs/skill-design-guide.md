@@ -202,6 +202,8 @@ A skill can be **retained but uninstalled** when it is useful rarely. Don't dele
 
 ## Catalogue versus installation
 
+For additions and retirement, make one explicit publication decision in the shared `personal-skills.toml` and reconcile the existing catalogue (selected, retained or superseded). Check active relative references and invocation cues; archive rather than install retired source. Run `python -m unittest discover -s tests -v` during canonical development; repository CI also checks the manifest/catalogue, names and links. Do not add per-harness manifests or retirement lists for shared skills. Normal sync reconciles unchanged fingerprint-owned native retirements only in the chosen harness; source changes are not proof of live adoption.
+
 - `docs/skills-catalog.md` is the **discovery map**: purpose, trigger, scope, and status of retained skills.
 - `skills/<name>/SKILL.md` is the **behavior source**.
 - `personal-skills.toml` is the **authoritative personal installation list**. Only its declared skills are published by `agent-core sync`; merely placing a folder in `skills/` does not install it.
