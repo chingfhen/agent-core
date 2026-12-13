@@ -68,7 +68,7 @@ class AgentBuilderRetirementTests(unittest.TestCase):
                 self.assertTrue(self.target(harness, sync.AGENT_BUILDER_REPLACEMENT).is_dir())
                 self.assertTrue(self.target(harness, "agent-builder-retrieve").is_dir())
                 self.assertFalse(self.target(harness, "agent-builder").exists())
-                self.assertTrue(self.target(harness, "unrelated").is_dir())
+                self.assertFalse(self.target(harness, "unrelated").exists())
                 for old in BASELINE_SKILLS:
                     self.assertFalse(self.target(harness, old).exists())
                 if harness == "pi":
@@ -77,7 +77,7 @@ class AgentBuilderRetirementTests(unittest.TestCase):
                 self.assertEqual(self.publish(harness).legacy, [])
         state = json.loads(sync.global_state_path(self.home).read_text())
         for key in ("skills", "devin_skills", "opencode_skills"):
-            self.assertIn("unrelated", state[key])
+            self.assertNotIn("unrelated", state[key])
             self.assertNotIn(BASELINE_SKILLS[0], state[key])
 
     def test_older_python_only_predecessors_are_also_retired(self):
@@ -143,12 +143,12 @@ class AgentBuilderRetirementTests(unittest.TestCase):
         state = json.loads(sync.global_state_path(self.home).read_text())
         self.assertNotIn(BASELINE_SKILLS[0], state["skills"])
 
-    def test_removed_names_are_not_pruned_without_replacement_selected(self):
+    def test_removed_owned_names_are_pruned_without_replacement_selected(self):
         self.publish("pi")
         write_config(self.checkout, ["unrelated"])
         commit_all(self.checkout, "deselect only")
         self.publish("pi")
-        self.assertTrue(self.target("pi", BASELINE_SKILLS[0]).is_dir())
+        self.assertFalse(self.target("pi", BASELINE_SKILLS[0]).exists())
 
     def test_legacy_owned_predecessors_retired_by_pi_only(self):
         self.publish("pi")
