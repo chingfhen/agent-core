@@ -18,6 +18,40 @@ class WorkspaceContractTests(unittest.TestCase):
         for old in ("manage-python-agent-envs", "manage-python-uv"):
             self.assertFalse((ROOT / "skills" / old).exists())
 
+    def test_publication_decision_matches_existing_catalogue(self):
+        # The catalogue already documents selected, intentionally retained,
+        # and superseded sources. Reuse it rather than a second retire list.
+        catalogue = (ROOT / "docs/skills-catalog.md").read_text(encoding="utf-8")
+        sections = {}
+        for heading in ("Selected", "Retained", "Superseded"):
+            match = re.search(rf"(?ms)^## {heading}[^\n]*\n(.*?)(?=^## |\Z)", catalogue)
+            self.assertIsNotNone(match, f"Missing publication decision section: {heading}")
+            sections[heading] = match.group(1)
+        def links(section):
+            return set(re.findall(r"\.\./skills/([a-z0-9-]+)/SKILL\.md\)", section))
+        selected = load_skill_names(ROOT / "personal-skills.toml")
+        self.assertEqual(len(selected), len({name.casefold() for name in selected}))
+        self.assertEqual(set(selected), links(sections["Selected"]),
+                         "Update the shared manifest and selected catalogue together")
+        intentionally_unpublished = links(sections["Retained"]) | set(
+            re.findall(r"`([a-z0-9-]+)`", sections["Superseded"])
+        )
+        self.assertFalse(set(selected) & intentionally_unpublished,
+                         "A retired/retained skill is still selected")
+        actual = {source.parent.name for source in (ROOT / "skills").glob("*/SKILL.md")}
+        self.assertFalse(actual - set(selected) - intentionally_unpublished,
+                         "Explicitly select or document the retained status of each production skill: "
+                         + ", ".join(sorted(actual - set(selected) - intentionally_unpublished)))
+
+    def test_selected_skill_local_references_exist(self):
+        for name in load_skill_names(ROOT / "personal-skills.toml"):
+            for source in (ROOT / "skills" / name).rglob("*.md"):
+                text = re.sub(r"(?ms)^```[^\n]*\n.*?^```[ \t]*$", "",
+                              source.read_text(encoding="utf-8"))
+                for link in re.findall(r"\]\(((?:\.\.?/|references/)[^)#]+\.md)(?:#[^)]+)?\)", text):
+                    with self.subTest(skill=name, source=str(source.relative_to(ROOT)), link=link):
+                        self.assertTrue((source.parent / link).is_file(), "Broken active skill reference")
+
     def test_agent_builder_replaces_predecessors_in_manifest(self):
         from agent_core.sync import RETIRED_AGENT_BUILDER_SKILLS
         selected = set(load_skill_names(ROOT / "personal-skills.toml"))
