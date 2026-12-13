@@ -178,7 +178,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
     subparsers = parser.add_subparsers(dest="command", required=True)
     sync_parser = subparsers.add_parser(
-        "sync", help="Publish declared resources to Pi (default), Devin, or OpenCode shared skills."
+        "sync", help="Publish declared resources to one harness (OpenCode by default)."
     )
     sync_parser.add_argument(
         "--no-pull",
