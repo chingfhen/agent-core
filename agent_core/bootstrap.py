@@ -6,6 +6,13 @@ import sys
 from pathlib import Path
 from typing import Sequence
 
+# The installed shim executes this file directly, not as a package.
+if __package__:
+    from .targets import DEFAULT_HARNESS, HARNESSES
+else:
+    sys.dont_write_bytecode = True
+    from targets import DEFAULT_HARNESS, HARNESSES
+
 
 class AgentCoreError(RuntimeError):
     pass
@@ -94,7 +101,7 @@ def refresh_and_launch(
     here: bool = False,
     home: Path | None = None,
     no_pull: bool = False,
-    harness: str = "pi",
+    harness: str = DEFAULT_HARNESS,
 ) -> int:
     if command in {"apply", "retire-local"}:
         if here:
@@ -153,7 +160,7 @@ def refresh_and_launch(
         raise AgentCoreError(f"Unsupported internal command: {command}")
 
     result = subprocess.run(
-        [sys.executable, "-m", module, *arguments],
+        [sys.executable, "-B", "-m", module, *arguments],
         cwd=checkout,
         check=False,
     )
@@ -176,9 +183,9 @@ def build_parser() -> argparse.ArgumentParser:
     )
     sync_parser.add_argument(
         "--harness",
-        choices=("pi", "devin", "opencode"),
-        default="pi",
-        help="Target harness. Defaults to pi; OpenCode sync publishes shared skills only.",
+        choices=HARNESSES,
+        default=DEFAULT_HARNESS,
+        help="Publish only to this harness (default: opencode).",
     )
     apply_parser = subparsers.add_parser(
         "apply", help="Deprecated: copy configured skills into one project or directory."
@@ -214,7 +221,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             command=args.command,
             here=getattr(args, "here", False),
             no_pull=getattr(args, "no_pull", False),
-            harness=getattr(args, "harness", "pi"),
+            harness=getattr(args, "harness", DEFAULT_HARNESS),
         )
     except AgentCoreError as exc:
         print(f"agent-core: error: {exc}", file=sys.stderr)
