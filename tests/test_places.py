@@ -31,7 +31,7 @@ places = load_places_module()
 class PlacesStateTests(unittest.TestCase):
     def setUp(self) -> None:
         self.temporary = tempfile.TemporaryDirectory()
-        self.home = Path(self.temporary.name) / "home"
+        self.home = Path(self.temporary.name).resolve() / "home"
         self.home.mkdir()
 
     def tearDown(self) -> None:
@@ -86,7 +86,7 @@ class PlacesStateTests(unittest.TestCase):
 class PlacesDiscoveryTests(unittest.TestCase):
     def setUp(self) -> None:
         self.temporary = tempfile.TemporaryDirectory()
-        self.home = Path(self.temporary.name) / "home"
+        self.home = Path(self.temporary.name).resolve() / "home"
         self.home.mkdir()
 
     def tearDown(self) -> None:
@@ -152,7 +152,7 @@ class PlacesDiscoveryTests(unittest.TestCase):
 class PlacesMenuTests(unittest.TestCase):
     def setUp(self) -> None:
         self.temporary = tempfile.TemporaryDirectory()
-        self.home = Path(self.temporary.name) / "home"
+        self.home = Path(self.temporary.name).resolve() / "home"
         favorite = self.home / "favorite"
         repository = self.home / "work" / "repository"
         favorite.mkdir(parents=True)
@@ -200,7 +200,7 @@ class PlacesMenuTests(unittest.TestCase):
 class PlacesInstallerTests(unittest.TestCase):
     def setUp(self) -> None:
         self.temporary = tempfile.TemporaryDirectory()
-        self.home = Path(self.temporary.name) / "home"
+        self.home = Path(self.temporary.name).resolve() / "home"
         self.home.mkdir()
 
     def tearDown(self) -> None:
