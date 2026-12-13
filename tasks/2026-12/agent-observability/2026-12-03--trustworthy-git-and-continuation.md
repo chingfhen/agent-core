@@ -1,22 +1,24 @@
-# Task: Design trustworthy Git delivery from OpenCode Mobile
+# Task: Design trustworthy agent-managed Git delivery across harnesses
 
 **File:** tasks/2026-12/agent-observability/2026-12-03--trustworthy-git-and-continuation.md
 **Created:** 2026-12-03
-**Last Updated:** 2026-12-12
-**Priority:** Next
-**Status:** Active
+**Last Updated:** 2026-12-13
+**Priority:** Later
+**Status:** On Hold
 
-**Goal:** Make Git delivery predictable from OpenCode Mobile. The human can agree on a route, see what was delivered or left local, and review in GitHub Mobile without running Git commands or remembering branch names.
+**Goal:** Make Git delivery predictable across OpenCode Mobile, CLI, Desktop and other suitable harnesses. Mobile exposed the problem but the intended workflow is interface-independent. The human can agree on a route, see what was delivered or left local, and review in GitHub Mobile without running Git commands or remembering branch names.
 
 **Current State:** The human chose to agree on a delivery route per task. Viable routes include an explicitly approved direct update to `main`, a push to an agreed development branch without a PR, or a branch with a PR, including a draft. At an unfinished pause, publish a meaningful checkpoint when safe and within the approved route; otherwise report exactly what remains local and why. A checkpoint is an ordinary commit; a draft PR is an in-progress review surface. Worktree policy and subagent use are out of scope.
 
 **Success Bar:** Before edits, the human knows the repository, starting and working branches, destination, and approved commit/push/PR steps. At meaningful checkpoints and handoff, the agent reports the verified branch, what is published (with a GitHub link when available), what remains local, and the next action. A fresh agent can recover the agreement and reconcile it against live Git state without asking for discoverable identifiers or repeating unchanged approvals.
 
-**Chosen Direction:** On 2026-12-12 the human reaffirmed this initiative as second in the approved skill-improvement sequence, after safe skill retirement. Commit Changes is now archived; ordinary scoped commit responsibilities remain. Preserve the earlier per-task delivery agreement and review boundaries; no specific new Git skill design has been selected.
+**Chosen Direction:** On 2026-12-12 the human reaffirmed this initiative as second in the approved skill-improvement sequence, after safe skill retirement. Commit Changes is now archived; ordinary scoped commit responsibilities remain. Preserve the earlier per-task delivery agreement and review boundaries; no specific new Git skill design has been selected. On 2026-12-13 the human explicitly paused redesign in favor of independent workspace context migration and runtime validation.
 
-**Next Action:** Compare extending the existing Git skills with adding a thin workflow for clients with limited Git controls. Propose rules of thumb for choosing routes, what the initial agreement authorizes, and when to report (candidate points: before work, first meaningful publication, pause/blocker, and delivery). Walk through a small direct update, a development-branch push, and a multi-session draft PR. Keep target integration separate for PR work.
+**Next Action (after hold clears):** Once independent context is demonstrated in the TripVerge pilot, compare extending the existing Git skills with a thin harness-independent workflow that also serves clients with limited Git controls. Propose rules of thumb for choosing routes, what the initial agreement authorizes, and when to report (candidate points: before work, first meaningful publication, pause/blocker, and delivery). Walk through a small direct update, a development-branch push, and a multi-session draft PR. Keep target integration separate for PR work.
 
-**Permission boundary:** Direct publication of this task record was approved once. The 2026-12-12 approval covers pursuing the redesign and this task sync, not a standing direct-push permission, production skill edits, installation or live trial. Preserve unrelated work and honor explicit publication and integration gates; an unfinished pause alone does not authorize pushing to a shared target.
+**Re-entry condition:** Verified branch-independent context and actual workspace operation from the [context continuity track](../agent-builder/2026-12-09--discover-project-context-across-branches.md); [Workspace Infra task handoff](https://github.com/chingfhen/agent-workspace-infra/pull/12) owns implementation and migration. Do not resume Git skill design before that foundation is demonstrated unless the human explicitly reprioritizes. Context commits/pushes are a separate destination and authorization concern; no blanket direct-main policy agreed.
+
+**Permission boundary:** Direct publication of this task record was approved once. The 2026-12-12 approval covered pursuing the redesign; the 2026-12-13 approval covers task maintenance and the hold, not a standing direct-push permission, production skill edits, installation or live trial. Preserve unrelated work and honor explicit publication and integration gates; an unfinished pause alone does not authorize pushing to a shared target.
 
 **Related tracks:** [Agent Builder context across branches](../agent-builder/2026-12-09--discover-project-context-across-branches.md) owns where the delivery agreement and other project context can be found. [Workspace startup Git verification](https://github.com/chingfhen/agent-workspace-infra/blob/main/tasks/2026-12/terra/2026-12-09--verify-startup-repository-sync.md) owns the mechanical startup path and its visibility.
 
