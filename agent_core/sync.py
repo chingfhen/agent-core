@@ -1142,6 +1142,12 @@ def _sync_selected(checkout: Path, home: Path, harness: str, app_data: Path | No
                         os.replace(transaction / "ownership-before.json", ownership_path)
             except Exception as rollback_exc:
                 rollback_errors.append(f"{ownership_path}: {rollback_exc}")
+        # A process interruption can happen after a rename succeeds but
+        # before its completion is appended in memory. Never erase an
+        # original that is still in a journaled backup location.
+        for item, relative in [*installs, *removal_backups]:
+            if apply._lexists(backup / relative):
+                rollback_errors.append(f"Original remains in recovery backup: {backup / relative}")
         if rollback_errors:
             keep_recovery = True
             raise SyncError(f"Sync failed ({exc}); rollback incomplete. Recovery retained at {transaction}:\n- " + "\n- ".join(rollback_errors)) from exc
