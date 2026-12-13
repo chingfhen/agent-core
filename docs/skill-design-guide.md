@@ -245,7 +245,7 @@ This maps canonical source identities, not installed state. A normal sync does
 not remove installed copies merely because their old names left the manifest;
 old and new workflows may coexist until an explicitly supported retirement.
 
-Removing a manifest entry does **not** automatically uninstall an already published copy: current sync is non-destructive for removed entries. Do not promise that a removed skill disappears locally without explicit retirement or clean-up.
+Removing a shared-skill manifest entry retires an unchanged fingerprint-owned native copy when that harness next syncs. Modified, unsafe and unmanaged copies remain preserved; other harnesses are not synced implicitly. Do not claim source retirement proves actual installation or harness behavior.
 
 ## Technical design: progressive commitment
 
