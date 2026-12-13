@@ -142,8 +142,8 @@ class AgentCoreSyncTests(unittest.TestCase):
         return self.home / ".claude" / "skills" / name
 
     def test_first_sync_and_repeat_no_op_publish_only_skills(self) -> None:
-        first = sync.sync_checkout(self.checkout, self.home)
-        second = sync.sync_checkout(self.checkout, self.home)
+        first = sync.sync_checkout(self.checkout, self.home, "pi")
+        second = sync.sync_checkout(self.checkout, self.home, "pi")
 
         self.assertEqual([plan.classification for plan in first.skills], ["added"])
         self.assertEqual([plan.classification for plan in second.skills], ["unchanged"])
@@ -155,53 +155,53 @@ class AgentCoreSyncTests(unittest.TestCase):
         self.assertIn("demo", state["skills"])
         self.assertEqual(state["guidance"], {})
 
-    def test_updates_recreates_and_keeps_removed_config_additively(self) -> None:
-        sync.sync_checkout(self.checkout, self.home)
+    def test_updates_recreates_and_retires_unchanged_owned_deselection(self) -> None:
+        sync.sync_checkout(self.checkout, self.home, "pi")
         write_skill(self.checkout, "demo", "version two")
         write_skill(self.checkout, "second", "second")
         write_config(self.checkout, ["demo", "second"])
         commit_all(self.checkout, "update and add")
         shutil.rmtree(self.skill())
 
-        result = sync.sync_checkout(self.checkout, self.home)
+        result = sync.sync_checkout(self.checkout, self.home, "pi")
         classes = {plan.source.name: plan.classification for plan in result.skills}
         self.assertEqual(classes, {"demo": "recreated", "second": "added"})
         self.assertIn("version two", (self.skill() / "SKILL.md").read_text(encoding="utf-8"))
 
         write_config(self.checkout, ["demo"])
         commit_all(self.checkout, "remove second")
-        sync.sync_checkout(self.checkout, self.home)
-        self.assertTrue((self.skill("second") / "SKILL.md").is_file())
+        sync.sync_checkout(self.checkout, self.home, "pi")
+        self.assertFalse(self.skill("second").exists())
         state = json.loads(sync.global_state_path(self.home).read_text(encoding="utf-8"))
-        self.assertIn("second", state["skills"])
+        self.assertNotIn("second", state["skills"])
         self.assertNotIn("second", state["aliases"])
 
     def test_missing_or_untracked_pi_manifest_is_refused(self) -> None:
         pi_manifest = self.checkout / PI_MANIFEST_FILENAME
         pi_manifest.unlink()
         with self.assertRaisesRegex(sync.SyncError, "Required Pi manifest is missing"):
-            sync.sync_checkout(self.checkout, self.home)
+            sync.sync_checkout(self.checkout, self.home, "pi")
         committed = git(self.checkout, "show", f"HEAD:{PI_MANIFEST_FILENAME}").stdout
         pi_manifest.write_text(committed + "# uncommitted edit\n", encoding="utf-8")
         with self.assertRaisesRegex(sync.SyncError, "must match the canonical commit"):
-            sync.sync_checkout(self.checkout, self.home)
+            sync.sync_checkout(self.checkout, self.home, "pi")
         self.assertFalse(self.skill().exists())
 
     def test_committed_skill_updates_are_reported(self) -> None:
-        sync.sync_checkout(self.checkout, self.home)
+        sync.sync_checkout(self.checkout, self.home, "pi")
         write_skill(self.checkout, "demo", "version two")
         commit_all(self.checkout, "update published source")
 
-        result = sync.sync_checkout(self.checkout, self.home)
+        result = sync.sync_checkout(self.checkout, self.home, "pi")
         self.assertEqual(result.skills[0].classification, "updated")
         self.assertIn("version two", (self.skill() / "SKILL.md").read_text(encoding="utf-8"))
 
     def test_modified_owned_skill_is_replaced_by_canonical(self) -> None:
-        sync.sync_checkout(self.checkout, self.home)
+        sync.sync_checkout(self.checkout, self.home, "pi")
         (self.skill() / "SKILL.md").write_text("local edit", encoding="utf-8")
         (self.skill() / "extra.md").write_text("manual extra", encoding="utf-8")
 
-        result = sync.sync_checkout(self.checkout, self.home)
+        result = sync.sync_checkout(self.checkout, self.home, "pi")
         self.assertEqual(result.skills[0].classification, "updated")
         self.assertIn("version one", (self.skill() / "SKILL.md").read_text(encoding="utf-8"))
         self.assertFalse((self.skill() / "extra.md").exists())
@@ -209,7 +209,7 @@ class AgentCoreSyncTests(unittest.TestCase):
     def test_unowned_differing_skill_is_replaced_by_canonical(self) -> None:
         self.skill().mkdir(parents=True)
         (self.skill() / "SKILL.md").write_text("custom skill", encoding="utf-8")
-        result = sync.sync_checkout(self.checkout, self.home)
+        result = sync.sync_checkout(self.checkout, self.home, "pi")
         self.assertEqual(result.skills[0].classification, "replaced")
         self.assertIn("version one", (self.skill() / "SKILL.md").read_text(encoding="utf-8"))
 
@@ -221,11 +221,11 @@ class AgentCoreSyncTests(unittest.TestCase):
         claude.parent.mkdir(parents=True)
         claude.write_text("my prompt\n", encoding="utf-8")
 
-        sync.sync_checkout(self.checkout, self.home)
+        sync.sync_checkout(self.checkout, self.home, "pi")
         self.assertEqual((unrelated / "SKILL.md").read_text(), "third party")
         self.assertEqual(claude.read_text(encoding="utf-8"), "my prompt\n")
         claude.write_text("updated prompt\n", encoding="utf-8")
-        sync.sync_checkout(self.checkout, self.home)
+        sync.sync_checkout(self.checkout, self.home, "pi")
         self.assertEqual(claude.read_text(encoding="utf-8"), "updated prompt\n")
 
     def test_sync_releases_legacy_guidance_without_changing_files(self) -> None:
@@ -246,7 +246,7 @@ class AgentCoreSyncTests(unittest.TestCase):
             encoding="utf-8",
         )
 
-        sync.sync_checkout(self.checkout, self.home)
+        sync.sync_checkout(self.checkout, self.home, "pi")
         for harness, relative in sync.LEGACY_GUIDANCE_DESTINATIONS.items():
             self.assertEqual((self.home / relative).read_text(encoding="utf-8"), f"{harness} prompt\n")
         state = json.loads(state_path.read_text(encoding="utf-8"))
@@ -257,9 +257,9 @@ class AgentCoreSyncTests(unittest.TestCase):
         alias = self.alias()
         alias.mkdir(parents=True)
         (alias / "keep.txt").write_text("user-owned", encoding="utf-8")
-        result = sync.sync_checkout(self.checkout, self.home)
+        result = sync.sync_checkout(self.checkout, self.home, "pi")
         self.assertEqual((alias / "keep.txt").read_text(encoding="utf-8"), "user-owned")
-        sync.sync_checkout(self.checkout, self.home)
+        sync.sync_checkout(self.checkout, self.home, "pi")
         self.assertEqual((alias / "keep.txt").read_text(encoding="utf-8"), "user-owned")
 
     def test_state_publication_failure_rolls_back(self) -> None:
@@ -272,21 +272,21 @@ class AgentCoreSyncTests(unittest.TestCase):
 
         with patch.object(apply, "_atomic_write", side_effect=fail_state):
             with self.assertRaisesRegex(sync.SyncError, "injected state failure"):
-                sync.sync_checkout(self.checkout, self.home)
+                sync.sync_checkout(self.checkout, self.home, "pi")
         self.assertFalse(self.skill().exists())
         self.assertFalse(sync.global_state_path(self.home).exists())
 
     def test_uncommitted_sources_and_manifest_are_refused(self) -> None:
         (self.checkout / "skills/demo/local.txt").write_text("untracked", encoding="utf-8")
         with self.assertRaisesRegex(apply.ApplyError, "not tracked"):
-            sync.sync_checkout(self.checkout, self.home)
+            sync.sync_checkout(self.checkout, self.home, "pi")
         (self.checkout / "skills/demo/local.txt").unlink()
         write_config(self.checkout, [])
         with self.assertRaisesRegex(apply.ApplyError, "must match committed"):
-            sync.sync_checkout(self.checkout, self.home)
+            sync.sync_checkout(self.checkout, self.home, "pi")
 
     def test_result_output_is_concise_and_complete(self) -> None:
-        result = sync.sync_checkout(self.checkout, self.home)
+        result = sync.sync_checkout(self.checkout, self.home, "pi")
         with patch("sys.stdout", new_callable=StringIO) as stdout:
             sync.print_result(result)
         output = stdout.getvalue()
@@ -380,7 +380,7 @@ class DevinResourceSyncTests(AgentCoreSyncTests):
     def test_pi_and_devin_ownership_coexist(self) -> None:
         sync.sync_checkout(self.checkout, self.home, "devin", app_data=self.app_data)
         with patch.dict(os.environ, {"APPDATA": str(self.app_data)}):
-            sync.sync_checkout(self.checkout, self.home)
+            sync.sync_checkout(self.checkout, self.home, "pi")
 
         state = json.loads(sync.global_state_path(self.home).read_text(encoding="utf-8"))
         self.assertIn("demo", state["skills"])
@@ -466,11 +466,13 @@ class OpenCodeResourceSyncTests(AgentCoreSyncTests):
         self.assertFalse(sync.global_state_path(self.home).exists())
 
     def test_opencode_upgrades_version_five_ownership(self) -> None:
-        sync.sync_checkout(self.checkout, self.home)
+        sync.sync_checkout(self.checkout, self.home, "pi")
         state_path = sync.global_state_path(self.home)
         old_state = json.loads(state_path.read_text(encoding="utf-8"))
         old_state["version"] = 5
         old_state.pop("opencode_skills")
+        old_state.pop("codex_skills")
+        old_state.pop("claude_skills")
         state_path.write_text(json.dumps(old_state), encoding="utf-8")
 
         sync.sync_checkout(self.checkout, self.home, "opencode")
@@ -510,8 +512,8 @@ class PiResourceSyncTests(AgentCoreSyncTests):
         pi_guidance = self.home / ".pi/agent/AGENTS.md"
         pi_guidance.parent.mkdir(parents=True, exist_ok=True)
         pi_guidance.write_text("user instructions\n", encoding="utf-8")
-        first = sync.sync_checkout(self.checkout, self.home)
-        second = sync.sync_checkout(self.checkout, self.home)
+        first = sync.sync_checkout(self.checkout, self.home, "pi")
+        second = sync.sync_checkout(self.checkout, self.home, "pi")
         self.assertEqual([p.classification for p in first.pi_resources], ["added", "added"])
         self.assertEqual([p.classification for p in second.pi_resources], ["unchanged", "unchanged"])
         self.assertTrue(self.agent().is_file())
@@ -525,10 +527,10 @@ class PiResourceSyncTests(AgentCoreSyncTests):
     def test_existing_identical_is_adopted_without_overwrite(self) -> None:
         self.agent().parent.mkdir(parents=True)
         self.agent().write_bytes((self.checkout / "pi/agents/commit-agent.md").read_bytes())
-        result = sync.sync_checkout(self.checkout, self.home)
+        result = sync.sync_checkout(self.checkout, self.home, "pi")
         self.assertEqual(result.pi_resources[0].classification, "adopted")
         self.assertTrue(self.prompt().is_file())
-        repeat = sync.sync_checkout(self.checkout, self.home)
+        repeat = sync.sync_checkout(self.checkout, self.home, "pi")
         self.assertEqual(repeat.pi_resources[0].classification, "unchanged")
 
     def test_unowned_differing_agent_and_prompt_are_replaced(self) -> None:
@@ -536,16 +538,16 @@ class PiResourceSyncTests(AgentCoreSyncTests):
         self.prompt().parent.mkdir(parents=True)
         self.agent().write_text("custom local agent", encoding="utf-8")
         self.prompt().write_text("custom local prompt", encoding="utf-8")
-        result = sync.sync_checkout(self.checkout, self.home)
+        result = sync.sync_checkout(self.checkout, self.home, "pi")
         self.assertEqual([p.classification for p in result.pi_resources], ["replaced", "replaced"])
         self.assertEqual(self.agent().read_bytes(), (self.checkout / "pi/agents/commit-agent.md").read_bytes())
         self.assertEqual(self.prompt().read_bytes(), (self.checkout / "pi/prompts/commit-with-subagent.md").read_bytes())
 
     def test_modified_owned_pi_file_is_replaced_by_canonical(self) -> None:
-        sync.sync_checkout(self.checkout, self.home)
+        sync.sync_checkout(self.checkout, self.home, "pi")
         self.agent().write_text("local changes", encoding="utf-8")
         self.prompt().write_text("local changes", encoding="utf-8")
-        result = sync.sync_checkout(self.checkout, self.home)
+        result = sync.sync_checkout(self.checkout, self.home, "pi")
         self.assertEqual([p.classification for p in result.pi_resources], ["updated", "updated"])
         self.assertEqual(self.agent().read_bytes(), (self.checkout / "pi/agents/commit-agent.md").read_bytes())
         self.assertEqual(self.prompt().read_bytes(), (self.checkout / "pi/prompts/commit-with-subagent.md").read_bytes())
@@ -553,44 +555,44 @@ class PiResourceSyncTests(AgentCoreSyncTests):
     def test_unowned_non_regular_agent_refuses_unsafe_replacement(self) -> None:
         self.agent().mkdir(parents=True)
         with self.assertRaisesRegex(sync.SyncError, "not a regular file"):
-            sync.sync_checkout(self.checkout, self.home)
+            sync.sync_checkout(self.checkout, self.home, "pi")
         self.assertTrue(self.agent().is_dir())
 
     def test_update_recreate_and_remove_are_non_destructive(self) -> None:
-        sync.sync_checkout(self.checkout, self.home)
+        sync.sync_checkout(self.checkout, self.home, "pi")
         write_pi_resource(self.checkout, "agents", "commit-agent", "---\nname: commit-agent\n---\nchanged\n")
         commit_all(self.checkout, "update agent")
         self.prompt().unlink()
-        result = sync.sync_checkout(self.checkout, self.home)
+        result = sync.sync_checkout(self.checkout, self.home, "pi")
         self.assertEqual([p.classification for p in result.pi_resources], ["updated", "recreated"])
         write_pi_config(self.checkout, agents=[], prompts=[])
         commit_all(self.checkout, "remove Pi selections")
-        sync.sync_checkout(self.checkout, self.home)
+        sync.sync_checkout(self.checkout, self.home, "pi")
         self.assertTrue(self.agent().exists())
         self.assertFalse(self.prompt().exists())
         state = json.loads(sync.global_state_path(self.home).read_text(encoding="utf-8"))
         self.assertNotIn("commit-with-subagent", state["pi_prompts"])
 
     def test_locally_modified_retired_prompt_blocks_removal(self) -> None:
-        sync.sync_checkout(self.checkout, self.home)
+        sync.sync_checkout(self.checkout, self.home, "pi")
         self.prompt().write_text("local prompt edit", encoding="utf-8")
         write_pi_config(self.checkout, agents=["commit-agent"], prompts=[])
         commit_all(self.checkout, "replace prompt with skill")
 
         with self.assertRaisesRegex(sync.SyncError, "locally modified"):
-            sync.sync_checkout(self.checkout, self.home)
+            sync.sync_checkout(self.checkout, self.home, "pi")
         self.assertEqual(self.prompt().read_text(encoding="utf-8"), "local prompt edit")
 
     def test_uncommitted_pi_source_fails_before_installation(self) -> None:
         write_pi_resource(self.checkout, "agents", "commit-agent", "uncommitted edit")
         with self.assertRaisesRegex(sync.SyncError, "must match the canonical commit"):
-            sync.sync_checkout(self.checkout, self.home)
+            sync.sync_checkout(self.checkout, self.home, "pi")
         self.assertFalse(self.prompt().exists())
 
     def test_state_failure_rolls_back_pi_and_skill_installs(self) -> None:
         with patch.object(apply, "_atomic_write", side_effect=OSError("test state failure")):
             with self.assertRaisesRegex(sync.SyncError, "test state failure"):
-                sync.sync_checkout(self.checkout, self.home)
+                sync.sync_checkout(self.checkout, self.home, "pi")
         self.assertFalse(self.skill().exists())
         self.assertFalse(self.agent().exists())
         self.assertFalse(self.prompt().exists())
@@ -692,7 +694,7 @@ class PiMigrationTests(unittest.TestCase):
         settings = guidance.parent / "settings.json"
         settings.write_text('{"theme":"custom"}', encoding="utf-8")
 
-        result = sync.sync_checkout(self.checkout, self.home)
+        result = sync.sync_checkout(self.checkout, self.home, "pi")
         self.assertTrue(self.pi_skill().is_dir())
         self.assertEqual(self.pi_agent().read_text(), "canonical agent\n")
         self.assertEqual(self.pi_prompt().read_text(), "canonical prompt\n")
@@ -708,7 +710,7 @@ class PiMigrationTests(unittest.TestCase):
         self.assertEqual(state["version"], sync.STATE_VERSION)
         self.assertEqual(Path(state["skills"]["demo"]["destination"]).resolve(), self.pi_skill().resolve())
         self.assertEqual(Path(state["pi_agents"]["commit-agent"]["destination"]).resolve(), self.pi_agent().resolve())
-        self.assertEqual(sync.sync_checkout(self.checkout, self.home).legacy, [])
+        self.assertEqual(sync.sync_checkout(self.checkout, self.home, "pi").legacy, [])
 
     def test_native_identical_copies_adopted_during_migration(self) -> None:
         self.seed_legacy()
@@ -718,7 +720,7 @@ class PiMigrationTests(unittest.TestCase):
         shutil.copy2(self.checkout / "pi/agents/commit-agent.md", self.pi_agent())
         shutil.copy2(self.checkout / "pi/prompts/commit-with-subagent.md", self.pi_prompt())
 
-        result = sync.sync_checkout(self.checkout, self.home)
+        result = sync.sync_checkout(self.checkout, self.home, "pi")
         self.assertEqual(result.skills[0].classification, "adopted")
         self.assertEqual([p.classification for p in result.pi_resources], ["adopted", "adopted"])
         self.assertFalse(self.legacy_skill().exists())
@@ -727,7 +729,7 @@ class PiMigrationTests(unittest.TestCase):
         self.seed_legacy()
         self.pi_agent().parent.mkdir(parents=True)
         self.pi_agent().write_text("my custom agent\n", encoding="utf-8")
-        result = sync.sync_checkout(self.checkout, self.home)
+        result = sync.sync_checkout(self.checkout, self.home, "pi")
         self.assertEqual(result.pi_resources[0].classification, "replaced")
         self.assertFalse(self.legacy_skill().exists())
         self.assertTrue(self.pi_skill().exists())
@@ -737,7 +739,7 @@ class PiMigrationTests(unittest.TestCase):
         self.seed_legacy()
         (self.legacy_skill() / "SKILL.md").write_text("local edit", encoding="utf-8")
         with self.assertRaisesRegex(sync.SyncError, "locally modified"):
-            sync.sync_checkout(self.checkout, self.home)
+            sync.sync_checkout(self.checkout, self.home, "pi")
         self.assertFalse(self.pi_skill().exists())
 
     def test_rollback_restores_old_files_and_state(self) -> None:
@@ -746,7 +748,7 @@ class PiMigrationTests(unittest.TestCase):
         alias = self.home / ".claude/skills/demo"
         with patch.object(apply, "_atomic_write", side_effect=OSError("injected state failure")):
             with self.assertRaisesRegex(sync.SyncError, "injected state failure"):
-                sync.sync_checkout(self.checkout, self.home)
+                sync.sync_checkout(self.checkout, self.home, "pi")
         self.assertEqual(old_state, sync.global_state_path(self.home).read_bytes())
         self.assertTrue(self.legacy_skill().is_dir())
         self.assertTrue(alias.exists())
@@ -758,7 +760,7 @@ class PiMigrationTests(unittest.TestCase):
     def test_verified_legacy_claude_junction_retired(self) -> None:
         self.seed_legacy(with_alias=True)
         alias = self.home / ".claude/skills/demo"
-        result = sync.sync_checkout(self.checkout, self.home)
+        result = sync.sync_checkout(self.checkout, self.home, "pi")
         self.assertEqual(len(result.legacy), 4)
         self.assertFalse(alias.exists())
         state = json.loads(sync.global_state_path(self.home).read_text(encoding="utf-8"))
@@ -770,7 +772,7 @@ class PiMigrationTests(unittest.TestCase):
         alias = self.home / ".claude/skills/demo"
         alias.mkdir(parents=True)
         (alias / "keep.txt").write_text("keep", encoding="utf-8")
-        sync.sync_checkout(self.checkout, self.home)
+        sync.sync_checkout(self.checkout, self.home, "pi")
         self.assertEqual((alias / "keep.txt").read_text(), "keep")
 
 
@@ -882,7 +884,8 @@ class AgentCoreBootstrapTests(unittest.TestCase):
         )
         self.assertEqual(result, 0)
         self.assertEqual((self.home / "fresh-process.txt").read_text(), "fresh")
-        self.assertIn("remote two", (self.home / ".pi/agent/skills/demo/SKILL.md").read_text())
+        self.assertIn("remote two", (self.home / ".config/opencode/skills/demo/SKILL.md").read_text())
+        self.assertFalse((self.home / ".pi").exists())
 
     def test_explicit_devin_harness_reaches_fresh_process(self) -> None:
         app_data = self.root / "AppData" / "Roaming"
@@ -931,7 +934,7 @@ class AgentCoreBootstrapTests(unittest.TestCase):
         # Keep bytecode generated by the fresh process out of this fixture's status.
         with (self.checkout / ".git/info/exclude").open("a") as stream:
             stream.write("\n__pycache__/\n")
-        for harness in ("pi", "devin", "opencode"):
+        for harness in ("pi", "devin", "opencode", "codex", "claude"):
             with self.subTest(harness=harness), patch.dict(os.environ, {"APPDATA": str(app_data)}), patch("sys.stderr", new_callable=StringIO) as stderr:
                 result = bootstrap.refresh_and_launch(
                     self.checkout, self.project, command="sync", home=self.home, harness=harness
@@ -990,7 +993,8 @@ class AgentCoreBootstrapTests(unittest.TestCase):
         )
 
         self.assertEqual(result, 0)
-        self.assertIn("remote one", (self.home / ".pi/agent/skills/demo/SKILL.md").read_text())
+        self.assertIn("remote one", (self.home / ".config/opencode/skills/demo/SKILL.md").read_text())
+        self.assertFalse((self.home / ".pi").exists())
 
     def test_no_pull_still_refuses_a_dirty_checkout(self) -> None:
         (self.checkout / "dirty.txt").write_text("dirty", encoding="utf-8")
@@ -1016,7 +1020,7 @@ class AgentCoreBootstrapTests(unittest.TestCase):
         self.assertEqual(launch.call_count, 5)
         self.assertEqual(launch.call_args_list[0].kwargs["command"], "sync")
         self.assertTrue(launch.call_args_list[0].kwargs["no_pull"])
-        self.assertEqual(launch.call_args_list[0].kwargs["harness"], "pi")
+        self.assertEqual(launch.call_args_list[0].kwargs["harness"], "opencode")
         self.assertEqual(launch.call_args_list[1].kwargs["command"], "sync")
         self.assertEqual(launch.call_args_list[1].kwargs["harness"], "devin")
         self.assertEqual(launch.call_args_list[2].kwargs["harness"], "opencode")
