@@ -8,7 +8,7 @@ updated: 2026-12-13
 
 **Find by job, not by similar-sounding names.** For skill-writing and cleanup decisions, see [Skill Design Guide](skill-design-guide.md).
 
-`personal-skills.toml` is the authoritative list of skills published by `agent-core sync`. This catalogue is informational: being listed here **does not** install a skill. A removed manifest entry also does not automatically uninstall old copies.
+`personal-skills.toml` is the authoritative list of skills published by `agent-core sync`. This catalogue is informational: being listed here **does not** install a skill. A removed shared-skill manifest entry retires unchanged fingerprint-owned native copies on the next successful sync of the selected harness; modified, unsafe and unmanaged copies are preserved.
 
 All canonical skills permit model invocation. Natural-language intent can activate
 request-only workflows; availability/loading does not authorize unrelated effects.
@@ -58,17 +58,17 @@ The former [`agent-builder` skill](../archive/skills/2026-12-12--agent-builder/S
 
 Historical sources live in `archive/skills/`, named by retirement date:
 
-- Replaced on 2026-12-13: [delegate-implementation](../archive/skills/2026-12-13--delegate-implementation/SKILL.md) → [adaptive-delegation](../skills/adaptive-delegation/SKILL.md). Execution-owned, opportunistic and resource-conscious; the mandatory planning contract is superseded. Canonical rename is distinct from installed retirement: ordinary manifest deselection still does not remove old copies; clean adoption is pending the safe-retirement workstream. Do not install or invoke both.
+- Replaced on 2026-12-13: [delegate-implementation](../archive/skills/2026-12-13--delegate-implementation/SKILL.md) → [adaptive-delegation](../skills/adaptive-delegation/SKILL.md). Execution-owned, opportunistic and resource-conscious; the mandatory planning contract is superseded. Canonical rename is distinct from installed retirement: the next selected-harness sync retires unchanged owned native copies; actual harness adoption remains separate. Do not install or invoke both.
 
 - Replaced on 2026-12-12: [action-clarity](../archive/skills/2026-12-12__action-clarity-SKILL.md) and [Agent Builder Next prompt](../archive/skills/2026-12-12__agent-builder-sync-next-prompt.md) → [session-handoff](../skills/session-handoff/SKILL.md). One read-only end-of-session skill, with a human-facing briefing and copy-ready agent prompt by default.
-- Retired on 2026-12-12: [review-before-approval](../archive/skills/2026-12-12__review-before-approval-SKILL.md), [commit-changes](../archive/skills/2026-12-12__commit-changes-SKILL.md) and [create-markdown-diagrams](../archive/skills/2026-12-12__create-markdown-diagrams-SKILL.md). Ordinary approval judgment, safe Git execution and useful diagramming remain available without dedicated skills. Manifest deselection does not uninstall existing copies.
+- Retired on 2026-12-12: [review-before-approval](../archive/skills/2026-12-12__review-before-approval-SKILL.md), [commit-changes](../archive/skills/2026-12-12__commit-changes-SKILL.md) and [create-markdown-diagrams](../archive/skills/2026-12-12__create-markdown-diagrams-SKILL.md). Ordinary approval judgment, safe Git execution and useful diagramming remain available without dedicated skills. The next selected-harness sync retires unchanged owned native copies.
 
-- Replaced on 2026-12-06: [ease-into-work](../archive/skills/2026-12-06__ease-into-work-SKILL.md) → `action-clarity` (now superseded by `session-handoff`). Decision-ready status and action ownership at any point, not motivational re-entry. Ordinary sync does not uninstall the previously published copy.
+- Replaced on 2026-12-06: [ease-into-work](../archive/skills/2026-12-06__ease-into-work-SKILL.md) → `action-clarity` (now superseded by `session-handoff`). Decision-ready status and action ownership at any point, not motivational re-entry. Ordinary sync retires the unchanged owned native copy.
 
-- Retired on 2026-12-05: [code-design](../archive/skills/2026-12-05__code-design-SKILL.md) and its [review scenarios](../archive/skills/2026-12-05__code-design-SCENARIOS.md). Routine structure belongs to the implementing agent; requested consequential design belongs to `technical-design`. No separate replacement skill or automatic installed-copy removal.
-- Replaced on 2026-12-05: [tech-design-options](../archive/skills/2026-12-05__tech-design-options-SKILL.md) → `technical-design` (Explore and Develop). The old name remains an Explore cue; ordinary sync does not uninstall previously published copies.
+- Retired on 2026-12-05: [code-design](../archive/skills/2026-12-05__code-design-SKILL.md) and its [review scenarios](../archive/skills/2026-12-05__code-design-SCENARIOS.md). Routine structure belongs to the implementing agent; requested consequential design belongs to `technical-design`. No separate replacement skill; unchanged owned native copies retire on selected-harness sync.
+- Replaced on 2026-12-05: [tech-design-options](../archive/skills/2026-12-05__tech-design-options-SKILL.md) → `technical-design` (Explore and Develop). The old name remains an Explore cue; ordinary selected-harness sync retires unchanged owned native copies.
 
-- Replaced on 2026-12-01: [learning](../archive/skills/2026-12-01__learning-SKILL.md) → `human-learning`; [improve-readability](../archive/skills/2026-12-01__improve-readability-SKILL.md) → `human-understanding`. Existing installed predecessors are not removed by ordinary sync.
+- Replaced on 2026-12-01: [learning](../archive/skills/2026-12-01__learning-SKILL.md) → `human-learning`; [improve-readability](../archive/skills/2026-12-01__improve-readability-SKILL.md) → `human-understanding`. Unchanged owned native predecessors retire on ordinary selected-harness sync.
 
 - Superseded by KB: `evidence-authoring`.
 - Covered by Agent Builder's tasks reference and ordinary decision work: `execution-readiness`, `execution-topology`.
