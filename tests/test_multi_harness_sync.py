@@ -207,6 +207,26 @@ class MultiHarnessSyncTests(unittest.TestCase):
         with self.assertRaisesRegex(sync.SyncError, "Unresolved sync transaction"):
             self.publish("codex")
 
+    def test_interrupted_state_write_rolls_back(self):
+        self.publish("claude")
+        before = sync.global_state_path(self.home).read_bytes()
+        write_config(self.checkout, ["keep"])
+        commit_all(self.checkout, "deselect")
+        with patch.object(apply, "_atomic_write", side_effect=KeyboardInterrupt):
+            with self.assertRaises(KeyboardInterrupt):
+                self.publish("claude")
+        self.assertEqual(sync.global_state_path(self.home).read_bytes(), before)
+        self.assertTrue(self.target("claude", "retire").is_dir())
+        self.assertEqual(list(sync.global_state_path(self.home).parent.glob("transaction-*")), [])
+
+    def test_nonportable_name_fails_before_publication(self):
+        write_skill(self.checkout, "bad_name", "invalid")
+        write_config(self.checkout, ["keep", "bad_name"])
+        commit_all(self.checkout, "invalid name")
+        with self.assertRaisesRegex(sync.SyncError, "portable"):
+            self.publish("opencode")
+        self.assertFalse(self.target("opencode", "keep").exists())
+
     def test_local_reconciliation_timings(self):
         names = [f"fixture-{i:02}" for i in range(24)]
         for name in names:
