@@ -2,6 +2,9 @@ name: Agent Core checks
 on:
   push:
   pull_request:
+concurrency:
+  group: agent-core-checks-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
