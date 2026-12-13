@@ -52,7 +52,7 @@ second full design in this execution record.
   [Workspace contract](../../docs/workspace-configuration.md)
   — canonical ownership, first use, task handoff, and lessons rules.
 - For coordination implementation:
-  [Handoff workflow](../../skills/project-tasks/references/handoff.md)
+  [Handoff workflow (historical source)](https://github.com/chingfhen/agent-core/blob/8181bea5ec8d5a2cec385553d40d6e8d8bcb3a27/skills/project-tasks/references/handoff.md)
   — persistence order, owner evaluations, partial failure, and closeout.
 - Before skill design changes:
   [Skill design guide](../../docs/skill-design-guide.md)
