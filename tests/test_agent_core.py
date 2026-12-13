@@ -1030,6 +1030,7 @@ class AgentCoreBootstrapTests(unittest.TestCase):
 
 
 class InstallerAndCompatibilityTests(unittest.TestCase):
+    @unittest.skipUnless(os.name == "nt", "installer intentionally supports Windows CMD only")
     def test_installer_writes_cmd_shim_and_requests_path_update(self) -> None:
         installer = load_installer_module()
         with tempfile.TemporaryDirectory() as directory:
