@@ -137,6 +137,10 @@ def refresh_and_launch(
     _ensure_clean(checkout)
     _ensure_no_git_operation(checkout)
     if command == "sync":
+        if no_pull:
+            print("Git refresh: skipped; remote freshness unverified.", flush=True)
+        elif pull.returncode == 0:
+            print("Git refresh: successful against configured upstream.", flush=True)
         module = "agent_core.sync"
         arguments = [
             "--checkout",
