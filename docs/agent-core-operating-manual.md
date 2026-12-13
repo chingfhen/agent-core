@@ -101,12 +101,18 @@ Successful output is intentionally brief. For example:
 
 ```text
 agent-core sync: OK (abcdef012345)
+Source commit: abcdef012345...
 Harness: opencode (default)
-Skills (...): agent-builder-retrieve, agent-builder-sync, ..., session-handoff
-Agents (1): commit-agent
-Prompts (0): none
-Migrated legacy entries: 14
+Skills (2): agent-builder-sync, session-handoff
+Installed (1): session-handoff
+Updated (0)
+Adopted (0)
+Unchanged (1)
+Retired (1): /home/example/.config/opencode/skills/commit-changes
 Verified: ~/.config/opencode/skills (global guidance untouched)
+Native destination: /home/example/.config/opencode/skills
+No other harness synced; historical Pi migrations only when Pi is selected.
+Supported harnesses: opencode, codex, claude, devin, pi (default: opencode); use --harness <name>
 ```
 
 The migration line appears only on a run with legacy entries. For cheap manual verification on Windows:
