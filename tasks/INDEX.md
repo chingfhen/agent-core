@@ -2,6 +2,7 @@
 
 ## Now
 
+- [Make Agent Builder project context discoverable across branches](2026-12/agent-builder/2026-12-09--discover-project-context-across-branches.md) — Blocked · Current priority; independent architecture approved, Infra task handoff PR #12 awaits review; then authorized TripVerge migration and live cross-branch validation.
 - [Refine Workflow Discovery and Handoff](2026-11/workflow-continuity/2026-11-08__refine-discovery-and-handoff.md) — Blocked · Workflow continuity. Candidate implemented and published on `refine/workflow-continuity`; next: independent human comparison with main and review direction. No merge or harness installation yet.
 - [Synchronize Pi and OpenCode Shortcuts](2026-10/2026-10-28__synchronize-pi-opencode-shortcuts.md) — Active. Next action: test the trial model picker and agent-cycle bindings, F2/F3 and thinking visibility.
 - [Autonomous Task Lifecycle for project-tasks](2026-11/project-tasks-autonomy/2026-11-02__autonomous-task-lifecycle.md) — Active. Human-triggered maintenance is merged; clarify whether the original broader autonomy remains wanted or the task is superseded.
@@ -9,13 +10,11 @@
 ## Next
 
 - [Reliable multi-harness skill sync, safe retirement and session handoff](2026-12/skill-design/2026-12-10--retire-unused-skills.md) — Active · Sequence 1: source implementation delivered to main; Linux/Windows CI passed; next: separately authorized selected-harness adoption and fresh-session validation.
-- [Design trustworthy Git delivery from OpenCode Mobile](2026-12/agent-observability/2026-12-03--trustworthy-git-and-continuation.md) — Active · Sequence 2: develop the per-task Git delivery workflow; design only.
 - [Introduce Adaptive Delegation](2026-12/delegation/2026-12-10--adaptive-implementation-delegation.md) — Active · Sequence 3: canonical source and research delivered on main; next: safe installed-copy retirement, separately authorized adoption and ordinary-use observation.
 - [Refine Grilling for high-value human decisions](2026-12/skill-design/2026-12-10--refine-grilling.md) — Active · Sequence 4: proactive selectable-question source delivered on main; next: observe harness adoption or authorize runtime validation.
 
 - [Redesign Agent Builder around selective retrieval, sync and independent workspaces](2026-12/agent-builder/2026-12-12--redesign-agent-builder-retrieve-sync.md) — Active · Source redesign delivered to main; next: separately authorized harness adoption and representative fresh-session validation; no consumer migration yet.
 
-- [Make Agent Builder project context discoverable across branches](2026-12/agent-builder/2026-12-09--discover-project-context-across-branches.md) — Active · Compare how a fresh agent finds approved task context and current Git/PR state from another branch or a stale checkout. Design only.
 
 - [Introduce System Operations and cumulative operational knowledge](2026-12/system-operations/2026-12-05--introduce-system-operations.md) — Active · System Operations. Source published on main; next: human-started selected-harness pilot and fresh-session operational knowledge reuse validation. Installation/migration not performed.
 - [Evaluate Agent-Led Verification](2026-11/verification-design/2026-11-11__evaluate-agent-led-verification.md) — Active · Verification design. Establish concrete workflow value first, compare capability-first alternatives and decide whether work is warranted; no pilot or implementation approved.
@@ -29,6 +28,7 @@
 
 ## Later
 
+- [Design trustworthy agent-managed Git delivery across harnesses](2026-12/agent-observability/2026-12-03--trustworthy-git-and-continuation.md) — On Hold · Sequence 2; resume only after branch-independent workspace context is demonstrated, or explicit reprioritization.
 - [Provision an on-demand OpenCode Sprite and harden Agent Builder](2026-11/sprite-workspace/2026-11-29--provision-opencode-sprite-and-harden-agent-builder.md) — On Hold · Infra implementation delivered separately; residual Agent Builder-specific improvement only on concrete evidence and human request.
 
 - [Validate minimal skill observability](2026-12/agent-observability/2026-12-03--validate-minimal-skill-observability.md) — On Hold · Canonical rollout complete; representative fresh-session validation in normal use pending.
