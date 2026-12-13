@@ -1,6 +1,6 @@
 # Agent Core Human Operating Manual
 
-**Last Updated:** 2026-11-02
+**Last Updated:** 2026-12-13
 
 **Status:** Current
 
@@ -14,23 +14,19 @@
 agent-core sync
 ```
 
-Run it from any directory. It refreshes the fixed `~/.agent-core` checkout and publishes configured skills, subagents and prompt templates into Pi's native home. It does not publish global system guidance or change settings. Pi remains the default harness.
-
-To publish shared skills and Devin-specific custom agents globally for Devin Desktop/CLI on Windows, run:
-
-```cmd
-agent-core sync --harness devin
-```
-
-To publish shared skills to OpenCode's native global skills directory:
+Run it from any directory. It refreshes `~/.agent-core` and publishes shared skills to **OpenCode only**. Choose another target when needed:
 
 ```cmd
 agent-core sync --harness opencode
+agent-core sync --harness codex
+agent-core sync --harness claude
+agent-core sync --harness devin
+agent-core sync --harness pi
 ```
 
-OpenCode sync publishes shared skills only; OpenCode agents, commands, global guidance, and settings remain unmanaged.
+Every successful command lists the available harnesses, resolved destination, changes and warnings. On a checkout with the old Pi-default launcher, first run `agent-core sync --harness opencode` once to pull the new code and avoid an implicit Pi invocation during that upgrade. The next bare command defaults to OpenCode. New target names require the refreshed launcher.
 
-Do not manually copy managed skills. Maintain global prompts yourself. Do not run the deprecated project-local `apply` command for normal personal use.
+Do not manually copy managed skills or use deprecated project-local apply for ordinary use. Settings, global guidance and independently maintained skills are outside sync's ownership.
 
 ## New Windows Computer Setup
 
@@ -77,36 +73,19 @@ agent-core sync --no-pull
 
 ## What Sync Installs
 
-Default Pi sync installs:
+Each invocation publishes only to the selected target:
 
-```text
-~/.pi/agent/
-├── skills/<name>/SKILL.md
-├── agents/<name>.md
-└── prompts/<name>.md
-```
+| Harness | Native skill directory |
+| --- | --- |
+| OpenCode (default) | `~/.config/opencode/skills/` |
+| Codex | `~/.agents/skills/` |
+| Claude Code | `~/.claude/skills/` |
+| Devin (Windows) | `%APPDATA%/devin/skills/` |
+| Pi | `~/.pi/agent/skills/` |
 
-Explicit Devin sync installs:
+`personal-skills.toml` is the shared skill allowlist. Pi also publishes `personal-pi.toml` agents/prompts under `~/.pi/agent/`; Devin also publishes `personal-devin.toml` agents under `%APPDATA%/devin/agents/`. Native standard roots are supported; custom discovery paths and credentials/extensions remain user-managed.
 
-```text
-%APPDATA%\devin\
-├── skills\<name>\SKILL.md
-└── agents\<name>.md
-```
-
-The global Windows Devin path has no leading dot. `.devin/` is a project-level directory. OpenCode skills use `~/.config/opencode/skills/<name>/SKILL.md`; on Windows, the root is `%USERPROFILE%/.config/opencode/skills/`.
-
-Three allowlists select what is published:
-
-- `personal-skills.toml`: shared skill directories from `skills/<name>/`.
-- `personal-pi.toml`: Pi agent definitions from `pi/agents/<name>.md` and command templates from `pi/prompts/<name>.md`.
-- `personal-devin.toml`: Devin custom-agent definitions from `devin/agents/<name>.md`.
-
-OpenCode uses the shared-skill allowlist only; this repository has no OpenCode-specific agent or command manifest.
-
-Pi and Devin discover their native locations automatically, as does OpenCode for skills. Install `pi-subagents`, enable Devin subagents where required, and configure model credentials separately; sync never installs extensions, changes settings, or manages cloud Playbooks/plugins. Devin has no file-based prompt-template destination, so cross-harness reusable workflows can be installed as skills. Local commits and publication remain subject to actual authorization.
-
-The first sync upgrades older ownership records (versions 2 through 5). For **selected** resources, an unchanged previously managed `~/.agents/` copy is moved to Pi by the guarded transaction. A previously managed Claude skill alias pointing exactly to that old copy can also be retired. Pi-native declared skills, agents and templates are overwritten when they differ, regardless of previous ownership or local edits; identical content is adopted without rewriting. Legacy managed `.agents/` copies must still be unchanged to qualify for automatic removal. Unselected or unowned old resources are preserved.
+Existing ownership versions 2–6 migrate to version 7. An explicit Codex sync can claim exact historical shared-root ownership; Claude sync can replace verified selected historical aliases. Pi still performs its existing verified historical migration only when Pi is chosen and ownership remains historical. See [distribution contract](consumer-repo-enrollment.md) for retirement and alias conflicts. OpenCode may discover Claude/Codex paths as well, but sync never publishes to those other targets implicitly.
 
 ### Global guidance
 
@@ -122,18 +101,18 @@ Successful output is intentionally brief. For example:
 
 ```text
 agent-core sync: OK (abcdef012345)
-Harness: pi
+Harness: opencode (default)
 Skills (...): agent-builder-retrieve, agent-builder-sync, ..., session-handoff
 Agents (1): commit-agent
 Prompts (0): none
 Migrated legacy entries: 14
-Verified: ~/.pi/agent/{skills,agents,prompts} (global guidance untouched)
+Verified: ~/.config/opencode/skills (global guidance untouched)
 ```
 
 The migration line appears only on a run with legacy entries. For cheap manual verification on Windows:
 
 ```cmd
-dir "%USERPROFILE%\.pi\agent\skills"
+dir "%USERPROFILE%\.config\opencode\skills"
 dir "%USERPROFILE%\.pi\agent\agents"
 dir "%USERPROFILE%\.pi\agent\prompts"
 ```
@@ -199,17 +178,17 @@ agent-core sync
 
 Agent Core refuses ignored, untracked, missing, linked, or uncommitted files inside configured sources.
 
-Removing a name from any personal manifest normally stops future updates without deleting its installed copy or record. Selecting `agent-builder-sync` triggers the named Agent Builder consolidation: for the selected harness only, retire exact unchanged fingerprint-owned predecessors (the former `agent-builder` skill, the seven original workflows and the known historical names `project-tasks`, `project-docs`, `knowledge-base`, `agent-lessons`, `manage-python-env`, `manage-python-agent-envs`, `manage-python-uv`). Modified, unowned, or unsafe copies block with exact paths before publication; do not delete them automatically. Pi additionally handles its verified legacy `.agents/` copies and registered Claude aliases. Retirement and publication share the existing rollback transaction; unrelated skills and other harnesses are untouched. The prior named Python-only migration remains supported when `run-and-manage-python` alone is selected. Ordinary manifest removal still does not prune. The existing Pi prompt-to-skill migration remains supported. No global force/prune command.
+Removing a shared skill from the manifest retires its unchanged recorded native copy on the next successful sync of that harness. Modified/unsafe copies and unknown unmanaged skills remain untouched, and known conflicts are reported. Declared agents/prompts retain their existing explicit contracts; guarded named migrations are documented in the [distribution contract](consumer-repo-enrollment.md). Update the shared manifest and catalogue; run maintainer checks before publishing. No separate prune command.
 
 ## Set Up Or Refresh A Workspace
 
-1. Run `agent-core sync` (Pi), `agent-core sync --harness devin`, or `agent-core sync --harness opencode`, matching your actual harness. Confirm the printed commit and selected skills; restart the session.
+1. Run `agent-core sync` (OpenCode) or select your actual harness with `--harness <name>`. Confirm the printed commit and selected skills; restart the session.
 2. Open the normal workspace root and ask Agent Builder to inspect existing routing, read applicable guidance and confirm the current resources. Existing legacy blocks and paths stay authoritative. For an established workspace, say "Assess migration to Agent Builder and recommend only useful changes." The agent reads [migration.md](../skills/agent-builder-sync/references/migration.md), proposes a concise scope and obtains approval before migration. Prioritize broken live cues and missing Python utilization guidance; full block consolidation and extraction of behaviors/lessons are optional. Approved partial adoption is valid; retain usable legacy routes without competing authority.
 3. Verify only affected capabilities and guidance after approved repairs. Try ordinary context discovery, a narrow maintenance cue or a fresh-session handoff as relevant; confirm the correct interpreter before Python execution. Distinguish static checks from actual behavior, and resume normal work without requiring a complete migration. Report real issues rather than treating skill installation as proof of compliance.
 
 Agent Builder owns persistent workspace context. Ask to set up or refresh the agent, register a project, sync tasks/docs/KB, capture lessons, maintain scripts, a Python environment or Operations (including legacy Environment access), or hand off/close out work. It loads the relevant reference for maintenance; ordinary discovery and compatible Python utilization need no maintenance skill. Human controls timing and scope; narrower permissions prevail. It uses one managed AGENT BUILDER block for newly configured workspaces, with confirmed locators and selective utilization cues. Existing resource locations, legacy owner blocks and custom instructions remain valid until explicitly migrated; sync does not modify workspace guidance, Git configuration, or resources. Preserve employer confidentiality and do not transfer work material to personal storage.
 
-If sync reports a modified/unowned obsolete copy, stop and review the exact path; preserve custom work and decide manually how to resolve the conflict. Do not force-delete or hand-copy managed skills. For rollback, restore the previous approved canonical manifest/source revision in the canonical checkout through an authorized Git operation and sync the selected harness. Ordinary manifest removal does not uninstall a skill. Rolling back a successful pair adoption requires explicitly resolving the new installed copies with ownership verification, without pruning unrelated skills. Transaction rollback on publication failure is automatic; rollback of a successful adoption is separate.
+If sync reports a preserved obsolete copy, review the exact conflict before changing anything. Do not force-delete or hand-copy managed skills. To roll back a successful source revision, restore the previous approved manifest/source through an authorized Git operation and sync the selected harness; owned unchanged deselections are retired. Failed publication rolls back automatically; incomplete rollback preserves recovery files and blocks retry until safely reconciled.
 
 ### Everyday Agent Builder cues
 
@@ -277,7 +256,7 @@ Commit and push intended canonical changes or resolve unwanted changes manually.
 git -C "%USERPROFILE%\.agent-core" pull --ff-only
 ```
 
-Normal `agent-core sync` for Pi, Devin, and OpenCode already tolerates a failed refresh when the unchanged local checkout remains safe; inspect its warning and commit ID. Fix ordinary Git credentials, connectivity, or certificate trust when convenient; never disable SSL verification. GitHub Desktop can update the checkout separately. To explicitly avoid another network attempt:
+Normal `agent-core sync` for any supported target tolerates a failed refresh only when the unchanged local checkout remains safe; inspect its warning and commit ID. Fix ordinary Git credentials, connectivity, or certificate trust when convenient; never disable SSL verification. GitHub Desktop can update the checkout separately. To explicitly avoid another network attempt:
 
 ```cmd
 git -C "%USERPROFILE%\.agent-core" status --short
@@ -288,11 +267,11 @@ The status command must print nothing. Both modes refuse dirty/invalid checkouts
 
 ### An installed harness resource differs from the canonical source
 
-For any declared resource in the selected harness, sync installs the committed canonical version automatically, replacing differing native content without user-created backups. The transactional rollback area is temporary and exists only to recover from a failed sync. If an installed target is a symlink, a directory where a Markdown file belongs, or another unsupported object, sync refuses it instead of following or deleting it. Unselected resources stay untouched.
+For declared resources, safe native content is canonical; differing selected skills are replaced even if unowned or locally edited, and those replacements are reported. Unsafe file types or links are refused except exact historical alias migration. Unchanged copies are not rewritten. Unselected fingerprint-owned native skills are removed only when unchanged; modified or unsafe copies stay preserved.
 
 ### Previously installed Claude alias
 
-The Pi-first migration retires a Claude skill alias only if it is a previously recorded and verifiable link to a selected legacy-managed skill. Unowned, unrelated and unselected aliases remain untouched. If a recorded alias has changed or cannot be verified, resolve that exact conflict manually.
+Explicit Pi migration retires only exact verified registered historical links while ownership remains historical. Explicit Claude sync can replace a selected verified alias with a regular native copy. Unselected historical aliases are preserved, and Codex retains retired copies backing registered aliases. Review exact reported conflicts; never follow a link to delete its target.
 
 ### Existing installation rejects `sync`
 
@@ -319,6 +298,10 @@ Run the installer again if the shim is missing. It updates the user PATH without
 
 Sync fails closed rather than adopting existing content. Keep installed files in place, inspect `%USERPROFILE%\.agent-core-state\ownership.json`, and restore a valid backup if available. If no trustworthy state exists, move the exact managed-looking destinations aside, remove the malformed state, and rerun sync so ownership can be established without overwriting unknown content.
 
+### Sync interrupted or rollback incomplete
+
+Do not rerun blindly. Read the reported transaction directory under `~/.agent-core-state/`, including `recovery.json`, `ownership-before.json` when present, and backups. Establish which moves completed and reconcile the actual paths/state without destroying independent edits. A stale `sync.lock` must only be removed after confirming no sync is running and recovering any transaction. No force-prune or automatic crash recovery is provided.
+
 ## Quick Reference
 
 ```cmd
@@ -334,7 +317,7 @@ agent-core sync --harness devin
 :: Publish shared skills to OpenCode
 agent-core sync --harness opencode
 
-:: Verify Pi skills and ownership
+:: Verify OpenCode skills and ownership
 dir "%USERPROFILE%\.pi\agent\skills"
 type "%USERPROFILE%\.agent-core-state\ownership.json"
 
