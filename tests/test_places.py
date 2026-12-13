@@ -244,7 +244,7 @@ class PlacesInstallerTests(unittest.TestCase):
                 home=self.home,
                 platform="windows",
                 python_executable=Path("C:/Python/python.exe"),
-                local_app_data=Path(self.temporary.name) / "legacy-local",
+                local_app_data=Path(self.temporary.name).resolve() / "legacy-local",
             )
 
         self.assertTrue(result["launcher"].is_file())
@@ -275,14 +275,14 @@ class PlacesInstallerTests(unittest.TestCase):
                 home=self.home,
                 platform="windows",
                 python_executable=Path("C:/Python/python.exe"),
-                local_app_data=Path(self.temporary.name) / "legacy-local",
+                local_app_data=Path(self.temporary.name).resolve() / "legacy-local",
             )
             second = places.install(
                 source=PLACES_SCRIPT,
                 home=self.home,
                 platform="windows",
                 python_executable=Path("C:/Python/python.exe"),
-                local_app_data=Path(self.temporary.name) / "legacy-local",
+                local_app_data=Path(self.temporary.name).resolve() / "legacy-local",
             )
 
         self.assertEqual(first["powershell"]["status"], "installed")
@@ -314,7 +314,7 @@ class PlacesInstallerTests(unittest.TestCase):
                 home=self.home,
                 platform="windows",
                 python_executable=Path("C:/Python/python.exe"),
-                local_app_data=Path(self.temporary.name) / "legacy-local",
+                local_app_data=Path(self.temporary.name).resolve() / "legacy-local",
             )
 
         self.assertTrue(result["launcher"].is_file())
@@ -332,7 +332,7 @@ class PlacesInstallerTests(unittest.TestCase):
         self.assertIn(":run_command", launcher)
 
     def test_windows_install_uses_non_virtualized_user_home(self) -> None:
-        legacy_local = Path(self.temporary.name) / "legacy-local"
+        legacy_local = Path(self.temporary.name).resolve() / "legacy-local"
         with patch.object(places, "add_to_windows_user_path", return_value=True) as update_path:
             result = places.install(
                 source=PLACES_SCRIPT,
@@ -392,7 +392,7 @@ class PlacesInstallerTests(unittest.TestCase):
     def test_installed_cmd_launcher_changes_its_calling_shell_directory(self) -> None:
         target = self.home / "favorite"
         target.mkdir()
-        local = Path(self.temporary.name) / "local"
+        local = Path(self.temporary.name).resolve() / "local"
         with patch.object(places, "add_to_windows_user_path", return_value=False):
             result = places.install(
                 source=PLACES_SCRIPT,
