@@ -1,6 +1,6 @@
-# Personal Resource Distribution — Pi-First
+# Personal Resource Distribution — Selected Harness
 
-**Last Updated:** 2026-10-28
+**Last Updated:** 2026-12-13
 
 **Status:** Current
 
@@ -10,60 +10,28 @@
 
 ### Read First
 
-- The normal workflow is machine-level `agent-core sync`, runnable from any directory.
-- The fixed canonical checkout is `~/.agent-core`; sync attempts a fast-forward refresh, with a warned clean-local-commit fallback on failure. `--no-pull` skips the attempt.
-- `personal-skills.toml`, `personal-pi.toml`, and `personal-devin.toml` are explicit allowlists; repository contents are never automatically enrolled.
-- Default sync publishes only under `~/.pi/agent/`. `--harness devin` explicitly targets `%APPDATA%\devin\` on Windows; `--harness opencode` publishes shared skills under `~/.config/opencode/skills/`.
-- Pi and Devin discover their native resources without additional discovery settings; OpenCode discovers skills at its native global path. OpenCode sync supports shared skills only; it does not publish OpenCode agents or commands.
-- Global `AGENTS.md`, `CLAUDE.md`, Pi settings, and extension installations are user-managed and untouched.
-- Declared resources in the selected harness are authoritative and replace differing installed content, even locally edited or previously unowned copies; unsafe file types are refused. Verified selected Pi legacy copies/aliases migrate with rollback; unselected resources remain untouched.
-- Removing a manifest entry is additive and non-destructive by default; named one-time migrations may retire only unchanged fingerprint-owned predecessors.
-- Human commands live in `docs/agent-core-operating-manual.md`.
+- The normal machine-level command is `agent-core sync` (OpenCode default), runnable from any directory. Use `--harness opencode|codex|claude|devin|pi` to choose one target. Normal output lists the available targets.
+- Fixed checkout `~/.agent-core`; fast-forward refresh with warned clean-local fallback, or explicit `--no-pull`. Old Pi-default launcher: first run `agent-core sync --harness opencode` to refresh explicitly.
+- `personal-skills.toml` is the shared desired skill set. Pi and Devin have additional resource allowlists. Only exact declared native destinations and ownership-proven retirement candidates are managed.
+- Selected safe content is canonical, even when unmanaged or locally edited; the command identifies replacements. Deselected unchanged fingerprint-owned native skills are removed automatically, while modified/unsafe/unowned resources are preserved.
+- Per-harness ownership and a guarded transaction protect unrelated resources. Global guidance, credentials, settings and extensions remain user-owned. Existing named migrations have narrower fail-closed safety.
+- Human commands: [operating manual](agent-core-operating-manual.md).
 
-## Scope
+## Scope and publication layout
 
-This document covers shared personal-skill publication to Pi, Devin, and OpenCode; harness-specific Pi and Devin agents; Pi prompt templates; the unmanaged global-guidance boundary; and explicit retirement of old project-local copies. OpenCode-specific agents and commands are not managed.
+Canonical source is selected by `personal-skills.toml` (`skills/<name>/SKILL.md` plus its supporting files), `personal-pi.toml` (Pi agents/templates) and `personal-devin.toml` (Devin agents).
 
-It does not cover production skill authoring, project-owned skills, user-authored global prompts, harness credentials, MCP configuration, security policy, the memory ledger, or active task state.
+| Target | Standard global shared-skill root | Additional declared resources |
+| --- | --- | --- |
+| opencode (default) | `~/.config/opencode/skills/` | None |
+| codex | `~/.agents/skills/` | None |
+| claude | `~/.claude/skills/` | None |
+| devin (Windows) | `%APPDATA%/devin/skills/` | `%APPDATA%/devin/agents/` |
+| pi | `~/.pi/agent/skills/` | `~/.pi/agent/agents/`, `~/.pi/agent/prompts/` |
 
-## Publication Layout
+Each is a directory containing one native copy per selected skill. Windows home paths use the user profile; Devin requires APPDATA. Standard native roots are the contract, not arbitrary environment/configuration overrides. No harness settings, custom agents outside declared Pi/Devin sources, OpenCode commands, Codex/Claude plugins, credentials, project-local skills, active workspace state or memory are managed. Devin requires its native platform/configuration; Pi/Devin subagent extensions and credentials are separate.
 
-Canonical sources are selected only by the three committed manifests:
-
-```text
-personal-skills.toml            skills/<name>/SKILL.md
-personal-pi.toml               pi/agents/<name>.md, pi/prompts/<name>.md
-personal-devin.toml            devin/agents/<name>.md
-```
-
-The default target is Pi's native resource layout:
-
-```text
-~/.pi/agent/
-├── skills/<name>/SKILL.md
-├── agents/<name>.md
-└── prompts/<name>.md
-```
-
-The explicit Windows Devin target is:
-
-```text
-%APPDATA%\devin\
-├── skills\<name>\SKILL.md
-└── agents\<name>.md
-```
-
-The explicit OpenCode target is shared skills only:
-
-```text
-~/.config/opencode/skills/<name>/SKILL.md
-```
-
-On Windows, the OpenCode path is under `%USERPROFILE%/.config/opencode/skills/`.
-
-There is no leading dot in Devin's global Windows directory; `.devin/` is project-scoped. Native discovery requires no settings changes. OpenCode's shared skill directory is `~/.config/opencode/skills/`; OpenCode agents and commands are outside this publication contract. Pi extensions, Devin's experimental custom-subagent feature, model availability, credentials, and cloud Playbooks/plugins are outside sync's responsibility. Pi prompts are not translated because Devin has no file-based prompt-template equivalent; reusable cross-harness commands belong in explicitly invoked skills.
-
-Migration reads existing version-2 through version-5 ownership state. For currently selected resources, sync compares the existing `~/.agents/` copy with its recorded fingerprint, publishes the canonical copy to Pi and retires the old copy. If a recorded Claude alias points to the selected old skill, that exact verified alias is also retired. Unselected, unowned, or ambiguous legacy paths remain untouched. Pre-existing native Pi files are adopted if identical; if their content differs, the declared canonical version replaces them. This is intentional: declaration grants sync authority over those exact destinations.
+Native discovery evidence: [OpenCode skills](https://opencode.ai/docs/skills/), [Codex installation roots](https://developers.openai.com/api/reference/cli), [Claude Code skills](https://code.claude.com/docs/en/skills). Existing Pi/Devin documented native paths are retained. OpenCode also discovers Claude-compatible and agent-compatible roots. Other harnesses may have overlapping discovery; selected-target publication does not change settings or other installations to suppress duplicates. File verification is not a live harness compliance test.
 
 ### Global Guidance
 
@@ -73,17 +41,9 @@ The sync validates historical guidance ownership metadata and clears former reco
 
 ### Machine-Local Ownership
 
-```text
-~/.agent-core-state/ownership.json
-```
+`~/.agent-core-state/ownership.json` is outside the checkout. Version 7 adds independent Codex/Claude native records to existing Pi/Devin/OpenCode collections. Each managed skill records its exact native destination, source commit and deterministic directory fingerprint; Pi's old shared paths and registered Claude aliases remain recognized historical records. Versions 2–6 migrate automatically after validation. Malformed, duplicate, case-colliding or ambiguous authority fails closed. Other-harness records are retained; no scanning arbitrary installations.
 
-This versioned JSON file is outside the tracked checkout. It records:
-
-- each managed shared skill destination, source commit, and deterministic directory fingerprint;
-- prior Claude alias metadata, used only to verify and safely retire selected legacy-owned links;
-- an empty `guidance` collection plus selected Pi agent/template, Devin skill/agent, and OpenCode skill fingerprints in state version 6 (versions 2 through 5 migrate automatically).
-
-The state retains records for names removed from the current manifest. Version 6 adds per-skill OpenCode destination records; versions 2 through 5 migrate automatically. It is published atomically only after all changed outputs succeed.
+For explicit Codex sync, transfer exact historical shared-root ownership to Codex before reconciliation (metadata, not an extra copy). Explicit Claude sync can replace a verified selected historical alias with a native directory, never modifying the alias target. Unselected historical aliases are preserved and reported; a deselected Codex skill backing a registered alias is preserved to avoid silently orphaning it. Resolve that exact historical dependency if necessary. Later Pi sync cannot retire newly claimed Codex/Claude copies. Explicit Pi retains its prior verified historical migration of records still owned as old Pi resources, including exact registered aliases; never inspect/delete unrelated native Codex/Claude copies. This is the bounded legacy exception to target isolation.
 
 ## Launcher Contract
 
@@ -116,31 +76,19 @@ The launcher's clean-checkout check and the sync engine's committed-source check
 
 Pi and Devin agent definitions intentionally remain separate. Pi uses `tools`, `advertise`, provider-qualified model IDs, and optional `thinking`; Devin custom agents use `allowed-tools`, Devin model aliases/IDs, and optional `max-nesting`. The current Devin `commit-agent` sets `model: codex`, so it does not inherit the parent model. Its associated skill does not override the model and therefore uses the custom-agent profile's selection.
 
-## Destination And Transaction Contract
+## Destination and transaction contract
 
-Before any mutation, sync validates the committed allowlists, canonical source files, ownership records, managed parents, and selected harness destinations. For every exact declared destination, the committed canonical resource wins: an identical target is reused, while differing content (owned or unowned) is replaced. Unsafe file types, symlinks, reparse points and unsafe parents are refused rather than traversed.
+Preflight validates committed sources, versioned ownership, actual safe native parents and exact destinations. Selected regular directories/files are canonical: identical targets are adopted or unchanged; differing safe targets are replaced and unmanaged or locally modified selected skills identified. Symlinks/reparse points and unsupported types are refused rather than traversed, except exact verified historical Claude link migration.
 
-For selected resources with historical ownership under `~/.agents/`, the old copy must match the recorded fingerprint. Recorded Claude aliases are removed only when they can be verified as links to the selected old managed skill; altered aliases block the migration. Previous ownership versions are accepted and normalized before any file changes.
+Retirement candidates are the selected harness's fingerprint-owned native shared skill records minus selected manifest names. Exact unchanged copies are removed; absent copies clear only ownership metadata. Modified or unsafe copies retain their files and ownership, with path warnings; unknown unmanaged folders are neither scanned nor deleted. Re-selection reinstalls or updates the skill. General skill retirement does not apply to agents/prompts. The earlier Agent Builder and Python named migrations still preflight exact known predecessors for Pi, Devin and OpenCode; modified, unowned or unsafe named predecessors block rather than be removed. Verified legacy Pi resources/aliases and the named retired Pi prompt retain guarded migration. New Codex/Claude use general native reconciliation, not new hard-coded lists.
 
-Resources are staged and fingerprinted, preflight is repeated, changed destinations are published using temporary transaction backups, and all installed outputs are fingerprint-verified. Pi additionally retires selected verified legacy paths. Only then is version-6 ownership atomically written. A failure restores the earlier files and any retired legacy resources. Removal from any manifest is non-destructive by default, and no unowned or unrelated directories are scanned. The `commit-with-subagent` prompt-to-skill migration retires only the exact old Pi prompt when its installed fingerprint still matches ownership state; a local edit blocks removal.
+One common transaction stages changed payloads only, repeats preflight at mutation boundaries, verifies publication and removals, and writes ownership atomically last. A machine-local lock serializes sync state writers; a changed source HEAD or destination aborts safely. Ordinary no-op sync does not copy payloads or rewrite unchanged state. Failed publication rolls back earlier changes. On incomplete rollback/interruption, preserve transaction backups and recovery.json, report the path and refuse new sync until the human inspects/reconciles that state. There is no automatic crash recovery or forced deletion; don't remove a stale lock until no sync is running and recovery is complete.
 
-Selecting `agent-builder-sync` triggers the named Agent Builder consolidation: for the selected harness only, retire exact unchanged fingerprint-owned predecessors (the former `agent-builder` skill, the seven original workflows and the known historical names `project-tasks`, `project-docs`, `knowledge-base`, `agent-lessons`, `manage-python-env`, `manage-python-agent-envs`, `manage-python-uv`). Modified, unowned, or unsafe copies block with exact paths before publication; do not delete them automatically. Pi additionally handles its verified legacy `.agents/` copies and registered Claude aliases. Retirement and publication share the existing rollback transaction; unrelated skills and other harnesses are untouched. The prior named Python-only migration remains supported when `run-and-manage-python` alone is selected. Ordinary manifest removal still does not prune.
+## Authoring and observability
 
-Default sync publishes no resource files outside `~/.pi/agent/` except for removal of explicitly verified selected legacy-owned resources and aliases during these named migrations. Explicit Devin sync publishes only to `%APPDATA%\devin\skills\` and `%APPDATA%\devin\agents\`. Explicit OpenCode sync publishes only shared skills under `~/.config/opencode/skills/`. Ownership and transaction state remain in `~/.agent-core-state/`. Global guidance, harness settings, credentials, cloud Playbooks, and plugins remain untouched.
+Add/retire shared skills in the one shared manifest and reconcile the existing Skills Catalogue and active references. Maintainer tests validate publication decisions, names, local references and existing behavior; CI runs the regression suite on Linux/Windows, not on consumer sync. Do not add per-harness retirement lists for normal retirement.
 
-## Additive Manifest Changes
-
-Adding a name publishes it at the next successful sync. Updating a committed source updates its unchanged owned copy. Manually deleting an owned copy recreates it.
-
-Removing a name does not normally inspect, update, or delete its installed copy or ownership record. Re-adding a retained name makes its current native destination authoritative again, replacing local edits when necessary. A named one-time migration is allowed to retire only an exact fingerprint-owned predecessor, as with the old `commit-with-subagent` Pi prompt after its replacement skill became canonical.
-
-Automatic pruning is intentionally absent. A future explicit prune operation would need its own human-visible contract.
-
-## Observability
-
-Successful sync prints the source commit, selected harness, exact selected resource names and counts, the verified native destination, and a brief migration/retirement count when applicable. It does not print transaction internals, aliases or ownership JSON locations during normal runs. Failures identify exact conflicts and do not claim partial success.
-
-Verification means filesystem content matches the committed source, not that Pi, Devin, or OpenCode has loaded the files or that an agent obeyed them.
+The receipt reports actual commit, Git refresh status, selected/default target and root, selected skills, installed/updated/adopted/unchanged counts, actual retirement paths, metadata-only clearance and preservation/replacement notices. Other harnesses are not synced. Explicit named historical migrations can remove only verified old resources, never newly managed copies of another harness. Filesystem verification does not prove a running harness loaded or obeyed the skills.
 
 ## Legacy Project-Local Compatibility
 
@@ -201,5 +149,5 @@ Missing managed copies do not block exact metadata cleanup. Any unsafe remaining
 | 2026-10-11 | Default to Pi native resource locations. | Avoid extra discovery configuration, preserve opt-in manifests and safely migrate verified previous installations. |
 | 2026-10-13 | Add an explicit Devin harness target while retaining Pi as default. | Devin Desktop/CLI can load global skills and model-pinned custom agents from `%APPDATA%\devin\`; its different frontmatter requires separate agent definitions. |
 | 2026-10-28 | Add an explicit OpenCode target for shared skills only. | OpenCode's native skills path supports the existing shared-skill source; its agent and command formats are not included without dedicated canonical sources. |
-| 2026-10-08 | Keep removal additive and provide exact legacy retirement separately. | Destructive cleanup must be explicit and fingerprint-proven. |
+| 2026-12-13 | OpenCode default, five selected targets, automatic native skill retirement. | One command reconciles the shared manifest while preserving unrelated and modified copies. |
 | 2026-10-08 | Set the minimum runtime to Python 3.10. | Removing `tomllib` is small and dependency-free; lowering further is unnecessary. |
