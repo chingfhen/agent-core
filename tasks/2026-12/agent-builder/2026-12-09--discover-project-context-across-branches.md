@@ -2,24 +2,29 @@
 
 **File:** tasks/2026-12/agent-builder/2026-12-09--discover-project-context-across-branches.md
 **Created:** 2026-12-09
-**Last Updated:** 2026-12-09
-**Priority:** Next
-**Status:** Active
+**Last Updated:** 2026-12-13
+**Priority:** Now
+**Status:** Blocked
 
-**Goal:** Let a fresh agent find the right project task and its approved delivery agreement even when the current checkout is stale or the latest task progress lives on another branch. Preserve the distinct roles of task state, project docs and knowledge-base records.
+**Goal:** Let a fresh agent find the right project task and approved delivery agreement independently of the application branch, preserving distinct roles of task state, project docs, KB and actual Git evidence.
 
-**Current State:** Tripverge tracks `tasks/`, `docs/` and `knowledge-base/` in the application repository. A context update pushed to one branch is not automatically present in another branch's files. This already caused a discoverability problem in Workspace Infra: [PR #4](https://github.com/chingfhen/agent-workspace-infra/pull/4) held the readiness task and updates off `main` until an authorized merge. No new context store, branch policy or migration has been selected.
+**Success Bar:** From “Continue the TripVerge integration,” a fresh agent finds the task, approved Git route, current PR or branch, and next permitted action without a supplied branch or PR number. It distinguishes published context from local-only progress, revision-specific docs from generally applicable guidance and older task text from actual Git/PR state. It preserves existing edits and reports missing evidence.
 
-**Success Bar:** From “Continue the Tripverge integration,” a fresh agent can find the task, approved Git route, current PR or branch, and next permitted action without a supplied branch or PR number. It can distinguish published context from local-only progress, revision-specific docs from generally applicable project guidance, and older task text from actual Git/PR state. It reports missing evidence and leaves existing edits intact.
+**Chosen Direction:** Independent context architecture approved 2026-12-12 and concrete personal workspace adoption agreed 2026-12-13: one context repository per workspace, not per application repo; default per-product personal workspaces, multiple codebases supported; employer-approved multi-project workspaces remain supported. Context normally on its own main; application repos nested under ignored root repos/ by default. ChatGPT manages desired state/configuration; human creates private remotes and triggers Start; OpenCode admin workspace handles live diagnosis and scripts perform safe mechanical reconciliation. This is harness-independent, not a Mobile-specific skill.
 
-**Next Action:** Compare using the existing task index as a known entry point with bounded PR/branch discovery against a shared context location or GitHub issue used as a locator. Include a pushed development branch without a PR and a task update still local when the session ends. Specify which ref or location owns each kind of context, how the first pointer is found, and how a later agent detects stale or inaccessible state. Start with existing task infrastructure; only propose a new store if discovery still fails. Plan a read-only fresh-session verification before migration.
+**Current State:** Agent Builder Retrieve/Sync source delivered; adoption/live verification outstanding. TripVerge main tracks tasks/, docs/, KB and guidance in application repo. Earlier Infra PR #4 hid task context off main until authorized merge. Workspace Infra owns implementation and pilot; three task records saved in [task-only PR #12](https://github.com/chingfhen/agent-workspace-infra/pull/12), not yet merged. No migration, installed behavior or runtime evidence established here.
+
+**Next Action:** Review/publish the task handoff under Infra's normal Git gate; on separately authorized implementation follow the [inventory task](https://github.com/chingfhen/agent-workspace-infra/blob/2199aee045527ecc9501c77270f356cf2b433940/tasks/2026-12/terra/2026-12-13--workspace-inventory-and-reconciliation.md) and [TripVerge migration pilot](https://github.com/chingfhen/agent-workspace-infra/blob/2199aee045527ecc9501c77270f356cf2b433940/tasks/2026-12/terra/2026-12-13--migrate-tripverge-independent-context.md). After actual fresh-session cross-branch evidence, reconcile this acceptance track and resume Git delivery redesign only when the foundation is demonstrated. No need to reopen the selected storage architecture.
+
+**Blockers:** Implementation and scoped migration approval, human-created private context remote, runtime access and fresh-session evidence. The infra tasks own execution; this track owns Agent Core continuity acceptance, not another migration.
 
 ## Permission boundary
 
-Direct publication of this task record was approved once. This track is for design; no moving context, changing `AGENTS.md`, editing skills, creating issues or branches, or modifying Tripverge is approved.
+Human approved task maintenance and chosen direction on 2026-12-13. No source edits, branch changes in application repos, migrations, context publication, workspace initialization or live tests authorized here. Preserve existing gates. Git workflow redesign explicitly on hold pending demonstrated foundation.
 
 ## Resume context
 
-- Read [Agent Builder](../../../skills/agent-builder/SKILL.md) and its [Tasks reference](../../../skills/agent-builder/references/tasks.md); tasks already own execution state, permissions and the next action.
-- Use [Tripverge’s guidance](https://github.com/chingfhen/tripverge/blob/main/AGENTS.md) and [task index](https://github.com/chingfhen/tripverge/blob/main/tasks/INDEX.md) as the concrete case. Verify the current refs and access rather than assuming the checkout represents GitHub `main`.
-- The [Git delivery track](../agent-observability/2026-12-03--trustworthy-git-and-continuation.md) owns delivery choices, authorization and checkpoint behavior. This track owns where that information is saved and how it is found.
+- [Agent Builder approved design](../../../docs/agent-builder-design.md) and [workspace configuration](../../../docs/workspace-configuration.md): current contracts; [Retrieve](../../../skills/agent-builder-retrieve/SKILL.md), [Sync](../../../skills/agent-builder-sync/SKILL.md), [Tasks](../../../skills/agent-builder-sync/references/tasks.md), [migration](../../../skills/agent-builder-sync/references/migration.md) for affected work.
+- [TripVerge guidance](https://github.com/chingfhen/tripverge/blob/main/AGENTS.md) and [task index](https://github.com/chingfhen/tripverge/blob/main/tasks/INDEX.md): observed legacy layout, verify current refs and live state.
+- [Infra task handoff PR #12](https://github.com/chingfhen/agent-workspace-infra/pull/12) and [onboarding/recovery](https://github.com/chingfhen/agent-workspace-infra/blob/2199aee045527ecc9501c77270f356cf2b433940/tasks/2026-12/terra/2026-12-13--workspace-onboarding-and-recovery.md); pinned task links remain readable before merge. Use main task paths once merged; reconcile subsequent progress.
+- [Git delivery track](../agent-observability/2026-12-03--trustworthy-git-and-continuation.md) owns later per-task Git delivery choices and publication gates. Preserve distinction between context location and delivery authority.
