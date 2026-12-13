@@ -1,7 +1,7 @@
 ---
 title: Agent Builder — Approved Foundation and Shared Contracts
 description: Human-approved architecture for a modular persistent workspace agent; source-integrated replacement; runtime adoption remains a separate human action.
-updated: 2026-12-05
+updated: 2026-12-13
 ---
 
 # Agent Builder — Approved Foundation and Shared Contracts
