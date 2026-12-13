@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import shutil
 import stat
 import sys
@@ -923,6 +924,9 @@ def _sync_selected(checkout: Path, home: Path, harness: str, app_data: Path | No
     root = devin_base / "skills" if harness == "devin" else home / SKILL_ROOTS[harness]
     key = "skills" if harness == "pi" else f"{harness}_skills"
     sources, commit = apply.load_sources(checkout)
+    for source in sources:
+        if len(source.name) > 64 or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", source.name):
+            raise SyncError(f"Shared skill name is not portable across supported harnesses: {source.name}")
     pi_sources = _load_pi_sources(checkout) if harness == "pi" else []
     agent_sources = _load_devin_sources(checkout) if harness == "devin" else []
     ownership_path = global_state_path(home)
@@ -1101,7 +1105,10 @@ def _sync_selected(checkout: Path, home: Path, harness: str, app_data: Path | No
         if state_before != desired.encode("utf-8"):
             state_write_attempted = True
             apply._atomic_write(ownership_path, desired)
-    except Exception as exc:
+    except BaseException as exc:
+        # KeyboardInterrupt also needs rollback. If rollback is itself
+        # interrupted, retain all recovery data for explicit reconciliation.
+        keep_recovery = True
         rollback_errors = []
         for target, saved, installed_fingerprint, directory in reversed(completed):
             try:
@@ -1138,6 +1145,9 @@ def _sync_selected(checkout: Path, home: Path, harness: str, app_data: Path | No
         if rollback_errors:
             keep_recovery = True
             raise SyncError(f"Sync failed ({exc}); rollback incomplete. Recovery retained at {transaction}:\n- " + "\n- ".join(rollback_errors)) from exc
+        keep_recovery = False
+        if not isinstance(exc, Exception):
+            raise
         if isinstance(exc, (SyncError, apply.ApplyError)):
             raise SyncError(str(exc)) from exc
         raise SyncError(f"Sync failed before completion: {exc}") from exc
