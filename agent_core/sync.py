@@ -156,6 +156,15 @@ def _expect_record(record: object, fields: set[str], context: str) -> dict[str, 
     return record
 
 
+def _unique_json_object(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise SyncError(f"Duplicate ownership JSON key: {key!r}")
+        result[key] = value
+    return result
+
+
 def load_global_state(
     path: Path, home: Path, devin_base: Path | None = None
 ) -> dict[str, object]:
@@ -164,14 +173,14 @@ def load_global_state(
     if apply._entry_kind(path) != "file":
         raise SyncError(f"Global ownership state is not a regular file: {path}")
     try:
-        payload = json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError) as exc:
+        payload = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=_unique_json_object)
+    except (OSError, UnicodeError, json.JSONDecodeError) as exc:
         raise SyncError(f"Global ownership state is malformed: {path}: {exc}") from exc
     legacy_fields = {"version", "skills", "aliases", "guidance"}
     pi_fields = legacy_fields | {"pi_agents", "pi_prompts"}
     version_six = pi_fields | {"devin_skills", "devin_agents", "opencode_skills"}
     current_fields = version_six | {"codex_skills", "claude_skills"}
-    if not isinstance(payload, dict):
+    if not isinstance(payload, dict) or type(payload.get("version")) is not int:
         raise SyncError(f"Global ownership state has an invalid shape: {path}")
     if payload.get("version") == 2 and set(payload) == legacy_fields:
         payload = {
@@ -590,6 +599,7 @@ def _build_retired_pi_plans(
             if record is None:
                 continue
             target = Path(record["destination"])
+            _ensure_real_parents(home, [target])
             if apply._lexists(target):
                 if apply._entry_kind(target) != "file":
                     errors.append(f"Retired Pi resource {target} is not a regular file")
@@ -668,10 +678,10 @@ def _build_retired_workflow_plans(
             if owned:
                 category = "retired_skills" if harness == "pi" else record_key
                 plans.append(LegacyPlan(target, category, name, "directory"))
-        if harness == "pi" and _is_legacy_record(record, home / LEGACY_SKILL_BASE / name):
+        if harness == "pi" and name in state["aliases"] and _is_legacy_record(record, home / LEGACY_SKILL_BASE / name):
             alias = home / CLAUDE_SKILL_BASE / name
             _ensure_real_parents(home, [alias])
-            registered = name in state["aliases"]
+            registered = True
             if registered and apply._lexists(alias) and not _alias_matches(alias, home / LEGACY_SKILL_BASE / name):
                 errors.append(f"Obsolete {label} alias is unowned or changed; preserve and resolve manually: {alias}")
             elif registered:
@@ -819,7 +829,10 @@ def _sync_lock(home: Path):
             raise SyncError(f"Unresolved sync transaction; inspect recovery.json and backups: {unfinished[0]}")
         yield
     finally:
-        lock.rmdir()
+        try:
+            lock.rmdir()
+        except OSError as exc:
+            print(f"agent-core: warning: could not release sync lock {lock}: {exc}", file=sys.stderr)
 
 
 def _check_head(checkout: Path, commit: str) -> None:
@@ -840,13 +853,13 @@ def _general_retirements(
         path = root / name
         if name.casefold() in selected or path in excluded or not _is_legacy_record(record, path):
             continue
-        # Codex's historical shared directory may still back a registered Claude
-        # link. Do not silently orphan the other harness.
-        if key == "codex_skills" and name in state["aliases"] and apply._lexists(path):
-            warnings.append(f"Preserved retired skill backing a historical Claude alias: {path}")
-            continue
         try:
             _ensure_real_parents(parent, [path])
+            # A historical shared directory may still back a registered Claude
+            # link. Do not silently orphan the other harness.
+            if key == "codex_skills" and any(alias.casefold() == name.casefold() for alias in state["aliases"]) and apply._lexists(path):
+                warnings.append(f"Preserved retired skill backing a historical Claude alias: {path}")
+                continue
             if apply._lexists(path) and apply.fingerprint_directory(path) != record["fingerprint"]:
                 warnings.append(f"Preserved locally modified retired skill: {path}")
                 continue
@@ -1009,8 +1022,18 @@ def _sync_selected(checkout: Path, home: Path, harness: str, app_data: Path | No
             raise SyncError(f"Ownership state changed to an unsafe type: {ownership_path}")
         return ownership_path.read_bytes()
 
-    completed: list[tuple[Path, Path | None]] = []
+    if not installs and not removals and state_before == desired.encode("utf-8"):
+        # Preflight already fingerprinted selected content. With no mutation,
+        # there is no need to stage, traverse again or rewrite ownership.
+        _check_head(checkout, commit)
+        if current_bytes() != state_before:
+            raise SyncError(f"Global ownership state changed after preflight: {ownership_path}")
+        return SyncResult(harness, checkout, commit, checkout / MANIFEST_FILENAME, ownership_path,
+                          root, skill_plans, pi_plans, agent_plans, legacy, warnings=warnings)
+
+    completed: list[tuple[Path, Path | None, str | None, bool]] = []
     keep_recovery = False
+    state_write_attempted = False
     try:
         if installs or removal_backups or state_before != desired.encode("utf-8"):
             stage.mkdir(parents=True)
@@ -1053,14 +1076,14 @@ def _sync_selected(checkout: Path, home: Path, harness: str, app_data: Path | No
                 saved = backup / relative
                 saved.parent.mkdir(parents=True, exist_ok=True)
                 os.replace(item.target, saved)
-            completed.append((item.target, saved))
+            completed.append((item.target, saved, item.source.fingerprint, isinstance(item, SkillPlan)))
             os.replace(stage / relative, item.target)
         for item, relative in removal_backups:
             _check_removal(home, parent, state, item, True)
             saved = backup / relative
             saved.parent.mkdir(parents=True, exist_ok=True)
             os.replace(item.path, saved)
-            completed.append((item.path, saved))
+            completed.append((item.path, saved, None, item.kind == "directory"))
         for item in removals:
             _ensure_real_parents(parent, [item.path])
             if apply._lexists(item.path):
@@ -1076,21 +1099,42 @@ def _sync_selected(checkout: Path, home: Path, harness: str, app_data: Path | No
         if current_bytes() != state_before:
             raise SyncError(f"Global ownership state changed during publication: {ownership_path}")
         if state_before != desired.encode("utf-8"):
+            state_write_attempted = True
             apply._atomic_write(ownership_path, desired)
     except Exception as exc:
         rollback_errors = []
-        for target, saved in reversed(completed):
+        for target, saved, installed_fingerprint, directory in reversed(completed):
             try:
                 _ensure_real_parents(parent, [target])
+                if saved is not None and not apply._lexists(saved):
+                    raise SyncError(f"Transaction backup is missing: {saved}")
                 if apply._lexists(target):
+                    # Do not delete an independently changed destination.
+                    if installed_fingerprint is None:
+                        raise SyncError(f"Retired destination reappeared: {target}")
+                    actual = apply.fingerprint_directory(target) if directory else (
+                        _file_fingerprint(target) if apply._entry_kind(target) == "file" else None
+                    )
+                    if actual != installed_fingerprint:
+                        raise SyncError(f"Published destination changed before rollback: {target}")
                     _remove_path(target)
                 if saved is not None:
-                    if not apply._lexists(saved):
-                        raise SyncError(f"Transaction backup is missing: {saved}")
                     target.parent.mkdir(parents=True, exist_ok=True)
                     os.replace(saved, target)
             except Exception as rollback_exc:
                 rollback_errors.append(f"{target}: {rollback_exc}")
+        if state_write_attempted:
+            try:
+                actual_state = current_bytes()
+                if actual_state != state_before:
+                    if actual_state != desired.encode("utf-8"):
+                        raise SyncError("Ownership was independently modified; refusing overwrite")
+                    if state_before is None:
+                        ownership_path.unlink()
+                    else:
+                        os.replace(transaction / "ownership-before.json", ownership_path)
+            except Exception as rollback_exc:
+                rollback_errors.append(f"{ownership_path}: {rollback_exc}")
         if rollback_errors:
             keep_recovery = True
             raise SyncError(f"Sync failed ({exc}); rollback incomplete. Recovery retained at {transaction}:\n- " + "\n- ".join(rollback_errors)) from exc
@@ -1125,6 +1169,7 @@ def sync_checkout(
 
 def print_result(result: SyncResult) -> None:
     print(f"agent-core sync: OK ({result.commit[:12]})")
+    print(f"Source commit: {result.commit}")
     print(f"Harness: {result.harness}" + (" (default)" if result.harness == DEFAULT_HARNESS else ""))
     print(f"Skills ({len(result.skills)}): " + (", ".join(p.source.name for p in result.skills) or "none"))
     for label, classifications in (
@@ -1140,8 +1185,7 @@ def print_result(result: SyncResult) -> None:
             print(f"Notice: {item.replacement_notice}: {item.target}")
     for warning in result.warnings:
         print(f"Warning: {warning}")
-    if result.removed:
-        print(f"Retired ({len(result.removed)}): " + ", ".join(str(p.path) for p in result.removed))
+    print(f"Retired ({len(result.removed)})" + (": " + ", ".join(str(p.path) for p in result.removed) if result.removed else ""))
     if result.cleared:
         print(f"Cleared missing ownership ({len(result.cleared)}): " + ", ".join(str(p.path) for p in result.cleared))
     if result.harness == "pi":
@@ -1155,7 +1199,7 @@ def print_result(result: SyncResult) -> None:
     else:
         print(f"Verified: ~/{SKILL_ROOTS[result.harness].as_posix()} (global guidance untouched)")
     print(f"Native destination: {result.shared_base}")
-    print("No other harness synced; historical Pi migrations only when explicitly selected.")
+    print("No other harness synced; historical Pi migrations only when Pi is selected.")
     print("Supported harnesses: " + ", ".join(HARNESSES) + f" (default: {DEFAULT_HARNESS}); use --harness <name>")
 
 
