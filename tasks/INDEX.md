@@ -8,7 +8,7 @@
 
 ## Next
 
-- [Reliable multi-harness skill sync, safe retirement and session handoff](2026-12/skill-design/2026-12-10--retire-unused-skills.md) — Active · Sequence 1: source retirement/handoff delivered; next: design OpenCode-default five-harness sync, safe reconciliation, authoring safeguards and performance; implementation approval pending.
+- [Reliable multi-harness skill sync, safe retirement and session handoff](2026-12/skill-design/2026-12-10--retire-unused-skills.md) — Active · Sequence 1: source implementation delivered to main; Linux/Windows CI passed; next: separately authorized selected-harness adoption and fresh-session validation.
 - [Design trustworthy Git delivery from OpenCode Mobile](2026-12/agent-observability/2026-12-03--trustworthy-git-and-continuation.md) — Active · Sequence 2: develop the per-task Git delivery workflow; design only.
 - [Introduce Adaptive Delegation](2026-12/delegation/2026-12-10--adaptive-implementation-delegation.md) — Active · Sequence 3: canonical source and research delivered on main; next: safe installed-copy retirement, separately authorized adoption and ordinary-use observation.
 - [Refine Grilling for high-value human decisions](2026-12/skill-design/2026-12-10--refine-grilling.md) — Active · Sequence 4: proactive selectable-question source delivered on main; next: observe harness adoption or authorize runtime validation.
