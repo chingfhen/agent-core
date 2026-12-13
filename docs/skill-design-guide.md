@@ -173,6 +173,8 @@ Require verifiable completion where it matters, but do not turn ordinary work in
 
 For consequential or unfamiliar skill design, investigate the applicable evidence and existing practices once, compare alternatives against the actual problem, and critically select the durable techniques that materially improve the intended outcome. Encode the selected, actionable procedure, gates and limitations in the canonical skill or its selectively loaded references, with useful source links. Do not make future agents redo the same research as a routine invocation prerequisite. Recheck material changing facts, version-specific constraints, new evidence or observed failures when relevant. Do not treat published findings as proof that our skill works; verify representative behavior proportionately. Simple changes need no ceremonial literature review.
 
+Skill authors own distilling domain research into useful, selective heuristics, practical techniques and proportionate safeguards. Executors apply that guidance to the actual task; do not require them to rediscover the underlying research, repeat a generic strategic checklist, or transfer routine execution choices to the human. Prefer observable actual value over invocation frequency; unsupported optional capabilities must degrade gracefully where the task permits.
+
 ## Observability is part of the deliverable
 
 **Accepted design (2026-12-03; canonical rollout implemented, fresh-session behavioral validation pending).** Observability is a minimal, portable convention embedded in each skill, governed by this guide rather than global AGENTS.md or harness configuration. Put the design burden on the skill author, not the executing agent.

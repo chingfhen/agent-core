@@ -67,17 +67,9 @@ For substantial tasks and handoffs, maintain a selective Relevant context or Res
 
 On creation, substantial handoff or resumption, consult relevant canonical docs and selectively recall KB findings when material. Link rather than copy project truth. Retain exact usable paths/headings or remote locators, what they provide, and when to read them. Identify accepted design, observed evidence, procedure or unresolved investigation; include confirmed working system/repository and prerequisite tasks' specific outputs when relevant. Distinguish required-before-next-action from conditional later references. Verify links; an inaccessible required source is a readiness gap, not permission to guess. Preserve essential consequences in the task itself so it remains supervisable.
 
-## Implementation delegation contract
+## Execution strategy
 
-During planning, use delegate-implementation if the human explicitly requests it or when preparing/substantially revising a substantial implementation-ready task with plausibly separable work. It owns strategy, harness/model/effort, coordination and fallback. A small indivisible task needs no specialist pass; early unsettled design should defer. Record the decision in the same task when authorized, not a registry:
-
-- Main agent: concise decisive reason.
-- Defer: missing prerequisite or human-owned decision, and next decision owner.
-- Delegate: rationale and expected benefit/resource tradeoff; intended harness, workers and bounded deliverables, model/effort verified vs proposed/unknown, interfaces/sources, parent-owned architecture/integration, read/write boundaries and isolation, coordination order, verification, receipt requirements, limits and fallback/stop conditions; actual human approval state.
-
-A surfaced specific worker plan accepted by the human (including within task plan approval) counts once; merely writing it, silence or broad agent permission does not. No extra ceremonial approval if already specific. Other costs, credentials, Git actions and external effects retain independent gates.
-
-At execution do NOT invoke delegate-implementation to reconsider strategy. Verify the actual approved plan, harness, model/effort controls, permissions, tools, quotas, source state/interfaces and safe isolation before launch. Follow only approved assignments and fallback; if unavailable or unsafe, stop for replanning unless an expressly approved fallback applies. No recorded worker plan means normal main-agent execution, not opportunistic worker invention. Inspect actual artifacts and integrated behavior, not worker assertions. Preserve a compact planned-versus-actual receipt: actual worker/model/effort/harness if known, child-session/artifact links, checks, usage or unknown, deviations/fallback and next action. Report it without writing if task edits are barred.
+[Adaptive Delegation](../../adaptive-delegation/SKILL.md) owns proactive, resource-conscious native subagent use during authorized implementation. Task planning does not require a worker decision or assignment. The executing agent may choose in-scope delegation within existing permissions and resource boundaries; preserve explicit narrower task restrictions, independent approval gates and parent accountability. Save consequential actual outcomes or deviations when authorized through ordinary task maintenance, not mandatory worker plans or receipts.
 
 ## Maintenance, resume and execution
 
@@ -89,7 +81,7 @@ Honor legacy Execution Gate fields conservatively: Waiting for Dependency needs 
 
 Apply operational preflight relative to the **next action**, not all future steps. Check relevant approvals, access, private-data boundaries, cost/quotas, current dependencies and interfaces, production state, destructive effects, recovery, retries and a safe verification path. Do not demand deployment checks to save an idea. For blockers state what is blocked, why, who/what clears it and evidence if non-obvious. A permitted safe investigation may proceed while implementation is blocked. Never bypass human gates, poll indefinitely or assert readiness without prerequisites.
 
-Perform only permitted work through the appropriate execution skills. If actual evidence contradicts the plan, resolve routine details within discretion or stop at material human-owned choices. Execution ordinarily includes that task's state/index bookkeeping unless a stricter gate requires separate permission. No implicit unrelated edits, cross-resource review, deployment, spending or workers.
+Perform only permitted work through the appropriate execution skills. If actual evidence contradicts the plan, resolve routine details within discretion or stop at material human-owned choices. Execution ordinarily includes that task's state/index bookkeeping unless a stricter gate requires separate permission. No implicit unrelated edits, cross-resource review, deployment or spending authority. Delegation within authorized implementation remains subject to Adaptive Delegation and actual narrower permissions; task maintenance itself does not authorize worker launches.
 
 ## Checkpoint, handoff and close
 
