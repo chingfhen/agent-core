@@ -1,6 +1,6 @@
 # Agent OS Steward Contract
 
-**Last Updated:** 2026-11-26
+**Last Updated:** 2026-12-13
 
 **Status:** Current
 
@@ -12,8 +12,8 @@
 
 - You are the steward agent when working in this repository.
 - `skills/` is the hand-edited production source. Do not change production workflow skills unless the human explicitly approves the skill edit.
-- `agent-core sync` defaults to Pi-native publication. `agent-core sync --harness devin` explicitly publishes shared skills and declared Devin agents under `%APPDATA%\devin\`; `--harness opencode` publishes shared skills under `~/.config/opencode/skills/`. Global guidance and harness settings stay unmanaged.
-- Do not hand-maintain managed copies. Sync owns exact declared per-harness resources recorded in `~/.agent-core-state/ownership.json`; verified previously managed `.agents/` copies and registered Claude aliases are safely retired only by Pi migration.
+- OpenCode is the default. Explicit `--harness opencode|codex|claude|devin|pi` selects one target; the command lists supported targets. Shared skills use one manifest and the standard global roots. Only Pi and Devin also publish their declared harness-specific resources. Global guidance and harness settings stay unmanaged.
+- Do not hand-maintain managed copies. Exact selected-harness destinations are tracked in `~/.agent-core-state/ownership.json`; historical Pi migrations and ownership transitions follow the distribution contract.
 - `docs/agent-core-operating-manual.md` is the canonical human command reference.
 - Before editing `tasks/`, read Agent Builder Sync and `references/tasks.md`; before editing docs, README or explicitly owned guidance read Agent Builder Sync and `references/docs.md`. Preserve independent owners and this repository's explicit task-write gate. Retired skill names are historical; use current Retrieve/Sync routing and preserve binding local constraints.
 - Prefer durable guidance updates in `AGENTS.md`, `docs/`, and `prompts/` over production skill edits. `global/AGENTS.md` is retained but no longer published by sync.
@@ -93,25 +93,25 @@ Installed or generated surfaces include:
 - real skill copies under `~/.pi/agent/skills/<personal-skill>/`;
 - declared Pi agents and templates under `~/.pi/agent/agents/*.md` and `~/.pi/agent/prompts/*.md`;
 - explicit Devin copies under `%APPDATA%\devin\skills\` and `%APPDATA%\devin\agents\`;
-- explicit OpenCode shared skills under `~/.config/opencode/skills/<name>/`;
+- explicit OpenCode shared skills under `~/.config/opencode/skills/<name>/` (default), Codex under `~/.agents/skills/<name>/`, and Claude Code under `~/.claude/skills/<name>/`;
 - `~/.agent-core-state/ownership.json`;
 - derived `memory/memory.sqlite` and `MEMORY_INDEX.md`.
 
 ### Global Sync Rules
 
 - `~/.agent-core` is the fixed canonical checkout. Do not add configurable checkout paths, credential handling, or another bootstrap package.
-- All three personal manifests are manual allowlists. Never infer publication by scanning `skills/`, `pi/`, or `devin/`.
+- Personal manifests are manual allowlists. Never infer publication by scanning source folders. For every skill addition/retirement reconcile the shared manifest and catalogue, affected live references, and maintainer tests; do not edit per-harness retirement lists.
 - Keep the console launcher and CMD installer small and stable. The normal Windows path must not require PowerShell, `uv`, `pip`, elevation, or downloaded packages.
 - Require Python 3.10+ and keep runtime code standard-library-only.
 - The launcher must reject dirty checkouts and unfinished Git operations and cross a fresh-process boundary before sync code runs. Ordinary sync attempts authenticated fast-forward pull; on failure it warns and may publish only the still-valid, clean, unchanged local commit with freshness unverified. `sync --no-pull` skips the attempt. Never bypass source validation or silently fall back.
 - Require every configured skill source to match tracked committed content. Do not require `global/AGENTS.md` for sync.
-- Preflight each configured skill, harness-specific agent/template, and ownership record. OpenCode publication is shared-skills-only. Do not inspect or modify global system guidance or harness settings.
-- The committed manifests are authoritative for exactly declared destinations in the selected harness: overwrite different installed files/directories, even if unmanaged or locally edited. Refuse unsupported file types and unsafe parents. Legacy `.agents/` migration still requires verified fingerprints and remains Pi-only.
-- Preserve unrelated files under every parent directory. Selecting `agent-builder-sync` triggers the named Agent Builder consolidation: for the selected harness only, retire exact unchanged fingerprint-owned predecessors (the former `agent-builder` skill, the seven original workflows and the known historical names `project-tasks`, `project-docs`, `knowledge-base`, `agent-lessons`, `manage-python-env`, `manage-python-agent-envs`, `manage-python-uv`). Modified, unowned, or unsafe copies block with exact paths before publication; do not delete them automatically. Pi additionally handles its verified legacy `.agents/` copies and registered Claude aliases. Retirement and publication share the existing rollback transaction; unrelated skills and other harnesses are untouched. The prior named Python-only migration remains supported when `run-and-manage-python` alone is selected. Ordinary manifest removal still does not prune.
-- Stage, fingerprint and verify selected resources; migrate verified legacy-owned copies and registered aliases through the same rollback transaction; atomically publish ownership last. Preserve unrelated, unowned and unselected resources.
-- Default sync publishes selected files only under `~/.pi/agent/{skills,agents,prompts}/`. The explicit Devin harness publishes only under `%APPDATA%\devin\{skills,agents}\`; explicit OpenCode sync publishes only under `~/.config/opencode/skills/`; never target another harness implicitly.
+- Preflight selected sources, exact target paths and ownership records. OpenCode, Codex and Claude publish shared skills only; Pi/Devin also publish their declared native resources. Do not inspect or modify global system guidance or settings.
+- The committed manifests are authoritative for exactly declared selected-harness destinations: safely overwrite differing installed copies even if unmanaged or locally edited, and report such replacements. Refuse unsupported file types/unsafe parents.
+- Retire deselected native shared skills only from exact recorded selected-harness ownership with matching fingerprints; preserve modified/unsafe and unowned copies. Keep existing named migration safety and historical ownership transitions as documented; never retire newly owned Codex/Claude copies during Pi migration. No unrelated or project-local cleanup.
+- Serialize state writers, stage changed payloads only, verify content and safe retirement, atomically write ownership last and roll back on failure. Preserve recovery data if rollback is incomplete. Do not copy/rewrite unchanged content needlessly.
+- Default sync targets OpenCode only. Explicit targets use the native roots in the distribution contract, never syncing another target implicitly. Verified historical Pi migrations are the bounded compatibility exception.
 - Never modify project `.gitignore`, project source, credentials, MCP settings, or harness security configuration during global sync.
-- Successful sync prints the commit, selected harness, exact declared names/counts, verified native root, and Pi migration count when relevant. Conflicts report exact paths.
+- Successful sync prints source commit/refresh status, target, meaningful changes, exact collision/retirement/preservation paths, and supported target names; distinguish filesystem verification from harness adoption.
 
 Canonical details: `docs/consumer-repo-enrollment.md`.
 
@@ -160,7 +160,7 @@ The canonical contract is [workspace configuration](docs/workspace-configuration
 | Personal list | `personal-skills.toml` | Authoritative copied skill set. |
 | Workspace contract | `docs/workspace-configuration.md` | Setup, explicit resource routing, and customization boundaries. |
 | CLI launcher | `agent_core/bootstrap.py` | Canonical refresh and fresh-process boundary. |
-| Sync engine | `agent_core/sync.py` | Pi-default and explicit Devin/OpenCode publication, verification, safe migration and rollback. |
+| Sync engine | `agent_core/sync.py` | OpenCode-default five-target publication, reconciliation, verification and recovery. |
 | Legacy retirement | `agent_core/retire.py` | Safe cleanup of prior project-local installations. |
 | Memory contract | `docs/memory-pilot.md` | Ledger schema, approval boundary, and tooling behavior. |
 | Active handoff | `tasks/` | Fresh-session continuity for unfinished work. |
