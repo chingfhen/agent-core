@@ -123,7 +123,7 @@ class ManifestTests(unittest.TestCase):
 class AgentCoreSyncTests(unittest.TestCase):
     def setUp(self) -> None:
         self.temporary = tempfile.TemporaryDirectory()
-        self.root = Path(self.temporary.name)
+        self.root = Path(self.temporary.name).resolve()
         self.checkout = self.root / "canonical"
         initialize_repo(self.checkout)
         write_skill(self.checkout, "demo", "version one")
@@ -605,7 +605,7 @@ class PiMigrationTests(unittest.TestCase):
 
     def setUp(self) -> None:
         self.temporary = tempfile.TemporaryDirectory()
-        self.root = Path(self.temporary.name)
+        self.root = Path(self.temporary.name).resolve()
         self.checkout = self.root / "canonical"
         initialize_repo(self.checkout)
         write_skill(self.checkout, "demo", "canonical skill")
@@ -779,7 +779,7 @@ class PiMigrationTests(unittest.TestCase):
 class LegacyApplyAndRetirementTests(unittest.TestCase):
     def setUp(self) -> None:
         self.temporary = tempfile.TemporaryDirectory()
-        self.root = Path(self.temporary.name)
+        self.root = Path(self.temporary.name).resolve()
         self.checkout = self.root / "canonical"
         initialize_repo(self.checkout)
         write_skill(self.checkout, "demo", "version one")
@@ -843,7 +843,7 @@ class LegacyApplyAndRetirementTests(unittest.TestCase):
 class AgentCoreBootstrapTests(unittest.TestCase):
     def setUp(self) -> None:
         self.temporary = tempfile.TemporaryDirectory()
-        self.root = Path(self.temporary.name)
+        self.root = Path(self.temporary.name).resolve()
         self.upstream = self.root / "upstream"
         initialize_repo(self.upstream)
         shutil.copytree(
