@@ -177,6 +177,61 @@ class MultiHarnessSyncTests(unittest.TestCase):
             self.publish("codex")
         self.assertFalse(self.target("codex", "keep").exists())
 
+    def test_empty_transaction_left_after_cleanup_does_not_block_devin_sync(self):
+        self.publish("devin")
+        state_file = sync.global_state_path(self.home)
+        before = state_file.read_bytes()
+        transaction = state_file.parent / ("transaction-" + "a" * 32)
+        transaction.mkdir()
+        result = self.publish("devin")
+        self.assertFalse(transaction.exists())
+        self.assertEqual(state_file.read_bytes(), before)
+        self.assertTrue(all(p.classification == "unchanged" for p in result.skills))
+        self.assertFalse(self.target("opencode", "keep").exists())
+
+    def test_nonempty_or_unexpected_transaction_is_preserved(self):
+        self.publish("devin")
+        state_file = sync.global_state_path(self.home)
+        before = state_file.read_bytes()
+        transaction = state_file.parent / ("transaction-" + "b" * 32)
+        transaction.mkdir()
+        journal = transaction / "recovery.json"
+        journal.write_text("recovery evidence", encoding="utf-8")
+        with self.assertRaisesRegex(sync.SyncError, "Unresolved sync transaction"):
+            self.publish("opencode")
+        self.assertEqual(journal.read_text(encoding="utf-8"), "recovery evidence")
+        self.assertEqual(state_file.read_bytes(), before)
+        self.assertFalse(self.target("opencode", "keep").exists())
+        journal.unlink()
+        transaction.rmdir()
+        unexpected = state_file.parent / "transaction-unknown"
+        unexpected.mkdir()
+        with self.assertRaisesRegex(sync.SyncError, "Unresolved sync transaction"):
+            self.publish("opencode")
+        self.assertTrue(unexpected.is_dir())
+
+    def test_transaction_alias_is_not_removed(self):
+        self.publish("devin")
+        state_dir = sync.global_state_path(self.home).parent
+        target = self.root / "outside-transaction"
+        target.mkdir()
+        alias = state_dir / ("transaction-" + "c" * 32)
+        if os.name == "nt":
+            result = subprocess.run(["cmd.exe", "/d", "/c", "mklink", "/J", str(alias), str(target)], capture_output=True, text=True)
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        else:
+            alias.symlink_to(target, target_is_directory=True)
+        try:
+            with self.assertRaisesRegex(sync.SyncError, "Unresolved sync transaction"):
+                self.publish("opencode")
+            self.assertTrue(alias.exists())
+            self.assertTrue(target.is_dir())
+        finally:
+            if os.name == "nt":
+                alias.rmdir()
+            else:
+                alias.unlink()
+
     def test_general_retirement_rolls_back_with_state_failure(self):
         self.publish("claude")
         before = sync.global_state_path(self.home).read_bytes()
