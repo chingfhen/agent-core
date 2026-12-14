@@ -1,6 +1,6 @@
 # Personal Resource Distribution — Selected Harness
 
-**Last Updated:** 2026-12-13
+**Last Updated:** 2026-12-14
 
 **Status:** Current
 
@@ -82,7 +82,7 @@ Preflight validates committed sources, versioned ownership, actual safe native p
 
 Retirement candidates are the selected harness's fingerprint-owned native shared skill records minus selected manifest names. Exact unchanged copies are removed; absent copies clear only ownership metadata. Modified or unsafe copies retain their files and ownership, with path warnings; unknown unmanaged folders are neither scanned nor deleted. Re-selection reinstalls or updates the skill. General skill retirement does not apply to agents/prompts. The earlier Agent Builder and Python named migrations still preflight exact known predecessors for Pi, Devin and OpenCode; modified, unowned or unsafe named predecessors block rather than be removed. Verified legacy Pi resources/aliases and the named retired Pi prompt retain guarded migration. New Codex/Claude use general native reconciliation, not new hard-coded lists.
 
-One common transaction stages changed payloads only, repeats preflight at mutation boundaries, verifies publication and removals, and writes ownership atomically last. A machine-local lock serializes sync state writers; a changed source HEAD or destination aborts safely. Ordinary no-op sync does not copy payloads or rewrite unchanged state. Failed publication rolls back earlier changes. On incomplete rollback/interruption, preserve transaction backups and recovery.json, report the path and refuse new sync until the human inspects/reconciles that state. There is no automatic crash recovery or forced deletion; don't remove a stale lock until no sync is running and recovery is complete.
+One common transaction stages changed payloads only, repeats preflight at mutation boundaries, verifies publication and removals, and writes ownership atomically last. A machine-local lock serializes sync state writers; a changed source HEAD or destination aborts safely. Ordinary no-op sync does not copy payloads or rewrite unchanged state. Failed publication rolls back earlier changes. On incomplete rollback/interruption, preserve transaction backups and recovery.json, report the path and refuse new sync until the human inspects/reconciles that state. Under that lock, sync automatically removes only real, empty directories with generated transaction names using non-recursive removal. Non-empty, unsafe or unremovable transactions remain blocked for explicit recovery; there is no automatic replay or forced deletion. Don't remove a stale lock until no sync is running and recovery is complete.
 
 ## Authoring and observability
 
