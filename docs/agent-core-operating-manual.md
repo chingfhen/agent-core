@@ -1,6 +1,6 @@
 # Agent Core Human Operating Manual
 
-**Last Updated:** 2026-12-13
+**Last Updated:** 2026-12-14
 
 **Status:** Current
 
@@ -306,7 +306,7 @@ Sync fails closed rather than adopting existing content. Keep installed files in
 
 ### Sync interrupted or rollback incomplete
 
-Do not rerun blindly. Read the reported transaction directory under `~/.agent-core-state/`, including `recovery.json`, `ownership-before.json` when present, and backups. Establish which moves completed and reconcile the actual paths/state without destroying independent edits. A stale `sync.lock` must only be removed after confirming no sync is running and recovering any transaction. No force-prune or automatic crash recovery is provided.
+Sync automatically removes an empty, real transaction directory with a generated transaction name while holding the sync lock; no manual cleanup is needed for that case. If sync still reports an unresolved transaction, do not rerun blindly. Read the reported directory under `~/.agent-core-state/`, including `recovery.json`, `ownership-before.json` when present, and backups. Establish which moves completed and reconcile the actual paths/state without destroying independent edits. A stale `sync.lock` must only be removed after confirming no sync is running and recovering any transaction. Non-empty or unsafe transactions are never automatically deleted or replayed.
 
 ## Quick Reference
 
