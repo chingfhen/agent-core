@@ -825,9 +825,20 @@ def _sync_lock(home: Path):
             "If no sync is running, inspect any transaction recovery data before removing the stale lock."
         ) from exc
     try:
-        unfinished = sorted(state_dir.glob("transaction-*"))
-        if unfinished:
-            raise SyncError(f"Unresolved sync transaction; inspect recovery.json and backups: {unfinished[0]}")
+        for transaction in sorted(state_dir.glob("transaction-*")):
+            # A completed cleanup can leave only the empty directory behind.
+            # Under the sync lock, remove only real, empty transaction roots.
+            # Never recurse or discard a journal, backup, link or other evidence.
+            if (re.fullmatch(r"transaction-[0-9a-f]{32}", transaction.name)
+                    and apply._entry_kind(transaction) == "directory"):
+                try:
+                    transaction.rmdir()
+                except OSError:
+                    pass  # Non-empty or inaccessible: retain the recovery gate.
+                else:
+                    print(f"agent-core: removed empty transaction directory: {transaction}")
+                    continue
+            raise SyncError(f"Unresolved sync transaction; inspect recovery.json and backups: {transaction}")
         yield
     finally:
         try:
