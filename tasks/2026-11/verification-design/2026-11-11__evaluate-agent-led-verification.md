@@ -2,7 +2,7 @@
 
 **File:** `tasks/2026-11/verification-design/2026-11-11__evaluate-agent-led-verification.md`
 **Created:** 2026-11-11
-**Last Updated:** 2026-12-10
+**Last Updated:** 2026-12-16
 **Priority:** Next
 **Status:** Active
 
@@ -14,11 +14,11 @@
 
 **Success Bar:** The human can judge what the capability adds beyond ordinary execution and current guidance, who remains accountable, what causes it to run, what it may change, when it stops, and how a real feature would demonstrate its value. A polished skill file alone is not the desired outcome.
 
-**Chosen Direction:** Unresolved. Explore a capability-first approach under the approved Agent Core guiding principles: better observation paths, runnable environments, synthetic test data and feedback before more instructions. A separate skill is only one candidate; no architecture or implementation is approved.
+**Chosen Direction:** Capability-first direction reaffirmed 2026-12-16. Human approves pursuing shared agent-accessible browser and research tooling in the existing Sprite environment, subject to scoped provisioning approval; no dedicated evaluator, formal evaluation workflow or verification skill selected. Whether this task merits further skill design remains unresolved.
 
 **Current State:** No verification skill, consumer guidance, runtime instrumentation, or pilot has been implemented by this work. The former engineering skill has been retired; its archived instructions are historical evidence, not current execution ownership. The main agent and applicable guidance remain responsible for ordinary delivery and verification. Tripverge's inspected docs describe intended behavior; no working application or browser-testing setup was established in this assessment.
 
-**Next Action:** In a human-started follow-up session, first explain the concrete value in terms of the human's actual workflow and determine where they currently have to intervene in checking or correcting agent work. Inspect relevant current guidance and a representative task; distinguish missing knowledge, capabilities, feedback and judgment. Compare ordinary execution, project-level runnable/observable capabilities, targeted guidance and a separate skill. Recommend the minimum valuable next step (including no change) before any implementation or pilot. Use `technical-design` when the human requests substantive design exploration.
+**Next Action:** Coordinate with the [shared agent capabilities task](../../2026-12/playground/2026-12-16--equip-shared-agent-workspace.md), which owns tool/readiness design and eventual authorized demonstration. Revisit the need for additional verification behavior only when actual human checking burden or representative results show a gap beyond ordinary execution and those capabilities. Do not launch a separate evaluator pilot by default. A human-started discussion may still explore the value using current evidence. Use `technical-design` when requested.
 
 **Blockers:** None for discussion/read-only investigation. Implementation is gated on the human selecting and approving a direction; missing runtime capability must be established rather than assumed.
 
@@ -29,6 +29,10 @@
 - The next session may read and discuss relevant local sources and maintain this task when asked to resume/manage it. Production skill edits, Tripverge changes, tools/infrastructure installation, spending, internet exposure, deployment, Git publication, and harness sync require their own explicit scope approval.
 - The human deferred acting on the broader critique of their memory/governance skills. Do not reopen a general simplification or policy cleanup under this task.
 - Human teaching is a separate capability. Its approved revision is recorded in [the learning task](../learning-design/2026-11-11__strengthen-learning-teaching-method.md). Do not make verification responsible for assessing or proving human understanding.
+
+## Update — 2026-12-16
+
+Following discussion of agent coaching, Addy Osmani's *How I use Claude Code to build apps* (https://x.com/addyosmani/status/2132737146096353512), OpenAI harness engineering and the planned Playground, the human explicitly wants agents to use/evaluate their own work with less human intervention. They do not currently see sufficient personal value in sophisticated independent evaluation. The practical direction is shared browser/tool capabilities, realistic synthetic fixtures, reproducible execution, relevant tests/logs and selective review through existing Adaptive Delegation. No evaluator agent, scoring service, mandatory formal verification or new skill is approved. The [Playground design](../../2026-12/playground/2026-12-16--design-playground-workspace.md) and [shared agent capabilities](../../2026-12/playground/2026-12-16--equip-shared-agent-workspace.md) tasks own local preview and shared runtime work respectively; do not duplicate them here. No live trial or tool installation has been performed. This task's original proposal and conditional TripVerge pilot remain useful evidence, not a currently authorized implementation plan.
 
 ## Capability-first reframing (2026-12-10)
 
