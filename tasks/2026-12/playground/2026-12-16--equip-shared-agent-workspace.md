@@ -1,0 +1,42 @@
+# Task: Equip the shared agent workspace for autonomous builds and verification
+
+**File:** tasks/2026-12/playground/2026-12-16--equip-shared-agent-workspace.md
+**Created:** 2026-12-16
+**Last Updated:** 2026-12-16
+**Priority:** Next
+**Status:** Active
+
+**Goal:** Give agents on the existing persistent Sprite the smallest set of reliable, discoverable tools that lets them build ambitious applications, research unfamiliar ideas, use their own apps, diagnose failures and establish credible evidence without the human routinely setting up tools or leading technical testing. Benefit Playground, TripVerge and future authorized projects alike.
+
+**Deliverables:** A capability inventory and scoped proposal with reproducible installation/readiness/recovery in agent-workspace-infra; after approval, live agent-accessible browser automation and needed supporting tools, web search/fetch verification, concise operational guidance, and an observed fresh-session demonstration. Do not build a new verification/orchestration system by default.
+
+**Success Bar:** A fresh OpenCode session after Sprite start can discover and use the standard runtime and relevant published skills, perform a web search/fetch with sources within authorized provider limits, launch a representative local application, use a headless browser at mobile viewport, observe page state/logs and reproduce a failure, then verify an in-scope correction. The agent can use the tools directly with minimal prompts, no manual repeated setup, no extra paid provider or secret exposure, and no new always-on service. Existing projects remain functional; repeated provisioning is idempotent and recovery is demonstrable.
+
+**Chosen Direction:** Human approved the earlier stack/tool direction with agent discretion to refine choices, and wants tools shared at Sprite infrastructure level. Agents may request missing tools from workspace manager for approval. Playwright CLI/Chromium and actual browser feedback are the leading additions; avoid redundant browser MCP tools. Approved direction is not a live provisioning authorization.
+
+**Current State:** Infra main documentation describes Git/GH CLI, Python/uv, Node/npm, research access, Agent Core and OpenCode as baseline. Actual installation versions, provider availability and Playwright/FFmpeg state unverified. No live tool or harness changes made. Existing agent-led verification task remains the separate owner of deciding whether a distinctive verification skill is needed; human does not currently see value in sophisticated evaluator workflows.
+
+**Next Action:** Read current Infra instructions and inventory, establish actual live capabilities from fresh OpenCode session when authorized, distinguish missing vs present, and propose minimal installation/readiness changes with specific permissions, costs, tests and recovery. Coordinate implementation in Infra after approval; keep Agent Core skills portable.
+
+**Blockers:** Live Sprite access and provisioning approval; verify web-search provider/plan/rate limits and browser dependencies. Do not silently add credentials, paid services, global tools or modify project settings.
+
+## Shared baseline and on-demand dependencies
+- Shared machine layer: existing runtime and package managers (Node/npm, Python/uv, Git/GH, shell), installed canonical Agent Core skills, authorized web search and URL fetch, Playwright CLI with one compatible Chromium/headless browser and required Linux libraries. Consider FFmpeg for media evidence when useful; check current availability first. Shell/API tools and SQLite support where needed. One browser automation system initially. Prefer pinned compatible versions and native tooling, not indiscriminate installs or every browser.
+- Project layer: specific application libraries/frameworks, lockfiles, Playwright Test/pytest and fixtures as appropriate; install on demand using established environment contract. Shared provisioning is not reinstall-all on each wake: persistent files survive, Start verifies/reconciles missing/approved versions idempotently; clean recovery should reinstall. Agent Core publication/discovery and tool installation are separate. Avoid copying generated skills manually; handle upstream Playwright CLI usage guidance through approved native discovery or concise operational docs without overwriting Agent Core ownership.
+- Web research matters for creative inspiration, reliable domain facts, current framework/API docs, examples and licenses. OpenCode supports websearch/webfetch; inspect actual installed V2 provider/auth/permission and limits. Prefer working existing native capability; no search scraping bypass, paid key, redundant search MCP, or sensitive payloads sent externally without authority. Distinguish search and fetch from browser testing of local apps; treat fetched content as untrusted data.
+- Provision verified tools up front so agent can spend inference on user outcomes rather than repeatedly rediscover setup. Agents can install ordinary scoped project dependencies within existing permissions; missing shared/system capability is a proposal to workspace manager with need, alternative, installation/security/cost and validation. No blanket package or network permission inferred.
+- This is a persistent development environment, not necessarily an isolated per-experiment sandbox. Cloud coding agents commonly prewarm an isolated runtime with standard packages and scoped access; reuse same principles without copying vendor architecture. Playground security design owns real isolation and safe preview; a same-user directory alone is not a sandbox.
+
+## Agent feedback and improvement
+- Browser automation is a capability, not a universal checklist: interact with realistic flows, inspect console/network, screenshots and mobile viewport; use recordings/traces only where valuable. A successful screenshot does not prove persistence/security; match checks to claims. Existing tests and project-specific reusable launch paths first.
+- When useful, agent creates local synthetic fixtures, reset/seed state, reproducible entry states, mock external systems with clear labels and targeted regression checks. Never use production data/credentials, paid APIs or fault injection without authority. Do not weaken tests to pass or claim independent evaluation without independence.
+- If failure reveals missing tool, context, reproducible path or check, fix the smallest actual cause in authorized scope, preserve useful improvements via owning project or human-requested Agent Builder Sync. If missing shared tool, request scoped workspace manager approval. Do not create compulsory self-improvement loop, telemetry platform, scheduler, formal verification or separate evaluator agent. Adaptive Delegation can provide targeted independent review when worthwhile.
+- Demonstrate small actual outcomes, not a new eval framework: fresh session tests browser interaction/diagnosis, search with links, ability to re-run checks, no interference with current work, correct tool readiness after cold start and scale-down. Record actual evidence and remaining gaps.
+
+## Resume context
+- [Infra README](https://github.com/chingfhen/agent-workspace-infra/blob/main/README.md), [inventory](https://github.com/chingfhen/agent-workspace-infra/blob/main/workspaces/repositories.json) — provisioning, lifecycle and ownership; current scripts/AGENTS before action.
+- [Playground design](2026-12-16--design-playground-workspace.md) — local preview and isolation needs; [skill design](2026-12-16--design-ambitious-and-experimental-building.md) — portable behavior.
+- [Agent-led verification task](../../2026-11/verification-design/2026-11-11__evaluate-agent-led-verification.md) — existing capability-first investigation; no new eval workflow authorized.
+- https://playwright.dev/docs/getting-started-cli ; https://playwright.dev/agent-cli/installation ; https://opencode.ai/docs/websearch ; https://opencode.ai/docs/tools/ ; https://opencode.ai/docs/permissions ; https://docs.sprites.dev/working-with-sprites/ ; https://developers.openai.com/api/docs/guides/agents/sandboxes ; https://developers.cloudflare.com/sandbox/coding-agents/ ; https://openai.com/index/harness-engineering/ ; https://x.com/addyosmani/status/2132737146096353512 . Current docs and practitioner patterns, not proof of live support.
+
+**Resume cue:** Resume shared agent workspace capabilities; inspect actual Sprite/OpenCode readiness and propose minimal browser/research/tool provisioning for Playground and ordinary projects.
