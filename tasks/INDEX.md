@@ -9,6 +9,10 @@
 
 ## Next
 
+- [Design ambitious and experimental building skills](2026-12/playground/2026-12-16--design-ambitious-and-experimental-building.md) — Active · Develop portable, resource-conscious skill contracts and compare overlap; human review before production edits.
+- [Design and establish the Playground workspace](2026-12/playground/2026-12-16--design-playground-workspace.md) — Active · Architecture/stack direction approved; next: refine naming, Git safeguards, isolation and mobile preview/lifecycle design with Infra before provisioning.
+- [Equip the shared agent workspace for autonomous builds and verification](2026-12/playground/2026-12-16--equip-shared-agent-workspace.md) — Active · Next: inspect Sprite/OpenCode capabilities and propose minimal browser/research tooling, readiness and recovery; live provisioning requires approval.
+
 - [Design trustworthy agent-managed Git delivery across harnesses](2026-12/agent-observability/2026-12-03--trustworthy-git-and-continuation.md) — Active · Sequence 2: human-facing design agreed; next: agent-owned technical design and rollout proposal. Production edits require approval; Mobile acceptance pending.
 - [Reliable multi-harness skill sync, safe retirement and session handoff](2026-12/skill-design/2026-12-10--retire-unused-skills.md) — Active · Sequence 1: source implementation delivered to main; Linux/Windows CI passed; next: separately authorized selected-harness adoption and fresh-session validation.
 - [Introduce Adaptive Delegation](2026-12/delegation/2026-12-10--adaptive-implementation-delegation.md) — Active · Sequence 3: canonical source and research delivered on main; next: safe installed-copy retirement, separately authorized adoption and ordinary-use observation.
@@ -18,7 +22,7 @@
 
 
 - [Introduce System Operations and cumulative operational knowledge](2026-12/system-operations/2026-12-05--introduce-system-operations.md) — Active · System Operations. Source published on main; next: human-started selected-harness pilot and fresh-session operational knowledge reuse validation. Installation/migration not performed.
-- [Evaluate Agent-Led Verification](2026-11/verification-design/2026-11-11__evaluate-agent-led-verification.md) — Active · Verification design. Establish concrete workflow value first, compare capability-first alternatives and decide whether work is warranted; no pilot or implementation approved.
+- [Evaluate Agent-Led Verification](2026-11/verification-design/2026-11-11__evaluate-agent-led-verification.md) — Active · Verification design. Capability-first direction reaffirmed; shared tooling task owns readiness; revisit additional verification behavior only on concrete evidence of a remaining gap. No evaluator pilot approved.
 - [Durable Learning Mechanism for Operational Constraints](2026-10-23__durable-agent-constraint-learning-bookmark.md) — Active. Next action: human evaluates durable options outside this repository; resume when that evaluation identifies a direction or requests further investigation.
 
 - [Redesign YAGNI around total simplicity](2026-12/skill-design/2026-12-10--redesign-yagni.md) — Active · Runtime-behavior refinement implemented on main; next: observe activation and decision behavior after harness adoption, or separately authorize representative validation.
