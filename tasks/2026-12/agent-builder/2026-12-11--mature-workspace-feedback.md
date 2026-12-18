@@ -1,38 +1,52 @@
-# Task: Review Agent Builder feedback from mature workspaces
+# Task: Design high-performance Agent Builder memory retrieval
 
 **File:** `tasks/2026-12/agent-builder/2026-12-11--mature-workspace-feedback.md`
 **Created:** 2026-12-11
-**Last Updated:** 2026-12-11
-**Priority:** Next
+**Last Updated:** 2026-12-19
+**Priority:** Now
 **Status:** Active
 
-**Goal:** Develop collected field feedback into a considered direction for improving Agent Builder as workspaces mature, without losing useful capabilities or adding unnecessary complexity.
+**Goal:** Make routine context retrieval extremely fast, low-token and accurate as Agent Builder scales, with adaptive deeper retrieval only when necessary.
 
-**Current State:** Three rounds of anonymized Devin feedback are captured in the personal KB. These are firsthand observations and sampled historical records, not longitudinal evaluation. Analysis and solution selection are deferred.
+**Deliverables:** Evidence-informed comparison of current task-first retrieval and candidate tools/defaults; a concrete fast-path and escalation design; prioritized changes to recommend for the framework. Include relevant mature-workspace findings rather than treating them as measured causal results.
 
-**Deliverables / Success Bar:** Discuss the themes with the human, distinguish actual framework gaps from workspace-specific or already-addressed issues, and agree on worthwhile follow-up work and proportionate behavioral validation.
+**Success Bar:** A fresh agent quickly pinpoints the right thread/task and applicable authorities, reads only high-value context, avoids unnecessary historical reconciliation, and escalates when evidence is insufficient or a material conflict exists. Routine context spend stays roughly bounded with corpus growth; no arbitrary cap that sacrifices critical evidence or safety.
 
-**Chosen Direction:** Not yet selected.
+**Chosen Direction:** Research workstream approved; implementation and specific mechanisms not selected.
 
-**Next Action:** In a fresh human-started session, read the captured feedback and current Agent Builder contracts; discuss and prioritize the themes before developing solutions.
+**Current State:** User reports OCBC Devin increasingly token-hungry; cause is unknown (harness, new skills, growing corpus, excessive reads/reconciliation, or other factors). Existing task-first references and selective working-set design are valued; new retrieval tooling and deeper mode are hypotheses. Prior mature-workspace feedback reported instruction truncation, missed lessons, stale navigation and authority drift; no fresh-session comparison established.
 
-**Blockers:** None for discussion; implementation requires separate approval.
+**Next Action:** Start here: review anonymized feedback and current Retrieve/task contracts, investigate concrete fast-path and ranked-search mechanisms, and discuss what should become opinionated behavior versus deterministic tooling. Identify likely sources of token waste without accessing employer material; compare against no-change baseline.
 
-## Areas to explore
+**Blockers:** None for read-only research; implementation and live evaluation require separately authorized scope/access.
 
-- Instruction loading and scalability: AGENTS.md growth, truncation, essential always-loaded constraints versus conditional guidance.
-- Context discovery and retrieval: finding and applying relevant records across topics, aliases and time; compare existing search/indexes with alternatives such as Graphify only where warranted.
-- Cumulative learning: whether captured lessons prevent repeated mistakes; applicability and executable safeguards versus additional instructions.
-- Authority and consistency: stale instructions, conflicting permissions, outdated index projections and provenance links; preserve resource ownership.
-- Cross-session continuity and behavioral evaluation: fresh-agent retrieval, correct interpretation, next permitted action and meaningful evidence of improvement.
-- Maintenance and autonomy: sync quality, routing overhead, uncaptured discoveries, unnecessary hesitation and human effort; preserve human-controlled timing and permissions.
+## Shared initiative
+
+The human-approved initiative (2026-12-19) aims for an owned, portable memory and capability framework that makes good agent behavior natural through opinionated structure, naming, interfaces, tooling and defaults while leaving semantic judgment to the agent. Aim for extremely low, roughly bounded routine tokens/time as memory grows over years, adaptive escalation only when warranted, and high-quality context that transfers across harnesses. Preserve existing confidentiality, authority, permissions, and human-controlled persistence unless separately approved changes are made. Keep Markdown a strong candidate, not a predetermined answer; no speculative complexity. No standalone performance-engineering workstream: use practical, proportionate real-work checks within each design, not a new benchmark program. The [architecture task](2026-12-19--memory-architecture-and-storage.md) owns the proposed integrated framework document (`docs/agent-builder-framework.md`, or integrate with existing design docs if that avoids duplication); each workstream contributes its findings and recommended contracts after human review.
+
+## Research questions and candidates
+
+- Preserve and challenge task-first navigation: direct task or thread match, relevant reference cues, minimal necessary source reads, stop when sufficient. Explore one/few-call discovery and small excerpts before full source reads.
+- Research Hermes FTS5, QMD hybrid retrieval, OpenViking hierarchical retrieval, Anthropic just-in-time context, native search, and SQLite BM25/FTS5; compare practical local and remote access. Graphify only where relation discovery warrants complexity.
+- Explore bounded ranked results, date filters, recency and last substantive update metadata vs creation date, Git log/history and filesystem timestamps after checkout, aliases, relevance, scope and authority. Test whether date actually helps; a recent record is not necessarily authoritative. No need to reconcile all old records.
+- Explore cheap default retrieval with optional/adaptive deeper round (human cue or concrete insufficient-context/conflict trigger); define what must always be read, when to stop, and how to surface missing sources. No blind top-N truncation of critical evidence.
+- Hot memory: minimal essential instructions, task summaries/active thread candidates, avoid lessons appended to AGENTS.md; investigate truncation and discoverability as separate issues. Distinguish retrieval from applying retrieved lessons (learning track).
+- Diagnose possible overhead using a few representative ordinary scenarios and available evidence, not a formal benchmark project. Do not assume latest skill caused Devin usage. Compare end-to-end calls/tokens/time qualitatively or with lightweight available data; no workplace data export.
 
 ## Resume context
 
-Required evidence: [Agent Builder feedback from a mature enterprise workspace](https://github.com/chingfhen/knowledge-base/blob/main/knowledge-base/records/2026-12/agent-workflows/2026-12-11--agent-builder-mature-workspace-feedback.md). Retain the source's evidence limitations; Graphify's small code-only trial is not a KB benchmark.
+- [Current approved Agent Builder design](../../../docs/agent-builder-design.md) — baseline, not a commitment to future changes.
+- [Retrieve](../../../skills/agent-builder-retrieve/SKILL.md) and [Sync](../../../skills/agent-builder-sync/SKILL.md) — current operating contracts; load only relevant maintenance references.
+- [Technical Design](../../../skills/technical-design/SKILL.md) and [Explore](../../../skills/technical-design/references/explore.md) — use for research/design; compare credible approaches and present recommendation before implementation.
+- [December 12 redesign](2026-12-12--redesign-agent-builder-retrieve-sync.md) — prior decisions and source-delivered vs runtime validation state.
+- [Anonymized mature-workspace feedback](https://github.com/chingfhen/knowledge-base/blob/main/knowledge-base/records/2026-12/agent-workflows/2026-12-11--agent-builder-mature-workspace-feedback.md) — reported field evidence, not longitudinal evaluation; one truncation incident and a lesson miss; Graphify trial was code-only, not a memory benchmark.
+- [Task reference](../../../skills/agent-builder-sync/references/tasks.md) — resume context contract.
+- [Architecture](2026-12-19--memory-architecture-and-storage.md), [thread continuity](2026-12-19--thread-continuity-and-episodic-memory.md), [portable tooling](2026-12-10--capability-oriented-agent-builder.md) — coordinate search contracts rather than duplicate implementations.
 
-Read [steward guidance](../../../AGENTS.md), [approved Agent Builder foundation](../../../docs/agent-builder-design.md), [Agent Builder](../../../skills/agent-builder/SKILL.md) and relevant references. Coordinate rather than duplicate [capability-oriented maintenance](2026-12-10--capability-oriented-agent-builder.md), [cross-branch discovery](2026-12-09--discover-project-context-across-branches.md), [System Operations](../system-operations/2026-12-05--introduce-system-operations.md) and [agent-led verification](../../2026-11/verification-design/2026-11-11__evaluate-agent-led-verification.md).
+## Prior task context retained
+
+This expands the 2026-12-11 mature-workspace feedback task into the retrieval workstream. Original evidence remains intact. Other original themes are assigned to the architecture (authority/consistency), thread continuity (fresh sessions), capture (maintenance/uncaptured discoveries), and learning (lesson applicability) siblings. Review feedback across these tasks as relevant; no standalone redundant review. Original permission was discussion only.
 
 ## Permission boundary
 
-Human authorized this task for future discussion on 2026-12-11. No analysis or implementation in the capture session; no production skill edits, workspace migration, tool installation, external indexing or worker execution approved. Preserve confidentiality and existing authorization boundaries. Future discussion should challenge the feedback where appropriate and preserve existing useful contracts.
+Human approved this research workstream and task maintenance on 2026-12-19. Fresh human-started sessions may investigate, read relevant sources, research mechanisms and discuss designs. No approval yet for production skill/tool/doc changes, database adoption, indexing private content, automated capture, external transfer, installations, experiments against live workspaces, migrations, spending, worker launch or implementation. Seek explicit approval for consequential changes and any experiment needing authorization. Current approved Retrieve/Sync contracts remain in force. Use anonymized evidence only; do not transfer employer context.

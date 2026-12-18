@@ -2,12 +2,19 @@
 
 ## Now
 
+- [Design high-performance Agent Builder memory retrieval](2026-12/agent-builder/2026-12-11--mature-workspace-feedback.md) — Active · Next-generation memory initiative, first research session; investigate fast task-first recall, ranked search, bounded context and adaptive depth; discussion only.
 - [Make Agent Builder project context discoverable across branches](2026-12/agent-builder/2026-12-09--discover-project-context-across-branches.md) — Blocked · Current priority; independent architecture implemented in Infra main (PR #12), CI passed; next authorized TripVerge migration and live cross-branch validation.
 - [Refine Workflow Discovery and Handoff](2026-11/workflow-continuity/2026-11-08__refine-discovery-and-handoff.md) — Blocked · Workflow continuity. Candidate implemented and published on `refine/workflow-continuity`; next: independent human comparison with main and review direction. No merge or harness installation yet.
 - [Synchronize Pi and OpenCode Shortcuts](2026-10/2026-10-28__synchronize-pi-opencode-shortcuts.md) — Active. Next action: test the trial model picker and agent-cycle bindings, F2/F3 and thinking visibility.
 - [Autonomous Task Lifecycle for project-tasks](2026-11/project-tasks-autonomy/2026-11-02__autonomous-task-lifecycle.md) — Active. Human-triggered maintenance is merged; clarify whether the original broader autonomy remains wanted or the task is superseded.
 
 ## Next
+
+- [Design Agent Builder memory architecture and storage](2026-12/agent-builder/2026-12-19--memory-architecture-and-storage.md) — Active · Next-generation memory initiative; storage/resource model and integrated framework document; research before design approval.
+- [Design fast memory capture, ingestion and consolidation](2026-12/agent-builder/2026-12-19--memory-capture-and-consolidation.md) — Active · Explore minimal task-first Sync, ingestion, adaptive consolidation and deterministic writes.
+- [Design thread continuity and episodic memory](2026-12/agent-builder/2026-12-19--thread-continuity-and-episodic-memory.md) — Active · Explore task/thread-first continuation, episodic memory and portable checkpoints.
+- [Design cumulative learning and capability development](2026-12/agent-builder/2026-12-19--cumulative-learning-and-capability-development.md) — Active · Explore lesson application, reflection and experience-to-capability development.
+- [Design opinionated tooling and portable memory interfaces](2026-12/agent-builder/2026-12-10--capability-oriented-agent-builder.md) — Active · Expanded existing maintenance task; compare portable CLI/MCP/native interfaces and narrow deterministic helpers.
 
 - [Design ambitious and experimental building skills](2026-12/playground/2026-12-16--design-ambitious-and-experimental-building.md) — Active · Develop portable, resource-conscious skill contracts and compare overlap; human review before production edits.
 - [Design and establish the Playground workspace](2026-12/playground/2026-12-16--design-playground-workspace.md) — Active · Architecture/stack direction approved; next: refine naming, Git safeguards, isolation and mobile preview/lifecycle design with Infra before provisioning.
@@ -27,9 +34,7 @@
 
 - [Redesign YAGNI around total simplicity](2026-12/skill-design/2026-12-10--redesign-yagni.md) — Active · Runtime-behavior refinement implemented on main; next: observe activation and decision behavior after harness adoption, or separately authorize representative validation.
 - [Improve System Operations through reusable operational capabilities](2026-12/system-operations/2026-12-10--capability-oriented-system-operations.md) — Active · Review real operational friction and reusable capabilities; preserve existing pilot and authorization boundaries.
-- [Reduce Agent Builder maintenance burden through executable capabilities](2026-12/agent-builder/2026-12-10--capability-oriented-agent-builder.md) — Active · Investigate repeat maintenance costs and small deterministic helpers without duplicating continuity work.
 
-- [Review Agent Builder feedback from mature workspaces](2026-12/agent-builder/2026-12-11--mature-workspace-feedback.md) — Active · Review field evidence on instruction loading, retrieval, cumulative learning, authority drift, continuity and maintenance; discussion only.
 
 ## Later
 

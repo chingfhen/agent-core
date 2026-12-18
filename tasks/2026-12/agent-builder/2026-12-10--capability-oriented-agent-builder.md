@@ -1,44 +1,51 @@
-# Task: Reduce Agent Builder maintenance burden through executable capabilities
+# Task: Design opinionated tooling and portable memory interfaces
 
 **File:** `tasks/2026-12/agent-builder/2026-12-10--capability-oriented-agent-builder.md`
 **Created:** 2026-12-10
-**Last Updated:** 2026-12-10
+**Last Updated:** 2026-12-19
 **Priority:** Next
 **Status:** Active
 
-**Goal:** Improve a frequently used skill's reliability and autonomy by reducing repeated maintenance work where deterministic tooling or better resource access can provide more value than instructions.
+**Goal:** Design opinionated, portable memory interfaces and executable capabilities that make good Retrieve/Sync behavior natural across agent harnesses.
 
-**Deliverables:** A focused assessment of observed pain points, candidate small utilities or guidance changes, a recommendation with total maintenance cost, and representative verification criteria.
+**Deliverables:** A recommended minimal toolkit/interface design with rationale, local and remote compatibility, scope/authority boundaries, failure/recovery behavior and integration into the shared framework; practical proposals for reducing repeated maintenance work.
 
-**Success Bar:** The agent maintains correct durable state with less redundant context retrieval, reasoning and human intervention, while preserving resource ownership, portable workflows, explicit maintenance timing, permissions and meaningful verification.
+**Success Bar:** Agents use inexpensive deterministic tools for appropriate search, bounded reads, file/index updates and verification instead of spending tokens interpreting repeated procedures; semantic judgment stays with the agent. Supports multiple harnesses without a required always-on server or speculative dependency.
 
-**Chosen Direction:** Human wants deeper review of Agent Builder. Automation of deterministic checks is a candidate, not a commitment to build tooling.
+**Chosen Direction:** Research workstream approved; implementation and specific mechanisms not selected.
 
-**Current State:** Agent Builder recently consolidated seven workflows and uses selective references. The static review rated small capability improvements 7.5/10. Existing Sprite hardening, branch context discovery and trustworthy Git delivery tasks own overlapping but distinct problems.
+**Current State:** Original capability-oriented maintenance task identified potential small deterministic helpers; no implementation selected. Human now approves broader exploration of a harness-independent memory toolkit distributed through Agent Core, including possible CLI/MCP/interfaces.
 
-**Next Action:** Read relevant Agent Builder root/modules and existing related tasks; gather concrete examples of repeated maintenance friction. Identify deterministic operations with real benefit (e.g. scoped link/index consistency checks) versus judgment-heavy reconciliation. Compare ordinary model execution, better routing, existing scripts and small utilities before proposing any changes.
+**Next Action:** Compare existing commands, filesystem and GitHub access, executable helper approaches, and native harness capabilities. Coordinate with retrieval and capture workstreams; recommend the smallest useful interface before designing implementation.
 
-**Blockers:** None for read-only design discussion. Any implementation depends on the relevant approved scope and verified capabilities.
+**Blockers:** None for read-only research; implementation and live evaluation require separately authorized scope/access.
 
-## Considerations for the fresh session
+## Shared initiative
 
-- Preserve one authority per claim, explicit task/KB/docs permissions, owner boundaries, local/remote identity, confidentiality, existing layouts and cross-harness portability.
-- Prefer read-only validation and narrowly scoped deterministic helpers when they remove repeat work. Do not automate semantic judgments, blindly regenerate guidance, create a mandatory CLI, registry or background service, or introduce broad dependencies.
-- Coordinate with adaptive delegation for task-contract changes, System Operations for operational helpers, and existing context discovery/Git tracks for branch continuity. Avoid duplicate implementation and do not reopen completed Sprite provisioning.
-- Assess whether a utility actually reduces end-to-end time, context, errors or human supervision using representative maintenance actions. Separate proposed behavior from actual installation and verification.
+The human-approved initiative (2026-12-19) aims for an owned, portable memory and capability framework that makes good agent behavior natural through opinionated structure, naming, interfaces, tooling and defaults while leaving semantic judgment to the agent. Aim for extremely low, roughly bounded routine tokens/time as memory grows over years, adaptive escalation only when warranted, and high-quality context that transfers across harnesses. Preserve existing confidentiality, authority, permissions, and human-controlled persistence unless separately approved changes are made. Keep Markdown a strong candidate, not a predetermined answer; no speculative complexity. No standalone performance-engineering workstream: use practical, proportionate real-work checks within each design, not a new benchmark program. The [architecture task](2026-12-19--memory-architecture-and-storage.md) owns the proposed integrated framework document (`docs/agent-builder-framework.md`, or integrate with existing design docs if that avoids duplication); each workstream contributes its findings and recommended contracts after human review.
 
-## Permission boundary
+## Research questions and candidates
 
-The human authorized this task record and index update on 2026-12-10 for future human-started work. This is a design/investigation brief, not permission to edit production skills, publish other changes, launch workers, install tools, modify consumer projects or harness configuration, spend money, or perform external/live operations. Preserve all narrower repository and workplace rules. Obtain explicit approval for the actual implementation scope where required; do not reopen settled decisions unnecessarily.
+- Compare plain skills, native commands, scripts/CLI, libraries, MCP, and repository-distributed tools; what a Git repo can provide as a portable framework rather than an agent runtime. Consider local OpenCode/Codex, cloud Devin and ChatGPT/GitHub-only access; no assumption all platforms can execute scripts.
+- Explore unified scoped search/read/write interfaces, top-N results and date filters, deterministic indexing, link/frontmatter/permission checks, guarded writes, batching and recovery. Distinguish generated index state from canonical memory and support fallbacks.
+- Consider opinionated resource naming/layout and safe defaults that minimize tool instructions and calls. Avoid forcing a CLI, registry, or service on workflows where native capabilities suffice. Respect existing dependency/runtime constraints.
+- Keep read/write permissions explicit, protect workplace isolation and prevent tool results from authorizing actions. Tooling must not replace semantic decisions or blindly reconcile history.
+- Compare total end-to-end cost, maintainability and failure modes using representative workflows, without a standalone benchmark program. Coordinate with existing Agent Core sync distribution, trustworthy Git delivery, System Operations and branch continuity tasks.
 
 ## Resume context
 
-Read [Agent Core steward guidance](../../../AGENTS.md) and [approved guiding principles](../../../docs/skill-design-guide.md#guiding-principles), then relevant sources below at the current revision. Load Agent Builder and its tasks reference for authorized task execution/maintenance. Use Technical Design when the human requests substantive design exploration; the task's next action is investigation and recommendation, not implementation.
+- [Current approved Agent Builder design](../../../docs/agent-builder-design.md) — baseline, not a commitment to future changes.
+- [Retrieve](../../../skills/agent-builder-retrieve/SKILL.md) and [Sync](../../../skills/agent-builder-sync/SKILL.md) — current operating contracts; load only relevant maintenance references.
+- [Technical Design](../../../skills/technical-design/SKILL.md) and [Explore](../../../skills/technical-design/references/explore.md) — use for research/design; compare credible approaches and present recommendation before implementation.
+- [December 12 redesign](2026-12-12--redesign-agent-builder-retrieve-sync.md) — prior decisions and source-delivered vs runtime validation state.
+- [Skill design guide](../../../docs/skill-design-guide.md), [Agent Core operating manual](../../../docs/agent-core-operating-manual.md) — existing conventions and distribution.
+- [Cross-branch context](2026-12-09--discover-project-context-across-branches.md) and [trustworthy Git delivery](../agent-observability/2026-12-03--trustworthy-git-and-continuation.md) — avoid overlapping implementation.
+- [Architecture](2026-12-19--memory-architecture-and-storage.md), [retrieval](2026-12-11--mature-workspace-feedback.md), [capture](2026-12-19--memory-capture-and-consolidation.md), [learning](2026-12-19--cumulative-learning-and-capability-development.md).
 
-- [Agent Builder](../../../skills/agent-builder/SKILL.md)
-- [Task maintenance](../../../skills/agent-builder/references/tasks.md)
-- [Cross-branch context](../../../tasks/2026-12/agent-builder/2026-12-09--discover-project-context-across-branches.md)
-- [Sprite residual Agent Builder work](../../../tasks/2026-11/sprite-workspace/2026-11-29--provision-opencode-sprite-and-harden-agent-builder.md)
-- [Trustworthy Git delivery](../../../tasks/2026-12/agent-observability/2026-12-03--trustworthy-git-and-continuation.md)
+## Prior task context retained
 
-**Resume cue:** Resume "Reduce Agent Builder maintenance burden through executable capabilities" in Agent Core and discuss the proposed improvements with me.
+Expands the 2026-12-10 capability-oriented maintenance task; preserves original intent to reduce repeat maintenance, context reads, errors and supervision through narrowly scoped deterministic helpers. Original no-implementation gate remains; earlier references to retired Agent Builder skill replaced with current Retrieve/Sync.
+
+## Permission boundary
+
+Human approved this research workstream and task maintenance on 2026-12-19. Fresh human-started sessions may investigate, read relevant sources, research mechanisms and discuss designs. No approval yet for production skill/tool/doc changes, database adoption, indexing private content, automated capture, external transfer, installations, experiments against live workspaces, migrations, spending, worker launch or implementation. Seek explicit approval for consequential changes and any experiment needing authorization. Current approved Retrieve/Sync contracts remain in force. Use anonymized evidence only; do not transfer employer context.
