@@ -2,7 +2,7 @@
 
 ## Now
 
-- [Design high-performance Agent Builder memory retrieval](2026-12/agent-builder/2026-12-11--mature-workspace-feedback.md) — Active · Human-endorsed retrieval design checkpointed; next: independent Astra critique of local/remote retrieval, automatic index, validation and diagnostics; no implementation approved.
+- [Implement high-performance Agent Builder memory retrieval](2026-12/agent-builder/2026-12-11--mature-workspace-feedback.md) — Active · Revised design approved; implementation-ready. On explicit authorization, start with lean execution, human-triggered Sync and the continuation brief.
 - [Make Agent Builder project context discoverable across branches](2026-12/agent-builder/2026-12-09--discover-project-context-across-branches.md) — Blocked · Current priority; independent architecture implemented in Infra main (PR #12), CI passed; next authorized TripVerge migration and live cross-branch validation.
 - [Refine Workflow Discovery and Handoff](2026-11/workflow-continuity/2026-11-08__refine-discovery-and-handoff.md) — Blocked · Workflow continuity. Candidate implemented and published on `refine/workflow-continuity`; next: independent human comparison with main and review direction. No merge or harness installation yet.
 - [Synchronize Pi and OpenCode Shortcuts](2026-10/2026-10-28__synchronize-pi-opencode-shortcuts.md) — Active. Next action: test the trial model picker and agent-cycle bindings, F2/F3 and thinking visibility.
