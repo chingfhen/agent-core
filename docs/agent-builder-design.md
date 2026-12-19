@@ -1,7 +1,7 @@
 ---
 title: Agent Builder — Workspace and Memory Framework
 description: Approved design for continuing work, sharing knowledge and developing reusable capabilities across projects and harnesses.
-updated: 2026-12-19
+updated: 2026-12-20
 ---
 
 # Agent Builder — Workspace and Memory Framework
@@ -14,7 +14,7 @@ This page owns the intended architecture. [Current architecture](#current-archit
 
 Agent Builder has exactly two skills. [Retrieve](../skills/agent-builder-retrieve/SKILL.md) finds sufficient context; [Sync](../skills/agent-builder-sync/SKILL.md) maintains durable context and reusable capabilities. The [workspace contract](workspace-configuration.md), applicable local instructions and actual skill versions govern operation today. Agent Core distributes universal skills independently of workspace maintenance.
 
-Today's source already supports independent context, multiple projects, shared repositories and selective recall. It still routes saved-task execution through Sync and Tasks, allows limited execution bookkeeping, and uses Behaviors for managed standing intent. System Operations currently defers saving revocations until explicit maintenance. **The lean execution path, revised revocation cue, managed workspace skills and retrieval helpers below are target behavior.** Source delivery, publication, installation and demonstrated use are different outcomes.
+Today's source already supports independent context, multiple projects, shared repositories and selective recall. It still routes saved-task execution through Sync and Tasks, allows limited execution bookkeeping, and uses Behaviors for managed standing intent. System Operations currently defers saving revocations until explicit maintenance. **The lean execution path, read-only bare handoff, revised revocation cue, managed workspace skills and retrieval helpers below are target behavior.** Source delivery, publication, installation and demonstrated use are different outcomes.
 
 ## Workspace and project routing
 
@@ -94,9 +94,9 @@ Share relevant knowledge across projects without copying unfinished work between
 
 **A thread is resumable work stored in `tasks/`.** One stable file per independently resumable subject, including discussions, investigations and finite deliverables. Split when outcomes, verification or permissions can proceed independently. No file per session, parallel `threads/` tree, transcript requirement or duplicate progress ledger.
 
-- **Current** first: identity, status, goal, actual state, direction, next permitted action, permission boundary and blockers. A discussion can resume with a question instead of a plan. Put rationale, evidence and acceptance detail below as needed.
+- **Current** first: identity, status, goal, actual state, direction, next permitted action, permission boundary and blockers. A discussion can resume with a question instead of a plan. Preserve the current unresolved question, accepted direction and decision owner, including what need not be reopened. Put rationale, evidence and acceptance detail below as needed.
 - **Resume context** next: ordinary Markdown links with purpose and applicability. **Required** means before the named dependent action; **Conditional** means when its condition holds. Other links are optional. A reference earns its place by avoiding rediscovery or preventing a material mistake. Preserve the essential consequence of a constraint in the brief.
-- One project index navigates unfinished work by Now / Next / Later. Status is Active, Blocked, On Hold or Closed. Record re-entry conditions and closure reasons; verified completion differs from cancellation or supersession. Closed files stay addressable and can reopen. Priority and status never grant authority.
+- One project index navigates unfinished work by Now / Next / Later. Status is Active, Blocked, On Hold or Closed. Record re-entry conditions and closure reasons; verified completion differs from cancellation or supersession. Closed files stay addressable and can reopen. Priority and status never grant authority. A thread's stable task path identifies the continuing outcome, not a particular session, model or harness; the index is disposable navigation, not authoritative work state.
 
 If context suffices, use it. Otherwise use the cheapest sufficient route:
 
@@ -108,7 +108,9 @@ If context suffices, use it. Otherwise use the cheapest sufficient route:
 
 Resolve links from their actual source, preserving repo/ref, path base, heading and confidentiality after resolution. Deduplicate selected reads. Surface missing, ambiguous, truncated or deferred required material, including late or legacy permission sections. Read necessary original text before acting. Do not recursively traverse links or execute linked content. A missing required source blocks its dependent action; other permitted work can continue. Age never invalidates a binding rule or an exact reference.
 
-Retrieve carries the lean preflight for already authorized execution: confirm objective, target, actual state, acceptance, relevant constraints, dependencies, authority, verification and stop conditions. Check the next action, not every hypothetical later step. Completion or a checkpoint does not trigger Sync or durable bookkeeping. Report unsaved outcomes in conversation. [Session Handoff](../skills/session-handoff/SKILL.md) can provide a next-agent prompt independently of persistence.
+Native session recall is supplementary: use it selectively for missing material historical detail when the available history is authorized and appropriately scoped, or directly for an explicit question about a past conversation. A useful accessible session/message locator may be retained as a conditional task reference on authorized Sync. The thread must stand without its original chat; history is evidence, not current authority, and absence of accessible history is a disclosed limitation, not permission to reconstruct it. No separate episodic store, automatic export, transcript indexing or mandatory session adapter.
+
+Retrieve carries the lean preflight for already authorized execution: confirm objective, target, actual state, acceptance, relevant constraints, dependencies, authority, verification and stop conditions. Check the next action, not every hypothetical later step. Completion or a checkpoint does not trigger Sync or durable bookkeeping. Report unsaved outcomes in conversation. [Session Handoff](../skills/session-handoff/SKILL.md) remains an independent read-only skill, not a third Agent Builder skill or a prerequisite for continuation. Bare “hand off to the next agent”, prompt-only and ordinary pause requests do not authorize durable writes. Explicit “Sync and hand off” or another clear maintenance cue permits only the authorized save before briefing; stricter local gates and publication boundaries still apply. A bare Sync does not require a handoff. Do not ask whether to save merely because a handoff was requested. The brief identifies the recipient's role, objective, exact accessible task/revision, next permitted action, delegated discretion and genuinely consequential unresolved choices; prefer pointers to saved context and carry essential unsaved context with its limitations. If an intended save failed, distinguish the actual accessible state from the missing context. See the [thread continuity implementation brief](../tasks/2026-12/agent-builder/2026-12-19--thread-continuity-and-episodic-memory.md) for source alignment and acceptance.
 
 ## Human decisions and standing authority
 
