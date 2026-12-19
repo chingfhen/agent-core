@@ -10,7 +10,7 @@
 
 ## Next
 
-- [Design Agent Builder memory architecture and storage](2026-12/agent-builder/2026-12-19--memory-architecture-and-storage.md) — Active · Next-generation memory initiative; storage/resource model and integrated framework document; research before design approval.
+- [Design Agent Builder memory architecture and storage](2026-12/agent-builder/2026-12-19--memory-architecture-and-storage.md) — Active · Architecture exploration checkpointed; next: independent Astra critique/finalization of unified threads, project-local managed skills, simplified resources and System Operations parity; no implementation approved.
 - [Design fast memory capture, ingestion and consolidation](2026-12/agent-builder/2026-12-19--memory-capture-and-consolidation.md) — Active · Explore minimal task-first Sync, ingestion, adaptive consolidation and deterministic writes.
 - [Design thread continuity and episodic memory](2026-12/agent-builder/2026-12-19--thread-continuity-and-episodic-memory.md) — Active · Explore task/thread-first continuation, episodic memory and portable checkpoints.
 - [Design cumulative learning and capability development](2026-12/agent-builder/2026-12-19--cumulative-learning-and-capability-development.md) — Active · Explore lesson application, reflection and experience-to-capability development.
