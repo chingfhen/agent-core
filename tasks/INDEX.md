@@ -12,7 +12,7 @@
 
 - [Implement the Agent Builder workspace and memory framework](2026-12/agent-builder/2026-12-19--memory-architecture-and-storage.md) — Active · Architecture approved; [first framework draft](../docs/agent-builder-design.md) and implementation brief ready. Next: refine Sync with the capture task; implementation starts with retrieval on explicit authorization.
 - [Design fast memory capture, ingestion and consolidation](2026-12/agent-builder/2026-12-19--memory-capture-and-consolidation.md) — Active · Human approved minimal adaptive Sync, ingestion and demand-driven consolidation; framework refined. Next: Astra independently vet, refine and finalize implementation-ready design; no implementation authorized.
-- [Design thread continuity and episodic memory](2026-12/agent-builder/2026-12-19--thread-continuity-and-episodic-memory.md) — Active · Explore task/thread-first continuation, episodic memory and portable checkpoints.
+- [Design thread continuity and episodic memory](2026-12/agent-builder/2026-12-19--thread-continuity-and-episodic-memory.md) — Active · Explore task/thread-first continuation, episodic memory, portable checkpoints and Session Handoff effectiveness/integration.
 - [Design cumulative learning and capability development](2026-12/agent-builder/2026-12-19--cumulative-learning-and-capability-development.md) — Active · Explore lesson application, reflection and experience-to-capability development.
 - [Design opinionated tooling and portable memory interfaces](2026-12/agent-builder/2026-12-10--capability-oriented-agent-builder.md) — Active · Expanded existing maintenance task; compare portable CLI/MCP/native interfaces and narrow deterministic helpers.
 
