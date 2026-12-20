@@ -2,31 +2,33 @@
 
 **File:** `tasks/2026-12/agent-builder/2026-12-19--memory-architecture-and-storage.md`
 **Created:** 2026-12-19
-**Last Updated:** 2026-12-19
-**Priority:** Next
+**Last Updated:** 2026-12-20
+**Priority:** Now
 **Status:** Active
 
 ## Current
 
 **Goal:** Make it inexpensive to resume work, share knowledge across related projects and develop reusable capabilities over years. The human should be able to work from one workspace without administering the agent, indexes or skill installations.
 
-**Current State:** Independent review complete. The human approved the refined architecture on 2026-12-19 and requested this detailed implementation brief and the [first framework draft](../../../docs/agent-builder-design.md). The integrated design is implementation-ready. No production changes, installation, indexing, migration, performance trial or runtime adoption performed under this task.
+**Current State:** Integrated workspace routing, authority and withdrawal, managed ownership, setup, compatibility and recovery in the existing framework and specialist procedures. Native source checkpoint; workspace source checks passed. Routine Sync root 589 words vs prior 4,974 with Tasks (not runtime tokens). Adoption untested.
 
 **Chosen Direction:** Exactly two Agent Builder skills: Retrieve and human-triggered Sync. Keep `AGENTS.md` repository pointers, `projects/<project>/{tasks,docs}/` even for one project, unified thread semantics in `tasks/`, shared knowledge and Operations, workspace-local managed skills and selective human decisions. Adopt the approved retrieval design intact.
 
-**Next Action:** For the next planning session, use the framework and the human-selected sibling task; capture/Sync efficiency is the suggested next refinement. Integrate accepted changes into the same document on an explicit maintenance cue. For implementation, obtain explicit source authorization and start with [high-performance retrieval](2026-12-11--mature-workspace-feedback.md), currently **Now**. Reuse its results here. Do not repeat the architecture review or wait for every sibling exploration to finish.
+**Next Action:** Verify project and owner isolation in the shared tooling.
 
-**Permission Boundary:** Design, this task and its index entry, and the first framework draft were authorized. Read-only orientation is permitted. This is **not** authorization to implement, edit production skills or tooling, change workspace guidance, initialize resources, index private material, run experiments, install, migrate, launch workers, spend, transfer, commit, push or deploy. Later maintenance and implementation require their own applicable cues. Current production contracts, local steward rules and stricter employer/workspace controls remain binding.
+**Permission Boundary:** Human authorized these six workstreams in the Agent Core development checkout, including production source, synthetic checks, these tasks/index and verified direct delivery to `main` for this undertaking. No live installation, consumer migration, private indexing, access changes, other repo edits or live trials. Recheck current authority; this record grants none.
 
-**Blockers:** No unresolved framework decision prevents a scoped start. Source authorization is outstanding. Live acceptance depends on separate authorization, target harnesses, approved storage and access.
+**Blockers:** No source blocker. Live acceptance needs separately approved targets, installation, access and representative use.
 
 ## Resume context
 
+Use the delivered source and current evidence first. Below, implementation sequences and review findings are the approved baseline at `aab560b`, not instructions to repeat completed steps or statements of current permissions.
+
 ### Required before implementation
 
-- [Agent Builder framework](../../../docs/agent-builder-design.md) — single design authority. Start with “Current architecture” and the sections affected by the requested change. The intended design is ahead of production.
+- [Agent Builder framework](../../../docs/agent-builder-design.md) — single design authority. Start with “Current architecture” and the sections affected by the requested change. Check actual delivery separately from adoption.
 - [Approved retrieval implementation brief](2026-12-11--mature-workspace-feedback.md) — owns lean execution, continuation extraction, search, read, indexing, diagnostics and comparison cases. Check its actual progress before assigning work here.
-- [Steward rules](../../../AGENTS.md), [workspace configuration](../../../docs/workspace-configuration.md), [Retrieve](../../../skills/agent-builder-retrieve/SKILL.md) and [Sync](../../../skills/agent-builder-sync/SKILL.md) — current ownership, loading, execution and write gates. Until changed, use the current [Tasks procedure](../../../skills/agent-builder-sync/references/tasks.md) for saved-task execution.
+- [Steward rules](../../../AGENTS.md), [workspace configuration](../../../docs/workspace-configuration.md), [Retrieve](../../../skills/agent-builder-retrieve/SKILL.md) and [Sync](../../../skills/agent-builder-sync/SKILL.md) — current ownership, loading, execution and write gates. Use [Tasks](../../../skills/agent-builder-sync/references/tasks.md) for substantive authoring, not execution.
 
 ### Conditional
 
@@ -39,7 +41,7 @@
 ## Deliverables and division of work
 
 1. **Framework design — first draft delivered.** Maintain [the existing design page](../../../docs/agent-builder-design.md) as the one integrated contract. It distinguishes current source from approved target behavior. Update the relevant sections in future authorized design sessions, preserving rationale and remaining verification limits. Do not create a parallel framework page or require installed agents to read steward docs.
-2. **Coordinated source behavior — pending authorization.** Deliver portable skill guidance, affected specialized references, setup fragments, callers, relevant documentation and checks together. Use the retrieval task for its implementation, not a second tool chain. Keep ordinary execution, targeted Sync and optional capability development independently usable.
+2. **Coordinated source behavior.** Deliver portable skill guidance, affected specialized references, setup fragments, callers, relevant documentation and checks together. Use the retrieval task for its implementation, not a second tool chain. Keep ordinary execution, targeted Sync and optional capability development independently usable.
 3. **Evidence — pending separate scope.** Demonstrate correct continuation, bounded routine cost, permission handling, operational parity and capability reuse. Report source coverage, installed copies, discovery, actual use and unresolved gaps separately.
 
 | Workstream | What it owns or can refine | Framework boundary |

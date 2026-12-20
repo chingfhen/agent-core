@@ -6,15 +6,15 @@ updated: 2026-12-20
 
 # Agent Builder — Workspace and Memory Framework
 
-**First framework draft · design approved 2026-12-19.** A fresh agent should be able to resume the right work, use what the workspace already knows and improve how it handles similar work next time. Routine context cost should stay small as the workspace grows. The human chooses consequential outcomes and when to save; the agent handles ordinary organization.
+**Approved framework · 2026-12-20.** A fresh agent should be able to resume the right work, use what the workspace already knows and improve how it handles similar work next time. Routine context cost should stay small as the workspace grows. The human chooses consequential outcomes and when to save; the agent handles ordinary organization.
 
-This page owns the intended architecture. [Current architecture](#current-architecture) distinguishes today's contracts from the target below. Design approval does not install skills, change permissions or migrate a workspace.
+This page owns the integrated architecture. [Current architecture](#current-architecture) distinguishes delivered source from adoption and pending mechanics.
 
 ## Current architecture
 
 Agent Builder has exactly two skills. [Retrieve](../skills/agent-builder-retrieve/SKILL.md) finds sufficient context; [Sync](../skills/agent-builder-sync/SKILL.md) maintains durable context and reusable capabilities. The [workspace contract](workspace-configuration.md), applicable local instructions and actual skill versions govern operation today. Agent Core distributes universal skills independently of workspace maintenance.
 
-Today's source already supports independent context, multiple projects, shared repositories and selective recall. It still routes saved-task execution through Sync and Tasks, allows limited execution bookkeeping, and uses Behaviors for managed standing intent. Session Handoff itself is read-only, but Sync and the [workspace contract](workspace-configuration.md#coordinated-handoff-and-closeout) still treat a project pause or handoff as a maintenance cue. System Operations currently defers saving revocations until explicit maintenance. **The lean execution path, consistent read-only bare handoff, revised revocation cue, managed workspace skills and retrieval helpers below are target behavior.** Source delivery, publication, installation and demonstrated use are different outcomes.
+Source implements the native Markdown/GitHub path, lean execution, human-directed saving, read-only bare handoff, targeted withdrawal and managed capability stewardship. The optional local helpers below are a delivery target. Source, publication, installation, selection, successful use and demonstrated improvement are distinct.
 
 ## Workspace and project routing
 
@@ -154,7 +154,7 @@ Save and verify supporting material before relying on a pointer or removing exis
 
 Maintain durable memory only on the human cue (including established targeted exceptions). Native compaction can retain key decisions, evidence, blockers and authority in working context; Session Handoff can carry context without persistence. Recommend a checkpoint when meaningful context may otherwise be lost, but never silently retain transcripts or introduce autonomous capture, workers or background consolidation. Report inaccessible context rather than reconstructing it.
 
-The goal is routine effort bounded primarily by current changes, not corpus size; actual token/latency savings and cross-harness behavior are not yet demonstrated. See the [capture implementation brief](../tasks/2026-12/agent-builder/2026-12-19--memory-capture-and-consolidation.md) for research, delivery order, safeguards and acceptance cases. Current production contracts remain unchanged until separately authorized source delivery.
+Routine effort should depend primarily on changed meaning. No model or latency savings follow from shorter source alone. See the [capture brief](../tasks/2026-12/agent-builder/2026-12-19--memory-capture-and-consolidation.md) for comparison cases.
 
 ### Workspace-managed skills
 
@@ -165,6 +165,8 @@ During human-triggered Sync within an approved managed scope, the agent can crea
 3. Create a skill when a recognizable future request benefits from workspace-specific judgment a capable agent could otherwise miss, and that value justifies ongoing discovery and upkeep. One consequential experience can suffice. Ask before substantial optional investment.
 
 Keep one editable [standard skill package](https://agentskills.io/specification) with a distinctive task-descriptive name matching its directory, concise description, explicit scope and selective references. Prefer `.agents/skills/` at the designated workspace launch point when supported. Confirm managed scope and ownership before editing; metadata can identify managed packages but cannot claim existing content. Protect independent team, human, legacy local and global Agent Core skills. Preserve callers when consolidating. No automatic deletion, global installation or app-checkout copies.
+
+Human suggestions invite assessment, “later” defers without a queue, and “retain this” requests maintenance. Diagnose whether the next agent missed a method, misrecognized the job, applied it incorrectly or failed to check the outcome. Repair the smallest relevant point and preserve rare recovery paths. Check a positive request and a similar exclusion; compare actual outcomes under equivalent conditions before claiming improvement. See [learning evidence](../tasks/2026-12/agent-builder/2026-12-19--cumulative-learning-and-capability-development.md#7-evaluation-and-acceptance).
 
 Verify the selected native source, positive and unrelated requests, and actual fresh-session use. [OpenCode](https://opencode.ai/docs/skills/) documents ancestor discovery and ID precedence; [Codex](https://developers.openai.com/codex/skills/) documents repository-bounded discovery and version-dependent metadata exposure. Keep the advertised set small. From nested/external checkouts use verified native discovery or a permitted workspace pointer and direct source read. GitHub-only readers can consult published instructions without native execution. Respect denied access and invocation controls; do not claim automatic discovery from a manual read.
 
@@ -184,7 +186,13 @@ SQLite FTS5 is disposable local search acceleration per approved workspace/confi
 
 Preserve plain Markdown and native/GitHub routes without a CLI, database or service. Recovery restores authorized sources and routing, protects unsaved work and verifies actual entry-point use. No background capture, autonomous general maintenance, mandatory transcript history, periodic aging, vector service or graph registry.
 
-## Ownership and design history
+## Compatibility and upgrades
+
+Identity, ownership, addressability, readable storage, human control, confidentiality, integrity and safe evolution are stable promises. Conventions can evolve additively; parsers, caches and harnesses are replaceable. No universal version field. Decide per operation: can this reader understand **all** material constraints, can the writer preserve unknown text and concurrent edits, and does the caller attach the same effects? Preserve visible legacy restrictions; a narrowing field ignored by old readers is a break. Use an explicit compatible route or defer that operation, even reading if it would disclose restricted data. Check stale sessions as well as installed sources.
+
+Ship capable readers first. Before an approved incompatible transition protect unpublished work and establish recovery. Exclude unsafe access across actual paths including direct writers and bypass roles, or defer. Markers, instructions, helpers, ignore rules and local hooks cannot enforce this. Verify replacements and visibility before reopening paths. On failure keep unsafe paths closed; roll tools back only if compatible. Reconcile a restore with subsequent edits and withdrawals. Uninformed clients may still see old grants; service denial needs separate controls.
+
+Agent Core owns universal tools and selected-harness publication. Workspace Infra owns machine inventory, physical checkout readiness and lifecycle, not logical project selection. At authorized onboarding reconcile actual context identity and launch point, app roots/roles, independent refs, guidance and tracking. Preserve busy, dirty, ahead or diverged checkouts; stop affected reconciliation on mismatch. Infra limits needn't limit native operation. Startup doesn't guarantee upgraded sessions or a helper on PATH. Apps own builds and revision-specific instructions. Removing inventory doesn't delete context or grants. See [portable contract](../tasks/2026-12/agent-builder/2026-12-10--capability-oriented-agent-builder.md#3-workspace-infra-contract).
 
 Maintain this page as the single framework design. Add settled refinements here when authorized; keep proposals, sequencing and verification state in the [architecture task](../tasks/2026-12/agent-builder/2026-12-19--memory-architecture-and-storage.md). The [approved retrieval brief](../tasks/2026-12/agent-builder/2026-12-11--mature-workspace-feedback.md) owns detailed retrieval implementation and comparison cases. Keep installed skills self-contained; they must not require this development document.
 

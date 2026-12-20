@@ -3,14 +3,14 @@
 **File:** `tasks/2026-12/agent-builder/2026-12-19--cumulative-learning-and-capability-development.md`
 **Created:** 2026-12-19
 **Last Updated:** 2026-12-20
-**Priority:** Next
+**Priority:** Now
 **Status:** Active
 
 ## Current
 
 **Goal:** Make the next agent better at a recognizable job because of earlier experience. Preserve useful judgment, knowledge, safeguards and tools across sessions, models and machines without making routine work or human supervision grow with the history.
 
-**Current State:** Independent final review complete against `chingfhen/agent-core` `main` at `5f033170556946098e4d7ef1e56860c8ac27b1ee` on 2026-12-20. **Design finalized and implementation-ready.** The four preceding designs are approved; their target changes and this workstream are not delivered at that baseline. Framework integration is separate. No source delivery, installation, live evaluation or measured improvement from this review.
+**Current State:** Integrated learning at point of use, discovery repair, managed package stewardship, exclusion and outcome checks. See `tests/workspace-workflow-scenarios.md` for synthetic refresh cases. Native source checkpoint; workspace source checks passed. Routine Sync root 589 words vs prior 4,974 with Tasks (not runtime tokens). Adoption untested.
 
 **Chosen Direction:** Human-approved proposals A–F and Develop refinements (2026-12-20), including human participation in spotting opportunities. Use Retrieve and human-triggered Sync, adaptive admission, the smallest effective change at the point of use, demand-driven correction and selective promotion. No separate learning workflow.
 
@@ -18,13 +18,15 @@
 
 **Success Bar:** From an ordinary request a fresh agent finds the applicable capability, makes the right decision, verifies the outcome and skips it on a similar but inapplicable job. Distinguish a sound artifact, actual reuse and evidence of a better outcome or lower effort. No extra mandatory pass, history search, human filing or authority.
 
-**Next Action:** On explicit source authorization, check the shared contracts in §1 at the actual target revision, then integrate only missing learning behavior and scenarios (§8). Read-only orientation is permitted now.
+**Next Action:** Check package links and collision detection with shared validation.
 
-**Blockers:** No open design decision or routine review gate. Implementation awaits authorization. Missing prerequisite behavior blocks only the affected integration. Adoption and fresh-session acceptance need separately approved targets and access.
+**Blockers:** No source blocker. Live acceptance needs separately approved targets, installation, access and representative use.
 
-**Permission Boundary:** Delegated finalization covers only this brief and its index entry, including publication directly to Agent Core `main`. No continuing grant. Other tasks, framework/docs integration, production skills/tools, implementation, installation, indexing private material, automatic capture, workers, experiments, migration, spending, external/private transfers and further publication are outside this review. Current operating contracts and narrower local, confidentiality and ownership gates remain binding. Use anonymized evidence only. Design authority does not confer execution authority.
+**Permission Boundary:** Human authorized these six workstreams in the Agent Core development checkout, including production source, synthetic checks, these tasks/index and verified direct delivery to `main` for this undertaking. No live installation, consumer migration, private indexing, access changes, other repo edits or live trials. Recheck current authority; this record grants none.
 
 ## Resume context
+
+Use the delivered source and current evidence first. Below, implementation sequences and review findings are the approved baseline at `aab560b`, not instructions to repeat completed steps or statements of current permissions.
 
 ### Required before authorized source work
 - [Steward contract](../../../AGENTS.md), [workspace configuration](../../../docs/workspace-configuration.md) and [skill design guide](../../../docs/skill-design-guide.md) — current gates and conventions. Check actual `main`, working changes and applicable instructions.
@@ -32,7 +34,7 @@
 - [Retrieve](../../../skills/agent-builder-retrieve/SKILL.md), [Sync](../../../skills/agent-builder-sync/SKILL.md) and [Lessons](../../../skills/agent-builder-sync/references/lessons.md) — trace the actual route before changing it. [Workspace scenarios](../../../tests/workspace-workflow-scenarios.md) and [source checks](../../../tests/test_workspace_contracts.py) — reuse existing coverage.
 
 ### Conditional
-- [Tasks](../../../skills/agent-builder-sync/references/tasks.md) for authorized task maintenance and current saved-task execution; [Docs](../../../skills/agent-builder-sync/references/docs.md) before authorized framework or guidance maintenance.
+- [Tasks](../../../skills/agent-builder-sync/references/tasks.md) for authorized substantive task maintenance; [Docs](../../../skills/agent-builder-sync/references/docs.md) before authorized framework or guidance maintenance.
 - [System Operations](../../../skills/system-operations/SKILL.md) for operational cases; preserve independent discovery, applicable authority and end-to-end checks.
 - [Scripts](../../../skills/agent-builder-sync/references/scripts.md), [Operations](../../../skills/agent-builder-sync/references/operations.md), [KB](../../../skills/agent-builder-sync/references/knowledge-base.md), [Workspace](../../../skills/agent-builder-sync/references/workspace.md), [global distribution](../../../docs/consumer-repo-enrollment.md) — when touching their contracts; no implied maintenance of these resources.
 - [Anonymized mature-workspace feedback](https://github.com/chingfhen/knowledge-base/blob/3ec808717a7288a5f8e3e308aeb2bb6e741b7ae1/knowledge-base/records/2026-12/agent-workflows/2026-12-11--agent-builder-mature-workspace-feedback.md) — verified at KB `main` for final review; field examples and limits (§10), not required for routine delivery.

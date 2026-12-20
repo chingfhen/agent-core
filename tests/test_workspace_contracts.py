@@ -55,13 +55,30 @@ class WorkspaceContractTests(unittest.TestCase):
     def test_agent_builder_replaces_predecessors_in_manifest(self):
         from agent_core.sync import RETIRED_AGENT_BUILDER_SKILLS
         selected = set(load_skill_names(ROOT / "personal-skills.toml"))
-        self.assertTrue({"agent-builder-retrieve", "agent-builder-sync"}.issubset(selected))
+        self.assertEqual({"agent-builder-retrieve", "agent-builder-sync"},
+                         {name for name in selected if name.startswith("agent-builder")})
         self.assertFalse(selected.intersection(RETIRED_AGENT_BUILDER_SKILLS))
         self.assertFalse((ROOT / "skills" / "agent-builder").exists())
         sync_root = ROOT / "skills" / "agent-builder-sync"
         self.assertTrue((sync_root / "references" / "tasks.md").is_file())
         self.assertTrue((sync_root / "references" / "python.md").is_file())
         self.assertNotIn("../agent-builder/SKILL.md", (sync_root / "SKILL.md").read_text(encoding="utf-8"))
+
+    def test_maintenance_activation_does_not_reintroduce_execution_or_handoff(self):
+        root = ROOT / "skills/agent-builder-sync"
+        source = (root / "SKILL.md").read_text(encoding="utf-8")
+        self.assertNotRegex(source.split("---", 2)[1], r"task handoff or execution")
+        for path in (root / "SKILL.md", root / "references/tasks.md",
+                     root / "references/workspace.md", ROOT / "AGENTS.md",
+                     ROOT / "docs/workspace-configuration.md"):
+            with self.subTest(source=path):
+                self.assertNotRegex(path.read_text(encoding="utf-8"),
+                                    r"(?i)execution ordinarily includes|handoff .*as a context maintenance cue"
+                                    r"|for requested maintenance or saved-task execution"
+                                    r"|pause/handoff/closeout authorizes")
+        for name in ("workspace-skills", "tasks", "lessons", "behaviors", "operations",
+                     "python", "docs", "knowledge-base", "scripts", "migration", "todo"):
+            self.assertIn(f"(references/{name}.md)", source)
 
     def test_all_canonical_skills_allow_model_invocation(self):
         for source in (ROOT / "skills").glob("*/SKILL.md"):
@@ -78,6 +95,7 @@ class WorkspaceContractTests(unittest.TestCase):
             ROOT / "AGENTS.md",
             ROOT / "README.md",
             ROOT / "docs/workspace-configuration.md",
+            ROOT / "docs/agent-builder-design.md",
             ROOT / "docs/skills-catalog.md",
             ROOT / "docs/skill-design-guide.md",
             ROOT / "docs/git-workflow-design.md",

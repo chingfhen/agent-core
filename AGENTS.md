@@ -1,6 +1,6 @@
 # Agent OS Steward Contract
 
-**Last Updated:** 2026-12-13
+**Last Updated:** 2026-12-20
 
 **Status:** Current
 
@@ -15,7 +15,7 @@
 - OpenCode is the default. Explicit `--harness opencode|codex|claude|devin|pi` selects one target; the command lists supported targets. Shared skills use one manifest and the standard global roots. Only Pi and Devin also publish their declared harness-specific resources. Global guidance and harness settings stay unmanaged.
 - Do not hand-maintain managed copies. Exact selected-harness destinations are tracked in `~/.agent-core-state/ownership.json`; historical Pi migrations and ownership transitions follow the distribution contract.
 - `docs/agent-core-operating-manual.md` is the canonical human command reference.
-- Before editing `tasks/`, read Agent Builder Sync and `references/tasks.md`; before editing docs, README or explicitly owned guidance read Agent Builder Sync and `references/docs.md`. Preserve independent owners and this repository's explicit task-write gate. Retired skill names are historical; use current Retrieve/Sync routing and preserve binding local constraints.
+- Before authorized edits to `tasks/`, read Agent Builder Sync; add `references/tasks.md` for creation, substantial authoring or lifecycle changes. Before editing docs, README or explicitly owned guidance read Agent Builder Sync and `references/docs.md`. Preserve independent owners and this repository's explicit task-write gate. Retired skill names are historical; use current Retrieve/Sync routing and preserve binding local constraints.
 - Prefer durable guidance updates in `AGENTS.md`, `docs/`, and `prompts/` over production skill edits. `global/AGENTS.md` is retained but no longer published by sync.
 
 ## Autonomous State And Memory Routing
@@ -66,7 +66,7 @@ permission conflicts. Ask when materially different matches remain; report
 material access/search limits. Reading needs no Agent Builder invocation and
 authorizes neither edits nor execution.
 
-Load Agent Builder Sync and tasks.md for requested maintenance or saved-task execution. Task writes
+Retrieve owns saved-work preflight. Execution, completion, pauses and handoffs do not trigger Sync. Task writes
 remain explicitly opt-in under this repository's steward rules; maintain only the
 authorized task(s) and affected index entries, reporting meaningful changes.
 <!-- END PROJECT TASKS -->
@@ -126,9 +126,9 @@ Canonical details: `docs/consumer-repo-enrollment.md`.
 
 The canonical contract is [workspace configuration](docs/workspace-configuration.md). Source, selected-harness publication and workspace adoption are distinct.
 
-- Agent Builder owns persistent workspace context. Use agent-builder-retrieve for selective context retrieval (human or agent initiated) and agent-builder-sync for human-requested maintenance. Retired skills are not active invocation targets. No autonomous general sync. Ask to set up or refresh the agent, register a project, sync tasks/docs/KB, capture lessons, maintain scripts or a Python environment, or hand off/close out work. It loads the relevant reference for maintenance; ordinary discovery and compatible Python utilization need no maintenance skill. Human controls timing and scope; narrower permissions prevail. It uses one managed AGENT BUILDER block for newly configured workspaces, with confirmed locators and selective utilization cues. Existing resource locations, legacy owner blocks and custom instructions remain valid until explicitly migrated; sync does not modify workspace guidance, Git configuration, or resources. Preserve employer confidentiality and do not transfer work material to personal storage.
+- Use agent-builder-retrieve for selective discovery and agent-builder-sync for human-requested maintenance. Bare Session Handoff is read-only. Keep existing Python and Operations safeguards; explicit standing withdrawal stops reliance immediately and requests narrow owner maintenance within gates. Preserve employer confidentiality and do not transfer work material to personal storage.
 - Agent Core's canonical docs/ and tasks/ remain its explicitly owned steward surfaces. Existing PROJECT TASKS and KNOWLEDGE BASE blocks above are preserved legacy routing with updated activation cues; no automatic migration of this repository or external workspaces.
-- The new preferred layout is independent flat workspace-root context (approved Git if appropriate); repos/ is the default excluded checkout location. Existing .work-context/ and code-coupled steward paths remain authoritative until explicitly migrated. Confirm actual destinations; initialize absent resources only with approval. Legacy relative bases and remote KB identity/ref remain authoritative.
+- New independent workspaces use projects/<project>/{tasks,docs} from the first project; repos/ is the default excluded checkout location. Existing .work-context/ and code-coupled steward paths remain authoritative until explicitly migrated. Confirm actual destinations; initialize absent resources only with approval. Legacy relative bases and remote KB identity/ref remain authoritative.
 - All canonical skills permit model invocation. Natural-language activation does not broaden permissions.
 
 ### Memory Rules

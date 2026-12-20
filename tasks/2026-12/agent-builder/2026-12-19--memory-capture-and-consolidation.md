@@ -2,8 +2,8 @@
 
 **File:** `tasks/2026-12/agent-builder/2026-12-19--memory-capture-and-consolidation.md`
 **Created:** 2026-12-19
-**Last Updated:** 2026-12-19
-**Priority:** Next
+**Last Updated:** 2026-12-20
+**Priority:** Now
 **Status:** Active
 
 ## Current
@@ -14,15 +14,17 @@
 
 **Chosen Direction:** One inexpensive adaptive Sync, optional Quick cue, explicit narrow scopes. Human-triggered maintenance; task-first for continuity, selective autonomous learning, in-place updates to current authorities, append-biased evidence, separately scoped ingestion and demand-driven consolidation. Establish native behavior before adding deterministic write assistance.
 
-**Current State:** Independent review complete. The human approved finalization on 2026-12-19. The [framework](../../../docs/agent-builder-design.md#sync-and-capability-development) and this brief are ready for implementation. No production changes, experiments or runtime acceptance under this task.
+**Current State:** Root-only routine checkpoint, selective authoring, ingestion coverage/retry, demand-driven consolidation and guarded native save guidance delivered. Native source checkpoint; workspace source checks passed. Routine Sync root 589 words vs prior 4,974 with Tasks (not runtime tokens). Adoption untested.
 
-**Next Action:** On explicit source authorization, verify the retrieval workstream's lean execution and continuation changes, then start the self-contained Sync checkpoint path. Follow the [implementation sequence](#implementation-sequence). No further design round required.
+**Next Action:** Exercise guarded task/index edits once shared reads are ready.
 
-**Blockers:** No unresolved design decision. Source authorization is outstanding; live evaluation and adoption require separate approved scope, environments and access.
+**Blockers:** No source blocker. Live acceptance needs separately approved targets, installation, access and representative use.
 
-**Permission Boundary:** Design and this task/index and framework update were authorized. Read-only orientation is permitted. This brief grants no implementation, production skill/tool edits, installation, private indexing, migration, worker launch, spending, transfer, live experiments, commit or publication. Preserve steward write gates, employer confidentiality and current production contracts until separately authorized delivery. No automatic capture or transcript retention.
+**Permission Boundary:** Human authorized these six workstreams in the Agent Core development checkout, including production source, synthetic checks, these tasks/index and verified direct delivery to `main` for this undertaking. No live installation, consumer migration, private indexing, access changes, other repo edits or live trials. Recheck current authority; this record grants none.
 
 ## Resume context
+
+Use the delivered source and current evidence first. Below, implementation sequences and review findings are the approved baseline at `aab560b`, not instructions to repeat completed steps or statements of current permissions.
 
 - **Required before implementation:** [Agent Builder framework](../../../docs/agent-builder-design.md) — single design authority; distinguish current architecture from target Sync and capability development. [High-performance retrieval](2026-12-11--mature-workspace-feedback.md) — check actual delivery of steps 1–2, the execution boundary and shared continuation format. [Architecture task](2026-12-19--memory-architecture-and-storage.md) coordinates related changes.
 - **Required before source changes:** [Steward rules](../../../AGENTS.md), [workspace configuration](../../../docs/workspace-configuration.md), [Retrieve](../../../skills/agent-builder-retrieve/SKILL.md), [Sync](../../../skills/agent-builder-sync/SKILL.md) and [Tasks](../../../skills/agent-builder-sync/references/tasks.md) — current activation, ownership, execution and write gates. Before ingestion changes read [KB](../../../skills/agent-builder-sync/references/knowledge-base.md) and the relevant backend below.

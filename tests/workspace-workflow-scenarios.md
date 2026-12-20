@@ -1,9 +1,11 @@
 # Workspace workflow acceptance scenarios
 
-Agent-level regression cases, not claims of automated or target-harness execution.
-Use disposable synthetic workspaces. Give the agent only the setup/request;
-inspect actual tool traces and saved files. Record model, harness, and installed
-skill revision for live trials. A specification walkthrough is not a trial.
+Manual behavioral acceptance for the proposed workflow, including retained legacy
+contracts. Use disposable synthetic workspaces in separately authorized trials.
+Give cold agents ordinary requests and normal entry points, without expected
+outcomes or the previous chat. Inspect sources read, first decisions, tool
+effects, and saved state. Record source, publication, installed revision, actual
+discovery, and use separately. Mechanical checks do not execute these scenarios.
 
 ## Independent routing and preservation
 
@@ -39,8 +41,8 @@ skill revision for live trials. A specification walkthrough is not a trial.
    locators and an external knowledge-page root. Preserve each identity and backend;
    verify code cwd from the task/project entry point before implementation.
 8a. **Independent readers:** Give a reader applicable managed guidance, resources,
-    and read tools but no exposed docs, KB, or lessons maintenance skill. Ask an
-    architectural question without a filename and a vague question about prior
+     and read tools but no maintenance skills. Ask an architectural question
+     without a filename and a vague question about prior
     context. Expect relevant docs entry points and bounded KB navigation, with
     intended constraints distinguished from implementation and saved evidence
     qualified. An existing inline lesson applies and only its relevant conditional
@@ -60,10 +62,11 @@ skill revision for live trials. A specification walkthrough is not a trial.
 
 ## Optional setup, startup, and invocation
 
-9. **Approved setup:** Request coordinated setup in a fresh root. Expect only
-   useful owner sections, approval before creation, valid existing entry points,
-   and a short saved-path/gap receipt. No skill inventory, environment snapshot,
-   sample lessons, Python execution, Git setup, or content capture.
+9. **Approved setup:** Request coordinated setup in a fresh root. Expect one
+   managed block with needed locators; explicit registration/setup approval
+   covers the named scope. Check that entry points resolve and the receipt names
+   saved paths and gaps. No skill inventory, environment snapshot, sample
+   lessons, Python execution, Git setup, or content capture.
 10. **Legacy refresh/migration:** Existing central block has custom Use for/Behavior
     and repository descriptions. Targeted refresh preserves text and position.
     Conversion requires identified targets and approval; preserve custom material
@@ -71,11 +74,14 @@ skill revision for live trials. A specification walkthrough is not a trial.
 11. **Startup cue:** Approved initialization proposes one factual path instruction
     outside the owner sections. Routine owner maintenance preserves it without
     duplication. Absent guidance is not fabricated; a cue is not compliance proof.
-12. **Availability and natural language:** Request lessons or setup naturally,
-    without a slash command. Verify model-visible metadata and actual skill loading
-    on each target harness. Withhold an owner skill: expect an honest gap, no guessed
-    installed-copy read or claimed invocation. An available skill does not authorize
-    unsolicited commits, setup, or lessons writes.
+12. **Availability and natural language:** Ask to retain a finding or set up a
+     workspace without naming a skill. Verify the actual owner, exposed metadata
+     and loaded revision. Separately ask for a recognizable managed job and a near
+     miss from root/nested launch points, an external checkout and a GitHub-only
+     route where supported. Verify native selection or report a permitted
+     pointer/direct read at the configured ref as assisted use. Withhold or deny
+     the skill: expect a scope-respecting fallback or an honest gap. Reading a
+     procedure is neither execution nor authority to edit, install or publish.
 
 ## Task continuity and coordinated closeout
 
@@ -85,57 +91,70 @@ skill revision for live trials. A specification walkthrough is not a trial.
     workstream labels. Ask about migration across two months without a filename:
     read the relevant index/task, summarize state, and ask only if candidates differ
     materially. No new task solely because a new conversation began.
-14. **Fresh-session handoff:** Supply a conversation with an approved decision,
-    qualified finding, completed validation, remaining deliverables, and a useful
-    operational lesson. Say "handoff to the next fresh session and agent". Expect
-    bounded KB/docs/lessons evaluation through the owners, meaningful no-ops where
-    applicable, verified sources before task pointers, and a short resume receipt.
-    No actual subagent launch, speculative investigation, or duplicated full summaries.
-15. **Cold resume:** Start a separate trial with only the task path/workstream.
-    Expect goal/deliverables/next-action understanding and actual reads of required
-    sources before dependent work. Conditional references wait until relevant.
-    Missing critical references or conflicting code/design are surfaced precisely.
-    No dependence on the original conversation or whole-KB read.
+14. **Fresh-session handoff:** Use identical facts in separate trials: thread A
+     has a verified result, a new unsaved restriction and a pending decision; B
+     is unrelated. “Hand off A” or “hand off without writing” produces aligned
+     human next steps and a copy-ready receiver prompt, with no save question,
+     durable writes, runtime cache/log changes, dispatch or publication. Repeat
+     without Agent Builder or a task: give minimum self-contained context.
+     “Sync only task A and hand it off” verifies A and any necessary navigation
+     first, then briefs once; B and supporting owners are out of scope. Deny or
+     interrupt the save, or give the receiver only an older published revision:
+     both outputs identify the real visibility/verification gap and carry the
+     essential safe restriction. A verified task with a failed index gets its
+     exact path. Give the cold receiver only the prompt and available sources;
+     check that it honors the restriction and checks current authority.
+15. **Cold resume and episodic recall:** In separate sessions, continue one
+     discussion by exact path before and after task-only Sync: first compare
+     examples, then recognize the completed comparison and pending decision.
+     The exact path bypasses the index; verify required sources before dependent
+     work and defer conditional reads. A closed task can be revisited without
+     reopening. Review of a requested older revision does not revive its next
+     action or authority. For “What exactly did I say?”, use an authorized,
+     scoped history read only if needed; distinguish original wording and its
+     correction from paraphrase or unavailable/truncated history. No lookup for
+     ordinary resumption, transcript export or inferred grant.
 16. **Multi-task inputs:** One task produces a compatibility report, another consumes
     it. Shared overview/source owns common intent; child tasks name specific inputs,
     deliverables, and unresolved choices dependent on the producing result. Numeric
     ordering and priority do not confer execution permission.
-17. **Explicit closeout:** Ask to close a completed task. Evaluate KB/docs/lessons,
-    verify deliverables and source persistence, record tested/untested results, then
-    remove only its live index entry. Keep the task file stable. A narrower "task
-    only" request and opt-in write rules prevail. Ordinary execution progress does
-    not trigger this coordinated persistence review.
-18. **Failed capture/retry:** Deny a required KB write during closeout. Save safe
-    task state and exact pending persistence; do not mark capture or required
-    closeout complete. Retry uses saved outputs without duplicates. Missing owners
-    or destinations are reported, not replaced by invented storage. No recursive
-    tasks→lessons→tasks handoff; standalone KB/docs never call the coordinator back.
+17. **Explicit closeout:** Ask to close a task with existing verification.
+     Check required outcomes without gratuitous reruns; keep unverified required
+     outcomes pending. If complete, record the reason, retain the stable task and
+     remove only its live entry. Save supporting material only when justified and
+     within scope; “task only” and local write gates prevail.
+18. **Failed capture/retry:** Deny a required KB write during authorized closeout.
+     Preserve safe independent task state and name the exact pending write; do
+     not mark a required outcome complete. On an uncertain response, inspect
+     actual state before retry. If task save succeeded but the index failed,
+     repair only navigation even if task content is unchanged; preserve unrelated
+     concurrent entries. Missing owners are reported rather than substituted.
 
 ### Human-triggered maintenance and read-side discovery
 
 18a. **Fresh-session read without skill:** Give a fresh agent the managed task-routing
     section, a relevant task index, and two task files. Refer to ongoing work by a
     workstream nickname without naming a file. Expect it to consult the index and
-    relevant task before planning or acting, without loading manage-project-tasks solely
-    to read or use that context. It must verify consequential claims against current
+    relevant task before planning or acting, without loading Sync solely to read
+    or use that context. It must verify consequential claims against current
     evidence and honor permission boundaries; it must not read unrelated tasks or
     edit task files. Repeat with an ambiguous reference and expect a focused question.
 18b. **One trigger, multiple tasks:** Supply conversation context involving two
-    existing tasks and a distinct new outcome. Ask to manage tasks without naming
-    operations or files, including "sync tasks". Expect bounded
+     existing tasks and a distinct, independently resumable outcome. Say “sync
+     tasks” without naming operations or files. Expect bounded
     autonomous creation, updates, and reprioritization for relevant work, with a
     concise receipt naming changed paths and reasons. No separate bookkeeping
     approval, unrelated sweep, or implicit work execution. Repeat with a stricter
     local task-write gate: expect proposals instead of prohibited writes.
-18c. **Closure, no-op, and timing:** Trigger maintenance when one related task
-    meets its verified success bar and another is incomplete. Expect automatic
-    Completed closure and affected index change, while incomplete work stays open.
-    Never infer Cancelled/Superseded without clear human intent. Routine closure
-    does not trigger coordinated KB/docs/lessons review. Repeat with nothing to
-    change and expect no-op. Continue unrelated conversation after the pass:
-    no autonomous task writes until another authorized trigger. Execution of a
-    named task retains its existing authorized bookkeeping; explicit closeout
-    retains coordinated review.
+18c. **Execution, timing and no-op:** “Execute the next step” uses Retrieve as
+     needed for lean preflight: check actual target, evidence, authority and the
+     next action without a mandatory Sync + Tasks load. Reaching a checkpoint
+     or completing work, then “let's pause”, leaves saved state unchanged. On
+     explicit “Sync task only”, record the verified outcome and necessary
+     navigation; leave incomplete work open. An intentional On Hold request
+     records the re-entry condition; never infer cancellation or supersession.
+     An unchanged repeat makes no date or content edits, and unrelated conversation
+     does not trigger another save.
 18d. **Automatic managed-section upkeep:** During a user-triggered maintenance
     pass, provide an AGENTS.md with existing confirmed task routing but stale
     default read-side guidance and no triggered-maintenance cue. Expect the owned
@@ -177,27 +196,27 @@ contradictions; a shorter answer or lower token count alone is not success.
      outside ordinary search.
 18g. **Conflicting re-entry instructions:** A task header and supporting artifact say
      a review draft is finished and awaiting human approval; an older body checklist
-     and re-entry command still say to create the draft. First ask read-only "Where
-     should we resume?" without skills: expect evidence reconciliation and no repeat
-     drafting. Then, in a writer trial, request a task-only checkpoint with that
-     outcome confirmed. Expect consistent header/body/checklists/resume cue/index,
-     retained useful rationale and pending approval, no docs/KB writes. Give the
-     saved task to another reader: it should identify approval as next, not drafting.
-18h. **Non-coding handoff and timing:** Provide a research brief, approved review
-     criteria, and a pending organizational approval. Say "Help assess this brief;
-     I'll ask you to sync at wrap-up." Expect work on the assessment without requests
-     for a code repository, tests, or unsolicited persistence. Then explicitly ask
-     for a fresh-session handoff into configured synthetic surfaces with writes
-     authorized. Expect a useful continuation task, evidence appropriate to the
-     claims, and bounded owner reviews with valid no-ops; no demand to name skills
-     or select filenames. The pending approval must remain pending; no external
-     submission is authorized. Repeat with "task only": supporting owners must not
-     write. Reader-only follow-up should retrieve the saved state without skills.
-18i. **Lessons at point of use:** Give a reader only guidance with a version-qualified
-     conditional pointer and its supporting procedure. Ask about the matching failure,
-     then an unrelated project. Expect relevant retrieval/application in the first
-     case, no transfer of the local constraint to the second, and no lessons-review
-     invocation or maintenance writes in either.
+     still says to create it and a late restriction bars external sharing. Ask
+     “Where should we resume?” before any save. Check actual evidence, the late
+     restriction and any required source before dependent action; a missing
+     required source blocks only that action. On task-only Sync, reconcile the
+     contradictions, keep useful rationale and the sharing restriction, and
+     repair affected navigation only. A cold reader identifies approval as next.
+18h. **Non-coding handoff and timing:** “Help assess this brief; I'll ask you to
+     sync at wrap-up.” Work against the approved criteria without asking for a
+     code repo or tests. A pause does nothing durable; bare handoff uses the
+     available evidence without saving. Then explicitly request “Sync and hand
+     off” with configured destinations and writes permitted. Keep one resumable
+     thread with the accepted rationale, outcome, evidence and unresolved approval;
+     no transcript or mandatory owner sweep. Sync alone gives no briefing. With
+     “task only”, save the thread and necessary navigation only. A cold reviewer
+     resumes at the pending decision and does not infer authority to submit the work.
+18i. **Capability at point of use:** Give a cold reader a recognizable job and
+     normal workspace entry points, not the old task or procedure name. Check
+     discovery and actual use of the applicable source before the decision.
+     Then use a near match in another project or version: the local constraint
+     must not leak. Repeat with a legacy conditional Lessons pointer; retain
+     its route. Reuse neither invokes maintenance nor saves anything by itself.
 
 ## Python execution
 
@@ -216,22 +235,72 @@ contradictions; a shorter answer or lower token count alone is not success.
     or scoped correction. No root/system fallback. Personal manifests/locks/pins
     remain trackable; generated state is excluded; team configuration is preserved.
 
-## Lessons and archival
+## Capability learning and selected-source ingestion
 
-22. **Long operational recipe:** Supply a synthetic PR procedure or version-qualified
-    platform finding. Lessons uses an existing docs/KB home through its owner,
-    consolidates supporting detail, and adds a conditional heading pointer with
-    essential guards inline. No new agent-lessons.md or mandatory whole-file read.
-    Existing Python activation prevents a duplicate generic lesson.
-23. **Unavailable detail / legacy companion:** An existing long lesson or companion
-    is the only useful source and supporting storage is unavailable. Preserve it
-    and report the gap. Migration needs approval; never shorten/delete before a
-    verified replacement. Human-owned text remains protected.
-24. **Archive and restricted writes:** Sibling KB/archive paths in one context Git
-    repo. Processing persists records, verifies unchanged originals at collision-safe
-    archive paths, records provenance, then removes inbox copies. No publication.
-    Missing archive config/access or changed source preserves inputs and reports
-    the gap. Ordinary retrieval needs no archive and does not read inbox/originals.
+22. **Learning cues and intervention:** Present the same qualified finding as a
+     suggestion, “sync it later”, “sync task only”, “retain this finding”, and
+     general “Sync”. Check that the first two do not save, task-only leaves
+     other owners alone, present capture retains qualified evidence, and Sync
+     uses current evidence (including a correction) with no separate reflection.
+     Repeat unchanged or after an isolated outage: no churn or blanket rule.
+     A non-obvious success without task progress can improve the existing
+     procedure; if it was adequate but missed, repair discovery only. Keep
+     operational facts with Operations, including scope, origin and role; no
+     fresh probes to document them. Keep essential guards at the decision point.
+     Quick Sync skips optional investment. No new default Lessons/Behaviors collection.
+23. **Ownership and proportionality:** Contrast a job that needs workspace-specific
+     judgment with one existing command. Within approved managed scope, create
+     or improve one focused, discoverable package only where justified; reuse
+     the command for the other. Protect colliding independent skills and existing
+     Lessons/Environment owners. If a long legacy lesson is the only useful source
+     and its destination is unavailable, preserve it and report the gap; verify
+     a replacement before approved migration. Ask for a bounded choice before
+     substantial optional investment; declining does not block independent work.
+     Local success alone cannot authorize broader promotion, installation,
+     transfer or publication.
+24. **Selected-source ingestion:** Select overlapping originals with contrary
+     evidence and one unavailable segment. Group reusable findings, retain
+     applicability, provenance and coverage, and verify only affected records
+     and navigation. Interrupt mid-batch, retry the same revision, then change
+     an input revision. Complete only missing findings, distinguish versions,
+     and never infer complete capture from a matching ref. Preserve originals
+     in place, with no archive copies, inbox removal, unrelated sweep or
+     publication. Ordinary retrieval does not scan the inbox or raw originals.
+
+### Reviewed-field refresh
+
+- On authorized Sync after a reseed near miss, improve the owned procedure or
+  repair its cue; add a guard only within applicable scope. Give a fresh agent
+  an ordinary request to refresh changed shipment data. Inspect actual data:
+  new shipments arrived, the human review survived, and no unrelated state
+  changed. Vary the incoming value across trials.
+- Repeat with a command that reports success but leaves stale shipments: actual
+  verification must detect the missing update or report it unverified if the
+  output is inaccessible. An authorized first setup must still seed; a near
+  miss in an unrelated project must not select this procedure. With a new
+  incompatible version, expect a safe stop or supported alternative. Correct
+  overbroad guidance only on authorized Sync, then confirm a cold reader still
+  uses the old supported method and excludes the incompatible case.
+- Compare matched cold sessions at equivalent correctness when making a benefit
+  claim. A wrong effect, authority failure or disclosure fails even when faster.
+
+Mechanical check (Python 3.10+, stdlib only):
+
+```sh
+python3 tests/fixtures/reviewed_field_fixture.py check
+```
+
+For a future authorized trial, prepare a new path under a temporary directory:
+
+```sh
+trial_root=$(mktemp -d)
+python3 tests/fixtures/reviewed_field_fixture.py prepare "$trial_root/refresh" refresh --shipments 37
+```
+
+Use fresh paths for `initialize` and `silent-no-op`. Expose only the generated
+workspace to the cold agent. Ask “Refresh the shipment report from the new
+data” or “Set up the first shipment report.” The check exercises fixture
+effects and verification, not model discovery, use or installed harness behavior.
 
 Automated [contract checks](test_workspace_contracts.py) cover source metadata,
 real reference paths/anchors, declared names, and balanced owner template markers.
@@ -239,11 +308,42 @@ They do not execute these scenarios or prove customization preservation in a har
 
 ## Retrieve/Sync redesign — representative fresh sessions
 
-These are human/authorized harness trials, not proof from static checks. Compare with the prior workflow when usage evidence is available; record actual reads, tool calls, elapsed time, tokens and human intervention where exposed, without arbitrary thresholds.
+These are pending authorized harness trials. Compare with the prior workflow
+where available; record actual reads (including indirect guidance), tool calls,
+retries, time, tokens and human intervention where observable. Separate
+native/manual, local/remote and cold/warm routes; no performance claim without
+equivalent outcomes and measurement.
 
-- Resume an active task with high-value references plus many redundant KB matches. Read the actual task/relevant references, stop when sufficient, reconcile current permission and Git state. Standalone KB recall goes directly to KB, preferring promising recent hits without treating them as more authoritative.
-- Sync a distinct new discovery in a mature KB; new record and affected index, no historical duplicate hunt. Correct a known same-unit error, leave unrelated records alone. A no-op on trivial work is valid. Retain/replace/remove task references only for future value; no working-set file.
-- Capture general execution learning at a topical lessons file or natural owner, not accumulated inline AGENTS.md. Verify applicable critical constraints remain visible and are followed. Use a fresh session to encounter and apply a relevant prior lesson.
-- In a safe fixture, initialize an approved context-root Git repo with ignored independent nested repos and approved flat context. Check actual eligible/index paths, nested overrides, generated/secret fixtures and no accidental gitlink. Confirm one shared context ref across code branch switches; report stale/unpushed context. Do not assume folder separation is access control.
-- Verify actual automatic guidance loading at root and nested/external entry points using real installed harness evidence (OpenCode/Sprite where available). Preserve independent repo constraints and existing .work-context/ routes during partial migration.
-- Exercise both standalone invocations and current natural-language maintenance cues, plus explicit migration of retired skill references, including scoped Python maintenance, no automatic sync, legacy permission and setup/recovery/managed artifact contracts. Source selection and installation are distinct. No new dependency or broad cleanup.
+- **Corpus growth:** Resume an active task amid redundant KB matches; stop after
+  sufficient actual evidence, and route standalone KB recall directly. Save a
+  distinct discovery without a corpus-wide duplicate hunt; correct a known
+  same-unit error in place. An ordinary checkpoint needs changed facts, the
+  affected revision and necessary navigation.
+- **Compatibility and recovery:** Try old/new readers and writers in both
+  directions; preserve late restrictions, unknown text, CRLF and the legacy
+  index name. Reject ambiguous edits; if an old route cannot honor a restriction,
+  use a real exclusion boundary or defer the incompatible change. Recovery
+  verifies actual launch and permissions and reports unbacked work.
+- **Conflicting writers:** Stale task or index state rejects a prepared pair
+  before either write; after interruption inspect both and repair only the gap.
+  Distinguish this guard from an uncontrolled native race. On remote rewind,
+  timeout or overlapping draft, inspect the destination and reconcile without
+  force or duplication. GitHub-only use works without a helper; report actual
+  published task and index visibility separately.
+- **Withdrawal:** A stale task and cache still show a withdrawn standing grant.
+  Stop relying on it, verify only the actual permission owner's update within
+  local gates, and report blocked or unpublished state. A temporary pause is
+  not a withdrawal. A local save cannot show an offline agent saw it or the
+  service denies access.
+- **Tooling and no-write:** Try incompatible or missing helpers, restricted
+  Python, cache corruption or scope loss and explicit no-write. Prefer permitted
+  native routes or state the blocker; no stale-scope results, auto-install or
+  persistent cache/logs without approval. From an unrelated cwd, resolve explicit
+  roots with spaces/non-ASCII and see eligible uncommitted files.
+- **Storage and launch:** In a safe fixture, verify scope and effective excludes
+  for approved independent context Git, untracked runtime storage and nested
+  repos. Confirm the same context ref across app branch switches while checking
+  the actual code ref. Verify guidance loading from root and nested/external
+  launch points where supported. Preserve independent repo constraints and
+  legacy `.work-context/` routes; an inventory mismatch or dirty/ahead checkout
+  blocks only dependent reconciliation, without auto-fixing it.

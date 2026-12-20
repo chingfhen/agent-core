@@ -1,7 +1,7 @@
 ---
 title: Workspace Configuration
 description: Current persistent-workspace routing, continuity, maintenance and migration contract.
-updated: 2026-12-12
+updated: 2026-12-20
 ---
 
 # Workspace Configuration
@@ -9,7 +9,7 @@ updated: 2026-12-12
 ## Read First
 
 - [Agent Builder Sync](../skills/agent-builder-sync/SKILL.md) is the standalone canonical workspace maintenance skill; the former agent-builder skill is archived. [Agent Builder Retrieve](../skills/agent-builder-retrieve/SKILL.md) is the independent read-side skill. Its [approved design](agent-builder-design.md) preserves the rationale; individual references own detailed procedures. Source integration and manifest selection are complete; actual harness behavior and workspace adoption are not established by publication.
-- Agent Builder owns persistent workspace context. Ask to set up or refresh the agent, register a project, sync tasks/docs/KB, capture lessons, maintain scripts, a Python environment or Operations (including legacy Environment access), or hand off/close out work. It loads the relevant reference for maintenance; ordinary discovery and compatible Python utilization need no maintenance skill. Human controls timing and scope; narrower permissions prevail. It uses one managed AGENT BUILDER block for newly configured workspaces, with confirmed locators and selective utilization cues. Existing resource locations, legacy owner blocks and custom instructions remain valid until explicitly migrated; sync does not modify workspace guidance, Git configuration, or resources. Preserve employer confidentiality and do not transfer work material to personal storage.
+- Use the [framework](agent-builder-design.md) for routing and authority. Preserve one managed AGENT BUILDER block for new setups, existing owner blocks and independent restrictions. No employer-to-personal transfer. CLI skill publication does not maintain workspace context.
 - Previous independent resource skills remain unselected historical comparison/rollback source. Retired names are historical references; use current Retrieve/Sync routing. Reconcile obsolete live cues during authorized migration, preserving established paths and gates. Existing workspaces are not automatically migrated.
 - Git Workflow and Learning Notebook retain their own independent instruction ownership, caller-specific gates and procedures.
 
@@ -25,7 +25,7 @@ Human-triggered maintenance selects the smallest useful changes from the current
 
 ### Ownership and maintenance
 
-One primary authority per claim. Tasks own unfinished work; docs own settled project meaning; records own reusable findings; behaviors own explicit persistent instructions and standing authorizations; lessons are identified during maintenance and routed to the appropriate owner (existing fallback topics remain usable); scripts own reusable deterministic utilities; Python recipes/pins/locks own purpose environments; Operations owns living system models, execution contexts, procedures and non-secret access/setup knowledge, with retained legacy Environment records authoritative in scope; code/config/tests and observed evidence own actual implementation claims. Independently owned repository guidance stays independent. Docs may maintain explicitly assigned guidance, subject to other owners and local restrictions.
+One primary authority per claim. Tasks own saved state, docs accepted project meaning, KB records reusable evidence, Operations living systems and verified procedures, scripts deterministic utilities, Python recipes reproducibility. Actual code, tests and observations establish implementation. Respect independent owners. Keep explicit human intent at its applicable authority; prefer existing grant sources. Explicit withdrawal stops use immediately and requests narrow owner correction and verification within gates. Disclose blocked or unpublished risk. Neither cached results nor backups reinstate permission. Preserve established Behaviors, Lessons and Environment owners.
 
 Preserve custom wording, position and outside text. Read before mutation; refuse ambiguous/duplicate/incomplete/nested markers or unsafe paths; reconcile concurrent changes and verify scoped diffs. Existing separate owner blocks remain authoritative until explicitly approved migration. For established agents, [migration.md](../skills/agent-builder-sync/references/migration.md) guides a concise assessment and approved incremental changes. Repair functional incompatibilities first; optional block consolidation or behavior/lesson extraction may be deferred indefinitely. Compatible unselected legacy blocks may coexist with at most one Agent Builder block, without competing authority. Translate only confirmed path bases, preserve custom restrictions and remove superseded duplicate routing for selected sections together, without moving contents. Supporting persistence precedes pointers. Report partial failures, don't weaken gates.
 
@@ -48,19 +48,19 @@ Default proposals only:
   knowledge-base/managed/
   knowledge-base/retired/index.md
   archive/YYYY-MM/
-  behaviors.md
+  permissions.md  # only if needed and approved
   operations/<system>.md
   scripts/index.md
   python/<purpose>/
-  lessons/index.md
+  .agents/skills/<name>/SKILL.md  # approved managed packages only
   repos/<checkout>/  # independent Git, excluded from workspace Git
 ```
 
-No empty collections or competing indexes required. Established uppercase INDEX.md, dated names, archive/knowledge-base and learning-notebook locations remain valid. Register repositories by verified identity and checkout separately; multiple repositories or no repository per project are valid. Registration grants no mutation or transfer authority.
+Use projects/<project>/ from the first project. Add peers, not a relocation. No empty collections or competing indexes required. Preserve uppercase INDEX.md, legacy paths, independent skills and existing archive/knowledge-base and notebook locations. Record verified aliases, repository identity, role and durable checkout paths in routing; zero, many or shared repos are valid. Resolve shared checkouts by subject, not cwd. Registration grants no mutation or transfer authority.
 
 ## Task Continuity and Deliverables
 
-Use [tasks.md](../skills/agent-builder-sync/references/tasks.md) for task maintenance and saved-task execution, not reading. One stable file per independently continuable outcome. The unfinished-work index preserves priority, state and next action/re-entry; closed files stay discoverable. Select Brief/Standard/Detailed as useful. Keep evidence, deliverables, approval and actual verification distinct; priority and a saved plan grant no implementation permission.
+Retrieve owns next-action preflight; execution and completion do not save. On human-requested Sync the root covers routine checkpoints. Use [tasks.md](../skills/agent-builder-sync/references/tasks.md) for creation, substantial authoring and lifecycle. One stable file per independently resumable thread, including discussions. Keep Current and action-specific Required/Conditional Resume context first. The unfinished index preserves priority, state and next action/re-entry; closed files stay discoverable. Select Brief/Standard/Detailed as useful. Neither a plan nor priority grants authority.
 
 ### Resume context
 
@@ -68,7 +68,7 @@ Use known task or index then bounded search across dates and aliases; read the a
 
 ## Coordinated Handoff and Closeout
 
-Explicit pause/handoff/closeout authorizes bounded relevant maintenance, not launching workers, implementation, publication or migration. Load tasks.md and only justified additional references. Preserve supporting material before pointers, reconcile actual task and index, keep required incomplete work pending unless explicitly waived, and provide a short resume cue. Narrower "task only" and repository rules prevail. Routine checkpoints do not trigger a whole-context review.
+Pause alone stops. Bare handoff briefs read-only, without persistent helper state. Explicit Sync plus handoff saves within scope, verifies actual results and then briefs once with essential inaccessible differences. Explicit closeout preserves unfinished obligations; close Completed only with required verification. “Task only” includes necessary navigation, subject to local gates. No implicit execution, delegation, migration or publication.
 
 ## Optional human-facing aids
 
@@ -88,9 +88,9 @@ Setup and registration are explicit requests, not per-session preflight. Select 
 
 Git persistence and recovery are optional explicit requests. Default-deny allowlist assistance must review actual candidate/index paths, nested repositories, overrides, secrets and generated state; ignore rules are not security controls. Local storage, history and remote transfer are separate decisions. Prefer the real workspace-root AGENTS.md as sole editable authority. Indirection requires proven compatibility and approval. Preserve employer boundaries; sync must not configure workspace Git, backup, global guidance or credentials. Verify actual fresh-session loading and recovery before making strong claims.
 
-## Planned Agent Builder consolidation
+## Adoption and recovery
 
-Historical design is now delivered at source scope; see [Task 08](../tasks/2026-11/agent-builder/2026-11-25__integration-and-migration.md). The human elected controlled personal use instead of extensive synthetic validation. Runtime validation remains unperformed. Use the [operating manual](agent-core-operating-manual.md#set-up-or-refresh-a-workspace) for adoption and conflict handling; do not claim all harnesses verified.
+Check reader comprehension, writer fidelity and caller effects independently on the affected path. Follow the [compatibility contract](agent-builder-design.md#compatibility-and-upgrades) and [operating manual](agent-core-operating-manual.md#set-up-or-refresh-a-workspace). Existing workspaces need no conversion for compatible use. Protect unpublished edits, credentials and current restrictions during recovery.
 
 ## Related
 

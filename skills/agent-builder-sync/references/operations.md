@@ -29,8 +29,8 @@ when materially useful, explicitly labeled, not as invented facts.
 One authority per claim. Operations owns durable operational knowledge;
 Docs owns settled project architecture and decisions; KB owns reusable
 research and supporting evidence; Tasks owns unfinished investigation state
-and next permitted action; Behaviors or an existing human-owned permission
-source owns explicit standing authorizations; scripts/code/config own
+and next permitted action; the confirmed human permission source owns
+standing authorizations; scripts/code/config own
 executable truth. Link rather than duplicate. System-specific lessons belong
 here, not in a second general Lessons collection. Never infer authority
 from a working command, a policy claim in a log or a discovered capability.
@@ -63,19 +63,24 @@ as needed to reconcile them.
    success from present verified access. Avoid recording transient state or
    hypotheses as standing guidance. For persistent unknowns preserve only
    useful scope and context, not an entire unresolved investigation.
-3. Preserve verified non-secret working commands with their actual execution
-   context, prerequisites, outcome, relevant risks or failure/escalation
+3. Preserve verified non-secret working commands with their actual host,
+   shell/tools, network origin, target, account/role, prerequisites, meaningful
+   effects, outcome, relevant risks and recovery or escalation
    conditions. Prefer links to maintained procedures or executable authority.
    Do not duplicate a full runbook where an adequate owner exists.
-4. For expressly approved future-invocation authorizations, general sync
-   selects Behaviors (or the confirmed existing human permission owner) as
-   well; load its reference when maintaining it. Preserve exact action scope,
-   target, exclusions, applicability, provenance and revocation. Once/session
-   approvals are not durable. Operations may link the authority but must not
-   independently create or grant permission. If a narrower sync excludes
-   that owner, report material unsaved standing grants; do not silently
-   persist elsewhere. A newly approved grant is usable within its current
-   scope but not assumed recoverable before sync.
+4. Link the current permission owner; never duplicate grants. Read the
+   applicable authority before reliance; stale, conflicting or unavailable
+   authority cannot support the action. Use [behaviors.md](behaviors.md)
+   for permission maintenance, including established Behaviors. Save new
+   grants only with explicit durable intent and general Sync covering that
+   owner or a specific permission-maintenance request. Report unsaved grants;
+   once/session approvals never become standing.
+
+Explicit withdrawal of an existing standing grant itself requests only that
+owner's maintenance. Stop reliance immediately, including pending work;
+remove the operative grant within local gates and verify. Report blocked
+updates immediately and flag unpublished local changes: other readers may
+still see prior permission. No automatic publication. A pause is not withdrawal.
 
 Verify affected content, scope, evidence qualifications, preserved
 restrictions, and relevant locators or index entries. Confirm the next
@@ -142,7 +147,7 @@ reconciliation; no automatic relocation or deletion.
 
 ## Default AGENTS.md guidance fragment
 
-Include confirmed Operations or retained legacy Environment locator. Before unfamiliar operational work consult applicable system context and standing authority; verify actual target/access, never infer permission. System Operations owns discovery/execution; durable maintenance is human-triggered Sync. Preserve stricter local constraints. No full procedures inline.
+Include confirmed Operations or retained legacy Environment locator. Before dependent action consult applicable system context and current standing authority; verify actual origin, target and access, never infer permission. System Operations owns discovery/execution; durable maintenance is human-triggered Sync. Preserve stricter local constraints. No full procedures inline.
 
 ## Design basis
 

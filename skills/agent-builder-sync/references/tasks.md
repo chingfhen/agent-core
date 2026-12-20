@@ -1,6 +1,6 @@
 # Tasks — portable execution memory
 
-Read after the Agent Builder Sync root for requested task maintenance or execution of saved work. Read-only discovery, status questions and use of task context do not require this reference. Apply root permissions, project resolution, coordination, guidance and reporting rules; this module owns task content, task/index consistency and execution continuity, not the implementation method.
+Read after Sync for authorized creation, substantial authoring, lifecycle changes or complex closeout. The root covers routine checkpoints. Retrieve owns continuation and next-action preflight; using or executing saved work never activates maintenance.
 
 ## Decide whether a task belongs
 
@@ -8,7 +8,7 @@ Create a task when future continuation would materially benefit from a durable b
 
 Consult the confirmed task index and targeted existing tasks before creating; reuse the same task for the same outcome. One file per coherent independently continuable outcome, not per step. Split when deliverables can be continued or verified independently; link prerequisites and related efforts. A shared effort overview is optional only when common intent, decisions, dependencies or entry point would otherwise be repeated. Children own their own state and acceptance; numeric prefixes convey order, not readiness.
 
-Use the configured task surface and the root's stable creation-month/workstream naming convention. Reuse meaningful workstream labels across months. Never move a task because its priority or status changes, and never archive/delete a closed task just to tidy the index. Maintain legacy files and indexes in place.
+One task is the saved state of a thread, not a session. Keep unrelated threads separate. Use the confirmed project surface (new default `projects/<project>/tasks/YYYY-MM/<workstream>/YYYY-MM-DD--description.md`, creation month, lowercase kebab-case). Reuse workstream labels across months. Never move on status change, archive/delete to tidy navigation or reopen merely on reading. Maintain legacy files and indexes in place.
 
 ## Index and lifecycle
 
@@ -26,7 +26,7 @@ Select routine priorities autonomously during authorized maintenance using estab
 
 ## Optional human-facing aids
 
-Tasks and their index remain authoritative for detailed execution, readiness and permissions. Todo is a separate opt-in aid ([todo.md](todo.md)), not a second task index; never refresh it automatically during task maintenance or execution. Normal handoff maintenance retains its short resume cue. The independent Session Handoff skill owns the human-facing briefing and copy-ready next-agent prompt; when requested together, finish authorized maintenance first and let it use the saved task locators. Quick/Normal maintenance mode is independent of task-authoring depth; do not omit essential task context to make a sync faster.
+The task owns saved state, never live authority. [Todo](todo.md) is a separate opt-in aid, never refreshed automatically. Give a short resume cue after saving. Session Handoff owns the briefing and copy-ready prompt. Quick affects effort, not task-authoring depth or essential fidelity.
 
 ## Author a useful brief
 
@@ -38,11 +38,15 @@ Choose depth autonomously from the work's uncertainty, consequences, continuity 
 
 A normal new task begins with a human-scannable summary:
 
+```markdown
     # Task: [Clear outcome]
 
     **File:** tasks/YYYY-MM/<workstream>/YYYY-MM-DD--description.md
     **Created:** YYYY-MM-DD
     **Last Updated:** YYYY-MM-DD
+
+    ## Current
+
     **Priority:** Now | Next | Later
     **Status:** Active | Blocked | On Hold | Closed
 
@@ -54,8 +58,14 @@ A normal new task begins with a human-scannable summary:
     **Next Action:** [action and whether it is permitted]
     **Blockers:** [none | blocker, impact and clearing condition]
 
-    ## Permission Boundary
+    **Permission Boundary:** [...]
+
     ## Resume Context
+    ### Required before [action]
+    - [source](relative-path.md#heading) — why
+    ### Conditional
+    - [source](relative-path.md) — when and why
+```
 
 Adapt this outline to the work; combine goal/why, deliverables and acceptance for small tasks when clear. Add only useful sections (verification, human attention, dependencies, decisions, implementation phases, discretion, recovery). Essential state, constraints and permission remain visible even in Brief. A goal is the intended outcome, deliverables are reviewable outputs, acceptance establishes satisfaction; none requires code.
 
@@ -65,38 +75,30 @@ Record each material choice as accepted/locked, executor-owned routine detail, o
 
 For substantial tasks and handoffs, maintain a selective Relevant context or Resume context section as the durable entry point for Retrieve. Keep exact usable locators and short purpose/authority/conditional-use cues for sources likely to materially help a later agent. The current working set is not a permanent list; add useful new links, replace redundant/superseded ones and remove those no longer useful, preserving necessary constraints and unresolved evidence. Do not list every source read or search for historical references just to populate the section. A task reference does not require updating the source. Retrieve should read the actual relevant task first, then follow useful references before further search; stop when sufficient.
 
-On creation, substantial handoff or resumption, consult relevant canonical docs and selectively recall KB findings when material. Link rather than copy project truth. Retain exact usable paths/headings or remote locators, what they provide, and when to read them. Identify accepted design, observed evidence, procedure or unresolved investigation; include confirmed working system/repository and prerequisite tasks' specific outputs when relevant. Distinguish required-before-next-action from conditional later references. Verify links; an inaccessible required source is a readiness gap, not permission to guess. Preserve essential consequences in the task itself so it remains supervisable.
+Use recognizable aliases, titles and exact technical identifiers where helpful. Preserve reasoning, rejected alternatives, failures, outstanding checks and evidence below the entry point. Link accepted project meaning at its owner, stating essential consequences inline. Verify required sources; a missing one blocks its dependent step. When useful and safe, include a verified non-secret native session/message locator with backend and purpose as Conditional only, never an access-bearing link or the only copy of needed reasoning.
+
+For discussion save the current question, settled reasoning, open choice, decision owner and useful next investigation. Example: PDF is fixed because reviewers work offline. Compare supplied examples; Finance decides whether to include drafts. No release or customer contact. After comparison save the finding, basis and pending Finance decision, replacing the obsolete action throughout. No implementation plan needed.
 
 ## Execution strategy
 
 [Adaptive Delegation](../../adaptive-delegation/SKILL.md) owns proactive, resource-conscious native subagent use during authorized implementation. Task planning does not require a worker decision or assignment. The executing agent may choose in-scope delegation within existing permissions and resource boundaries; preserve explicit narrower task restrictions, independent approval gates and parent accountability. Save consequential actual outcomes or deviations when authorized through ordinary task maintenance, not mandatory worker plans or receipts.
 
-## Maintenance, resume and execution
+## Maintenance and closeout
 
 For a general tasks maintenance cue, review directly related work and saved tasks; autonomously choose relevant creations, updates, checkpoints, reprioritization and verified Completed closures, or no change. The root selects additional justified modules under the authorized pass unless restricted. Do not ask the human to name each file; ask only about material ambiguity, consequential decisions or permission. Do not run unrelated hygiene sweeps. A routine checkpoint is not a new handoff. Observe local opt-in gates.
 
-For saved-task execution, load root and this reference, actual task and required sources, applicable guidance and evidence. Resolve working location/system independently of task-folder location. Read status, chosen direction, next action, blockers, permissions, dependencies, deliverables and success bar. Reconcile old plans or imperative checklists against current evidence; do not repeat completed work or privilege the latest timestamp alone. Explicit status questions remain read-only. An instruction to execute a task authorizes only work actually permitted by the human and gates, not all future phases.
-
-Honor legacy Execution Gate fields conservatively: Waiting for Dependency needs evidence; Ready for Main-Agent Execution permits only stated action; Ready for Delegated Execution describes suitability, not worker approval; Not Applicable (Closed) permits none. Missing metadata is not authority. Preserve meaningful legacy gates.
-
-Apply operational preflight relative to the **next action**, not all future steps. Check relevant approvals, access, private-data boundaries, cost/quotas, current dependencies and interfaces, production state, destructive effects, recovery, retries and a safe verification path. Do not demand deployment checks to save an idea. For blockers state what is blocked, why, who/what clears it and evidence if non-obvious. A permitted safe investigation may proceed while implementation is blocked. Never bypass human gates, poll indefinitely or assert readiness without prerequisites.
-
-Perform only permitted work through the appropriate execution skills. If actual evidence contradicts the plan, resolve routine details within discretion or stop at material human-owned choices. Execution ordinarily includes that task's state/index bookkeeping unless a stricter gate requires separate permission. No implicit unrelated edits, cross-resource review, deployment or spending authority. Delegation within authorized implementation remains subject to Adaptive Delegation and actual narrower permissions; task maintenance itself does not authorize worker launches.
-
-## Checkpoint, handoff and close
-
-At meaningful checkpoints, blocked transitions, fresh-session handoffs and completion, when authorized:
+When explicitly saving:
 - Update current state, decisions, blockers, actual results/verification, deviations, remaining uncertainty and next permitted action in the same task.
 - Reconcile the whole affected task (header, body, checklists, commands, context and index). Replace obsolete actions or label useful historical instructions non-actionable. An appended newer outcome does not invalidate a stale imperative. Preserve important rationale, failed approaches and outstanding acceptance criteria rather than appending a session diary.
 - Update affected index entries and verify directly relevant consistency. If task writes are barred, provide the actionable update in conversation instead.
 
-Treat an explicit pause/fresh-session handoff of unfinished project work as a context maintenance cue, not an intentional On Hold state or execution authorization. Use root coordination to preserve relevant settled understanding, evidence and justified lessons first, then task pointers and state. Choose only justified modules; respect task-only limits. Do not execute later investigations to prepare the handoff, and do not create tasks from casual conversational endings. Give a short resume cue using exact saved task location or recognizable workstream.
+A pause, bare handoff or “pick this up later” authorizes neither a write nor On Hold. An intentional status request is maintenance. Preserve legacy execution gates. For blockers state affected action, reason and clearing condition. Do not perform additional investigations merely to save.
 
 Close as Completed only when required deliverables and verification are established. Explicit closeout uses root coordinated review before closure; routine verified completion bookkeeping need not. If required work or persistence remains pending, keep it open with clearing condition or create a distinct follow-up when authorized; human may explicitly waive/cancel remaining scope. Record closure reason, tested versus untested, residual work and actual outcome; remove only the closed index entry, retain task file. Partial writes remain recoverable; do not claim complete closure on failed required work.
 
 ## Verification and reporting
 
-For routine updates read back changed state and index entry. For substantial plans/handoffs/closure, verify required locators, deliverables/acceptance evidence, and consistency of priority/status/direction/permissions/blockers/next action throughout the affected file and index. Can a fresh agent identify what to produce, what to read, what is uncertain and what it may do next without the chat? This content check is not a fresh-agent trial. Match verification to the type of work (policy, approval, artifact, observed behavior, code or runtime as appropriate). No mandatory engineering tests for non-coding tasks.
+For substantial plans/saves/closure verify required locators, acceptance evidence and consistency of priority/status/direction/permissions/blockers/next action throughout the affected file and index. Reuse sufficient write evidence; read back uncertain results. Can a fresh agent identify what to produce, what to read, what is uncertain and what it may do next without the chat? This content check is not a fresh-agent trial. Match verification to the work.
 
 Report completed task actions using the root's compact receipt, with exact task/index locators when needed for continuation or inspection, material reasons, actual checks, approval/access gaps or deviations, and next action/closure. Do not report a proposed edit as performed. Preserve useful no-change outcomes without ceremony. Never store secrets, credentials or restricted data in task files; link approved protected sources.
 

@@ -3,7 +3,7 @@
 **File:** `tasks/2026-12/agent-builder/2026-12-19--thread-continuity-and-episodic-memory.md`
 **Created:** 2026-12-19
 **Last Updated:** 2026-12-20
-**Priority:** Next
+**Priority:** Now
 **Status:** Active
 
 ## Current
@@ -14,15 +14,17 @@
 
 **Chosen Direction:** Keep the existing task and unfinished index. Use the approved retrieval and capture paths. Preserve what was decided, what is open and who decides next. Native history is optional. **Bare handoff is read-only**; explicit Sync plus handoff saves within scope, then briefs. No new skill, session store or adapter.
 
-**Current State:** Independent review complete against `chingfhen/agent-core` `main` at `69812f066ae27b012139308056b75269d40991ac`. The approved direction is sound and the [framework](../../../docs/agent-builder-design.md#continuity-and-retrieval) and brief are implementation-ready. Current source still has conflicting activation cues and the older execution path. No production changes, private history reads, experiments or runtime acceptance under this workstream.
+**Current State:** Aligned bare handoff, explicit save-before-brief, receiver gaps, thread identity and optional history at their owners. Native source checkpoint; workspace source checks passed. Routine Sync root 589 words vs prior 4,974 with Tasks (not runtime tokens). Adoption untested.
 
-**Next Action:** On explicit source authorization, check actual delivery of retrieval steps 1–2 and capture's native checkpoint, then align handoff routing and continuation guidance once across the affected owners. See [implementation sequence](#implementation-sequence). No further design round required.
+**Next Action:** Check imperfect cues, late gates and missing sources with the shared reader.
 
-**Blockers:** No unresolved design decision. Source work awaits authorization; fresh-session evaluation and adoption require separate approved scope and access.
+**Blockers:** No source blocker. Live acceptance needs separately approved targets, installation, access and representative use.
 
-**Permission Boundary:** Human authorization covered design review and finalization of this task, its index entry and the framework directly on `main` only. Read-only orientation is permitted. This brief grants no further writes or publication, production skill/tool or operating guidance changes, private history access, indexing, export, installation, migration, worker launch, spending or live trials. Current operating contracts, steward gates and confidentiality still apply.
+**Permission Boundary:** Human authorized these six workstreams in the Agent Core development checkout, including production source, synthetic checks, these tasks/index and verified direct delivery to `main` for this undertaking. No live installation, consumer migration, private indexing, access changes, other repo edits or live trials. Recheck current authority; this record grants none.
 
 ## Resume context
+
+Use the delivered source and current evidence first. Below, implementation sequences and review findings are the approved baseline at `aab560b`, not instructions to repeat completed steps or statements of current permissions.
 
 ### Required before source changes
 

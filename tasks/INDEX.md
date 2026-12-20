@@ -2,7 +2,12 @@
 
 ## Now
 
-- [Implement high-performance Agent Builder memory retrieval](2026-12/agent-builder/2026-12-11--mature-workspace-feedback.md) — Active · Revised design approved; implementation-ready. On explicit authorization, start with lean execution, human-triggered Sync and the continuation brief.
+- [Implement high-performance Agent Builder memory retrieval](2026-12/agent-builder/2026-12-11--mature-workspace-feedback.md) — Active · Native source checkpoint. Deliver offline resume/search/read and scoped validation.
+- [Implement the Agent Builder workspace and memory framework](2026-12/agent-builder/2026-12-19--memory-architecture-and-storage.md) — Active · Native source checkpoint. Verify project and owner isolation in the shared tooling.
+- [Implement fast memory capture, ingestion and consolidation](2026-12/agent-builder/2026-12-19--memory-capture-and-consolidation.md) — Active · Native source checkpoint. Exercise guarded task/index edits once shared reads are ready.
+- [Implement thread continuity and episodic memory](2026-12/agent-builder/2026-12-19--thread-continuity-and-episodic-memory.md) — Active · Native source checkpoint. Check imperfect cues, late gates and missing sources with the shared reader.
+- [Implement cumulative learning and capability development](2026-12/agent-builder/2026-12-19--cumulative-learning-and-capability-development.md) — Active · Native source checkpoint. Check package links and collision detection with shared validation.
+- [Stable Foundations, Infrastructure and Portable Tooling (Workstream 6)](2026-12/agent-builder/2026-12-10--capability-oriented-agent-builder.md) — Active · Native source checkpoint. Integrate offline memory dispatch and verify publication independence.
 - [Make Agent Builder project context discoverable across branches](2026-12/agent-builder/2026-12-09--discover-project-context-across-branches.md) — Blocked · Current priority; independent architecture implemented in Infra main (PR #12), CI passed; next authorized TripVerge migration and live cross-branch validation.
 - [Refine Workflow Discovery and Handoff](2026-11/workflow-continuity/2026-11-08__refine-discovery-and-handoff.md) — Blocked · Workflow continuity. Candidate implemented and published on `refine/workflow-continuity`; next: independent human comparison with main and review direction. No merge or harness installation yet.
 - [Synchronize Pi and OpenCode Shortcuts](2026-10/2026-10-28__synchronize-pi-opencode-shortcuts.md) — Active. Next action: test the trial model picker and agent-cycle bindings, F2/F3 and thinking visibility.
@@ -10,11 +15,6 @@
 
 ## Next
 
-- [Implement the Agent Builder workspace and memory framework](2026-12/agent-builder/2026-12-19--memory-architecture-and-storage.md) — Active · Architecture approved; [first framework draft](../docs/agent-builder-design.md) and implementation brief ready. Next: refine Sync with the capture task; implementation starts with retrieval on explicit authorization.
-- [Implement fast memory capture, ingestion and consolidation](2026-12/agent-builder/2026-12-19--memory-capture-and-consolidation.md) — Active · Design approved and implementation-ready. On explicit authorization, verify the lean retrieval prerequisite, then deliver the native Sync checkpoint.
-- [Implement thread continuity and episodic memory](2026-12/agent-builder/2026-12-19--thread-continuity-and-episodic-memory.md) — Active · Independent review complete; design implementation-ready. On explicit authorization, check lean retrieval and Sync prerequisites, then align read-only handoff routing.
-- [Implement cumulative learning and capability development](2026-12/agent-builder/2026-12-19--cumulative-learning-and-capability-development.md) — Active · Design finalized and implementation-ready. On explicit authorization, verify shared prerequisites, then integrate missing learning cues and reuse checks.
-- [Stable Foundations, Infrastructure and Portable Tooling (Workstream 6)](2026-12/agent-builder/2026-12-10--capability-oriented-agent-builder.md) — Active · All six designs implementation-ready. On explicit source authorization, start with W1’s native execution and save rules; deliver W6’s offline launcher with W1’s unindexed operations.
 
 - [Design ambitious and experimental building skills](2026-12/playground/2026-12-16--design-ambitious-and-experimental-building.md) — Active · Develop portable, resource-conscious skill contracts and compare overlap; human review before production edits.
 - [Design and establish the Playground workspace](2026-12/playground/2026-12-16--design-playground-workspace.md) — Active · Architecture/stack direction approved; next: refine naming, Git safeguards, isolation and mobile preview/lifecycle design with Infra before provisioning.

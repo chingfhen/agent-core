@@ -6,7 +6,9 @@
 
 Read after Agent Builder Sync root for "project scripts", "review scripts from this session", "automate what we did", "make this repeatable as a personal CLI", or a concrete script opportunity during human-triggered context maintenance. A general scripts cue reviews substantive available work; a named script or review-only request narrows scope. The human owns maintenance timing; the agent chooses useful interventions, including no change. Do not start persistent script stewardship during ordinary work. Temporary scripts and reuse of existing utilities remain ordinary authorized execution; preserve useful temporary work at the next authorized maintenance pass rather than reconstructing it.
 
-Creating or fixture-testing a script does not authorize live effects, team edits, installing tools, unrelated guidance changes, publication or transfer. Respect local gates, privacy and ownership. This module owns the personal script lifecycle, not the work a script automates. Python maintenance needed for safe authorized tests follows python.md; ordinary compatible Python execution needs neither module. No recursive handoff.
+“Could we automate this?” invites assessment only. During covering Sync, a small utility with credible benefit and manageable verification can proceed in approved managed scope without per-item approval. Before substantial optional investment explain the trade-off and recommend a choice: save the method, build and check a helper, defer or another answer. Use native choices where available. Continue independent work.
+
+Creating or fixture-testing a script does not authorize live effects, team edits, installing tools, unrelated guidance changes, publication or transfer. Respect local gates, privacy and ownership. This module owns the personal script lifecycle, not the work a script automates. Use the verified compatible purpose interpreter, no transient fallback; necessary authorized personal environment maintenance follows python.md. Ordinary compatible Python execution needs neither module.
 
 ## One personal location
 
@@ -33,12 +35,12 @@ Use the root skill's confirmed resource resolution, existing-location reuse and 
 ## Review and choose
 
 1. **Review the visible work** for repeated tool calls, command chains, tedious transformations, validation steps, predictable recovery, and recurring human tasks. Identify actual inputs, outputs, prerequisites, failure conditions, and the source of truth. Use the current conversation or selected material; consult older sources only when necessary and accessible.
-2. **Inspect the relevant existing collection**, starting with `index.md`, then the nearest scripts. Prefer reuse, repair, or a small extension to another near-duplicate. Do not scan every script or rewrite the whole index for an unrelated request.
+2. **Inspect the relevant existing collection**, starting with `index.md`, then the nearest scripts. If an adequate utility was missed, repair its discovery cue. Prefer reuse, repair, or a small extension to another near-duplicate. Do not scan every script or rewrite the whole index for an unrelated request.
 3. **Decide whether code earns its cost.** Strong candidates have stable, describable inputs; rules that can be expressed deterministically; observable success/failure; likely reuse; and worthwhile reduction in agent effort **or** clear human utility. One costly/error-prone repeatable process can qualify. Do not require a numeric score, number of repetitions, or artificial quota.
 4. **Reject** one-off glue, procedures that still hinge on substantial LLM judgment, fragile environment-specific shortcuts, existing adequate tooling, and scripts whose ongoing maintenance will cost more than the work saved. If only a subset is mechanical, script that subset and leave the decision to the human/agent.
 5. **Choose the smallest useful action**: no-op; point to an existing command; improve/repair an existing script; create one script; or consolidate clearly redundant scripts without breaking known callers. Do not delete or silently change a used interface merely to tidy the collection.
 
-Do not package a previously chosen sequence in a script when a straightforward shell command or existing task-runner target is already sufficient. Avoid scripts that merely add an extra invocation layer.
+An adequate command or task-runner target needs no wrapper. Keep consequential choices in the procedure or [workspace skill](workspace-skills.md); automate only predictable work. Link independent utilities from skills and bundle only tightly coupled helpers.
 
 ## Script craftsmanship
 

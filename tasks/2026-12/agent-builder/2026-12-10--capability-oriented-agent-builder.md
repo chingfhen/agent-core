@@ -3,28 +3,30 @@
 **File:** `tasks/2026-12/agent-builder/2026-12-10--capability-oriented-agent-builder.md`
 **Created:** 2026-12-10
 **Last Updated:** 2026-12-20
-**Priority:** Next
+**Priority:** Now
 **Status:** Active
 
 ## Current
 
 **Goal:** Conclude the Agent Builder revamp as personally owned, dependable infrastructure whose context, authority and human operating model survive changes of models, harnesses, machines and tooling. Make ordinary use during upgrades safe and inexpensive; offload repeatable mechanical work without sacrificing native access.
 
-**Current State:** Independent review complete against `chingfhen/agent-core` `main` at `9c5f9b21ea0f1468c0614c6933806d83c69ecf3c` on 2026-12-20. **All six designs are implementation-ready.** The first five decisions stand; this brief finalizes their shared interfaces and delivery order under delegated technical judgment. Current production rules still apply. No implementation, adoption, migration, protection changes, live experiments or measured gains from this review.
+**Current State:** Native dependencies integrated across skills, guidance, manual, framework and scenarios. Legacy routes and existing manifests retained. Native source checkpoint; workspace source checks passed. Routine Sync root 589 words vs prior 4,974 with Tasks (not runtime tokens). Adoption untested.
 
 **Chosen Direction:** Strong backward and bounded forward compatibility; stable semantic contracts, compatible conventions, replaceable implementation; explicit ownership and proportionate enforcement; Agent Builder independent of Workspace Infra; native Markdown/GitHub plus lightweight Agent Core CLI and shared standard-library Python mechanics; approved disposable FTS5 acceleration. No compulsory service or universal versioning. Preserve human-controlled Sync, established locators, stricter local gates and prior decisions. Workstream 6 owns concrete shared interfaces, distribution and evolution; sibling briefs retain ownership of their semantics.
 
-**Deliverables:** Design complete here. Pending authorization: coordinated native contracts, one portable CLI with scoped read, validation and checkpoint mechanics, aligned existing documentation (§9), and representative evidence of compatibility, recovery, fallback and actual use (§7).
+**Deliverables:** Approved scope: coordinated native contracts, one portable CLI with scoped read, validation and checkpoint mechanics, aligned existing documentation (§9), and representative evidence of compatibility, recovery, fallback and actual use (§7).
 
 **Success Bar:** Human can continue ordinary work/Sync on compatible existing resources during upgrades without tracking every skill version. Fresh agents use correct workspace/project/authority across machines and branches, preserve unknown content and concurrent work, disclose incompatible or inaccessible destinations and operate without helpers where safe. Genuine incompatible transitions protect old-reader/writer boundaries; no claim of enforcement where an older unrestricted writer can bypass checks. Routine effort primarily scales with current work, not history, while meaningful verification and human authority remain intact.
 
-**Next Action:** On explicit source authorization start with [W1 steps 1–2](2026-12-11--mature-workspace-feedback.md#implementation-sequence-and-approved-decisions). Trace current execution and save cues through the native path (§6). For W6 tooling, reuse that contract and deliver the offline launcher with W1's unindexed operations before acceleration. Read-only orientation is permissible now.
+**Next Action:** Integrate offline memory dispatch and verify publication independence.
 
-**Blockers:** No unresolved design decision. Implementation awaits explicit approval. Specific installations, storage, enforcement changes and live acceptance depend on their own authority, targets and access; none blocks the source design.
+**Blockers:** No source blocker. Live acceptance needs separately approved targets, installation, access and representative use.
 
-**Permission Boundary:** The 2026-12-20 delegation covers final design and this task and its index entry directly on Agent Core `main` only. No continuing publication grant. No implementation, production skill/tool or framework/doc edits, other task/repository changes, installations, migration, indexing, trials, security/credential changes, spending, additional transfer or worker launch. Respect local and steward gates, including explicit production skill approval. Use anonymized evidence within confidentiality boundaries. A saved design grants no execution authority.
+**Permission Boundary:** Human authorized these six workstreams in the Agent Core development checkout, including production source, synthetic checks, these tasks/index and verified direct delivery to `main` for this undertaking. No live installation, consumer migration, private indexing, access changes, other repo edits or live trials. Recheck current authority; this record grants none.
 
 ## Resume context
+
+Use the delivered source and current evidence first. Below, implementation sequences and review findings are the approved baseline at `aab560b`, not instructions to repeat completed steps or statements of current permissions.
 
 **Required before source work**
 - [Integrated framework](../../../docs/agent-builder-design.md) — single intended architecture; current architecture section distinguishes today's behavior.

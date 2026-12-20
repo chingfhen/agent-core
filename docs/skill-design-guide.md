@@ -133,7 +133,7 @@ Use **one skill per job**. Similar *steps* do not imply duplicate skills when ou
 Keep these boundaries clear:
 - `intent-and-success`: discover, challenge and refine what is worth achieving, help form preferences, and agree on meaningful success when requested; no automatic persistence or execution.
 - `technical-design`: discover, compare and develop technical solutions when requested; Explore is lightweight by default, Develop deepens a chosen direction. Routine code structure belongs to the implementing agent; consequential structural or interface choices can be discussed here when requested. Ordinary planning does not require it.
-- `agent-builder-sync`: maintain a persistent workspace's tasks, docs, KB/archive, behaviors, lesson identification and destination-first routing, scripts, Python environments, Operations (including legacy Environment), routing and explicit persistence/recovery. Select applicable references; ordinary utilization does not require maintenance invocation.
+- `agent-builder-retrieve`: orient and preflight authorized work; no automatic bookkeeping. `agent-builder-sync`: human-directed saving and capability maintenance; keep routine checkpoints self-contained and specialists selective. Preserve narrow Python maintenance and standing withdrawal rules.
 - `system-operations`: discover, understand and operate technical systems; required relevant model/authority retrieval, evidence-driven investigation, direct or human-assisted execution; Agent Builder owns explicit Operations persistence. The pairing is a pilot, not a general redesign of other resources.
 - `human-learning`: develop transferable human understanding through mechanisms, examples and judgment; request-led or explicitly invited ongoing teaching, no automatic persistence or code changes.
 - `human-understanding`: repair unclear agent communication and improve comprehension; bare invocation repairs the preceding substantive answer when applicable and sets a session preference, not a dedicated artifact editing or teaching workflow.
@@ -141,8 +141,8 @@ Keep these boundaries clear:
 - `resolve-human-blockers`: clear a human-owned obstacle during execution.
 - `session-handoff`: final, read-only human briefing plus copy-ready next-agent prompt; consume saved context when available, remain independently usable. Sync owns persistence; Retrieve owns substantive discovery.
 
-Docs and KB remain independently usable resources under Agent Builder. Tasks may coordinate their use and lessons review
-for a requested handoff/closeout; lessons may use their owning workflows for detail.
+During authorized Sync, repair discovery of adequate methods before authoring new ones. For workspace packages follow the [managed skill procedure](../skills/agent-builder-sync/references/workspace-skills.md); check native identity, the intended job and a near miss.
+Preserve independent owners. A task link alone won't help a different thread discover the method. Keep binding constraints visible before action; do not turn a pause or bare handoff into a save.
 Keep common findings at one primary authority and avoid recursive coordination.
 Usability/routing instructions should stay small; put less frequent procedures
 behind skill-local references so each skill's core job remains prominent.

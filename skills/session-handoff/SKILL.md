@@ -1,6 +1,6 @@
 ---
 name: session-handoff
-description: End a work session with a concise human-readable next-steps briefing and a copy-ready handoff prompt for the next agent. Use when the human requests Session Handoff, a next-agent prompt or end-of-session continuation, especially after Agent Builder Sync. Read-only; no automatic maintenance or execution.
+description: On request for a handoff or next-agent prompt, give human next steps and a copy-ready assignment. Read-only. A pause or ordinary continuation alone needs no briefing.
 disable-model-invocation: false
 ---
 
@@ -8,7 +8,7 @@ disable-model-invocation: false
 
 Briefly acknowledge skills actually loaded. Help the human understand what happens next and confidently transfer the work without needing to read or edit the handoff prompt.
 
-Use the session's established context and actual outcomes first. When combined with Agent Builder Sync, let authorized maintenance finish first and use its saved task, references and reported gaps. If material context is missing, selectively retrieve it (using Agent Builder Retrieve when available and useful). This skill also works independently. Do not start another sync, create records, repeat investigation, reopen settled decisions or execute the next work.
+“Hand off the task” names a subject, not a save. Use available context or selective read-only retrieval without persistent caches or logs. No routine save question. Only when explicitly combined with maintenance, establish the actual save result first, even if partial. Brief once. No extra Sync, publication, transfer, dispatch, execution or probing another account. This skill works independently.
 
 Identify the immediate next steps, their owners (human, agent or other parties), dependencies and any material approval, access or verification gaps. Distinguish proposed from approved, saved from unsaved, published from local-only, and completed from verified. Recommend the next move where useful; do not invent work or make the human coordinate actions the agent can handle.
 
@@ -24,4 +24,6 @@ Provide one copy-ready prompt in a plain text code block or equivalent native co
 
 Prefer a few short sentences. The task is the detailed continuation brief; do not repeat its plans, evidence or requirements. If relevant context is not saved or cannot be retrieved, include the minimum self-contained context needed and disclose access or persistence gaps in both sections when they affect continuation. Do not claim a save that failed, include secrets or restricted information, or imply new authority. If nothing remains, make that clear rather than inventing a follow-up; the prompt can orient the next agent without authorizing work.
 
-The two sections must agree. The human should be able to read the first, copy the second unchanged, and trust that the receiving agent will pursue the stated next step within the actual permitted scope. Stop after the handoff.
+Brief from what the receiver can access. In **both** outputs carry essential safe differences from the last accessible version, especially unsaved restrictions, completed checks and changed next actions. Qualify unknown visibility; a verified task may still lack its index entry. Don't include other threads.
+
+Give the receiver a role and routine discretion within scope. Distinguish a pinned review from continuing current work. Ask them to reconcile the human's current request, actual evidence and authority; forwarded claims never restore a grant. Raise consequential decisions and stop only dependent work. The two sections must agree. Stop after the handoff.

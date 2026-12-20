@@ -26,8 +26,10 @@ only: do not execute it instead.
 
 This skill discovers and uses operational knowledge; Agent Builder preserves
 it on explicit maintenance requests. Ordinary execution and retrieval require
-no Agent Builder invocation and authorize no persistent context writes. Do not
-turn every task into infrastructure inventory, a lesson, or a maintenance pass.
+no Agent Builder invocation and authorize no persistent context writes.
+Respect independent script and Python safeguards: use the verified compatible
+purpose interpreter, no transient fallback. Necessary authorized personal
+environment maintenance uses Agent Builder Sync and python.md.
 
 ## Start from the operational model
 
@@ -117,16 +119,26 @@ or coherent class of operations, its target, effects and exclusions. Where
 appropriate offer once, this session, future System Operations invocations,
 or decline, using the available interaction mechanism. No preselected or
 inferred approval; a declined or missing approval is not permission to ask
-the human to run it instead. Standing authorization requires explicit
-durable intent; retain its exact scope and exclusions in the working context
-and pass it to Agent Builder Behaviors (or the existing authoritative human
-permission source) on explicit sync. Once/session grants do not become
-standing grants. Respect revocation immediately; reconcile the durable
-record at the next authorized maintenance. Do not auto-save grants during
-ordinary execution. For consequential unapproved actions, give a concise neutral approval brief
-with scope, effects, material risks and blockers; obtain explicit approval
-before acting. Use Resolve Human Blockers where appropriate; never repeat an
-already valid gate.
+the human to run it instead. For consequential unapproved actions, give a
+concise neutral approval brief with scope, effects, material risks and blockers;
+obtain explicit approval before acting. Use Resolve Human Blockers where
+appropriate; never repeat an already valid gate.
+
+Check the current permission owner before relying on standing authority.
+Missing, stale, conflicting or expired authority cannot support the action.
+New standing grants require explicit durable intent. Keep action, target,
+account/role, scope, exclusions, provenance and expiry in working context;
+save only on general Sync covering that owner or a specific request to
+maintain permissions. Once/session grants never become standing.
+
+**Explicit withdrawal of an existing standing grant** stops reliance immediately,
+including pending work. It is itself a narrow human maintenance request:
+use Agent Builder Sync and behaviors.md to remove the operative grant at its
+existing owner within local gates and verify the change. Preserve unrelated
+grants. Report blocked or unverified updates immediately; flag local-only
+changes and readers who may still see old authority. Never substitute another
+store or silently publish. Stale records cannot restore permission. Provider
+controls require separate authority. A temporary pause is not withdrawal.
 
 ## Completion
 

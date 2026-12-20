@@ -2,7 +2,7 @@
 
 **File:** `tasks/2026-12/agent-builder/2026-12-11--mature-workspace-feedback.md`
 **Created:** 2026-12-11
-**Last Updated:** 2026-12-19
+**Last Updated:** 2026-12-20
 **Priority:** Now
 **Status:** Active
 
@@ -10,17 +10,19 @@
 
 **Goal:** Let a fresh agent start useful work quickly and accurately after years of accumulated memory, with roughly bounded routine context cost and no human database upkeep.
 
-**Current State:** Independent Astra review complete. On 2026-12-19 the human approved the revised design and requested this implementation-ready task sync. No implementation, indexing, experiments or adoption yet. The current production contracts still apply.
+**Current State:** Retrieve now carries next-action and legacy preflight, scoped discovery and thread resumption without execution bookkeeping. Native source checkpoint; workspace source checks passed. Routine Sync root 589 words vs prior 4,974 with Tasks (not runtime tokens). Adoption untested.
 
 **Chosen Direction:** Deliver the smallest sufficient current context. Skip retrieval when possible; otherwise use direct reads, task-first continuation or scoped discovery. Markdown is canonical, Git optional, SQLite FTS5 disposable. Favor fast discovery with safeguards. Keep execution lean and **Sync exclusively human-triggered**.
 
-**Permission Boundary:** Design and this task/index update approved. Read-only orientation is permitted. Implementation requires a new explicit human instruction covering the relevant production skill/tool changes. No experiments, private indexing, live workspace changes, installation, migration, worker launch, external transfer, spending, commit, push or publication authorized by this brief.
+**Permission Boundary:** Human authorized these six workstreams in the Agent Core development checkout, including production source, synthetic checks, these tasks/index and verified direct delivery to `main` for this undertaking. No live installation, consumer migration, private indexing, access changes, other repo edits or live trials. Recheck current authority; this record grants none.
 
-**Next Action:** On explicit implementation authorization, verify the target checkout and scope, then start with the execution/Sync boundary and continuation format below. The accepted design does not need another architecture review.
+**Next Action:** Deliver offline resume/search/read and scoped validation.
 
-**Blockers:** No outstanding design decision. Source work awaits the human cue; live evaluation and adoption require their own applicable authorization and access.
+**Blockers:** No source blocker. Live acceptance needs separately approved targets, installation, access and representative use.
 
 ## Resume context
+
+Use the delivered source and current evidence first. Below, implementation sequences and review findings are the approved baseline at `aab560b`, not instructions to repeat completed steps or statements of current permissions.
 
 ### Required before source changes
 
