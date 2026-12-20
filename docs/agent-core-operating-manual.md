@@ -223,6 +223,20 @@ Todo and Session Handoff are opt-in, not automatic during general sync. Session 
 
 Withdraw an existing standing grant explicitly to stop reliance and request a narrow correction at its owner. Check the receipt for blocked or local-only updates: other readers may still see the old grant. Provider access controls are separate. A new standing grant needs durable intent and applicable maintenance authority.
 
+### Offline workspace memory
+
+Prefer direct Markdown reads for known sources. For local batching and discovery, check interpreter policy and the actual `agent-core memory capabilities` first. With a trusted fixed checkout and a permitted interpreter you can also use the script directly. Example on Linux, substituting verified absolute paths:
+
+```sh
+python3 -I -B "$HOME/.agent-core/agent_core/bootstrap.py" memory read --no-write <<'JSON'
+{"workspace":"/work/team","project":"billing","roots":{"docs":"/work/team/projects/billing/docs"},"sources":["docs/recovery.md#restore"]}
+JSON
+```
+
+On Windows the installed shim forwards arguments including `memory read --no-write`; pipe UTF-8 JSON on stdin. For strict no-write start the recorded permitted interpreter with `-I -B "%USERPROFILE%\.agent-core\agent_core\bootstrap.py"` before `memory …` (CMD). A packaged entry may lag or write bytecode on initial import. An old launcher can reject `memory` before refresh. Check the fixed script separately when permitted or use native reads; upgrade only when authorized. Never run publication to check availability.
+
+See [local request examples](../skills/agent-builder-retrieve/references/memory.md) for `resume`, `search` and `read`. `memory validate` takes the same workspace, project and roots with `paths` (unique changed Markdown locators), optional `index` for one task, and `reserved` for known skill names from other owners. It checks basic structure, local links and affected navigation, not semantic consistency, authority, unknown caller collisions or adoption. Supply simple single-line skill metadata. Inspect JSON status and unresolved lines: nonzero includes usable incomplete results. For unsupported Markdown and GitHub-only work, read actual sources and apply [native guards](../skills/agent-builder-sync/references/remote.md). A failed guard requires reconciliation.
+
 ## Knowledge Base Workflow
 
 Use [Agent Builder](../skills/agent-builder-sync/SKILL.md) and its [KB reference](../skills/agent-builder-sync/references/knowledge-base.md). "Sync to KB" captures reusable records; "capture these files" selects originals without moving them; legacy inbox cues explain the changed workflow without deleting inputs. Managed artifacts require explicit intent. Ask to "retire/deprecate these artifacts" to move approved files into searchable retired/ without losing their contents, or "restore this artifact" to return it to managed/. Retired artifacts stay available for recall but out of the active human list; discard is separate. Existing KB roots, archives, records and legacy knowledge pages remain in place. Ordinary recall is read-only and can occur without loading the maintenance skill. No new synthesis layer, automatic cleanup, remote transfer or backend substitution.

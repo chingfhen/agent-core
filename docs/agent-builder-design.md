@@ -14,7 +14,7 @@ This page owns the integrated architecture. [Current architecture](#current-arch
 
 Agent Builder has exactly two skills. [Retrieve](../skills/agent-builder-retrieve/SKILL.md) finds sufficient context; [Sync](../skills/agent-builder-sync/SKILL.md) maintains durable context and reusable capabilities. The [workspace contract](workspace-configuration.md), applicable local instructions and actual skill versions govern operation today. Agent Core distributes universal skills independently of workspace maintenance.
 
-Source implements the native Markdown/GitHub path, lean execution, human-directed saving, read-only bare handoff, targeted withdrawal and managed capability stewardship. The optional local helpers below are a delivery target. Source, publication, installation, selection, successful use and demonstrated improvement are distinct.
+Source implements the native Markdown/GitHub path, lean execution, human-directed saving, read-only bare handoff, targeted withdrawal and managed capability stewardship. The optional [offline helper](agent-core-operating-manual.md#offline-workspace-memory) provides unindexed local reads and structural validation; acceleration and assisted persistence are delivery targets. Source, publication, installation, selection, successful use and demonstrated improvement are distinct.
 
 ## Workspace and project routing
 

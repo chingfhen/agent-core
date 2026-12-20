@@ -11,6 +11,8 @@ if __package__:
     from .targets import DEFAULT_HARNESS, HARNESSES
 else:
     sys.dont_write_bytecode = True
+    if sys.flags.isolated:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
     from targets import DEFAULT_HARNESS, HARNESSES
 
 
@@ -177,6 +179,7 @@ def build_parser() -> argparse.ArgumentParser:
         description="Refresh the private Agent Core checkout and publish personal agent resources.",
     )
     subparsers = parser.add_subparsers(dest="command", required=True)
+    subparsers.add_parser("memory", help="Offline workspace memory operations (memory --help).")
     sync_parser = subparsers.add_parser(
         "sync", help="Publish declared resources to one harness (OpenCode by default)."
     )
@@ -211,6 +214,17 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: Sequence[str] | None = None) -> int:
+    argv = sys.argv[1:] if argv is None else argv
+    if argv and argv[0] == "memory":
+        # No publication checks, caller import path, site packages or Git dependency.
+        checkout = canonical_checkout()
+        if not (checkout / "agent_core/memory/__main__.py").is_file():
+            print("agent-core: offline memory helper unavailable in fixed checkout", file=sys.stderr)
+            return 1
+        return subprocess.call(
+            [sys.executable, "-B", "-E", "-S", "-m", "agent_core.memory", *argv[1:]],
+            cwd=checkout,
+        )
     parser = build_parser()
     args = parser.parse_args(argv)
     if args.command == "apply":

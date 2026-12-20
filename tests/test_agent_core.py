@@ -1096,7 +1096,7 @@ class InstallerAndCompatibilityTests(unittest.TestCase):
         self.assertIn("python", content)
 
     def test_runtime_sources_parse_as_python_310(self) -> None:
-        paths = list((REPOSITORY_ROOT / "agent_core").glob("*.py"))
+        paths = list((REPOSITORY_ROOT / "agent_core").rglob("*.py"))
         paths.append(REPOSITORY_ROOT / "scripts/install_agent_core.py")
         for path in paths:
             with self.subTest(path=path):

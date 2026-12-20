@@ -14,9 +14,9 @@
 
 **Chosen Direction:** Keep the existing task and unfinished index. Use the approved retrieval and capture paths. Preserve what was decided, what is open and who decides next. Native history is optional. **Bare handoff is read-only**; explicit Sync plus handoff saves within scope, then briefs. No new skill, session store or adapter.
 
-**Current State:** Aligned bare handoff, explicit save-before-brief, receiver gaps, thread identity and optional history at their owners. Native source checkpoint; workspace source checks passed. Routine Sync root 589 words vs prior 4,974 with Tasks (not runtime tokens). Adoption untested.
+**Current State:** Aligned bare handoff, explicit save-before-brief, receiver gaps, thread identity and optional history at their owners. Native checkpoint `1d534b7` published. Synthetic legacy, ambiguous, missing and late-gate read cases pass. Nine synthetic memory tests passed. Adoption untested.
 
-**Next Action:** Check imperfect cues, late gates and missing sources with the shared reader.
+**Next Action:** Exercise partial save and no-write behavior.
 
 **Blockers:** No source blocker. Live acceptance needs separately approved targets, installation, access and representative use.
 

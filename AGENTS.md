@@ -103,7 +103,7 @@ Installed or generated surfaces include:
 - Personal manifests are manual allowlists. Never infer publication by scanning source folders. For every skill addition/retirement reconcile the shared manifest and catalogue, affected live references, and maintainer tests; do not edit per-harness retirement lists.
 - Keep the console launcher and CMD installer small and stable. The normal Windows path must not require PowerShell, `uv`, `pip`, elevation, or downloaded packages.
 - Require Python 3.10+ and keep runtime code standard-library-only.
-- The launcher must reject dirty checkouts and unfinished Git operations and cross a fresh-process boundary before sync code runs. Ordinary sync attempts authenticated fast-forward pull; on failure it warns and may publish only the still-valid, clean, unchanged local commit with freshness unverified. `sync --no-pull` skips the attempt. Never bypass source validation or silently fall back.
+- For publication and legacy commands the launcher must reject dirty checkouts and unfinished Git operations and cross a fresh-process boundary. Ordinary sync attempts authenticated fast-forward pull; on failure it warns and may publish only the still-valid, clean, unchanged local commit with freshness unverified. `sync --no-pull` skips the attempt. Never bypass source validation or silently fall back.
 - Require every configured skill source to match tracked committed content. Do not require `global/AGENTS.md` for sync.
 - Preflight selected sources, exact target paths and ownership records. OpenCode, Codex and Claude publish shared skills only; Pi/Devin also publish their declared native resources. Do not inspect or modify global system guidance or settings.
 - The committed manifests are authoritative for exactly declared selected-harness destinations: safely overwrite differing installed copies even if unmanaged or locally edited, and report such replacements. Refuse unsupported file types/unsafe parents.
@@ -136,7 +136,7 @@ The canonical contract is [workspace configuration](docs/workspace-configuration
 - The memory pilot remains append-only; `memory/memories.jsonl` is canonical, and generated search/index artifacts are disposable.
 - Route steward-ledger operations through `uv run scripts/memory.py`, not direct ledger edits.
 - New ledger topic creation requires explicit human approval. Existing active ledger topics may be updated autonomously within scope.
-- Memory tooling is steward-only. Global sync does not create or infer project memory configuration.
+- The ledger is steward-only. Offline `agent-core memory` is separate workspace tooling with explicit roots, no publication or refresh. Global sync does not create or infer project memory configuration.
 - The canonical knowledge-base workflow is `skills/agent-builder-sync/SKILL.md` plus `references/knowledge-base.md`. It owns reusable Markdown records and explicitly requested artifacts, not the steward memory ledger. Recall may be proactive; writes require authorized maintenance. Existing KB paths remain intact; no automatic inbox cleanup or new synthesis layer.
 
 ## Steward Rules

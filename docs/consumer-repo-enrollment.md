@@ -47,6 +47,8 @@ For explicit Codex sync, transfer exact historical shared-root ownership to Code
 
 ## Launcher Contract
 
+`agent-core memory` is separate offline dispatch. Both the packaged launcher and fixed script use the approved running interpreter and fixed checkout's memory module, without publishing, loading manifests or checking Git cleanliness. No new installer or skill payload. The console package can lag the checkout; probe `memory capabilities` and follow the [manual](agent-core-operating-manual.md#offline-workspace-memory). Its implementation digest identifies local helper bytes, not a Git commit. Caller-supplied absolute roots are independent of the launch directory. The refresh and clean-source requirements below concern publication and legacy commands.
+
 The installed command shim invokes `~/.agent-core/agent_core/bootstrap.py` with the selected Python interpreter. For `agent-core sync`, the launcher:
 
 1. confirms `~/.agent-core` is the canonical Git worktree root and contains required sources;

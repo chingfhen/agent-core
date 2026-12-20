@@ -107,6 +107,8 @@ New workspaces keep independent context with `projects/<project>/{tasks,docs}` f
 
 [System Operations](skills/system-operations/SKILL.md) performs operational discovery, troubleshooting and direct or human-assisted execution. [Agent Builder Operations](skills/agent-builder-sync/references/operations.md) preserves the resulting living system knowledge on explicit sync. New workspaces use Operations for access/setup knowledge; legacy Environment records and Lessons topics remain usable pending approved migration.
 
+Optional [offline workspace memory](docs/agent-core-operating-manual.md#offline-workspace-memory) works on explicitly selected local Markdown independently of publication and the steward ledger. Verify `agent-core memory capabilities` separately from skill availability.
+
 ## Knowledge Base
 
 [Agent Builder](skills/agent-builder-sync/SKILL.md) with its [KB reference](skills/agent-builder-sync/references/knowledge-base.md) is the canonical workflow. Capture high-signal reusable records and explicitly requested human-facing artifacts, retrieve selectively, preserve provenance and originals, and honor confirmed backend scope. Legacy inbox requests use selected-source capture without cleanup; existing knowledge pages remain readable. No automatic migration or new synthesis layer.

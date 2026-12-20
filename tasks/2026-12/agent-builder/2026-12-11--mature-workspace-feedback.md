@@ -10,13 +10,13 @@
 
 **Goal:** Let a fresh agent start useful work quickly and accurately after years of accumulated memory, with roughly bounded routine context cost and no human database upkeep.
 
-**Current State:** Retrieve now carries next-action and legacy preflight, scoped discovery and thread resumption without execution bookkeeping. Native source checkpoint; workspace source checks passed. Routine Sync root 589 words vs prior 4,974 with Tasks (not runtime tokens). Adoption untested.
+**Current State:** Retrieve now carries next-action and legacy preflight, scoped discovery and thread resumption without execution bookkeeping. Native checkpoint `1d534b7` published. Exact and imperfect resume, literal search, filters and batch/section reads delivered. Nine synthetic memory tests passed. Adoption untested.
 
 **Chosen Direction:** Deliver the smallest sufficient current context. Skip retrieval when possible; otherwise use direct reads, task-first continuation or scoped discovery. Markdown is canonical, Git optional, SQLite FTS5 disposable. Favor fast discovery with safeguards. Keep execution lean and **Sync exclusively human-triggered**.
 
 **Permission Boundary:** Human authorized these six workstreams in the Agent Core development checkout, including production source, synthetic checks, these tasks/index and verified direct delivery to `main` for this undertaking. No live installation, consumer migration, private indexing, access changes, other repo edits or live trials. Recheck current authority; this record grants none.
 
-**Next Action:** Deliver offline resume/search/read and scoped validation.
+**Next Action:** Compare scoped lazy FTS with live search.
 
 **Blockers:** No source blocker. Live acceptance needs separately approved targets, installation, access and representative use.
 

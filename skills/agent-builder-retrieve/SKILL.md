@@ -21,6 +21,8 @@ A project can use zero or several repos and worktrees. For shared code, use the 
 
 On GitHub use exact paths, compact indexes, then scoped search/tree inspection; verify actual files at the configured ref, pin related reads when possible. Account for default-branch search, lag, pagination, truncation and unpublished local changes. Verify context and application revisions separately. Keep a requested snapshot fixed for review; for continuation reconcile newer evidence and local edits. Never silently switch branches or prefer the latest timestamp.
 
+For useful local batching or discovery only, see [optional offline helper](references/memory.md). Prefer native access if absent, restricted or incompatible. Explicit no-write and bare handoff prohibit persistent helper state.
+
 ## Before already-authorized execution
 
 Reuse adequate coverage of the current revision. Check the actual task's Current and Resume context, then relevant originals throughout; a short extract or keyword miss cannot clear late restrictions. Expand when uncertain. Reconcile the request, goal, actual progress, decisions, stale commands, blockers, deliverables and acceptance. Don't repeat verified work. For discussion, resume with the open question and who decides.
