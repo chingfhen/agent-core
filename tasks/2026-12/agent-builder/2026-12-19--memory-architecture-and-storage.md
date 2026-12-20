@@ -3,8 +3,7 @@
 **File:** `tasks/2026-12/agent-builder/2026-12-19--memory-architecture-and-storage.md`
 **Created:** 2026-12-19
 **Last Updated:** 2026-12-20
-**Priority:** Next
-**Status:** Blocked
+**Status:** Closed
 
 ## Current
 
@@ -14,15 +13,15 @@
 
 **Chosen Direction:** Exactly two Agent Builder skills: Retrieve and human-triggered Sync. Keep `AGENTS.md` repository pointers, `projects/<project>/{tasks,docs}/` even for one project, unified thread semantics in `tasks/`, shared knowledge and Operations, workspace-local managed skills and selective human decisions. Adopt the approved retrieval design intact.
 
-**Next Action:** When approved, verify a disposable two-project workspace with shared code and an external checkout, then actual managed-skill selection/exclusion, an existing-owner withdrawal including local-only visibility, and an authorized operational origin/access case. Use existing scenarios; don't change real grants to prove Markdown behavior.
+**Closure:** Completed at source delivery on the human’s closeout cue. No next action in this revamp.
 
 **Permission Boundary:** Human authorized these six workstreams in the Agent Core development checkout, including production source, synthetic checks, these tasks/index and verified direct delivery to `main` for this undertaking. No live installation, consumer migration, private indexing, access changes, other repo edits or live trials. Recheck current authority; this record grants none.
 
-**Blockers:** Live routing, harness discovery, operational access and revocation visibility need approved targets and adoption. Provider-side denial requires separate authority.
+**Verification limits:** Live routing across workspaces and checkouts, managed skill selection, revocation visibility and operational access were outside closeout. Provider-side denial is separate from changing a written grant.
 
-## Resume context
+## Reference context
 
-Use the delivered source and current evidence first. Below, implementation sequences and review findings are the approved baseline at `aab560b`, not instructions to repeat completed steps or statements of current permissions.
+The implementation sequence below records the approved baseline at `aab560b`. The [framework](../../../docs/agent-builder-design.md) owns current design; the [user guide](../../../docs/agent-builder-user-guide.md) covers registration and use.
 
 ### Required before implementation
 

@@ -3,8 +3,7 @@
 **File:** `tasks/2026-12/agent-builder/2026-12-19--memory-capture-and-consolidation.md`
 **Created:** 2026-12-19
 **Last Updated:** 2026-12-20
-**Priority:** Next
-**Status:** Blocked
+**Status:** Closed
 
 ## Current
 
@@ -16,15 +15,15 @@
 
 **Current State:** Source complete: routine root-only Sync, selected-source fidelity and coverage, selective consolidation, guarded task/index writes and native/GitHub recovery. Verified stale pair, CRLF/BOM and opaque text preservation, ambiguous index refusal, changed-anchor validation, interrupted saves/repair, contention and no-op. Independent review findings fixed. See [checkpoint comparison](#delivery-evidence).
 
-**Next Action:** On approved harnesses, compare actual lean native and assisted saves (including long tasks and unrelated history growth), selected-source overlap and retry, a task-only/no-op save and guarded GitHub-only fallback. Check agent effort and actual owner state before claiming workflow savings.
+**Closure:** Completed at source delivery on the human’s closeout cue. No next action in this revamp.
 
-**Blockers:** Installed-user behavior, matched usage comparison and a guarded live GitHub route require separate authorization and access.
+**Verification limits:** Installed Sync and ingestion behavior, matched native/assisted agent usage, and guarded writes through a live GitHub route were outside closeout. Synthetic checkpoint and Git results are retained below.
 
 **Permission Boundary:** Human authorized these six workstreams in the Agent Core development checkout, including production source, synthetic checks, these tasks/index and verified direct delivery to `main` for this undertaking. No live installation, consumer migration, private indexing, access changes, other repo edits or live trials. Recheck current authority; this record grants none.
 
-## Resume context
+## Reference context
 
-Use the delivered source and current evidence first. Below, implementation sequences and review findings are the approved baseline at `aab560b`, not instructions to repeat completed steps or statements of current permissions.
+The implementation sequence below records the approved baseline at `aab560b`. See the [user guide](../../../docs/agent-builder-user-guide.md#work-save-and-share) for when and how to ask for a save.
 
 - **Required before implementation:** [Agent Builder framework](../../../docs/agent-builder-design.md) — single design authority; distinguish current architecture from target Sync and capability development. [High-performance retrieval](2026-12-11--mature-workspace-feedback.md) — check actual delivery of steps 1–2, the execution boundary and shared continuation format. [Architecture task](2026-12-19--memory-architecture-and-storage.md) coordinates related changes.
 - **Required before source changes:** [Steward rules](../../../AGENTS.md), [workspace configuration](../../../docs/workspace-configuration.md), [Retrieve](../../../skills/agent-builder-retrieve/SKILL.md), [Sync](../../../skills/agent-builder-sync/SKILL.md) and [Tasks](../../../skills/agent-builder-sync/references/tasks.md) — current activation, ownership, execution and write gates. Before ingestion changes read [KB](../../../skills/agent-builder-sync/references/knowledge-base.md) and the relevant backend below.

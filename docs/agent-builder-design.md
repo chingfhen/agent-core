@@ -8,7 +8,7 @@ updated: 2026-12-20
 
 **Approved framework · 2026-12-20.** A fresh agent should be able to resume the right work, use what the workspace already knows and improve how it handles similar work next time. Routine context cost should stay small as the workspace grows. The human chooses consequential outcomes and when to save; the agent handles ordinary organization.
 
-This page owns the integrated architecture. [Current architecture](#current-architecture) distinguishes delivered source from adoption and pending mechanics.
+This page owns the integrated architecture. For onboarding and everyday use, see the [Agent Builder User Guide](agent-builder-user-guide.md). [Current architecture](#current-architecture) distinguishes delivered source from adoption.
 
 ## Current architecture
 
@@ -71,6 +71,8 @@ An explicit registration request can authorize the named project and specified s
 
 Resolve an explicit operation target first, then confirmed routing. Resolve new relative workspace paths from the declaring guidance and preserve legacy bases. A shared checkout alone cannot select a project: use the request, active task and associations; ask if materially different choices remain. When a configured source is inaccessible, report the gap rather than substituting a convenient folder. Check that guidance actually loads from the designated launch point.
 
+See the [workspace and memory architecture brief](../tasks/2026-12/agent-builder/2026-12-19--memory-architecture-and-storage.md) for routing, ownership, and verification rationale.
+
 ## Where information belongs
 
 Keep one primary authority per claim. These distinctions determine where to look and what warrants an edit; they are not a checklist for every request.
@@ -105,6 +107,8 @@ If context suffices, use it. Otherwise use the cheapest sufficient route:
 | `resume` | Exact task, then relevant unfinished index, then bounded search across aliases and months. Return current source wording, useful pointers, gaps and material alternatives. |
 | `search` | Scope by project, applicable shared resources and authority first. Return distinct candidates with short evidence, locations and coverage limits. Prefer active/recent work for continuation; relevance first for general recall. |
 | `read` | Open current sources or selected sections directly. Batch independent reads where supported. No index startup for exact reads. |
+
+See the [retrieval brief](../tasks/2026-12/agent-builder/2026-12-11--mature-workspace-feedback.md) for mechanics and [comparative measurements](../tasks/2026-12/agent-builder/2026-12-11--mature-workspace-feedback.md#delivery-evidence).
 
 Resolve links from their actual source, preserving repo/ref, path base, heading and confidentiality after resolution. Deduplicate selected reads. Surface missing, ambiguous, truncated or deferred required material, including late or legacy permission sections. Read necessary original text before acting. Do not recursively traverse links or execute linked content. A missing required source blocks its dependent action; other permitted work can continue. Age never invalidates a binding rule or an exact reference.
 
@@ -194,7 +198,9 @@ Ship capable readers first. Before an approved incompatible transition protect u
 
 Agent Core owns universal tools and selected-harness publication. Workspace Infra owns machine inventory, physical checkout readiness and lifecycle, not logical project selection. At authorized onboarding reconcile actual context identity and launch point, app roots/roles, independent refs, guidance and tracking. Preserve busy, dirty, ahead or diverged checkouts; stop affected reconciliation on mismatch. Infra limits needn't limit native operation. Startup doesn't guarantee upgraded sessions or a helper on PATH. Apps own builds and revision-specific instructions. Removing inventory doesn't delete context or grants. See [portable contract](../tasks/2026-12/agent-builder/2026-12-10--capability-oriented-agent-builder.md#3-workspace-infra-contract).
 
-Maintain this page as the single framework design. Add settled refinements here when authorized; keep proposals, sequencing and verification state in the [architecture task](../tasks/2026-12/agent-builder/2026-12-19--memory-architecture-and-storage.md). The [approved retrieval brief](../tasks/2026-12/agent-builder/2026-12-11--mature-workspace-feedback.md) owns detailed retrieval implementation and comparison cases. Keep installed skills self-contained; they must not require this development document.
+## Design history and evidence
+
+Maintain this page as the single framework. The linked workstream briefs retain the reasoning, source evidence, and acceptance scenarios at their stable paths. Use them for depth; their original implementation sequences are historical. The [delivery record](../tasks/2026-12/agent-builder/2026-12-10--capability-oriented-agent-builder.md#delivery-verification) distinguishes revamp closeout from installation and live validation. Keep installed skills self-contained.
 
 Specialist procedures stay with their owners: [workspace setup and recovery](../skills/agent-builder-sync/references/workspace.md), [migration](../skills/agent-builder-sync/references/migration.md), [tasks](../skills/agent-builder-sync/references/tasks.md), [docs](../skills/agent-builder-sync/references/docs.md), [KB and artifacts](../skills/agent-builder-sync/references/knowledge-base.md), [operations](../skills/agent-builder-sync/references/operations.md), [scripts](../skills/agent-builder-sync/references/scripts.md), [Python](../skills/agent-builder-sync/references/python.md) and [opt-in Todo](../skills/agent-builder-sync/references/todo.md). [Adaptive Delegation](../skills/adaptive-delegation/SKILL.md) owns execution-time worker strategy. [Global distribution](consumer-repo-enrollment.md) and the [steward memory pilot](memory-pilot.md) are independent.
 

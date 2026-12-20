@@ -3,8 +3,7 @@
 **File:** `tasks/2026-12/agent-builder/2026-12-19--thread-continuity-and-episodic-memory.md`
 **Created:** 2026-12-19
 **Last Updated:** 2026-12-20
-**Priority:** Next
-**Status:** Blocked
+**Status:** Closed
 
 ## Current
 
@@ -16,15 +15,15 @@
 
 **Current State:** Source complete: bare handoff is read-only; explicit save-before-brief carries verified state, missing navigation and essential unsaved differences. Exact, ambiguous and late-gate synthetic reads pass. A fresh Terra recipient given only a synthetic handoff prompt and accessible files honored an unsaved release hold over stale instructions, kept PDF settled and resumed at the Finance decision. This was prompted use, not automatic activation or a test of private history.
 
-**Next Action:** On approved harnesses, give fresh readers the ordinary continue, pause, handoff, Sync-only and combined cues against equivalent fixtures. Verify actual effects and receiver decisions, including denied or unpublished saves and optional authorized history or unavailable evidence.
+**Closure:** Completed at source delivery on the human’s closeout cue. No next action in this revamp.
 
-**Blockers:** Real launcher/session adoption, activation, episodic-history availability and cross-harness behavior remain unverified; authorized synthetic recipient evidence establishes only the prompted path.
+**Verification limits:** Installed activation, actual episodic-history availability, and fresh-session behavior across harnesses (including denied or unpublished saves) were outside closeout. The synthetic recipient establishes only the prompted path.
 
 **Permission Boundary:** Human authorized these six workstreams in the Agent Core development checkout, including production source, synthetic checks, these tasks/index and verified direct delivery to `main` for this undertaking. No live installation, consumer migration, private indexing, access changes, other repo edits or live trials. Recheck current authority; this record grants none.
 
-## Resume context
+## Reference context
 
-Use the delivered source and current evidence first. Below, implementation sequences and review findings are the approved baseline at `aab560b`, not instructions to repeat completed steps or statements of current permissions.
+The implementation sequence below records the approved baseline at `aab560b`. See the [user guide](../../../docs/agent-builder-user-guide.md#work-save-and-share) for ordinary continue, save, and handoff requests.
 
 ### Required before source changes
 

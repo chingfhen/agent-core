@@ -8,6 +8,8 @@ updated: 2026-12-20
 
 ## Read First
 
+- For project onboarding and everyday requests, start with the [Agent Builder User Guide](agent-builder-user-guide.md).
+
 - [Agent Builder Sync](../skills/agent-builder-sync/SKILL.md) is the standalone canonical workspace maintenance skill; the former agent-builder skill is archived. [Agent Builder Retrieve](../skills/agent-builder-retrieve/SKILL.md) is the independent read-side skill. Its [approved design](agent-builder-design.md) preserves the rationale; individual references own detailed procedures. Source integration and manifest selection are complete; actual harness behavior and workspace adoption are not established by publication.
 - Use the [framework](agent-builder-design.md) for routing and authority. Preserve one managed AGENT BUILDER block for new setups, existing owner blocks and independent restrictions. No employer-to-personal transfer. CLI skill publication does not maintain workspace context.
 - Previous independent resource skills remain unselected historical comparison/rollback source. Retired names are historical references; use current Retrieve/Sync routing. Reconcile obsolete live cues during authorized migration, preserving established paths and gates. Existing workspaces are not automatically migrated.

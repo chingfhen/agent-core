@@ -2,9 +2,8 @@
 
 **File:** tasks/2026-12/agent-builder/2026-12-12--redesign-agent-builder-retrieve-sync.md
 **Created:** 2026-12-12
-**Last Updated:** 2026-12-12
-**Priority:** Next
-**Status:** Active
+**Last Updated:** 2026-12-20
+**Status:** Closed
 
 **Goal:** A persistent agent becomes increasingly knowledgeable, capable and independent through continued use without proportionately increasing token consumption, maintenance costs or human supervision. Make the context architecture support this outcome as workspaces mature, rather than accumulating more always-loaded instructions or reconciliation work.
 
@@ -14,11 +13,11 @@
 
 **Chosen Direction:** Human approved the architecture, resource-specific design, six work packages, independent context storage and flat workspace-root convention in the Agent Core discussion spanning 2026-12-11/12. Detailed design below is the agreed foundation, not current production behavior.
 
-**Current State:** Human authorized implementation directly to main on 2026-12-12. Source delivery in this change: Retrieve and Sync entry points, single canonical maintenance implementation, selective working-set contracts, task/KB/lesson changes, workspace reference and flat default, docs/manifest and static/behavioral scenarios. Actual selected-harness installation, fresh-agent behavior and consumer migration remain unperformed. Growing sync cost remains a hypothesis, not measured causal evidence.
+**Current State:** The first Retrieve/Sync source redesign delivered the independent workspace and selective-context foundation. The six-workstream revamp replaced this brief as the delivery record. See the [current framework](../../../docs/agent-builder-design.md) and the [revamp closeout and verification](2026-12-10--capability-oriented-agent-builder.md#delivery-verification).
 
-**Next Action:** Verify source integration at main, then on separately authorized selected-harness adoption run representative fresh-session comparisons and workspace-root/nested instruction-loading trials; address demonstrated friction only.
+**Closure:** Superseded on the human’s revamp closeout cue. Keep this brief as design history. No separate redesign work remains scheduled here.
 
-**Blockers:** Runtime validation requires appropriate harness/environment access and explicit scope; no live harness or consumer workspace access established here.
+**Verification limits:** Consumer migration and observed fresh-session behavior were outside this source closeout. The original acceptance scenarios below remain historical reference.
 
 ## Permission boundary
 
@@ -26,7 +25,7 @@
 
 The human approved the design and expressly requested only this detailed task sync, with no implementation yet. This authorizes this task and its active index entry in Agent Core main, not edits to production skills, docs, manifests, consumer workspaces, harness settings, Git configuration, repositories, deployments, installation or external indexing. A future explicit implementation cue is required. Separate canonical source delivery, Git publication, selected-harness installation and actual workspace adoption; preserve the steward's explicit task-write and production-skill gates, all workplace restrictions and existing narrower permissions. No workers approved; defer delegation strategy until a real implementation request and verified separable assignments/harness availability. No new automated service or dependency is approved.
 
-## 1. Intent and design principles (approved)
+## 1. Intent and design principles (approved at the time)
 
 - Separate retrieval from maintenance: human can invoke either; the agent may independently invoke retrieval when useful, never initiate general context sync on its own. Human controls sync timing, agent controls selection and method. Explicit scoped maintenance and established necessary Python maintenance remain supported; ordinary discovery and work do not require a skill invocation.
 - Design around outcomes and marginal value; enable model judgment rather than prescribe every action. Reuse existing tools, resource conventions and established knowledge. Keep complexity and standing context proportional.
@@ -171,11 +170,11 @@ Use representative fresh-agent scenarios rather than rigid benchmarks or new per
 
 Completion requires actual agreed source deliverables and appropriate verification; untested harness behavior must remain explicit pending work or be waived by human, not represented as a verified improvement. Static content checks and a saved task alone are not behavioral evidence.
 
-## 10. Resume context and coordination
+## 10. Reference context and coordination
 
-Read first for implementation:
+Sources for the historical design:
 - [Steward contract](../../../AGENTS.md), [Skill Design Guide / Freehand-inspired guiding principles](../../../docs/skill-design-guide.md#guiding-principles).
-- [Current Agent Builder root](../../../skills/agent-builder/SKILL.md) and applicable module references (tasks, KB, lessons, behaviors, docs, operations, migration, Python, scripts, backend references as needed); [Agent Builder approved foundation](../../../docs/agent-builder-design.md) and [workspace configuration](../../../docs/workspace-configuration.md) describe pre-redesign contracts. Read actual sources at current revision, not this task alone.
+- The [archived Agent Builder root](../../../archive/skills/2026-12-12--agent-builder/SKILL.md) was the input to this split. For present behavior use [Retrieve](../../../skills/agent-builder-retrieve/SKILL.md), [Sync](../../../skills/agent-builder-sync/SKILL.md) and the [workspace configuration](../../../docs/workspace-configuration.md).
 - [Anonymized Devin feedback from a mature workspace](https://github.com/chingfhen/knowledge-base/blob/main/knowledge-base/records/2026-12/agent-workflows/2026-12-11--agent-builder-mature-workspace-feedback.md) — field evidence, not longitudinal evaluation. Reported 62 KB AGENTS.md, ~78 inline lessons, 16,384-byte automatic excerpt truncation (one observed case), drift and missed lesson; no sync trial/causal token measurements; Graphify trial code-only, no document benchmark. Preserve positive resource/permission model and Python experience.
 - [Mature workspace feedback task](2026-12-11--mature-workspace-feedback.md) — original evidence/analysis track; this parent contains agreed direction. Coordinate state/closure only on authorized future task maintenance.
 - [Capability-oriented Agent Builder](2026-12-10--capability-oriented-agent-builder.md) — utilities deferred until demonstrated need; avoid duplicate work.
@@ -186,4 +185,4 @@ Read first for implementation:
 
 For source distribution or workspace behavior, consult current [consumer enrollment contract](../../../docs/consumer-repo-enrollment.md), [operating manual](../../../docs/agent-core-operating-manual.md), and actual personal manifests/sync implementation as relevant. Current active index is [tasks/INDEX.md](../../INDEX.md).
 
-**Resume cue:** Resume this Agent Builder Retrieve/Sync redesign task in Agent Core. Read the task and its required context. The architecture is approved; implementation was intentionally deferred. Source implementation authorized and delivered; resume verification/adoption only within separately authorized scope.
+For everyday use and setup, start with the [Agent Builder User Guide](../../../docs/agent-builder-user-guide.md).

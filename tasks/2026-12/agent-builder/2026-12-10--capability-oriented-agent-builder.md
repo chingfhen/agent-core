@@ -3,14 +3,13 @@
 **File:** `tasks/2026-12/agent-builder/2026-12-10--capability-oriented-agent-builder.md`
 **Created:** 2026-12-10
 **Last Updated:** 2026-12-20
-**Priority:** Next
-**Status:** Blocked
+**Status:** Closed
 
 ## Current
 
 **Goal:** Conclude the Agent Builder revamp as personally owned, dependable infrastructure whose context, authority and human operating model survive changes of models, harnesses, machines and tooling. Make ordinary use during upgrades safe and inexpensive; offload repeatable mechanical work without sacrificing native access.
 
-**Current State:** Source complete across native workflow, offline dispatch/read/validation, optional FTS5/diagnostics and guarded checkpoint. Commits `1d534b7` (native), `a7de2a1` (offline) and `aa8d6dc` (persistence) plus follow-up hardening. Independent Astra review led to safer launcher startup, index/anchor checks, classification, filtering and caller alignment. [Delivery verification](#delivery-verification) distinguishes Linux evidence from pending adoption.
+**Current State:** Source complete across native workflow, offline dispatch/read/validation, optional FTS5/diagnostics and guarded checkpoint. Commits `1d534b7` (native), `a7de2a1` (offline), `aa8d6dc` (persistence) and `0ebc91e` (hardening) are on `main`. Independent Astra review led to safer launcher startup, index/anchor checks, classification, filtering and caller alignment. The [user guide](../../../docs/agent-builder-user-guide.md) is the human entry point.
 
 **Chosen Direction:** Strong backward and bounded forward compatibility; stable semantic contracts, compatible conventions, replaceable implementation; explicit ownership and proportionate enforcement; Agent Builder independent of Workspace Infra; native Markdown/GitHub plus lightweight Agent Core CLI and shared standard-library Python mechanics; approved disposable FTS5 acceleration. No compulsory service or universal versioning. Preserve human-controlled Sync, established locators, stricter local gates and prior decisions. Workstream 6 owns concrete shared interfaces, distribution and evolution; sibling briefs retain ownership of their semantics.
 
@@ -18,15 +17,15 @@
 
 **Success Bar:** Human can continue ordinary work/Sync on compatible existing resources during upgrades without tracking every skill version. Fresh agents use correct workspace/project/authority across machines and branches, preserve unknown content and concurrent work, disclose incompatible or inaccessible destinations and operate without helpers where safe. Genuine incompatible transitions protect old-reader/writer boundaries; no claim of enforcement where an older unrestricted writer can bypass checks. Routine effort primarily scales with current work, not history, while meaningful verification and human authority remain intact.
 
-**Next Action:** On separate approval, verify the new or isolated script route on Windows including Python 3.10 runtime, ACL-preserving checkpoint and native fallback; verify installed revisions and representative fresh-session use by supported harness and launch point. Use existing [operating manual](../../../docs/agent-core-operating-manual.md#set-up-or-refresh-a-workspace) and [scenarios](../../../tests/workspace-workflow-scenarios.md); no consumer conversion required.
+**Closure:** Completed at source delivery on the human’s closeout cue. All six workstreams are closed; there is no next action in this revamp.
 
-**Blockers:** Windows CMD/ACL execution and lowest-version runtime have not been run here. Installed or live harness/connector validation needs separately approved environments, access and installation.
+**Verification limits:** Source delivery and Linux synthetic checks are complete. Windows CMD/ACL execution, lowest-version runtime, installed harness behavior and live connector validation were outside closeout; see [delivery verification](#delivery-verification). Any future adoption is separate work.
 
 **Permission Boundary:** Human authorized these six workstreams in the Agent Core development checkout, including production source, synthetic checks, these tasks/index and verified direct delivery to `main` for this undertaking. No live installation, consumer migration, private indexing, access changes, other repo edits or live trials. Recheck current authority; this record grants none.
 
-## Resume context
+## Reference context
 
-Use the delivered source and current evidence first. Below, implementation sequences and review findings are the approved baseline at `aab560b`, not instructions to repeat completed steps or statements of current permissions.
+The implementation sequence below records the approved baseline at `aab560b`. Use the [framework](../../../docs/agent-builder-design.md) for current design and the [user guide](../../../docs/agent-builder-user-guide.md) for onboarding.
 
 **Required before source work**
 - [Integrated framework](../../../docs/agent-builder-design.md) — single intended architecture; current architecture section distinguishes today's behavior.
@@ -189,6 +188,7 @@ Track source implemented, source published, installed revision, actual discovery
 
 ## Delivery verification
 
+- The human closed the revamp at verified source delivery and documentation. Installation and live acceptance were not conditions of this closeout. The scenarios remain available as evidence and as tests for any separately approved adoption.
 - On Linux, 213 tests passed and three Windows CMD cases were skipped. Included Python 3.10 syntax, fixed-checkout and packaged dispatch, shadowed-import regression, working-content checks, existing publication/ownership/legacy behavior, approved runtime isolation and native fallback. Actual CMD, ACL and Python 3.10 execution did not run here. The manifests and Workspace Infra were not changed.
 - Synthetic Git exact expected-head checks rejected both concurrent advance and ancestry-preserving rewind. A three-way reconciliation preserved the independent navigation change; rereading verified both results before any retry. Live GitHub-only access/guards and roles were not tested.
 - Independent reviewer reproduced multi-task entry loss, broken retained anchors, caller Python import on startup, misclassified bold cues, excessive filtered reads and one stale caller. Added corresponding regression tests and corrected the affected production procedures. A current checkout behind an old shim does not establish startup isolation.
@@ -221,4 +221,4 @@ YAGNI selected: one existing framework, no new manifest/registry, no universal v
 | [README](../../../README.md), [catalogue](../../../docs/skills-catalog.md), [skill guide](../../../docs/skill-design-guide.md) and affected skill owners | Align descriptions, examples, activation, setup/migration and self-contained instructions with each delivered slice. Preserve two Agent Builder skills. Keep CLI detail selective; no required framework read. |
 | Workspace Infra | No required change for native use or direct bootstrap dispatch. If a later approved rollout advertises helper availability, document the supported entry, interpreter constraints, revision and fallback in Infra's existing readiness guidance and verify from the actual session. |
 
-Routine implementation detail stays with the executor. Stop only affected work on material ownership, safety, authority or evidence conflict. Escalate a change to human intent, confidentiality, required services, costs or permissions. Keep this task Active through delivery and required acceptance; save future progress only with applicable maintenance authority.
+This review guided source delivery. The current closeout and verification limits above govern the status of this task.

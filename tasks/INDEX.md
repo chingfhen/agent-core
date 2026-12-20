@@ -9,13 +9,6 @@
 
 ## Next
 
-- [Implement high-performance Agent Builder memory retrieval](2026-12/agent-builder/2026-12-11--mature-workspace-feedback.md) — Blocked · Source complete; next approved cold retrieval, remote ref and matched cost trials.
-- [Implement the Agent Builder workspace and memory framework](2026-12/agent-builder/2026-12-19--memory-architecture-and-storage.md) — Blocked · Source complete; next approved workspace routing, managed discovery and authority trials.
-- [Implement fast memory capture, ingestion and consolidation](2026-12/agent-builder/2026-12-19--memory-capture-and-consolidation.md) — Blocked · Source complete; next approved checkpoint/ingestion and native/assisted comparison.
-- [Implement thread continuity and episodic memory](2026-12/agent-builder/2026-12-19--thread-continuity-and-episodic-memory.md) — Blocked · Source complete; next approved fresh continuation and save/handoff cue trials.
-- [Implement cumulative learning and capability development](2026-12/agent-builder/2026-12-19--cumulative-learning-and-capability-development.md) — Blocked · Source complete; next approved fresh skill selection, near misses and matched learning trials.
-- [Stable Foundations, Infrastructure and Portable Tooling (Workstream 6)](2026-12/agent-builder/2026-12-10--capability-oriented-agent-builder.md) — Blocked · Source complete and reviewed; next approved Windows/3.10 execution and selected-harness adoption.
-
 - [Design ambitious and experimental building skills](2026-12/playground/2026-12-16--design-ambitious-and-experimental-building.md) — Active · Develop portable, resource-conscious skill contracts and compare overlap; human review before production edits.
 - [Design and establish the Playground workspace](2026-12/playground/2026-12-16--design-playground-workspace.md) — Active · Architecture/stack direction approved; next: refine naming, Git safeguards, isolation and mobile preview/lifecycle design with Infra before provisioning.
 - [Equip the shared agent workspace for autonomous builds and verification](2026-12/playground/2026-12-16--equip-shared-agent-workspace.md) — Active · Next: inspect Sprite/OpenCode capabilities and propose minimal browser/research tooling, readiness and recovery; live provisioning requires approval.
@@ -24,9 +17,6 @@
 - [Reliable multi-harness skill sync, safe retirement and session handoff](2026-12/skill-design/2026-12-10--retire-unused-skills.md) — Active · Sequence 1: source implementation delivered to main; Linux/Windows CI passed; next: separately authorized selected-harness adoption and fresh-session validation.
 - [Introduce Adaptive Delegation](2026-12/delegation/2026-12-10--adaptive-implementation-delegation.md) — Active · Sequence 3: canonical source and research delivered on main; next: safe installed-copy retirement, separately authorized adoption and ordinary-use observation.
 - [Refine Grilling for high-value human decisions](2026-12/skill-design/2026-12-10--refine-grilling.md) — Active · Sequence 4: proactive selectable-question source delivered on main; next: observe harness adoption or authorize runtime validation.
-
-- [Redesign Agent Builder around selective retrieval, sync and independent workspaces](2026-12/agent-builder/2026-12-12--redesign-agent-builder-retrieve-sync.md) — Active · Source redesign delivered to main; next: separately authorized harness adoption and representative fresh-session validation; no consumer migration yet.
-
 
 - [Introduce System Operations and cumulative operational knowledge](2026-12/system-operations/2026-12-05--introduce-system-operations.md) — Active · System Operations. Source published on main; next: human-started selected-harness pilot and fresh-session operational knowledge reuse validation. Installation/migration not performed.
 - [Evaluate Agent-Led Verification](2026-11/verification-design/2026-11-11__evaluate-agent-led-verification.md) — Active · Verification design. Capability-first direction reaffirmed; shared tooling task owns readiness; revisit additional verification behavior only on concrete evidence of a remaining gap. No evaluator pilot approved.

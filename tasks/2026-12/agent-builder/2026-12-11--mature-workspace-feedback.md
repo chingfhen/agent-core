@@ -3,8 +3,7 @@
 **File:** `tasks/2026-12/agent-builder/2026-12-11--mature-workspace-feedback.md`
 **Created:** 2026-12-11
 **Last Updated:** 2026-12-20
-**Priority:** Next
-**Status:** Blocked
+**Status:** Closed
 
 ## Current
 
@@ -16,13 +15,13 @@
 
 **Permission Boundary:** Human authorized these six workstreams in the Agent Core development checkout, including production source, synthetic checks, these tasks/index and verified direct delivery to `main` for this undertaking. No live installation, consumer migration, private indexing, access changes, other repo edits or live trials. Recheck current authority; this record grants none.
 
-**Next Action:** On separately authorized adoption, run equivalent cold continuation and discovery cases through native, unindexed and indexed routes. Include remote non-default ref and unavailable/unpublished source cases. Verify actual first decisions, source coverage and context cost.
+**Closure:** Completed at source delivery on the human’s closeout cue. No next action in this revamp.
 
-**Blockers:** Installed route and live evaluation permissions and targets are not approved. Native/GitHub and matched model-level cost acceptance are outstanding.
+**Verification limits:** Installed cold continuation, GitHub-only non-default-ref and unpublished-source behavior, and matched model-level recall and cost comparisons were outside closeout. The mechanical measurements below do not establish those results.
 
-## Resume context
+## Reference context
 
-Use the delivered source and current evidence first. Below, implementation sequences and review findings are the approved baseline at `aab560b`, not instructions to repeat completed steps or statements of current permissions.
+The implementation sequence below records the approved baseline at `aab560b`. Use the [framework](../../../docs/agent-builder-design.md) for current design and the [user guide](../../../docs/agent-builder-user-guide.md) for onboarding.
 
 ### Required before source changes
 

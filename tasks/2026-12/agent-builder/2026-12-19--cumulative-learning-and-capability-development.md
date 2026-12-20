@@ -3,8 +3,7 @@
 **File:** `tasks/2026-12/agent-builder/2026-12-19--cumulative-learning-and-capability-development.md`
 **Created:** 2026-12-19
 **Last Updated:** 2026-12-20
-**Priority:** Next
-**Status:** Blocked
+**Status:** Closed
 
 ## Current
 
@@ -18,15 +17,15 @@
 
 **Success Bar:** From an ordinary request a fresh agent finds the applicable capability, makes the right decision, verifies the outcome and skips it on a similar but inapplicable job. Distinguish a sound artifact, actual reuse and evidence of a better outcome or lower effort. No extra mandatory pass, history search, human filing or authority.
 
-**Next Action:** On approved fresh harness sessions run matched ordinary requests with and without the point-of-use change, including near misses, an incompatible version, unmanaged collision and corrected discovery. Inspect actual selections, effects and cost before claiming benefit.
+**Closure:** Completed at source delivery on the human’s closeout cue. No next action in this revamp.
 
-**Blockers:** Installed skill discovery and representative controlled comparisons, including interference and unrelated jobs, need approved targets and access.
+**Verification limits:** Installed skill discovery and matched fresh-session comparisons, including near misses, incompatible versions, unmanaged collisions, and interference, were outside closeout. No general learning benefit follows from the single fixture.
 
 **Permission Boundary:** Human authorized these six workstreams in the Agent Core development checkout, including production source, synthetic checks, these tasks/index and verified direct delivery to `main` for this undertaking. No live installation, consumer migration, private indexing, access changes, other repo edits or live trials. Recheck current authority; this record grants none.
 
-## Resume context
+## Reference context
 
-Use the delivered source and current evidence first. Below, implementation sequences and review findings are the approved baseline at `aab560b`, not instructions to repeat completed steps or statements of current permissions.
+The implementation sequence below records the approved baseline at `aab560b`. See the [framework](../../../docs/agent-builder-design.md#sync-and-capability-development) for the current design.
 
 ### Required before authorized source work
 - [Steward contract](../../../AGENTS.md), [workspace configuration](../../../docs/workspace-configuration.md) and [skill design guide](../../../docs/skill-design-guide.md) — current gates and conventions. Check actual `main`, working changes and applicable instructions.

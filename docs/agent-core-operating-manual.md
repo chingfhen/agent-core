@@ -188,40 +188,13 @@ Removing a shared skill from the manifest retires its unchanged recorded native 
 
 ## Set Up Or Refresh A Workspace
 
-1. Run `agent-core sync` (OpenCode) or select your actual harness with `--harness <name>`. Confirm the printed commit and selected skills; restart the session.
-2. Open the normal workspace root and ask Agent Builder to inspect existing routing, read applicable guidance and confirm the current resources. Existing legacy blocks and paths stay authoritative. For an established workspace, say "Assess migration to Agent Builder and recommend only useful changes." The agent reads [migration.md](../skills/agent-builder-sync/references/migration.md), proposes a concise scope and obtains approval before migration. Prioritize broken live cues and missing Python utilization guidance; full block consolidation and extraction of behaviors/lessons are optional. Approved partial adoption is valid; retain usable legacy routes without competing authority.
-3. Verify only affected capabilities and guidance after approved repairs. Try ordinary context discovery, a narrow maintenance cue or a fresh-session handoff as relevant; confirm the correct interpreter before Python execution. Distinguish static checks from actual behavior, and resume normal work without requiring a complete migration. Report real issues rather than treating skill installation as proof of compliance.
-
-For new setups use one small managed AGENT BUILDER block with workspace/project aliases, task and doc pointers, repository roles, identities and durable checkout locations, shared roots and essential before-action rules. Start with `projects/<project>/{tasks,docs}` even for one project. Keep established layouts and independent instructions. Registration alone never clones or publishes. Keep employer data within approved work storage.
+1. If Agent Core is already installed, run `agent-core sync` (OpenCode) or select your actual harness with `--harness <name>`. Otherwise follow the installation instructions above. Confirm the printed source commit and selected skills; restart the session.
+2. Use the [Agent Builder User Guide](agent-builder-user-guide.md) to register a project, work with Retrieve and Sync, and verify discovery from your normal launch point.
+3. For an established workspace that needs a change, say “Assess migration to Agent Builder and recommend only useful changes.” The agent uses [migration.md](../skills/agent-builder-sync/references/migration.md) and asks before migrating. Prioritize broken live cues or missing Python guidance; usable legacy routing can stay. Check the affected behavior in a fresh session after approved changes.
 
 If sync reports a preserved obsolete copy, review the exact conflict before changing anything. Do not force-delete or hand-copy managed skills. To roll back a successful source revision, restore the previous approved manifest/source through an authorized Git operation and sync the selected harness; owned unchanged deselections are retired. Failed publication rolls back automatically; incomplete rollback preserves recovery files and blocks retry until safely reconciled.
 
-### Everyday Agent Builder cues
-
-**Work** without automatic capture. **Retrieve** only missing context; [Retrieve](../skills/agent-builder-retrieve/SKILL.md) checks the next authorized action. **Sync** at your chosen checkpoint; [Sync](../skills/agent-builder-sync/SKILL.md) saves useful changes with a short receipt. “This might make a skill” invites assessment; “capture what we learned” requests a save. **Publish** approved changes separately; verify actual content at the intended remote ref. **Upgrade** tools and skills through authorized distribution; restart and check actual discovery before relying on changed defaults. **Recover** from verified sources, protecting local changes and rechecking current grants. Unpublished files and chat-only decisions may be unavailable elsewhere.
-
-Use the [canonical capability nouns](../skills/agent-builder-sync/SKILL.md#activation-and-routing) to address or combine resources. Normal maintenance is the default; explicitly say "quick sync" for a faster, current-context-focused pass. Quick preserves essential checks and permissions.
-
-| Say | Result |
-| --- | --- |
-| `/agent-builder-sync sync` | Normal maintenance of relevant core resources, including operational findings and explicitly approved standing grants when applicable. |
-| `/system-operations` | Investigate, navigate or operate a system; retrieve operational context and authority, execute directly or provide paced copy-ready commands. No automatic persistent writes. |
-| `/agent-builder-sync sync operations` | Reconcile durable operational knowledge; no new live investigations solely for sync. |
-| `/agent-builder-sync quick sync tasks, docs and KB` | Fast pass with those named capabilities primary. |
-| `/agent-builder-sync setup environment` | Establish or restore expected external access within approved scope; check existing connections first. |
-| `/agent-builder-sync check environment` | Read-only comparison of expected and actual access. |
-| `/agent-builder-sync sync environment` | Legacy access/setup subset of Operations maintenance; preserve existing record ownership. |
-| `/agent-builder-sync update my todo` | Refresh the optional Human / Agent / Waiting Markdown action list. |
-| `/session-handoff` | Readable next steps and copy-ready handoff prompt, without implicit persistence. |
-| Sync, then `/session-handoff` (or request both together) | Maintain context first, then brief the human and provide the next-agent prompt. |
-
-Todo and Session Handoff are opt-in, not automatic during general sync. Session Handoff is an independent selected skill; invoke both together when you want a final handoff after maintenance.
-
-### Hand Work to the Next Session or Close It Out
-
-“Hand this off” produces only a briefing and prompt, carrying any essential unsaved differences. “Let's stop” does neither. “Sync task only” saves the task and necessary navigation; “close this task” checks required outcomes before closing. New tasks use YYYY-MM/workstream/YYYY-MM-DD--description.md, Current then Resume context, and index.md; established filenames and uppercase INDEX.md stay intact. Use explicit read-only limits with older callers.
-
-Withdraw an existing standing grant explicitly to stop reliance and request a narrow correction at its owner. Check the receipt for blocked or local-only updates: other readers may still see the old grant. Provider access controls are separate. A new standing grant needs durable intent and applicable maintenance authority.
+For specialist maintenance see [Sync’s supported requests](../skills/agent-builder-sync/SKILL.md#activation-and-routing). For existing grants and withdrawal, see the [standing-authority contract](agent-builder-design.md#human-decisions-and-standing-authority).
 
 ### Offline workspace memory
 

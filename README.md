@@ -101,7 +101,7 @@ See `docs/places.md` for setup, commands, file formats, refresh behavior, and pl
 
 ## Workspace Integration
 
-Agent Builder has two skills. Retrieve finds context and checks the next step of authorized work. Sync saves useful outcomes on human request. Neither execution nor a pause saves a checkpoint. Ask for Session Handoff for a read-only briefing, or “Sync the task and hand off” for both. Keep employer material in approved work storage.
+Start with the [Agent Builder User Guide](docs/agent-builder-user-guide.md) to set up a workspace, register a project, and use the two skills: Retrieve for missing context and Sync for saving useful outcomes on request.
 
 New workspaces keep independent context with `projects/<project>/{tasks,docs}` from the first project and shared knowledge and capabilities. Exclude `repos/` and external checkouts from context Git. Preserve established paths, indexes, owner blocks and restrictions. Setup, migration, recovery and Git publication need their own authority. See [workspace configuration](docs/workspace-configuration.md) and the [framework](docs/agent-builder-design.md).
 
