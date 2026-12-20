@@ -2,7 +2,7 @@
 
 **File:** tasks/2026-12/agent-observability/2026-12-03--trustworthy-git-and-continuation.md
 **Created:** 2026-12-03
-**Last Updated:** 2026-12-13
+**Last Updated:** 2026-12-20
 **Priority:** Next
 **Status:** Active
 
@@ -14,13 +14,23 @@
 
 **Chosen Direction:** One proactive, host- and harness-independent `git-workflow` skill replaces `git-branch-to-review`. The human agreed to the broader direction on December 13 and has now settled the human-facing touchpoints. Commit Changes remains retired. Git Workflow owns delivery decisions, scoped task persistence and routine Git mechanics; Agent Builder owns task maintenance and retrieval. Existing task/context architecture and skill-owned Git guidance are reused, not duplicated.
 
-**Next Action:** Develop the remaining agent-facing technical design (not implementation): activation and phase recognition; safe repository/branch discovery and freshness; delivery execution and publication evidence across providers; scoped task persistence and independent context-main coordination; permission and failure handling; concise skill structure, adoption and representative acceptance tests. Bring only consequential unresolved trade-offs to the human; agent owns ordinary mechanics. Present the proposed skill design and rollout boundary for approval before editing production source.
+**Next Action:** Develop the agent-facing design, starting with the December 20 local-to-GitHub handoff below. Cover task-only edits as well as code delivery: establish the recipient's source and publication authority, verify visibility and reconcile overlapping work. Complete the remaining technical design and rollout proposal below before requesting production approval.
 
 **Re-entry condition:** The human explicitly resumed design on December 13. The [TripVerge migration pilot](https://github.com/chingfhen/agent-workspace-infra/blob/main/tasks/2026-12/terra/2026-12-13--migrate-tripverge-independent-context.md) now documents published independent context and live cross-branch OpenCode tests; normal Mobile entry remains unverified. The related [context continuity track](../agent-builder/2026-12-09--discover-project-context-across-branches.md) still needs reconciliation by its owner. Do not claim full Mobile acceptance or broad adoption from this evidence. Design may proceed; implementation and live rollout remain separately authorized.
 
-**Permission boundary:** Human explicitly authorized this task update and agreed the target design, including Git Workflow's future scoped authority to write delivery agreements to the task and commit/push those updates to the configured context repository's main. This is not general Agent Builder Sync authority, blanket application-main push permission, or authorization to bypass stricter repository or employer policy. For this session publish only this task and affected index to Agent Core main; no production skill, docs, consumer AGENTS.md, installation, migration, or live trials. For future PR routes, integration may be explicitly authorized upfront or separately later; do not infer it from PR creation or skill invocation. Preserve unrelated changes.
+**Permission boundary:** The December 13 agreement covers Git Workflow's future scoped authority to write delivery agreements to the task and commit/push those updates to the configured context repository's main. This is not general Agent Builder Sync authority, blanket application-main push permission, or authorization to bypass stricter repository or employer policy. The December 20 request covers reconciliation and this task/index update, not a standing grant. No production skill, docs, consumer AGENTS.md, installation, migration, or live trials. For future PR routes, integration may be explicitly authorized upfront or separately later; do not infer it from PR creation or skill invocation. Preserve unrelated changes.
 
 **Related tracks:** [Agent Builder context across branches](../agent-builder/2026-12-09--discover-project-context-across-branches.md) owns where the delivery agreement and other project context can be found. [Workspace startup Git verification](https://github.com/chingfhen/agent-workspace-infra/blob/main/tasks/2026-12/terra/2026-12-09--verify-startup-repository-sync.md) owns the mechanical startup path and its visibility.
+
+## December 20 — local task edit followed by a GitHub-only writer
+
+**Observed:** At `a5cbee6` the agent updated the [Workstream 6 brief](../agent-builder/2026-12-10--capability-oriented-agent-builder.md) and index locally, disclosed that they were unpublished and supplied a ChatGPT research prompt. GitHub still had the older tooling-only brief. ChatGPT completed the work and published the [developed brief](https://github.com/chingfhen/agent-core/commit/620ddd1) and [index](https://github.com/chingfhen/agent-core/commit/7a1458b). The same two dirty paths now obstructed a normal pull despite no local commit divergence. Disclosure alone left the human coordinating delivery and recovery.
+
+**Resolution:** Compared both versions with their common base. The remote brief covered the local objectives and advanced the next action from research to independent review. Preserved the draft as a recovery patch, removed only that superseded diff and fast-forwarded to `7a1458b`. No Workstream 6 review or implementation performed.
+
+**Design requirement:** When a requested edit feeds a remote reader, resolve delivery before handing off, including for task-only maintenance in a shared repo. Use a confirmed scoped route when authorized; otherwise ask the smallest publication question early. Verify the actual task and navigation at the intended remote ref and provide a clickable revision. If publication is unavailable or declined, make the prompt self-contained within transfer authority or identify the missing input and stop the dependent handoff. Never assume an attachment arrived, treat a local path as remote, or turn a bare handoff into a save or push.
+
+**Recovery:** On return, compare actual local edits, base and fetched remote changes before updating. Preserve unique contributions from either side, including edits within a shared index; reconcile the authoritative task first and derive its entry from the resulting state. Preserve recovery material before removing superseded changes. If decisions conflict, ask only about the unresolved meaning. Recheck remote movement before publication. No automatic stash/reset, forced update, unrelated commits or automatic preference for the newer file.
 
 ## Approved design direction — December 13
 
@@ -77,6 +87,8 @@ The nudge does not grant new application publication or integration authority. I
 | New task without route | Before implementation, agent recommends grounded repo/branch/target/route options using selectable questions where supported | Starts work before consequential Git details are decided |
 | Agreed or resumed task | Fresh agent retrieves published agreement, reconciles live state and promptly confirms correct branch/route/authority without demanding another approval or human checkout | Guesses from cwd, asks for discoverable branch/PR identifiers or silently chooses another route |
 | New or changed agreement | Immediately scoped task write and authorized context-main commit/push; human told, fresh session can retrieve | Agreement only in chat or local file without disclosure; unrelated sync or app-main push |
+| Task edit → GitHub-only ChatGPT | Authorized publication verified for both task and index before relying on remote access; absent authority, resolve the choice or give a usable permitted fallback | Remote reader receives stale instructions despite a local-only warning, or agent pushes without authority |
+| Dirty local draft + newer remote task/index | Preserve unique changes and unrelated entries, retire superseded next actions, verify the reconciled state and report anything still local. Repeat with conflicting decisions and a moving remote head | Blind pull, wholesale replacement, resurrected stale action, lost edit or human asked to run Git |
 | Routine execution | Agent owns Git mechanics; asks only for material blockers/new authority | Human has to run Git commands or repeatedly approve already agreed routine steps |
 | Checkpoint/completion | Verified actual clickable commit or PR/MR link in ordinary report, correct delivery state and remaining unpublished work/verification gaps | Human must request proof after claimed completion; fabricated link, local commit represented as pushed, PR as merged |
 | Explicit Git Workflow nudge | Stage-appropriate repair or precise blocker explanation | Skill reload or generic Git explanation without addressing missing expectation |
