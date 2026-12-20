@@ -39,6 +39,29 @@ class CheckpointTests(unittest.TestCase):
         self.assertEqual(set(self.root.iterdir()), {self.task.parent, self.index})
         self.assertEqual(set(self.task.parent.iterdir()), {self.task})
 
+    @unittest.skipUnless(os.name == "nt", "Windows replacement")
+    def test_windows_replace_preserves_staged_identity_and_access(self):
+        stage = self.task.parent / "staged"
+        stage.write_bytes(b"saved\r\n")
+        original = store._access(self.task, self.task.lstat())
+        staged = stage.lstat()
+        self.assertEqual(original, store._access(stage, staged))
+        store._replace(stage, self.task)
+        current = self.task.lstat()
+        self.assertEqual(self.task.read_bytes(), b"saved\r\n")
+        self.assertTrue(os.path.samestat(staged, current), "replacement identity changed")
+        actual = store._access(self.task, current)
+        def parts(raw):
+            _, _, control, owner, group, sacl, dacl = struct.unpack_from("<BBHIIII", raw)
+            sid = lambda offset: raw[offset:offset + 8 + 4 * raw[offset + 1]] if offset else b""
+            acl = raw[dacl:dacl + struct.unpack_from("<H", raw, dacl + 2)[0]] if dacl else b""
+            return control, sid(owner), sid(group), acl
+        a, b = parts(original), parts(actual)
+        self.assertTrue(original == actual,
+                        f"descriptor comparison: length {len(original)}->{len(actual)}, "
+                        f"control {a[0]:x}->{b[0]:x}, owner/group/DACL equal "
+                        f"{tuple(x == y for x, y in zip(a[1:], b[1:]))}")
+
     def test_shared_root_serializes_distinct_tasks_and_stale_loser_cannot_land(self):
         other = self.root / "second.md"
         other.write_bytes(b"other")
