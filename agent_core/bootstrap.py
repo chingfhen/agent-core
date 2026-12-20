@@ -1,9 +1,20 @@
 from __future__ import annotations
 
-import argparse
-import subprocess
 import sys
 from pathlib import Path
+
+# Isolated direct script: already running from the fixed trusted source. Avoid a
+# second interpreter startup without letting a packaged entry import mixed code.
+if (__name__ == "__main__" and sys.flags.isolated and sys.flags.no_site
+        and sys.argv[1:2] == ["memory"]
+        and Path(__file__).resolve() == Path.home() / ".agent-core/agent_core/bootstrap.py"):
+    sys.dont_write_bytecode = True
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from agent_core.memory.__main__ import main as memory_main
+    raise SystemExit(memory_main(sys.argv[2:]))
+
+import argparse
+import subprocess
 from typing import Sequence
 
 # The installed shim executes this file directly, not as a package.

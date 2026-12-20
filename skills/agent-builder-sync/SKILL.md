@@ -22,6 +22,7 @@ Read only applicable procedures for specialist work:
 
 - [Tasks](references/tasks.md): creation, substantial authoring, lifecycle or complex closure. [Docs](references/docs.md): settled project meaning.
 - [KB](references/knowledge-base.md): reusable evidence, selected-source ingestion; managed artifacts and Archive only by explicit intent. [Remote writes](references/remote.md): GitHub-only or overlapping edits.
+- [Local assistance](references/checkpoint.md) only if useful for guarded task/index edits. Keep native Markdown usable. Reconcile failed guards; never retry around one.
 - [Operations](references/operations.md): system knowledge or requested access setup/check/repair; [Environment](references/environment.md) where retained. No probes just to save.
 - [Behaviors](references/behaviors.md): explicit standing intent. New standing grants require durable intent and covering Sync or permission maintenance; never promote once/session grants. Explicit standing withdrawal itself requests only that owner update: stop reliance immediately, remove operative grant and verify within gates; flag blocked or unpublished risk immediately.
 - Repair discovery of adequate methods; otherwise improve the point of use within approved ownership. [Lessons](references/lessons.md) for learning diagnosis/general techniques, [workspace skills](references/workspace-skills.md) for recurring judgment, [Scripts](references/scripts.md) for stable mechanics. No automatic skill creation.

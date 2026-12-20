@@ -10,7 +10,7 @@
 
 **Goal:** Make the next agent better at a recognizable job because of earlier experience. Preserve useful judgment, knowledge, safeguards and tools across sessions, models and machines without making routine work or human supervision grow with the history.
 
-**Current State:** Integrated learning at point of use, discovery repair, managed package stewardship, exclusion and outcome checks. See `tests/workspace-workflow-scenarios.md` for synthetic refresh cases. Native checkpoint `1d534b7` published. Validation checks simple package names, local links and supplied collisions. Nine synthetic memory tests passed. Adoption untested.
+**Current State:** Integrated learning at point of use, discovery repair, managed package stewardship, exclusion and outcome checks. See `tests/workspace-workflow-scenarios.md` for synthetic refresh cases. Fresh Sol worker used synthetic guidance to refresh 10→68 while preserving review, seed 45 correctly and detect stale 10 despite success for expected 91. Verified actual reports. This exercised an explicit fixture route, not installed selection, a matched improvement trial or all exclusions. Native `1d534b7` and offline reads `a7de2a1` published. 47 memory tests passed on Linux; one CMD case skipped. Integration review in progress.
 
 **Chosen Direction:** Human-approved proposals A–F and Develop refinements (2026-12-20), including human participation in spotting opportunities. Use Retrieve and human-triggered Sync, adaptive admission, the smallest effective change at the point of use, demand-driven correction and selective promotion. No separate learning workflow.
 
@@ -18,7 +18,7 @@
 
 **Success Bar:** From an ordinary request a fresh agent finds the applicable capability, makes the right decision, verifies the outcome and skips it on a similar but inapplicable job. Distinguish a sound artifact, actual reuse and evidence of a better outcome or lower effort. No extra mandatory pass, history search, human filing or authority.
 
-**Next Action:** Reconcile remaining source and fixture checks.
+**Next Action:** Check remaining discovery and verification gaps.
 
 **Blockers:** No source blocker. Live acceptance needs separately approved targets, installation, access and representative use.
 

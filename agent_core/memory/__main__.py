@@ -5,6 +5,7 @@ import argparse
 import json
 from pathlib import Path
 import sys
+import time
 
 from .markdown import extract
 from .scope import Refused, Scope, digest, require
@@ -17,8 +18,10 @@ FIELDS = {
     "resume": "path query index limit",
     "search": "query type limit status date_field since until",
     "validate": "paths index reserved",
+    "checkpoint": "maintenance path revision edits index",
+    "summary": "",
 }
-COMMON = {"workspace", "project", "roots", "ref", "no_write"}
+COMMON = {"workspace", "project", "roots", "ref", "no_write", "runtime"}
 
 
 def unique(pairs):
@@ -44,28 +47,65 @@ def read(scope, req):
 
 
 def run(op, req, no_write=False):
+    started = time.monotonic()
     require(isinstance(req, dict) and set(req) <= COMMON.union(FIELDS[op].split()),
             "unsupported request fields")
     require(type(req.get("no_write", False)) is bool)
+    no_write = no_write or req.get("no_write", False)
+    require(not (no_write and op in ("checkpoint", "summary")), "persistent state disabled")
     scope = Scope(req)
-    result = {"read": read, "resume": resume, "search": search, "validate": validate}[op](scope, req)
+    directory = None
+    if not no_write and "runtime" in req:
+        from . import runtime
+        try:
+            directory = runtime.approved(scope, req["runtime"])
+        except Refused:
+            scope.gaps.add("private runtime unavailable; diagnostics disabled")
+    if op == "summary":
+        require(directory is not None, "approved runtime required")
+        return {"status": "complete", "route": "direct", "summary": runtime.summary(directory)}
+    if op == "checkpoint":
+        from .checkpoint import checkpoint
+        result = checkpoint(scope, req)
+        result["route"] = "direct"
+    elif op in ("resume", "search"):
+        result = (resume if op == "resume" else search)(scope, req, directory)
+        if "runtime" in req and not no_write and not directory and result["route"] == "live":
+            result.update(route="fallback", fallback="cache")
+    else:
+        result = (read if op == "read" else validate)(scope, req)
     items = result.get("items", [])
     result["project"] = scope.project
     result["ref"] = scope.ref
-    result["unresolved"] = sorted(scope.gaps)
+    result.setdefault("unresolved", []).extend(sorted(scope.gaps))
     result["truncated"] = any(i.get("truncated") for i in items)
     incomplete = (scope.gaps or not items or result["truncated"] or result.get("ambiguous")
                   or any(i.get("unresolved") or i.get("coverage") == "partial" for i in items))
     result.setdefault("status", "incomplete" if incomplete else "complete")
+    result.setdefault("effects", [])
+    result["operation"] = op
+    if directory:
+        result["diagnostics"] = "recorded"
+        metrics = {"operation": op, "route": result["route"],
+                   "status": result["status"], "fallback": result.get("fallback", "none"),
+                   "count": len(items), "truncated": result["truncated"],
+                   "warnings": len(result["unresolved"]) + sum(len(i.get("unresolved", [])) for i in items),
+                   "duration_ms": (time.monotonic()-started)*1000, "refresh_ms": result.get("refresh_ms", 0),
+                   "output_bytes": len(json.dumps(result, separators=(",", ":"))) + 1,
+                   "rebuilds": result.get("rebuilds", 0)}
+        try:
+            runtime.observe(directory, metrics)
+        except (OSError, ValueError):
+            result["diagnostics"] = "unavailable"
     return result
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(prog="agent-core memory", description=__doc__,
                                      allow_abbrev=False)
     parser.add_argument("operation", choices=[*FIELDS, "capabilities"])
     parser.add_argument("--no-write", action="store_true", help="Disable all persistent effects")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     op = args.operation
     try:
         if op == "capabilities":

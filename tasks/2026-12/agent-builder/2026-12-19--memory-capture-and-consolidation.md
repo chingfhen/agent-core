@@ -14,9 +14,9 @@
 
 **Chosen Direction:** One inexpensive adaptive Sync, optional Quick cue, explicit narrow scopes. Human-triggered maintenance; task-first for continuity, selective autonomous learning, in-place updates to current authorities, append-biased evidence, separately scoped ingestion and demand-driven consolidation. Establish native behavior before adding deterministic write assistance.
 
-**Current State:** Root-only routine checkpoint, selective authoring, ingestion coverage/retry, demand-driven consolidation and guarded native save guidance delivered. Native checkpoint `1d534b7` published. Shared working revision and task/index checks delivered. Nine synthetic memory tests passed. Adoption untested.
+**Current State:** Root-only routine checkpoint, selective authoring, ingestion coverage/retry, demand-driven consolidation and guarded native save guidance delivered. Guarded checkpoint verifies independent working digests and preflights both targets. Tested stale pair, CRLF/opaque preservation, interruption, index-only repair, contention and no-op. Routine Sync root 610 words vs 4,974 previously with Tasks, excluding workspace rules and source evidence. Native `1d534b7` and offline reads `a7de2a1` published. 47 memory tests passed on Linux; one CMD case skipped. Integration review in progress.
 
-**Next Action:** Implement guarded edits and retry.
+**Next Action:** Verify checkpoint failure paths after review.
 
 **Blockers:** No source blocker. Live acceptance needs separately approved targets, installation, access and representative use.
 

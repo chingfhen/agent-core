@@ -10,11 +10,11 @@
 
 **Goal:** Make it inexpensive to resume work, share knowledge across related projects and develop reusable capabilities over years. The human should be able to work from one workspace without administering the agent, indexes or skill installations.
 
-**Current State:** Integrated workspace routing, authority and withdrawal, managed ownership, setup, compatibility and recovery in the existing framework and specialist procedures. Native checkpoint `1d534b7` published. Explicit scoped roots include external directories and preserve legacy names; redirects refused. Nine synthetic memory tests passed. Adoption untested.
+**Current State:** Integrated workspace routing, authority and withdrawal, managed ownership, setup, compatibility and recovery in the existing framework and specialist procedures. Explicit roots, legacy case, independent external resources, redirection refusal, package collisions and guarded private runtime tested. No consumer adoption inferred. Native `1d534b7` and offline reads `a7de2a1` published. 47 memory tests passed on Linux; one CMD case skipped. Integration review in progress.
 
 **Chosen Direction:** Exactly two Agent Builder skills: Retrieve and human-triggered Sync. Keep `AGENTS.md` repository pointers, `projects/<project>/{tasks,docs}/` even for one project, unified thread semantics in `tasks/`, shared knowledge and Operations, workspace-local managed skills and selective human decisions. Adopt the approved retrieval design intact.
 
-**Next Action:** Check approved runtime isolation and fallback.
+**Next Action:** Review compatibility and authority across owners.
 
 **Permission Boundary:** Human authorized these six workstreams in the Agent Core development checkout, including production source, synthetic checks, these tasks/index and verified direct delivery to `main` for this undertaking. No live installation, consumer migration, private indexing, access changes, other repo edits or live trials. Recheck current authority; this record grants none.
 

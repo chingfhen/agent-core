@@ -40,7 +40,7 @@ def entry(scope, task, index):
     headings = groups(index)
     found = None
     for i, target, _ in index.links:
-        if unquote(target.split("#")[0]).split("/")[-1].casefold() != task.source.path.name.casefold():
+        if unquote(target.split("#")[0]).replace("\\", "/").split("/")[-1].casefold() != task.source.path.name.casefold():
             continue
         if resolve(scope, index, target).partition("#")[0] != task.source.locator:
             continue
@@ -65,8 +65,7 @@ def navigation(scope, task, index):
         require(group == priority, "task/index priority mismatch")
         suffix = text[LINK.match(text, 2).end():]
         match = re.match(r"[\s—:·-]*(active|on hold|blocked|closed)\b", suffix, re.I)
-        if match:
-            require(match[1].casefold() == state, "task/index status mismatch")
+        require(match and match[1].casefold() == state, "missing or inconsistent index status")
         require(not references(scope, index, {i})[1], "unresolved entry reference")
 
 
@@ -80,7 +79,8 @@ def structure(doc, req):
         if "current" in headings and "resume context" in headings:
             require(headings.index("current") < headings.index("resume context"),
                     "continuation section order")
-    if doc.source.path.name == "SKILL.md":
+    if doc.source.path.name.casefold() == "skill.md":
+        require(doc.source.path.name == "SKILL.md", "wrong skill filename case")
         parts = doc.source.text.splitlines()
         require(parts[0] == "---" and "---" in parts[1:], "missing skill frontmatter")
         front = parts[1:parts.index("---", 1)]

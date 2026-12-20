@@ -1,0 +1,252 @@
+"""Cooperative task-root serialization. Each replacement is atomic, the pair is not."""
+from __future__ import annotations
+
+from contextlib import ExitStack, contextmanager
+from dataclasses import dataclass
+import os
+from pathlib import Path
+import stat
+import sys
+import tempfile
+import time
+
+from .scope import Refused, Scope, Source, directory, plain, require, stamp
+
+
+class _Conflict(Refused):
+    pass
+
+
+_WAIT = 0.5
+
+
+@contextmanager
+def _locked(root: Path):
+    """Lock a stable directory, never a task or index inode about to be replaced."""
+    directory(str(root))
+    identity = root.lstat()
+    deadline = time.monotonic() + _WAIT
+    with ExitStack() as stack:
+        if sys.platform.startswith("linux"):
+            import fcntl
+
+            fd = os.open(root, os.O_DIRECTORY | os.O_NOFOLLOW)
+            stack.callback(os.close, fd)
+            require(os.path.samestat(identity, os.fstat(fd)))
+            while True:
+                try:
+                    fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                    break
+                except BlockingIOError:
+                    require(time.monotonic() < deadline, "checkpoint busy")
+                    time.sleep(0.02)
+        elif os.name == "nt":
+            # Exclusive creation + delete on last close, including process exit.
+            flags = os.O_CREAT | os.O_EXCL | os.O_RDWR | os.O_TEMPORARY
+            while True:
+                try:
+                    fd = os.open(root / ".agent-core-checkpoint.lock", flags, 0o600)
+                    stack.callback(os.close, fd)
+                    break
+                except FileExistsError:
+                    require(time.monotonic() < deadline, "checkpoint busy")
+                    time.sleep(0.02)
+        else:
+            raise Refused("unsupported checkpoint platform")
+        require(os.path.samestat(identity, directory(str(root)).lstat()))
+        yield identity
+
+
+def _access(path: Path, info: os.stat_result):
+    if os.name == "nt":
+        import ctypes
+
+        # Only stage data when the new sibling already has identical owner,
+        # group and DACL. Do not rely on the final ReplaceFileW merge alone.
+        require(not info.st_file_attributes & stat.FILE_ATTRIBUTE_ENCRYPTED)
+        get = ctypes.WinDLL("advapi32").GetFileSecurityW
+        owner_group_dacl = 1 | 2 | 4
+        size = ctypes.c_ulong()
+        get(str(path), owner_group_dacl, None, 0, ctypes.byref(size))
+        require(size.value > 0)
+        descriptor = ctypes.create_string_buffer(size.value)
+        require(get(str(path), owner_group_dacl, descriptor, size, ctypes.byref(size)))
+        return descriptor.raw
+    attrs = {name: os.getxattr(path, name, follow_symlinks=False)
+             for name in os.listxattr(path, follow_symlinks=False)}
+    return info.st_uid, info.st_gid, stat.S_IMODE(info.st_mode), attrs
+
+
+def _replace(stage: Path, path: Path):
+    if os.name == "nt":
+        import ctypes
+
+        # No IGNORE_ACL_ERRORS / IGNORE_MERGE_ERRORS flags.
+        replace = ctypes.WinDLL("kernel32", use_last_error=True).ReplaceFileW
+        if not replace(str(path), str(stage), None, 0, None, None):
+            raise ctypes.WinError(ctypes.get_last_error())
+    else:
+        os.replace(stage, path)
+
+
+@dataclass
+class _Target:
+    source: Source
+    data: bytes
+    original: os.stat_result
+    access: tuple | bytes | None
+    stage: Path | None = None
+    staged: os.stat_result | None = None
+    attempted: bool = False
+
+
+def _target(scope, source, data):
+    require(source.locator.startswith("tasks/") and scope.path(source.locator) == source.path)
+    info = source.path.lstat()
+    access = None
+    if source.raw != data:
+        require(info.st_mode & 0o222 and not info.st_mode & 0o7000
+                and os.access(source.path, os.W_OK), "unsupported access")
+        access = _access(source.path, info)
+    return _Target(source, data, info, access)
+
+
+@contextmanager
+def _stage(scope, target):
+    require(scope.path(target.source.locator) == target.source.path)
+    fd, name = tempfile.mkstemp(dir=target.source.path.parent, prefix=".checkpoint-")
+    path = Path(name)
+    created = os.fstat(fd)
+    try:
+        with os.fdopen(fd, "wb") as stream:
+            if os.name != "nt":
+                uid, gid, mode, attrs = target.access
+                if (uid, gid) != (created.st_uid, created.st_gid):
+                    os.fchown(fd, uid, gid)
+                # Replace any inherited ACL before chmod can widen its mask.
+                acl = "system.posix_acl_access"
+                if acl in attrs:
+                    os.setxattr(fd, acl, attrs[acl])
+                elif acl in os.listxattr(fd):
+                    os.removexattr(fd, acl)
+                os.fchmod(fd, mode)
+            info = path.lstat()
+            require(plain(info, False) and os.path.samestat(created, info)
+                    and _access(path, info) == target.access, "unsupported access")
+            stream.write(target.data)
+            stream.flush()
+            os.fsync(fd)
+        target.stage = path
+        target.staged = path.lstat()
+        require(os.path.samestat(created, target.staged))
+        _verify_stage(target)
+        yield
+    finally:
+        directory(str(path.parent))
+        try:
+            current = path.lstat()
+        except FileNotFoundError:
+            pass
+        else:
+            require(os.path.samestat(created, current)
+                    and (target.staged is None or stamp(target.staged) == stamp(current)),
+                    "staging identity changed")
+            path.unlink()
+
+
+def _verify_stage(target):
+    path = target.stage
+    directory(str(path.parent))
+    info = path.lstat()
+    require(plain(info, False) and stamp(target.staged) == stamp(info)
+            and _access(path, info) == target.access and path.read_bytes() == target.data,
+            "staging verification failed")
+
+
+def _observe(scope, root, target):
+    """Classify the current version, including a replace that raised after landing."""
+    source = target.source
+    require(os.path.samestat(root, directory(str(scope.roots["tasks"])).lstat()))
+    current = scope.read(source.locator)
+    require(current.path == source.path)
+    info = current.path.lstat()
+    require(plain(info, False))
+    access_ok = target.access is None or _access(current.path, info) == target.access
+    if access_ok and stamp(target.original) == stamp(info) and current.raw == source.raw:
+        state = "no_change" if target.data == source.raw else "not_written"
+    elif (target.attempted and access_ok and os.path.samestat(target.staged, info)
+          and current.raw == target.data):
+        state = "written"
+    else:
+        state = "unknown" if target.attempted else "conflict"
+    return {"locator": source.locator, "status": state, "revision": current.revision}
+
+
+def _guard(scope, root, targets):
+    effects = [_observe(scope, root, target) for target in targets]
+    for target, effect in zip(targets, effects):
+        expected = "written" if target.attempted else (
+            "no_change" if target.data == target.source.raw else "not_written")
+        if effect["status"] != expected:
+            raise _Conflict("destination changed")
+    return effects
+
+
+def _failure(scope, root, targets, error):
+    effects = []
+    for target in targets:
+        try:
+            effects.append(_observe(scope, root, target))
+        except (OSError, Refused):
+            effects.append({"locator": target.source.locator,
+                            "status": "unknown" if target.attempted else "not_written"})
+    states = {effect["status"] for effect in effects}
+    if "unknown" in states:
+        status = "unknown"
+    elif "written" in states:
+        status = "partial"
+    elif isinstance(error, _Conflict) or "conflict" in states:
+        status = "conflict"
+    else:
+        status = "refused"
+    reason = str(error) if isinstance(error, Refused) else "checkpoint I/O failed"
+    return {"status": status, "effects": effects, "unresolved": [reason]}
+
+
+def _save(scope, root, targets):
+    try:
+        effects = _guard(scope, root, targets)
+        changed = [t for t in targets if t.source.raw != t.data]
+        with ExitStack() as stages:
+            for target in changed:
+                stages.enter_context(_stage(scope, target))
+            for target in changed:
+                _verify_stage(target)
+                _guard(scope, root, targets)
+                target.attempted = True
+                _replace(target.stage, target.source.path)
+                effects = _guard(scope, root, targets)
+        return {"status": "complete" if changed else "no_change",
+                "effects": effects, "unresolved": []}
+    except (OSError, Refused) as error:
+        return _failure(scope, root, targets, error)
+
+
+def commit(scope: Scope, changes: list[tuple[Source, bytes]]) -> dict:
+    """Persist preflighted task, then optional navigation. Keep no-ops as guards."""
+    result = None
+    try:
+        require("tasks" in scope.roots and 1 <= len(changes) <= 2)
+        with _locked(scope.roots["tasks"]) as root:
+            targets = [_target(scope, source, data) for source, data in changes]
+            require(len({t.source.path for t in targets}) == len(targets))
+            result = _save(scope, root, targets)
+        return result
+    except (OSError, Refused, ImportError) as error:
+        if result is not None:
+            result["status"] = "unknown"
+            result["unresolved"].append("lock release failed")
+            return result
+        reason = str(error) if isinstance(error, Refused) else "checkpoint unavailable"
+        return {"status": "refused", "unresolved": [reason],
+                "effects": [{"status": "not_written"} for _ in changes]}

@@ -14,9 +14,9 @@
 
 **Chosen Direction:** Keep the existing task and unfinished index. Use the approved retrieval and capture paths. Preserve what was decided, what is open and who decides next. Native history is optional. **Bare handoff is read-only**; explicit Sync plus handoff saves within scope, then briefs. No new skill, session store or adapter.
 
-**Current State:** Aligned bare handoff, explicit save-before-brief, receiver gaps, thread identity and optional history at their owners. Native checkpoint `1d534b7` published. Synthetic legacy, ambiguous, missing and late-gate read cases pass. Nine synthetic memory tests passed. Adoption untested.
+**Current State:** Aligned bare handoff, explicit save-before-brief, receiver gaps, thread identity and optional history at their owners. Exact, late-gate and ambiguous synthetic reads tested. A fresh synthetic recipient given only a prompt and accessible files honored an unsaved release hold over stale instructions, kept PDF settled and resumed at the Finance decision. This was prompted use, not automatic activation. Native `1d534b7` and offline reads `a7de2a1` published. 47 memory tests passed on Linux; one CMD case skipped. Integration review in progress.
 
-**Next Action:** Exercise partial save and no-write behavior.
+**Next Action:** Reconcile final handoff and legacy checks.
 
 **Blockers:** No source blocker. Live acceptance needs separately approved targets, installation, access and representative use.
 

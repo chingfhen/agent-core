@@ -94,6 +94,7 @@ class ReadTests(MemoryFixture):
         self.assertEqual(3, len(r["items"][0]["unresolved"]))
         self.assertEqual("incomplete", r["status"])
 
+    @unittest.skipIf(os.name == "nt", "symlink creation can require Windows privileges")
     def test_no_indirection_or_scope_leak(self):
         secret = self.home / "private.md"
         secret.write_text("never report this")
@@ -176,11 +177,34 @@ class ReadTests(MemoryFixture):
         env = dict(os.environ, HOME=str(self.home), USERPROFILE=str(self.home),
                    PYTHONPATH=str(self.root), PATH="")
         req = {**self.base, "sources": ["docs/format.md"]}
-        result = subprocess.run([sys.executable, "-I", "-B", str(script), "memory", "read", "--no-write"],
+        for options in (["-I", "-B", "-S"], ["-I", "-B"]):
+            result = subprocess.run([sys.executable, *options, str(script), "memory", "read", "--no-write"],
+                                    cwd=self.root, input=json.dumps(req).encode(), capture_output=True, env=env)
+            self.assertEqual(0, result.returncode, result.stderr)
+            self.assertEqual(self.fmt.read_text(), json.loads(result.stdout)["items"][0]["text"])
+        req.update(path="tasks/brief.md", maintenance=True, edits=[], revision="wrong")
+        del req["sources"]
+        result = subprocess.run([sys.executable, "-I", "-B", "-S", str(script),
+                                 "memory", "checkpoint", "--no-write"],
                                 cwd=self.root, input=json.dumps(req).encode(), capture_output=True, env=env)
-        self.assertEqual(0, result.returncode, result.stderr)
-        self.assertEqual(self.fmt.read_text(), json.loads(result.stdout)["items"][0]["text"])
+        self.assertEqual(2, result.returncode)
+        self.assertEqual("refused", json.loads(result.stdout)["status"])
         self.assertFalse(list(checkout.rglob("*.pyc")))
         with patch.object(bootstrap, "canonical_checkout", return_value=checkout), \
              patch.object(bootstrap, "refresh_and_launch", side_effect=AssertionError):
             self.assertEqual(0, bootstrap.main(["memory", "capabilities"]))
+
+    @unittest.skipUnless(os.name == "nt", "requires Windows CMD")
+    def test_windows_shim_offline_read(self):
+        from scripts.install_agent_core import render_shim
+
+        checkout = self.home / ".agent-core"
+        shutil.copytree(Path(bootstrap.__file__).parent, checkout / "agent_core")
+        shim = self.root / "memory-test.cmd"
+        shim.write_bytes(render_shim(sys.executable, checkout).encode("mbcs"))
+        data = json.dumps({**self.base, "sources": ["tasks/brief.md"]}).encode()
+        p = subprocess.run(["cmd.exe", "/d", "/c", shim.name, "memory", "read", "--no-write"],
+                           cwd=self.root, input=data, env=dict(os.environ, USERPROFILE=str(self.home)),
+                           capture_output=True)
+        self.assertEqual(0, p.returncode, p.stderr)
+        self.assertEqual(TASK, json.loads(p.stdout)["items"][0]["text"])

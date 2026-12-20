@@ -2,12 +2,12 @@
 
 ## Now
 
-- [Implement high-performance Agent Builder memory retrieval](2026-12/agent-builder/2026-12-11--mature-workspace-feedback.md) — Active · Offline reads delivered. Compare scoped lazy FTS with live search.
-- [Implement the Agent Builder workspace and memory framework](2026-12/agent-builder/2026-12-19--memory-architecture-and-storage.md) — Active · Offline reads delivered. Check approved runtime isolation and fallback.
-- [Implement fast memory capture, ingestion and consolidation](2026-12/agent-builder/2026-12-19--memory-capture-and-consolidation.md) — Active · Offline reads delivered. Implement guarded edits and retry.
-- [Implement thread continuity and episodic memory](2026-12/agent-builder/2026-12-19--thread-continuity-and-episodic-memory.md) — Active · Offline reads delivered. Exercise partial save and no-write behavior.
-- [Implement cumulative learning and capability development](2026-12/agent-builder/2026-12-19--cumulative-learning-and-capability-development.md) — Active · Offline reads delivered. Reconcile remaining source and fixture checks.
-- [Stable Foundations, Infrastructure and Portable Tooling (Workstream 6)](2026-12/agent-builder/2026-12-10--capability-oriented-agent-builder.md) — Active · Offline reads delivered. Integrate cache, diagnostics and guarded checkpoint.
+- [Implement high-performance Agent Builder memory retrieval](2026-12/agent-builder/2026-12-11--mature-workspace-feedback.md) — Active · Source integrated. Reconcile integrated review and repeat targeted comparisons.
+- [Implement the Agent Builder workspace and memory framework](2026-12/agent-builder/2026-12-19--memory-architecture-and-storage.md) — Active · Source integrated. Review compatibility and authority across owners.
+- [Implement fast memory capture, ingestion and consolidation](2026-12/agent-builder/2026-12-19--memory-capture-and-consolidation.md) — Active · Source integrated. Verify checkpoint failure paths after review.
+- [Implement thread continuity and episodic memory](2026-12/agent-builder/2026-12-19--thread-continuity-and-episodic-memory.md) — Active · Source integrated. Reconcile final handoff and legacy checks.
+- [Implement cumulative learning and capability development](2026-12/agent-builder/2026-12-19--cumulative-learning-and-capability-development.md) — Active · Source integrated. Check remaining discovery and verification gaps.
+- [Stable Foundations, Infrastructure and Portable Tooling (Workstream 6)](2026-12/agent-builder/2026-12-10--capability-oriented-agent-builder.md) — Active · Source integrated. Resolve integrated findings and verify final delivery.
 - [Make Agent Builder project context discoverable across branches](2026-12/agent-builder/2026-12-09--discover-project-context-across-branches.md) — Blocked · Current priority; independent architecture implemented in Infra main (PR #12), CI passed; next authorized TripVerge migration and live cross-branch validation.
 - [Refine Workflow Discovery and Handoff](2026-11/workflow-continuity/2026-11-08__refine-discovery-and-handoff.md) — Blocked · Workflow continuity. Candidate implemented and published on `refine/workflow-continuity`; next: independent human comparison with main and review direction. No merge or harness installation yet.
 - [Synchronize Pi and OpenCode Shortcuts](2026-10/2026-10-28__synchronize-pi-opencode-shortcuts.md) — Active. Next action: test the trial model picker and agent-cycle bindings, F2/F3 and thinking visibility.

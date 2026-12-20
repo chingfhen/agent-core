@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from datetime import date
 import re
+import time
 
 from .markdown import Document, extract, resolve
 from .scope import require, string
@@ -76,7 +77,7 @@ def rank(scope, locators, req):
     return found
 
 
-def search(scope, req):
+def search(scope, req, runtime=None):
     query = string(req["query"])
     require(len(query) <= 512)
     limit = req.get("limit", 5)
@@ -89,14 +90,41 @@ def search(scope, req):
             date.fromisoformat(string(req[field]))
     if "status" in req:
         string(req["status"])
+    metrics = {"start": time.monotonic()}
     files = {loc: stamp for key in keys for loc, stamp in scope.files(key)}
-    found = rank(scope, files, req)
-    return {"route": "live", "items": [v for _, _, v in found[:limit]],
+    hits = None
+    route = "live"
+    fallback = "none"
+    if runtime:
+        try:
+            import sqlite3
+            from .cache import candidates
+            try:
+                hits = candidates(runtime, scope, keys, files, query, metrics)
+            except sqlite3.Error as exc:
+                fallback = "fts" if "fts5" in str(exc) or "trigram" in str(exc) else "cache"
+        except ImportError:
+            fallback = "fts"
+        except (OSError, ValueError):
+            fallback = "cache"
+    if hits is not None:
+        found = rank(scope, hits, req)
+        if not found or scope.gaps or len(found) < len(hits):
+            fallback = "stale" if hits else "weak"
+        else:
+            route = "indexed"
+    if fallback != "none":
+        route = "fallback"
+    if route != "indexed":
+        found = rank(scope, files, req)
+    return {"route": route, "items": [v for _, _, v in found[:limit]],
+            "fallback": fallback, "refresh_ms": metrics.get("refresh_ms", 0),
+            "rebuilds": metrics.get("rebuilds", 0),
             "coverage": {"resources": keys, "files": len(files)},
             "more": len(found) > limit}
 
 
-def resume(scope, req):
+def resume(scope, req, runtime=None):
     require(("path" in req) != ("query" in req), "choose exact task or query")
     if "path" in req:
         require("index" not in req)
@@ -124,7 +152,7 @@ def resume(scope, req):
                         "items": [extract(scope, next(iter(hits)), resume=True)]}
         except (OSError, ValueError):
             scope.gaps.add("unavailable or ambiguous index entry")
-    result = search(scope, {**req, "type": "tasks", "continuation": True})
+    result = search(scope, {**req, "type": "tasks", "continuation": True}, runtime)
     if len(result["items"]) == 1 and not result["more"]:
         result["items"] = [extract(scope, result["items"][0]["path"], resume=True)]
     else:

@@ -10,7 +10,7 @@
 
 **Goal:** Conclude the Agent Builder revamp as personally owned, dependable infrastructure whose context, authority and human operating model survive changes of models, harnesses, machines and tooling. Make ordinary use during upgrades safe and inexpensive; offload repeatable mechanical work without sacrificing native access.
 
-**Current State:** Native dependencies integrated across skills, guidance, manual, framework and scenarios. Legacy routes and existing manifests retained. Native checkpoint `1d534b7` published. Offline fixed-checkout dispatch and capability probe delivered. Linux launcher suite: 97 passed, one Windows-only skip. Nine synthetic memory tests passed. Adoption untested.
+**Current State:** Native dependencies integrated across skills, guidance, manual, framework and scenarios. Legacy routes and existing manifests retained. Offline launcher, structural validation, disposable scoped FTS5, bounded observations and guarded checkpoint delivered. Synthetic local Git exact-head guards rejected advance and rewind; three-way reconciliation retained both entries. No live connector or Windows execution. Native `1d534b7` and offline reads `a7de2a1` published. 47 memory tests passed on Linux; one CMD case skipped. Integration review in progress.
 
 **Chosen Direction:** Strong backward and bounded forward compatibility; stable semantic contracts, compatible conventions, replaceable implementation; explicit ownership and proportionate enforcement; Agent Builder independent of Workspace Infra; native Markdown/GitHub plus lightweight Agent Core CLI and shared standard-library Python mechanics; approved disposable FTS5 acceleration. No compulsory service or universal versioning. Preserve human-controlled Sync, established locators, stricter local gates and prior decisions. Workstream 6 owns concrete shared interfaces, distribution and evolution; sibling briefs retain ownership of their semantics.
 
@@ -18,7 +18,7 @@
 
 **Success Bar:** Human can continue ordinary work/Sync on compatible existing resources during upgrades without tracking every skill version. Fresh agents use correct workspace/project/authority across machines and branches, preserve unknown content and concurrent work, disclose incompatible or inaccessible destinations and operate without helpers where safe. Genuine incompatible transitions protect old-reader/writer boundaries; no claim of enforcement where an older unrestricted writer can bypass checks. Routine effort primarily scales with current work, not history, while meaningful verification and human authority remain intact.
 
-**Next Action:** Integrate cache, diagnostics and guarded checkpoint.
+**Next Action:** Resolve integrated findings and verify final delivery.
 
 **Blockers:** No source blocker. Live acceptance needs separately approved targets, installation, access and representative use.
 

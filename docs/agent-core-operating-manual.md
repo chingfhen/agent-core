@@ -228,7 +228,7 @@ Withdraw an existing standing grant explicitly to stop reliance and request a na
 Prefer direct Markdown reads for known sources. For local batching and discovery, check interpreter policy and the actual `agent-core memory capabilities` first. With a trusted fixed checkout and a permitted interpreter you can also use the script directly. Example on Linux, substituting verified absolute paths:
 
 ```sh
-python3 -I -B "$HOME/.agent-core/agent_core/bootstrap.py" memory read --no-write <<'JSON'
+python3 -I -B -S "$HOME/.agent-core/agent_core/bootstrap.py" memory read --no-write <<'JSON'
 {"workspace":"/work/team","project":"billing","roots":{"docs":"/work/team/projects/billing/docs"},"sources":["docs/recovery.md#restore"]}
 JSON
 ```
@@ -236,6 +236,14 @@ JSON
 On Windows the installed shim forwards arguments including `memory read --no-write`; pipe UTF-8 JSON on stdin. For strict no-write start the recorded permitted interpreter with `-I -B "%USERPROFILE%\.agent-core\agent_core\bootstrap.py"` before `memory …` (CMD). A packaged entry may lag or write bytecode on initial import. An old launcher can reject `memory` before refresh. Check the fixed script separately when permitted or use native reads; upgrade only when authorized. Never run publication to check availability.
 
 See [local request examples](../skills/agent-builder-retrieve/references/memory.md) for `resume`, `search` and `read`. `memory validate` takes the same workspace, project and roots with `paths` (unique changed Markdown locators), optional `index` for one task, and `reserved` for known skill names from other owners. It checks basic structure, local links and affected navigation, not semantic consistency, authority, unknown caller collisions or adoption. Supply simple single-line skill metadata. Inspect JSON status and unresolved lines: nonzero includes usable incomplete results. For unsupported Markdown and GitHub-only work, read actual sources and apply [native guards](../skills/agent-builder-sync/references/remote.md). A failed guard requires reconciliation.
+
+**Optional acceleration.** Omit `runtime` for live operation. Only after approval for the entire selected confidentiality boundary, supply the absolute path of an existing private workspace `.agent-builder` directory. Reserve it solely for disposable derived files. On Linux use owner-only mode 0700, with private files. On Windows use a private local directory owned by the user with restricted inherited access. Unverifiable permissions, unconfirmed effective Git exclusions, tracked entries, unavailable FTS5/trigram, corrupt data or contention can disable acceleration. No Git prerequisite outside Git. Never change access or Git settings just to make a probe pass.
+
+`search` and unresolved `resume` refresh only selected roots in `search.sqlite3` lazily. Metadata checks include untracked files but can miss a rare replacement; selected candidates are reopened and ranked live. Short queries can stay live. Check `route`, `more`, `fallback`, `truncated` and `unresolved`. On suspicious misses repeat a targeted live read without runtime. Schema rebuilds are disposable; when safe recovery cannot be established, use live search. Old scopes, sidecars and deleted content can remain sensitive. Dispose only with explicit authority and no active users.
+
+`memory summary` with the same scope and approved runtime returns aggregate counts and durations from up to 128 local observations. Operations with runtime may record timings, routes, result/output sizes and warning counts, not queries, text or paths. Counts can miss failures or native/remote work and cannot establish successful recall. `--no-write` skips runtime entirely, including diagnostics and summary; use for bare handoff.
+
+**Assisted save.** On an authorized Sync, use [checkpoint input and recovery](../skills/agent-builder-sync/references/checkpoint.md) for one existing task and optional index. The helper checks actual working bytes and serializes cooperating writers under the task root. Select exact edits and judge permissions, completion and meaning yourself. Unsupported syntax or protections can block edits. Inspect per-file status and revisions; after interruption preserve successes and repair only missing effects against the latest files. Neither per-file replacement nor Git blob checks protect a whole pair from independent edits. No automatic publication or index refresh.
 
 ## Knowledge Base Workflow
 

@@ -1,8 +1,7 @@
 """Caller-declared local scope, exact path checks and working-content revisions."""
 from __future__ import annotations
 
-from collections import Counter
-from dataclasses import dataclass
+from collections import Counter, namedtuple
 import hashlib
 import os
 from pathlib import Path, PureWindowsPath
@@ -57,7 +56,7 @@ def directory(value):
     parent = Path(path.anchor)
     for name in path.parts[1:]:
         component(name)
-        if os.name == "nt":
+        if os.name == "nt" or parent == path.parent:
             check_name(parent, name)
         parent /= name
         require(plain(parent.lstat(), True), "unsafe root")
@@ -68,11 +67,8 @@ EXCLUDED = {".git", ".agent-builder", ".venv", "node_modules", "archive", "inbox
             "repos", "__pycache__", "diagnostics"}
 
 
-@dataclass
-class Source:
-    locator: str
-    path: Path
-    raw: bytes
+class Source(namedtuple("Source", "locator path raw")):
+    __slots__ = ()
 
     @property
     def text(self):
@@ -89,6 +85,7 @@ class Scope:
         self.project = string(request["project"])
         self.ref = string(request.get("ref", "working"))
         self.roots = {}
+        self._names = {}
         roots = request["roots"]
         require(isinstance(roots, dict) and roots)
         for key, value in roots.items():
@@ -111,7 +108,14 @@ class Scope:
         require(parts[-1].lower().endswith(".md"), "unsupported source")
         for i, name in enumerate(parts):
             require(name.casefold() not in EXCLUDED, "excluded")
-            check_name(path, name)
+            component(name)
+            # A live scan already checked every sibling. Reuse it only while
+            # the directory identity and metadata still match this operation.
+            listing = self._names.get(path)
+            if listing and listing[0] == stamp(path.lstat()):
+                require(name in listing[1], "missing or ambiguous path")
+            else:
+                check_name(path, name)
             path /= name
             require(plain(path.lstat(), i < len(parts)-1), "unsafe source")
         return path
@@ -147,12 +151,14 @@ class Scope:
         """Do not follow symlinks or default Git ignores. Report unreadable/ambiguous subtrees."""
         def walk(path, prefix):
             try:
+                before = stamp(path.lstat())
                 with os.scandir(path) as entries:
                     children = sorted(entries, key=lambda e: e.name)
             except OSError:
                 self.gaps.add("inaccessible directory")
                 return
             counts = Counter(e.name.casefold() for e in children)
+            self._names[path] = (before, {e.name for e in children if counts[e.name.casefold()] == 1})
             for entry in children:
                 name = entry.name
                 if name.casefold() in EXCLUDED:
@@ -160,7 +166,7 @@ class Scope:
                 try:
                     component(name)
                     require(counts[name.casefold()] == 1)
-                    info = entry.stat(follow_symlinks=False)
+                    info = os.lstat(entry.path) if os.name == "nt" else entry.stat(follow_symlinks=False)
                     loc = prefix + "/" + name
                     if plain(info, True):
                         yield from walk(Path(entry.path), loc)

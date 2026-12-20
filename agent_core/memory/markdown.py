@@ -46,7 +46,7 @@ class Document:
             h = HEADING.match(line)
             if h:
                 depth = len(h[1])
-                title = h[2].rstrip("#").strip() if h[2].endswith(" #") else h[2]
+                title = re.sub(r"\s+#+$", "", h[2])
                 self.headings.append((i, depth, title))
                 classes = {k: v for k, v in classes.items() if k < depth}
                 if kind(title):
