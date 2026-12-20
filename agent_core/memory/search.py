@@ -26,12 +26,8 @@ def candidate(doc, req):
     query = req["query"].casefold()
     loc = doc.source.locator
     status = meta.get("status", "").casefold()
-    if "status" in req and status != req["status"].casefold():
-        return None
     field = req.get("date_field", "updated")
     when = meta.get(field, "")
-    if ("since" in req and when < req["since"]) or ("until" in req and (not when or when > req["until"])):
-        return None
     primary = "\n".join([loc, meta.get("title", ""), meta.get("aliases", "")])
     description = meta.get("description", "")
     best = None
@@ -45,6 +41,10 @@ def candidate(doc, req):
             best = (score, start, heading, body)
     if not best:
         return None
+    if (("status" in req and status != req["status"].casefold())
+            or ("since" in req and when < req["since"])
+            or ("until" in req and (not when or when > req["until"]))):
+        return FILTERED
     score, start, heading, body = best
     at = body.casefold().find(query)
     if at < 0:
@@ -62,19 +62,25 @@ def candidate(doc, req):
     return (score, when or meta.get("created", ""), item)
 
 
+FILTERED = object()
+
+
 def rank(scope, locators, req):
     found = []
+    filtered = 0
     for loc in locators:
         try:
             hit = candidate(Document(scope.read(loc)), req)
         except (OSError, ValueError):
             scope.gaps.add("unreadable or changed source")
             continue
-        if hit:
+        if hit is FILTERED:
+            filtered += 1
+        elif hit:
             found.append(hit)
     found.sort(key=lambda row: row[2]["path"])
     found.sort(key=lambda row: row[:2], reverse=True)
-    return found
+    return found, filtered
 
 
 def search(scope, req, runtime=None):
@@ -108,15 +114,15 @@ def search(scope, req, runtime=None):
         except (OSError, ValueError):
             fallback = "cache"
     if hits is not None:
-        found = rank(scope, hits, req)
-        if not found or scope.gaps or len(found) < len(hits):
+        found, filtered = rank(scope, hits, req)
+        if not hits or scope.gaps or len(found) + filtered < len(hits):
             fallback = "stale" if hits else "weak"
         else:
             route = "indexed"
     if fallback != "none":
         route = "fallback"
     if route != "indexed":
-        found = rank(scope, files, req)
+        found, _ = rank(scope, files, req)
     return {"route": route, "items": [v for _, _, v in found[:limit]],
             "fallback": fallback, "refresh_ms": metrics.get("refresh_ms", 0),
             "rebuilds": metrics.get("rebuilds", 0),

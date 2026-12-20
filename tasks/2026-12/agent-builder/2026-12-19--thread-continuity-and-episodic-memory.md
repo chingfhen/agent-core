@@ -3,8 +3,8 @@
 **File:** `tasks/2026-12/agent-builder/2026-12-19--thread-continuity-and-episodic-memory.md`
 **Created:** 2026-12-19
 **Last Updated:** 2026-12-20
-**Priority:** Now
-**Status:** Active
+**Priority:** Next
+**Status:** Blocked
 
 ## Current
 
@@ -14,11 +14,11 @@
 
 **Chosen Direction:** Keep the existing task and unfinished index. Use the approved retrieval and capture paths. Preserve what was decided, what is open and who decides next. Native history is optional. **Bare handoff is read-only**; explicit Sync plus handoff saves within scope, then briefs. No new skill, session store or adapter.
 
-**Current State:** Aligned bare handoff, explicit save-before-brief, receiver gaps, thread identity and optional history at their owners. Exact, late-gate and ambiguous synthetic reads tested. A fresh synthetic recipient given only a prompt and accessible files honored an unsaved release hold over stale instructions, kept PDF settled and resumed at the Finance decision. This was prompted use, not automatic activation. Native `1d534b7` and offline reads `a7de2a1` published. 47 memory tests passed on Linux; one CMD case skipped. Integration review in progress.
+**Current State:** Source complete: bare handoff is read-only; explicit save-before-brief carries verified state, missing navigation and essential unsaved differences. Exact, ambiguous and late-gate synthetic reads pass. A fresh Terra recipient given only a synthetic handoff prompt and accessible files honored an unsaved release hold over stale instructions, kept PDF settled and resumed at the Finance decision. This was prompted use, not automatic activation or a test of private history.
 
-**Next Action:** Reconcile final handoff and legacy checks.
+**Next Action:** On approved harnesses, give fresh readers the ordinary continue, pause, handoff, Sync-only and combined cues against equivalent fixtures. Verify actual effects and receiver decisions, including denied or unpublished saves and optional authorized history or unavailable evidence.
 
-**Blockers:** No source blocker. Live acceptance needs separately approved targets, installation, access and representative use.
+**Blockers:** Real launcher/session adoption, activation, episodic-history availability and cross-harness behavior remain unverified; authorized synthetic recipient evidence establishes only the prompted path.
 
 **Permission Boundary:** Human authorized these six workstreams in the Agent Core development checkout, including production source, synthetic checks, these tasks/index and verified direct delivery to `main` for this undertaking. No live installation, consumer migration, private indexing, access changes, other repo edits or live trials. Recheck current authority; this record grants none.
 

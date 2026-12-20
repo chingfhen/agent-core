@@ -62,7 +62,7 @@ Follow the user's entry point:
 
 | Reference | First action |
 | --- | --- |
-| Task or workstream | Read configured task/index and matching task first; use Agent Builder's tasks reference for execution/authorized maintenance. Follow its managed branch/PR reference here. |
+| Task or workstream | Read the matching task first, using the configured index if needed. Agent Builder Retrieve owns execution preflight; use Sync for authorized maintenance. Follow the task's managed branch/PR reference here. |
 | Exact PR/MR | Retrieve that request in the identified repository first; then read linked task context needed for scope and continuation. |
 | Exact branch | Resolve repository and exact local/remote ref, then its matching PR/MR and approval record. |
 | Imprecise change | Bounded search of relevant tasks and open PRs/MRs by known project/terms; on miss inspect remote branches then accessible local refs. |

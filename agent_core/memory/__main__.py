@@ -102,6 +102,11 @@ def run(op, req, no_write=False):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="agent-core memory", description=__doc__,
+                                     epilog="Probe capabilities without input. Otherwise supply workspace "
+                                     "and roots (absolute local paths), project and operation fields. "
+                                     "Example read: {\"workspace\":\"/w\",\"project\":\"demo\","
+                                     "\"roots\":{\"docs\":\"/w/docs\"},\"sources\":[\"docs/guide.md\"]}. "
+                                     "No runtime state by default. Inspect JSON also on exit 2.",
                                      allow_abbrev=False)
     parser.add_argument("operation", choices=[*FIELDS, "capabilities"])
     parser.add_argument("--no-write", action="store_true", help="Disable all persistent effects")
@@ -112,6 +117,7 @@ def main(argv=None):
             package = Path(__file__).parent
             revision = digest(b"".join(f.read_bytes() for f in sorted(package.glob("*.py"))))
             result = {"status": "complete", "implementation": "agent_core.memory",
+                      "options": ["--no-write"], "guards": ["whole-file-sha256", "task-root-lock"],
                       "source_sha256": revision, "common": sorted(COMMON), "operations": FIELDS}
         else:
             req = json.loads(sys.stdin.buffer.read().decode("utf-8-sig"), object_pairs_hook=unique)

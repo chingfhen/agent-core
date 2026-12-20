@@ -3,9 +3,10 @@ from __future__ import annotations
 
 from collections import Counter
 import re
+from urllib.parse import unquote
 
 from . import store
-from .markdown import Document, LINK, references, resolve
+from .markdown import Document, LINK, resolve
 from .scope import Source, require, string
 from .validation import GROUPS, entry, groups, navigation, structure, task_state
 
@@ -45,15 +46,15 @@ def edit_task(scope, doc, edits):
     result = revised(doc, text)
     structure(result, {})
     require(not result.issues, "unsupported task syntax")
-    # Check newly introduced references. Existing remote/prose cues remain agent-owned.
+    # An unchanged link can break when its target heading is edited.
     old_links = Counter((target, label) for _, target, label in doc.links)
-    changed = set()
-    for i, target, label in result.links:
+    headings_changed = [h[2] for h in doc.headings] != [h[2] for h in result.headings]
+    for _, target, label in result.links:
         old_links[target, label] -= 1
-        if old_links[target, label] < 0:
-            changed.add(i)
-    require(not references(scope, result, changed)[1],
-            "unresolved changed task link")
+        path, sep, _ = target.partition("#")
+        possible_self = not path or unquote(path).split("/")[-1] == doc.source.path.name
+        if old_links[target, label] < 0 or (headings_changed and sep and possible_self):
+            resolve(scope, result, target)
     return result
 
 

@@ -46,6 +46,7 @@ def entry(scope, task, index):
             continue
         line = index.lines[i]
         link = LINK.match(line, 2)
+        require(len(LINK.findall(line)) == 1, "ambiguous multi-link task entry")
         require(line.startswith(("- ", "* ")) and link and link[2] == target and "#" not in target,
                 "unsupported task entry")
         require(found is None, "duplicate navigation")

@@ -6,7 +6,7 @@ import unittest
 from unittest.mock import patch
 
 from agent_core.memory import cache, runtime, store
-from agent_core.memory.scope import Refused, digest
+from agent_core.memory.scope import Refused, Scope, digest
 from test_memory import MemoryFixture, TASK
 
 
@@ -70,6 +70,35 @@ class Checkpoints(MemoryFixture):
             self.call("checkpoint", **req)
         self.assertEqual(TASK.encode(), self.task.read_bytes())
         self.assertIn(self.line, self.index.read_text())
+
+    def test_opaque_or_shared_index_entries_refuse_before_either_write(self):
+        for line in (self.line + " · [other](other.md) — Active",
+                     self.line.replace("(brief.md)", "(<brief.md>)")):
+            original = ("## Now\n" + line + "\n").encode()
+            self.index.write_bytes(original)
+            req = self.request()
+            if "other" in line:
+                req["edits"] = [{"old": "Active", "new": "Closed"}]
+                req["index"].update(old=line, new=None, group=None)
+            else:
+                req["index"]["old"] = None
+            with self.assertRaises(Refused):
+                self.call("checkpoint", **req)
+            self.assertEqual(original, self.index.read_bytes())
+            self.assertEqual(TASK.encode(), self.task.read_bytes())
+
+    def test_existing_anchor_checked_against_candidate_not_original(self):
+        for target in ("", "brief.md"):
+            original = (TASK + f"\n**Required:** [Gate]({target}#permission-boundary)\n").encode()
+            self.task.write_bytes(original)
+            req = self.request()
+            req["edits"] = [{"old": "## Permission Boundary", "new": "## Authority"}]
+            with self.assertRaises(Refused):
+                self.call("checkpoint", **req)
+            self.assertEqual(original, self.task.read_bytes())
+            req["edits"].append({"old": "#permission-boundary", "new": "#authority"})
+            del req["index"]
+            self.assertEqual("complete", self.call("checkpoint", **req)["status"])
 
     def test_reorder_close_reopen_by_explicit_spans(self):
         for old, new, group, remove in (("Now", "Later", "Later", False),
@@ -156,6 +185,17 @@ class Acceleration(MemoryFixture):
         self.assertTrue(self.call("search", query="Offline")["items"])
         self.base["roots"] = {"tasks": str(self.docs)}
         self.assertFalse(self.call("search", query="Offline")["items"])
+
+    def test_filtered_warm_hits_do_not_trigger_a_corpus_reread(self):
+        (self.tasks / "closed.md").write_text("# Offline\nStatus: Closed\n")
+        for i in range(10):
+            (self.tasks / f"other-{i}.md").write_text("# Different project\n")
+        self.call("search", query="Offline")
+        with patch.object(Scope, "read", autospec=True, side_effect=Scope.read) as read:
+            result = self.call("search", query="Offline", status="Active")
+        self.assertEqual("indexed", result["route"])
+        self.assertEqual(["tasks/brief.md"], [hit["path"] for hit in result["items"]])
+        self.assertEqual(2, read.call_count)
 
     def test_contended_interrupted_corrupt_and_missing_sqlite(self):
         self.call("search", query="Review")

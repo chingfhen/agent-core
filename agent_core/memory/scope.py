@@ -92,7 +92,8 @@ class Scope:
             require(re.fullmatch("[a-z][a-z0-9-]*", key))
             root = directory(value)
             require(root != self.workspace and root not in self.workspace.parents
-                    and not EXCLUDED.intersection(part.casefold() for part in root.parts),
+                    and root.name.casefold() not in EXCLUDED
+                    and not (EXCLUDED - {"repos"}).intersection(part.casefold() for part in root.parts),
                     "unsafe resource root")
             for other in self.roots.values():
                 require(root != other and root not in other.parents and other not in root.parents,
@@ -158,6 +159,8 @@ class Scope:
                 self.gaps.add("inaccessible directory")
                 return
             counts = Counter(e.name.casefold() for e in children)
+            if path != self.roots[key] and ".git" in counts:
+                return
             self._names[path] = (before, {e.name for e in children if counts[e.name.casefold()] == 1})
             for entry in children:
                 name = entry.name

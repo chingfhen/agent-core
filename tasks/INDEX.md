@@ -2,12 +2,6 @@
 
 ## Now
 
-- [Implement high-performance Agent Builder memory retrieval](2026-12/agent-builder/2026-12-11--mature-workspace-feedback.md) — Active · Source integrated. Reconcile integrated review and repeat targeted comparisons.
-- [Implement the Agent Builder workspace and memory framework](2026-12/agent-builder/2026-12-19--memory-architecture-and-storage.md) — Active · Source integrated. Review compatibility and authority across owners.
-- [Implement fast memory capture, ingestion and consolidation](2026-12/agent-builder/2026-12-19--memory-capture-and-consolidation.md) — Active · Source integrated. Verify checkpoint failure paths after review.
-- [Implement thread continuity and episodic memory](2026-12/agent-builder/2026-12-19--thread-continuity-and-episodic-memory.md) — Active · Source integrated. Reconcile final handoff and legacy checks.
-- [Implement cumulative learning and capability development](2026-12/agent-builder/2026-12-19--cumulative-learning-and-capability-development.md) — Active · Source integrated. Check remaining discovery and verification gaps.
-- [Stable Foundations, Infrastructure and Portable Tooling (Workstream 6)](2026-12/agent-builder/2026-12-10--capability-oriented-agent-builder.md) — Active · Source integrated. Resolve integrated findings and verify final delivery.
 - [Make Agent Builder project context discoverable across branches](2026-12/agent-builder/2026-12-09--discover-project-context-across-branches.md) — Blocked · Current priority; independent architecture implemented in Infra main (PR #12), CI passed; next authorized TripVerge migration and live cross-branch validation.
 - [Refine Workflow Discovery and Handoff](2026-11/workflow-continuity/2026-11-08__refine-discovery-and-handoff.md) — Blocked · Workflow continuity. Candidate implemented and published on `refine/workflow-continuity`; next: independent human comparison with main and review direction. No merge or harness installation yet.
 - [Synchronize Pi and OpenCode Shortcuts](2026-10/2026-10-28__synchronize-pi-opencode-shortcuts.md) — Active. Next action: test the trial model picker and agent-cycle bindings, F2/F3 and thinking visibility.
@@ -15,6 +9,12 @@
 
 ## Next
 
+- [Implement high-performance Agent Builder memory retrieval](2026-12/agent-builder/2026-12-11--mature-workspace-feedback.md) — Blocked · Source complete; next approved cold retrieval, remote ref and matched cost trials.
+- [Implement the Agent Builder workspace and memory framework](2026-12/agent-builder/2026-12-19--memory-architecture-and-storage.md) — Blocked · Source complete; next approved workspace routing, managed discovery and authority trials.
+- [Implement fast memory capture, ingestion and consolidation](2026-12/agent-builder/2026-12-19--memory-capture-and-consolidation.md) — Blocked · Source complete; next approved checkpoint/ingestion and native/assisted comparison.
+- [Implement thread continuity and episodic memory](2026-12/agent-builder/2026-12-19--thread-continuity-and-episodic-memory.md) — Blocked · Source complete; next approved fresh continuation and save/handoff cue trials.
+- [Implement cumulative learning and capability development](2026-12/agent-builder/2026-12-19--cumulative-learning-and-capability-development.md) — Blocked · Source complete; next approved fresh skill selection, near misses and matched learning trials.
+- [Stable Foundations, Infrastructure and Portable Tooling (Workstream 6)](2026-12/agent-builder/2026-12-10--capability-oriented-agent-builder.md) — Blocked · Source complete and reviewed; next approved Windows/3.10 execution and selected-harness adoption.
 
 - [Design ambitious and experimental building skills](2026-12/playground/2026-12-16--design-ambitious-and-experimental-building.md) — Active · Develop portable, resource-conscious skill contracts and compare overlap; human review before production edits.
 - [Design and establish the Playground workspace](2026-12/playground/2026-12-16--design-playground-workspace.md) — Active · Architecture/stack direction approved; next: refine naming, Git safeguards, isolation and mobile preview/lifecycle design with Infra before provisioning.

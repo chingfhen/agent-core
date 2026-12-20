@@ -3,8 +3,8 @@
 **File:** `tasks/2026-12/agent-builder/2026-12-19--memory-capture-and-consolidation.md`
 **Created:** 2026-12-19
 **Last Updated:** 2026-12-20
-**Priority:** Now
-**Status:** Active
+**Priority:** Next
+**Status:** Blocked
 
 ## Current
 
@@ -14,11 +14,11 @@
 
 **Chosen Direction:** One inexpensive adaptive Sync, optional Quick cue, explicit narrow scopes. Human-triggered maintenance; task-first for continuity, selective autonomous learning, in-place updates to current authorities, append-biased evidence, separately scoped ingestion and demand-driven consolidation. Establish native behavior before adding deterministic write assistance.
 
-**Current State:** Root-only routine checkpoint, selective authoring, ingestion coverage/retry, demand-driven consolidation and guarded native save guidance delivered. Guarded checkpoint verifies independent working digests and preflights both targets. Tested stale pair, CRLF/opaque preservation, interruption, index-only repair, contention and no-op. Routine Sync root 610 words vs 4,974 previously with Tasks, excluding workspace rules and source evidence. Native `1d534b7` and offline reads `a7de2a1` published. 47 memory tests passed on Linux; one CMD case skipped. Integration review in progress.
+**Current State:** Source complete: routine root-only Sync, selected-source fidelity and coverage, selective consolidation, guarded task/index writes and native/GitHub recovery. Verified stale pair, CRLF/BOM and opaque text preservation, ambiguous index refusal, changed-anchor validation, interrupted saves/repair, contention and no-op. Independent review findings fixed. See [checkpoint comparison](#delivery-evidence).
 
-**Next Action:** Verify checkpoint failure paths after review.
+**Next Action:** On approved harnesses, compare actual lean native and assisted saves (including long tasks and unrelated history growth), selected-source overlap and retry, a task-only/no-op save and guarded GitHub-only fallback. Check agent effort and actual owner state before claiming workflow savings.
 
-**Blockers:** No source blocker. Live acceptance needs separately approved targets, installation, access and representative use.
+**Blockers:** Installed-user behavior, matched usage comparison and a guarded live GitHub route require separate authorization and access.
 
 **Permission Boundary:** Human authorized these six workstreams in the Agent Core development checkout, including production source, synthetic checks, these tasks/index and verified direct delivery to `main` for this undertaking. No live installation, consumer migration, private indexing, access changes, other repo edits or live trials. Recheck current authority; this record grants none.
 
@@ -34,6 +34,8 @@ Use the delivered source and current evidence first. Below, implementation seque
 - **Verification:** [Workspace scenarios](../../../tests/workspace-workflow-scenarios.md) and [source checks](../../../tests/test_workspace_contracts.py). The [legacy KB scenarios](../../../tests/knowledge-base-scenarios.md) target a predecessor; reuse applicable cases only. Check the [operating manual](../../../docs/agent-core-operating-manual.md) for affected user-facing cues.
 
 ## Current-state diagnosis
+
+This section describes the pre-revamp baseline. For implementation results see [delivery evidence](#delivery-evidence).
 
 Independent review at `51203a8` on `main` confirmed the first-round source baseline: Sync root 2,785 + Tasks 2,189 = 4,974 whitespace-delimited words before actual task content. KB (2,618), Lessons (1,920), Operations (1,249) and backend guidance add cost only when applicable. These are source counts, not measured tokens, latency or observed agent behavior.
 
@@ -108,6 +110,12 @@ Prioritize the common task checkpoint and affected index update with guarded wri
 - **Local:** Guard the actual working content used to prepare edits, including uncommitted changes. Reject ambiguous paths/sections and unsafe indirection. Use safe replacement and appropriate serialization or revision guards; atomic rename alone does not prevent lost updates. Reconcile intervening edits or stop.
 - **GitHub-only:** Confirm repository, ref, write policy and supported capabilities. Prefer a coherent guarded batch; otherwise use current blob revisions for separate writes. Verify at the intended ref. Account for whole-file transfer, truncation and unpublished context. If safe writes are unavailable, report the unsaved result. Local capture never implies commit, push or publication.
 - **Partial or uncertain result:** Keep independent successes. Retain essential detail if a supporting write failed. After a timeout inspect the exact destination and intended content before retrying; if identity cannot be established, stop and report uncertainty. If the task saved but its index failed, recheck current task state and repair only the affected navigation. Report incomplete persistence even when the underlying work is complete. No blind retries, duplicate entries or blanket rollback.
+
+## Delivery evidence
+
+- Before: the old saved-work or mandatory task-reference path loaded 2,785 + 2,189 words of Sync/Tasks guidance. Now: the ordinary authorized checkpoint loads the 610-word Sync root and no compulsory specialist. This checkout also has 1,839 words of standing repository guidance; task/source reads and optional modules add to that. These are source counts, not token telemetry.
+- Same task/index edit, five runs per route on Linux/Python 3.13.17: manually modeled native read, check, patch and readback took 0.4 ms median, then 0.6 ms with 500 unrelated records. This in-process baseline has no CLI startup or cooperating-writer lock. The assisted batch read + guarded checkpoint took 198.0 and 198.9 ms, two invocations with 1,286 total response bytes. It maintained both working revisions and the same output/state; unrelated history wasn't consulted. No time advantage over simple native file operations shown.
+- Injected an index failure after a successful task replace, then advanced the task independently. The stale retry refused; an index-only retry using the latest task preserved the unrelated entry, with one link and no task rewrite. Local Git simulation rejected competing or rewound observed heads and preserved unique edits. These do not establish live connector capability or installed agent judgment.
 
 ## Research evidence and applicability
 

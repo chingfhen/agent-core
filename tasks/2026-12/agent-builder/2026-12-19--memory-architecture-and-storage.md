@@ -3,22 +3,22 @@
 **File:** `tasks/2026-12/agent-builder/2026-12-19--memory-architecture-and-storage.md`
 **Created:** 2026-12-19
 **Last Updated:** 2026-12-20
-**Priority:** Now
-**Status:** Active
+**Priority:** Next
+**Status:** Blocked
 
 ## Current
 
 **Goal:** Make it inexpensive to resume work, share knowledge across related projects and develop reusable capabilities over years. The human should be able to work from one workspace without administering the agent, indexes or skill installations.
 
-**Current State:** Integrated workspace routing, authority and withdrawal, managed ownership, setup, compatibility and recovery in the existing framework and specialist procedures. Explicit roots, legacy case, independent external resources, redirection refusal, package collisions and guarded private runtime tested. No consumer adoption inferred. Native `1d534b7` and offline reads `a7de2a1` published. 47 memory tests passed on Linux; one CMD case skipped. Integration review in progress.
+**Current State:** Source complete across the [framework](../../../docs/agent-builder-design.md), native skills, owner procedures and shared tooling. Explicit roots, legacy case, external resources, nested checkout exclusion, redirection refusal, package collisions and runtime approval tested. Standing withdrawal is a narrow maintenance cue at the existing owner across Sync and System Operations. Compatibility scenarios distinguish readable legacy context, safe writers, matching caller effects and actual exclusion. No consumer adoption inferred.
 
 **Chosen Direction:** Exactly two Agent Builder skills: Retrieve and human-triggered Sync. Keep `AGENTS.md` repository pointers, `projects/<project>/{tasks,docs}/` even for one project, unified thread semantics in `tasks/`, shared knowledge and Operations, workspace-local managed skills and selective human decisions. Adopt the approved retrieval design intact.
 
-**Next Action:** Review compatibility and authority across owners.
+**Next Action:** When approved, verify a disposable two-project workspace with shared code and an external checkout, then actual managed-skill selection/exclusion, an existing-owner withdrawal including local-only visibility, and an authorized operational origin/access case. Use existing scenarios; don't change real grants to prove Markdown behavior.
 
 **Permission Boundary:** Human authorized these six workstreams in the Agent Core development checkout, including production source, synthetic checks, these tasks/index and verified direct delivery to `main` for this undertaking. No live installation, consumer migration, private indexing, access changes, other repo edits or live trials. Recheck current authority; this record grants none.
 
-**Blockers:** No source blocker. Live acceptance needs separately approved targets, installation, access and representative use.
+**Blockers:** Live routing, harness discovery, operational access and revocation visibility need approved targets and adoption. Provider-side denial requires separate authority.
 
 ## Resume context
 

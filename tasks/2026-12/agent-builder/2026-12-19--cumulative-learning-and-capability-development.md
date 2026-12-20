@@ -3,14 +3,14 @@
 **File:** `tasks/2026-12/agent-builder/2026-12-19--cumulative-learning-and-capability-development.md`
 **Created:** 2026-12-19
 **Last Updated:** 2026-12-20
-**Priority:** Now
-**Status:** Active
+**Priority:** Next
+**Status:** Blocked
 
 ## Current
 
 **Goal:** Make the next agent better at a recognizable job because of earlier experience. Preserve useful judgment, knowledge, safeguards and tools across sessions, models and machines without making routine work or human supervision grow with the history.
 
-**Current State:** Integrated learning at point of use, discovery repair, managed package stewardship, exclusion and outcome checks. See `tests/workspace-workflow-scenarios.md` for synthetic refresh cases. Fresh Sol worker used synthetic guidance to refresh 10→68 while preserving review, seed 45 correctly and detect stale 10 despite success for expected 91. Verified actual reports. This exercised an explicit fixture route, not installed selection, a matched improvement trial or all exclusions. Native `1d534b7` and offline reads `a7de2a1` published. 47 memory tests passed on Linux; one CMD case skipped. Integration review in progress.
+**Current State:** Source complete: ordinary learning cues, intervention at the point of use, managed ownership and inclusion/exclusion checks. The [reviewed-field fixture](../../../tests/workspace-workflow-scenarios.md#reviewed-field-refresh) refused reseeding without mutation. A fresh Sol worker used fixture guidance to refresh 10→68 while preserving review, seed 45 with Pending review, and detect stale 10 despite the command reporting success for expected 91. Actual files verified. This exercises a pointed-to procedure, not native skill selection or matched improvement.
 
 **Chosen Direction:** Human-approved proposals A–F and Develop refinements (2026-12-20), including human participation in spotting opportunities. Use Retrieve and human-triggered Sync, adaptive admission, the smallest effective change at the point of use, demand-driven correction and selective promotion. No separate learning workflow.
 
@@ -18,9 +18,9 @@
 
 **Success Bar:** From an ordinary request a fresh agent finds the applicable capability, makes the right decision, verifies the outcome and skips it on a similar but inapplicable job. Distinguish a sound artifact, actual reuse and evidence of a better outcome or lower effort. No extra mandatory pass, history search, human filing or authority.
 
-**Next Action:** Check remaining discovery and verification gaps.
+**Next Action:** On approved fresh harness sessions run matched ordinary requests with and without the point-of-use change, including near misses, an incompatible version, unmanaged collision and corrected discovery. Inspect actual selections, effects and cost before claiming benefit.
 
-**Blockers:** No source blocker. Live acceptance needs separately approved targets, installation, access and representative use.
+**Blockers:** Installed skill discovery and representative controlled comparisons, including interference and unrelated jobs, need approved targets and access.
 
 **Permission Boundary:** Human authorized these six workstreams in the Agent Core development checkout, including production source, synthetic checks, these tasks/index and verified direct delivery to `main` for this undertaking. No live installation, consumer migration, private indexing, access changes, other repo edits or live trials. Recheck current authority; this record grants none.
 

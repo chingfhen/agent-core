@@ -3,22 +3,22 @@
 **File:** `tasks/2026-12/agent-builder/2026-12-11--mature-workspace-feedback.md`
 **Created:** 2026-12-11
 **Last Updated:** 2026-12-20
-**Priority:** Now
-**Status:** Active
+**Priority:** Next
+**Status:** Blocked
 
 ## Current
 
 **Goal:** Let a fresh agent start useful work quickly and accurately after years of accumulated memory, with roughly bounded routine context cost and no human database upkeep.
 
-**Current State:** Retrieve now carries next-action and legacy preflight, scoped discovery and thread resumption without execution bookkeeping. Scoped working-file resume/search/read, lazy FTS5 and bounded diagnostics implemented. Verified exact/ambiguous, stale, scope change, corruption, contention, private runtime and no-write cases. Native `1d534b7` and offline reads `a7de2a1` published. 47 memory tests passed on Linux; one CMD case skipped. Integration review in progress.
+**Current State:** Source complete: lean next-action preflight, offline task-first `resume`, scoped `search`, batch `read`, disposable FTS5 and private diagnostics. Verified synthetic exact, ambiguous, legacy, stale, scope-change, corruption, contention and no-write paths. Corrected and regression-tested late-reference and filtering defects found in review. See [measured source evidence](#delivery-evidence). Installed behavior remains unverified.
 
 **Chosen Direction:** Deliver the smallest sufficient current context. Skip retrieval when possible; otherwise use direct reads, task-first continuation or scoped discovery. Markdown is canonical, Git optional, SQLite FTS5 disposable. Favor fast discovery with safeguards. Keep execution lean and **Sync exclusively human-triggered**.
 
 **Permission Boundary:** Human authorized these six workstreams in the Agent Core development checkout, including production source, synthetic checks, these tasks/index and verified direct delivery to `main` for this undertaking. No live installation, consumer migration, private indexing, access changes, other repo edits or live trials. Recheck current authority; this record grants none.
 
-**Next Action:** Reconcile integrated review and repeat targeted comparisons.
+**Next Action:** On separately authorized adoption, run equivalent cold continuation and discovery cases through native, unindexed and indexed routes. Include remote non-default ref and unavailable/unpublished source cases. Verify actual first decisions, source coverage and context cost.
 
-**Blockers:** No source blocker. Live acceptance needs separately approved targets, installation, access and representative use.
+**Blockers:** Installed route and live evaluation permissions and targets are not approved. Native/GitHub and matched model-level cost acceptance are outstanding.
 
 ## Resume context
 
@@ -41,6 +41,20 @@ Use the delivered source and current evidence first. Below, implementation seque
 Deliver coordinated source guidance, retrieval helpers, disposable local acceleration, a GitHub-only route, changed-content validation, bounded diagnostics and representative verification. A fresh agent should find the intended task or authoritative evidence, distinguish present state from history, identify the next permitted action and stop when sufficiently grounded. An agent without the helpers must still be able to work from Markdown. No additional model inference inside retrieval mechanics.
 
 Optimize total cost from request to correct action, including standing instructions, skill loads, retries, source reads and tool calls. A faster query that increases irrelevant reading or obscures an authority gap is a regression.
+
+## Delivery evidence
+
+Linux, Python 3.13.17; disposable workspace with 501 eligible synthetic documents and one exact diagnostic identifier match. Five observations per warm/native/live route; one fresh cache creation. End-to-end CLI timings include process startup, scoping, JSON, live verification and (for FTS) observations. Native baseline is a small in-process literal scan plus source read, without the helper's metadata or scope checks. All routes found the same source.
+
+| Route | Median elapsed | Returned bytes |
+| --- | ---: | ---: |
+| Native literal scan and source read | 17.9 ms | 835 |
+| Offline live search | 310.2 ms | 453 |
+| First FTS operation | 359.4 ms (one run) | 486 |
+| Warm FTS | 98.5 ms (91.0–129.3 ms) | 485 |
+| Exact resume (separate small fixture) | 74.2 ms | 561 |
+
+Warm refresh contributed 10.9 ms median; first refresh 272.7 ms. The matching search uses one CLI invocation; warm filtering reopens only live candidates in the regression test. Warm FTS reduced this helper's work; cold indexing was slower than unindexed search and the simple native scan was quickest on this small corpus. These are mechanical wall times and response sizes, not model-token counts, semantic recall rates or cross-harness savings. Use direct/native reads when sufficient. No private-workspace indexing was performed.
 
 ## Implementation sequence and approved decisions
 

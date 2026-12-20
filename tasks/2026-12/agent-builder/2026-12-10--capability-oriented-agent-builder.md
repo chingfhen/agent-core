@@ -3,14 +3,14 @@
 **File:** `tasks/2026-12/agent-builder/2026-12-10--capability-oriented-agent-builder.md`
 **Created:** 2026-12-10
 **Last Updated:** 2026-12-20
-**Priority:** Now
-**Status:** Active
+**Priority:** Next
+**Status:** Blocked
 
 ## Current
 
 **Goal:** Conclude the Agent Builder revamp as personally owned, dependable infrastructure whose context, authority and human operating model survive changes of models, harnesses, machines and tooling. Make ordinary use during upgrades safe and inexpensive; offload repeatable mechanical work without sacrificing native access.
 
-**Current State:** Native dependencies integrated across skills, guidance, manual, framework and scenarios. Legacy routes and existing manifests retained. Offline launcher, structural validation, disposable scoped FTS5, bounded observations and guarded checkpoint delivered. Synthetic local Git exact-head guards rejected advance and rewind; three-way reconciliation retained both entries. No live connector or Windows execution. Native `1d534b7` and offline reads `a7de2a1` published. 47 memory tests passed on Linux; one CMD case skipped. Integration review in progress.
+**Current State:** Source complete across native workflow, offline dispatch/read/validation, optional FTS5/diagnostics and guarded checkpoint. Commits `1d534b7` (native), `a7de2a1` (offline) and `aa8d6dc` (persistence) plus follow-up hardening. Independent Astra review led to safer launcher startup, index/anchor checks, classification, filtering and caller alignment. [Delivery verification](#delivery-verification) distinguishes Linux evidence from pending adoption.
 
 **Chosen Direction:** Strong backward and bounded forward compatibility; stable semantic contracts, compatible conventions, replaceable implementation; explicit ownership and proportionate enforcement; Agent Builder independent of Workspace Infra; native Markdown/GitHub plus lightweight Agent Core CLI and shared standard-library Python mechanics; approved disposable FTS5 acceleration. No compulsory service or universal versioning. Preserve human-controlled Sync, established locators, stricter local gates and prior decisions. Workstream 6 owns concrete shared interfaces, distribution and evolution; sibling briefs retain ownership of their semantics.
 
@@ -18,9 +18,9 @@
 
 **Success Bar:** Human can continue ordinary work/Sync on compatible existing resources during upgrades without tracking every skill version. Fresh agents use correct workspace/project/authority across machines and branches, preserve unknown content and concurrent work, disclose incompatible or inaccessible destinations and operate without helpers where safe. Genuine incompatible transitions protect old-reader/writer boundaries; no claim of enforcement where an older unrestricted writer can bypass checks. Routine effort primarily scales with current work, not history, while meaningful verification and human authority remain intact.
 
-**Next Action:** Resolve integrated findings and verify final delivery.
+**Next Action:** On separate approval, verify the new or isolated script route on Windows including Python 3.10 runtime, ACL-preserving checkpoint and native fallback; verify installed revisions and representative fresh-session use by supported harness and launch point. Use existing [operating manual](../../../docs/agent-core-operating-manual.md#set-up-or-refresh-a-workspace) and [scenarios](../../../tests/workspace-workflow-scenarios.md); no consumer conversion required.
 
-**Blockers:** No source blocker. Live acceptance needs separately approved targets, installation, access and representative use.
+**Blockers:** Windows CMD/ACL execution and lowest-version runtime have not been run here. Installed or live harness/connector validation needs separately approved environments, access and installation.
 
 **Permission Boundary:** Human authorized these six workstreams in the Agent Core development checkout, including production source, synthetic checks, these tasks/index and verified direct delivery to `main` for this undertaking. No live installation, consumer migration, private indexing, access changes, other repo edits or live trials. Recheck current authority; this record grants none.
 
@@ -186,6 +186,13 @@ Reuse existing workspace tests and scenario fixtures; add cases only where a mat
 Start with safe synthetic fixtures. Extend existing launcher and workspace checks; include new runtime modules in Python 3.10 coverage (today's `test_runtime_sources_parse_as_python_310` uses a nonrecursive glob). Reconcile scenarios 14, 18c, 18h and 24: separate bare from explicit handoff, remove execution bookkeeping and replace obsolete inbox removal with selected-source preservation. Reuse sibling cases for imperfect references, authority, recovery, and W5's reviewed-field refresh versus initialization and unrelated requests. Source tests cannot demonstrate agent behavior.
 
 Track source implemented, source published, installed revision, actual discovery, verified effects and comparative findings separately. Use representative OpenCode (including Sprite/nested launch), Codex, Devin and ChatGPT/GitHub routes where approved and accessible. Give cold readers ordinary requests without the prior chat; check actual sources, first decision and resulting state. Record assisted use separately from native selection. A lost edit, wrong authority, unintended effect or disclosure fails regardless of speed. Report unverified routes and stay open for required acceptance until verified or explicitly waived. Live tests, installation and private indexing need authorization.
+
+## Delivery verification
+
+- On Linux, 213 tests passed and three Windows CMD cases were skipped. Included Python 3.10 syntax, fixed-checkout and packaged dispatch, shadowed-import regression, working-content checks, existing publication/ownership/legacy behavior, approved runtime isolation and native fallback. Actual CMD, ACL and Python 3.10 execution did not run here. The manifests and Workspace Infra were not changed.
+- Synthetic Git exact expected-head checks rejected both concurrent advance and ancestry-preserving rewind. A three-way reconciliation preserved the independent navigation change; rereading verified both results before any retry. Live GitHub-only access/guards and roles were not tested.
+- Independent reviewer reproduced multi-task entry loss, broken retained anchors, caller Python import on startup, misclassified bold cues, excessive filtered reads and one stale caller. Added corresponding regression tests and corrected the affected production procedures. A current checkout behind an old shim does not establish startup isolation.
+- See [retrieval measurements](2026-12-11--mature-workspace-feedback.md#delivery-evidence) and [checkpoint measurements](2026-12-19--memory-capture-and-consolidation.md#delivery-evidence). Fresh synthetic recipient/refresh results are recorded in their owning briefs. They establish neither native harness selection nor generally reduced inference cost.
 
 ## 8. Evidence, simplifications and non-goals
 

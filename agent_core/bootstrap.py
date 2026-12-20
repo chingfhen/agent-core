@@ -232,10 +232,14 @@ def main(argv: Sequence[str] | None = None) -> int:
         if not (checkout / "agent_core/memory/__main__.py").is_file():
             print("agent-core: offline memory helper unavailable in fixed checkout", file=sys.stderr)
             return 1
-        return subprocess.call(
-            [sys.executable, "-B", "-E", "-S", "-m", "agent_core.memory", *argv[1:]],
-            cwd=checkout,
-        )
+        try:
+            return subprocess.call(
+                [sys.executable, "-B", "-E", "-S", "-m", "agent_core.memory", *argv[1:]],
+                cwd=checkout,
+            )
+        except OSError:
+            print("agent-core: could not launch fixed-checkout memory helper", file=sys.stderr)
+            return 1
     parser = build_parser()
     args = parser.parse_args(argv)
     if args.command == "apply":

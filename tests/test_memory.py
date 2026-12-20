@@ -55,6 +55,28 @@ class MemoryFixture(unittest.TestCase):
 
 
 class ReadTests(MemoryFixture):
+    def test_bold_groups_do_not_merge_different_obligations(self):
+        self.task.write_text("## Resume context\n**Required before rollout**\n\n"
+                             "- [A](../docs/format.md)\n- [B](../docs/format.md)\n"
+                             "**Conditional**\n- [C](../docs/format.md)\n")
+        result = self.call("resume", path="tasks/brief.md")
+        required, conditional = result["items"][0]["references"]
+        self.assertEqual("required", required["kind"])
+        self.assertEqual([5], required["also_at"])
+        self.assertEqual("conditional", conditional["kind"])
+
+    def test_truncated_legacy_brief_identifies_late_required_evidence(self):
+        self.task.write_text("# Old task\n" + "Background sentence. " * 300
+                             + "\n## Permission Boundary\nNo release.\n"
+                             + "**Required**\n- [Policy](../docs/format.md#review)\n")
+        result = self.call("resume", path="tasks/brief.md")
+        item, = result["items"]
+        self.assertTrue(item["truncated"])
+        self.assertIn(3, item["check_lines"])
+        self.assertEqual("required", item["unresolved"][0]["kind"])
+        with self.assertRaises(Refused):
+            self.call("resume", path="tasks/INDEX.md")
+
     def test_exact_task_no_discovery_late_gate_and_classified_links(self):
         self.index.unlink()
         with patch("agent_core.memory.scope.Scope.files", side_effect=AssertionError):
@@ -120,6 +142,19 @@ class ReadTests(MemoryFixture):
             (ext / "EXAMPLE.md").touch()
             self.assertEqual("incomplete", self.call("read", sources=["tasks/brief.md"])["status"])
 
+    def test_search_skips_nested_checkout_but_explicit_doc_scope_can_be_selected(self):
+        checkout = self.docs / "app"
+        checkout.mkdir()
+        (checkout / ".git").write_text("gitdir: example")
+        (checkout / "draft.md").write_text("Unrelated part of app")
+        self.assertFalse(self.call("search", query="Unrelated")["items"])
+        relocated = self.root / "repos" / "app" / "docs"
+        relocated.mkdir(parents=True)
+        (relocated / "draft.md").write_text("Explicitly scoped")
+        roots = {"docs": str(relocated)}
+        result = self.call("read", roots=roots, sources=["docs/draft.md"])
+        self.assertEqual("Explicitly scoped", result["items"][0]["text"])
+
     def test_index_hit_stale_entry_imperfect_alias_ambiguous_closed(self):
         r = self.call("resume", query="offline", index="tasks/INDEX.md")
         self.assertEqual("index", r["route"])
@@ -174,10 +209,14 @@ class ReadTests(MemoryFixture):
         shutil.copytree(source, checkout / "agent_core", ignore=shutil.ignore_patterns("__pycache__"))
         script = checkout / "agent_core/bootstrap.py"
         (self.root / "agent_core.py").write_text("raise AssertionError('cwd import')")
+        (self.root / "argparse.py").write_text("raise AssertionError('caller import')")
         env = dict(os.environ, HOME=str(self.home), USERPROFILE=str(self.home),
                    PYTHONPATH=str(self.root), PATH="")
         req = {**self.base, "sources": ["docs/format.md"]}
-        for options in (["-I", "-B", "-S"], ["-I", "-B"]):
+        from scripts.install_agent_core import render_shim
+        command = render_shim(sys.executable, checkout).splitlines()[1]
+        shim_flags = command.split('"')[2].split()
+        for options in (["-I", "-B", "-S"], ["-I", "-B"], shim_flags):
             result = subprocess.run([sys.executable, *options, str(script), "memory", "read", "--no-write"],
                                     cwd=self.root, input=json.dumps(req).encode(), capture_output=True, env=env)
             self.assertEqual(0, result.returncode, result.stderr)
@@ -202,9 +241,11 @@ class ReadTests(MemoryFixture):
         shutil.copytree(Path(bootstrap.__file__).parent, checkout / "agent_core")
         shim = self.root / "memory-test.cmd"
         shim.write_bytes(render_shim(sys.executable, checkout).encode("mbcs"))
+        (self.root / "argparse.py").write_text("raise AssertionError('caller import')")
         data = json.dumps({**self.base, "sources": ["tasks/brief.md"]}).encode()
         p = subprocess.run(["cmd.exe", "/d", "/c", shim.name, "memory", "read", "--no-write"],
-                           cwd=self.root, input=data, env=dict(os.environ, USERPROFILE=str(self.home)),
+                           cwd=self.root, input=data, env=dict(os.environ, USERPROFILE=str(self.home),
+                                                              PYTHONPATH=str(self.root)),
                            capture_output=True)
         self.assertEqual(0, p.returncode, p.stderr)
         self.assertEqual(TASK, json.loads(p.stdout)["items"][0]["text"])

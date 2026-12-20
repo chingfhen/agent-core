@@ -10,7 +10,9 @@ MINIMUM_PYTHON = (3, 10)
 
 def render_shim(python_executable, checkout):
     bootstrap = checkout / "agent_core" / "bootstrap.py"
-    return '@echo off\r\n"{}" "{}" %*\r\n'.format(python_executable, bootstrap)
+    # Ignore caller PYTHONPATH and site hooks from interpreter startup. Keep the
+    # trusted script directory importable for older publication bootstraps.
+    return '@echo off\r\n"{}" -E -B -S "{}" %*\r\n'.format(python_executable, bootstrap)
 
 
 def _normalized_path_entry(value):

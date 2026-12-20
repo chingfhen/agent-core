@@ -9,7 +9,7 @@ from .scope import Refused, Source, require, string
 
 HEADING = re.compile(r"^ {0,3}(#{1,6})[ \t]+(.+?)\s*$")
 FENCE = re.compile(r"^ {0,3}(`{3,}|~{3,})")
-LINK = re.compile(r"(?<!!)\[([^\[\]]*)\]\(([^()\s]+)\)(?!\))")
+LINK = re.compile(r"(?<!!)\[([^\[\]]*)\]\(([^()<>\s]+)\)(?!\))")
 CLASS = re.compile(r"^(required|conditional)\b", re.I)
 GATE = re.compile(r"permission|execution gate|authori[sz]|restriction|blocker|do not|must not", re.I)
 
@@ -29,10 +29,12 @@ class Document:
         self.lines = source.text.splitlines(keepends=True)
         self.headings = []  # start line (zero based), depth, title
         self.visible = {}
+        self.labels = {}
         self.links = []  # line, raw target, explicit classification
         self.issues = []
         fence = ""
         classes = {}
+        group = None
         for i, line in enumerate(self.lines):
             if fence:
                 if re.fullmatch(r" {0,3}" + fence[0] + "{%d,}" % len(fence) + r"\s*", line):
@@ -45,13 +47,19 @@ class Document:
             self.visible[i] = line
             h = HEADING.match(line)
             if h:
+                group = None
                 depth = len(h[1])
                 title = re.sub(r"\s+#+$", "", h[2])
                 self.headings.append((i, depth, title))
                 classes = {k: v for k, v in classes.items() if k < depth}
                 if kind(title):
                     classes[depth] = kind(title)
-            label = kind(line) or classes.get(max(classes, default=0))
+            bold = re.fullmatch(r"\s*\*\*([^*]+)\*\*:?\s*", line)
+            if bold:
+                group = kind(bold[1])
+            label = kind(line) or group or classes.get(max(classes, default=0))
+            if label:
+                self.labels[i] = label
             prose = re.sub(r"`[^`]*`", "", line)
             for match in LINK.finditer(prose):
                 self.links.append((i, match[2], label))
@@ -112,19 +120,28 @@ def references(scope, doc, selected):
     pointers, issues = [], []
     for line, reason in doc.issues:
         if line in selected:
-            issues.append({"line": line+1, "reason": reason})
-    seen = set()
+            issues.append({"line": line+1, "reason": reason, "kind": doc.labels.get(line)})
+    seen = {}
+    resolved = {}
     for line, target, label in doc.links:
         if line not in selected:
             continue
-        try:
-            locator = resolve(scope, doc, target)
-        except (OSError, ValueError):
+        if target not in resolved:
+            try:
+                resolved[target] = resolve(scope, doc, target)
+            except (OSError, ValueError):
+                resolved[target] = None
+        locator = resolved[target]
+        if locator is None:
             issues.append({"line": line+1, "kind": label, "reason": "unresolved reference"})
             continue
-        if (label, locator) not in seen:
-            seen.add((label, locator))
-            pointers.append({"kind": label or "optional", "path": locator, "line": line+1})
+        key = (label, locator)
+        if key in seen:
+            seen[key].setdefault("also_at", []).append(line+1)
+        else:
+            pointer = {"kind": label or "optional", "path": locator, "line": line+1}
+            seen[key] = pointer
+            pointers.append(pointer)
     return pointers, issues
 
 
@@ -140,7 +157,8 @@ def extract(scope, selector, resume=False):
     if sep or "section" in selector:
         selected = doc.section(string(anchor or selector["section"]), bool(sep))
     if resume:
-        require(locator.startswith("tasks/") and not sep and "section" not in selector)
+        require(locator.startswith("tasks/") and doc.source.path.name.casefold() != "index.md"
+                and not sep and "section" not in selector, "expected exact task")
         # Keep preamble, Current and Resume context. Legacy briefs remain readable.
         names = {"current", "resume context", "relevant context"}
         starts = [(i, t.casefold()) for i, n, t in doc.headings if n == 2]
@@ -154,11 +172,6 @@ def extract(scope, selector, resume=False):
                         selected = set(range(len(doc.lines)))
                         result["ambiguous"] = True
                         break
-        if len(selected) < len(doc.lines):
-            result["additional"] = [{"line": i+1, "title": t} for i, n, t in doc.headings
-                                    if i not in selected and n <= 2]
-            result["check_lines"] = [i+1 for i, line in doc.visible.items()
-                                     if i not in selected and GATE.search(line)]
     limit = selector.get("max_chars", 3200 if resume else None)
     require(limit is None or type(limit) is int and limit > 0)
     text = "".join(doc.lines[i] for i in sorted(selected))
@@ -169,7 +182,26 @@ def extract(scope, selector, resume=False):
         result["coverage"] = "partial"
     elif len(selected) < len(doc.lines):
         result["coverage"] = "section"
-    result["references"], result["unresolved"] = references(scope, doc, selected)
+    covered = selected
+    if result["truncated"]:
+        covered = set()
+        remaining = len(result["text"])
+        for line in sorted(selected):
+            remaining -= len(doc.lines[line])
+            if remaining < 0:
+                break
+            covered.add(line)
+    result["references"], result["unresolved"] = references(scope, doc, covered)
+    if resume and result["coverage"] == "partial":
+        result["additional"] = [{"line": i+1, "title": t} for i, n, t in doc.headings
+                                if i not in covered and n <= 2]
+        result["check_lines"] = [i+1 for i, line in doc.visible.items()
+                                 if i not in covered and GATE.search(line)]
+    deferred = sorted({i+1 for i, _, label in doc.links
+                       if label == "required" and i not in covered and (i in selected or resume)})
+    if deferred:
+        result["unresolved"].append({"kind": "required", "lines": deferred,
+                                     "reason": "required references outside extract"})
     if result.get("ambiguous"):
         result["unresolved"].append({"reason": "ambiguous continuation heading"})
     return result

@@ -39,32 +39,32 @@ Choose depth autonomously from the work's uncertainty, consequences, continuity 
 A normal new task begins with a human-scannable summary:
 
 ```markdown
-    # Task: [Clear outcome]
+# Task: [Clear outcome]
 
-    **File:** tasks/YYYY-MM/<workstream>/YYYY-MM-DD--description.md
-    **Created:** YYYY-MM-DD
-    **Last Updated:** YYYY-MM-DD
+**File:** tasks/YYYY-MM/<workstream>/YYYY-MM-DD--description.md
+**Created:** YYYY-MM-DD
+**Last Updated:** YYYY-MM-DD
 
-    ## Current
+## Current
 
-    **Priority:** Now | Next | Later
-    **Status:** Active | Blocked | On Hold | Closed
+**Priority:** Now | Next | Later
+**Status:** Active | Blocked | On Hold | Closed
 
-    **Goal:** [...]
-    **Deliverables:** [...]
-    **Success Bar:** [...]
-    **Chosen Direction:** [selected | not yet selected]
-    **Current State:** [...]
-    **Next Action:** [action and whether it is permitted]
-    **Blockers:** [none | blocker, impact and clearing condition]
+**Goal:** [...]
+**Deliverables:** [...]
+**Success Bar:** [...]
+**Chosen Direction:** [selected | not yet selected]
+**Current State:** [...]
+**Next Action:** [action and whether it is permitted]
+**Blockers:** [none | blocker, impact and clearing condition]
 
-    **Permission Boundary:** [...]
+**Permission Boundary:** [...]
 
-    ## Resume Context
-    ### Required before [action]
-    - [source](relative-path.md#heading) — why
-    ### Conditional
-    - [source](relative-path.md) — when and why
+## Resume Context
+### Required before [action]
+- [source](relative-path.md#heading) — why
+### Conditional
+- [source](relative-path.md) — when and why
 ```
 
 Adapt this outline to the work; combine goal/why, deliverables and acceptance for small tasks when clear. Add only useful sections (verification, human attention, dependencies, decisions, implementation phases, discretion, recovery). Essential state, constraints and permission remain visible even in Brief. A goal is the intended outcome, deliverables are reviewable outputs, acceptance establishes satisfaction; none requires code.
@@ -94,7 +94,7 @@ When explicitly saving:
 
 A pause, bare handoff or “pick this up later” authorizes neither a write nor On Hold. An intentional status request is maintenance. Preserve legacy execution gates. For blockers state affected action, reason and clearing condition. Do not perform additional investigations merely to save.
 
-Close as Completed only when required deliverables and verification are established. Explicit closeout uses root coordinated review before closure; routine verified completion bookkeeping need not. If required work or persistence remains pending, keep it open with clearing condition or create a distinct follow-up when authorized; human may explicitly waive/cancel remaining scope. Record closure reason, tested versus untested, residual work and actual outcome; remove only the closed index entry, retain task file. Partial writes remain recoverable; do not claim complete closure on failed required work.
+Close as Completed only when required deliverables and verification are established. At explicit closeout check required persistence before closure. If required work or persistence remains pending, keep it open with clearing condition or create a distinct follow-up when authorized; human may explicitly waive/cancel remaining scope. Record closure reason, tested versus untested, residual work and actual outcome; remove only the closed index entry, retain task file. Partial writes remain recoverable; do not claim complete closure on failed required work.
 
 ## Verification and reporting
 
