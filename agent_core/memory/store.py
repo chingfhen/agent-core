@@ -81,8 +81,9 @@ def _windows_replacement_access(before: bytes, after: bytes) -> bool:
     """Allow only the NTFS conversion to automatic inheritance on replacement.
 
     ReplaceFileW can mark a legacy DACL as auto-inherited and mark existing
-    ACEs as inherited. Keep owner, group, ACE order, types, masks and SIDs,
-    and all other control/inheritance flags exact. This is a post-write
+    ACEs as inherited or append identical inherited copies. Keep owner,
+    group, original ACE order, types, masks and SIDs, and all other
+    control/inheritance flags exact. This is a post-write
     check for completed replacement; original pre-write checks stay exact.
     """
     if before == after:
@@ -114,14 +115,23 @@ def _windows_replacement_access(before: bytes, after: bytes) -> bool:
         return False
     auto_inherited = 0x0400
     inherited_ace = 0x10
+    def same_ace(a, b):
+        return (a[0] == b[0] and a[2:] == b[2:]
+                and b[1] in (a[1], a[1] | inherited_ace))
+
+    # Windows may append inherited copies of ordinary allow/deny entries
+    # already present explicitly. Such exact duplicates add no access.
+    # Never accept a new principal, mask, ACE type or reordered original ACE.
     return (
         old == new
         and not old_control & auto_inherited
         and new_control == old_control | auto_inherited
-        and len(old_aces) == len(new_aces)
-        and all(a[0] == b[0] and a[2:] == b[2:]
-                and b[1] in (a[1], a[1] | inherited_ace)
-                for a, b in zip(old_aces, new_aces))
+        and len(old_aces) <= len(new_aces)
+        and all(same_ace(a, b) for a, b in zip(old_aces, new_aces))
+        and all(b[0] in (0, 1) and b[1] & inherited_ace
+                and any(not a[1] & inherited_ace and same_ace(a, b)
+                        for a in old_aces)
+                for b in new_aces[len(old_aces):])
     )
 
 
