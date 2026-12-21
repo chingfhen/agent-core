@@ -1,7 +1,7 @@
 ---
 title: Skill Design Guide
 description: Canonical criteria for designing, invoking, consolidating, publishing, and retiring Agent Core skills.
-updated: 2026-12-13
+updated: 2026-12-21
 ---
 
 # Skill Design Guide
@@ -10,9 +10,9 @@ updated: 2026-12-13
 
 A skill should make a **distinctive job repeatable** without changing unrelated behavior.
 
-It must be discoverable by two users:
+Its intended users must be able to find it:
 - **Human:** Can I remember its name and know when to call it?
-- **Agent:** Does its description identify the circumstances when it should activate?
+- **Agent (for model-discoverable skills):** Does its description identify the circumstances when it should activate?
 
 A good skill is easy to reach, scoped enough to trust, and cheap to maintain. More skills are not automatically better.
 
@@ -117,14 +117,20 @@ Avoid internal implementation terminology that the human would never naturally r
 
 The YAML `description` should say **when to use it** and distinguish it from nearest neighbors. Avoid long synonym lists or claims that it governs every task.
 
-All canonical skills are model-discoverable/callable. Select their action trigger deliberately:
+Canonical skills are model-discoverable by default. Select their action trigger deliberately:
 - **Proactive use:** The agent recognizes a relevant situation. Keep the trigger narrow enough to avoid accidental activation.
 - **Request-only operation:** A voluntary mode or consequential action requires human intent, expressed naturally or through a harness shortcut. State that boundary in description/instructions rather than hiding the skill from the model.
 - **Reference material:** No invocation needed; place it under `docs/` or a skill-local `references/` file, not in a redundant skill.
 
 Keep `disable-model-invocation` false or absent and include the model when explicit
-trigger lists are used. Do not treat flags as universal across harnesses; verify
-actual discovery/loading separately from permission to perform the workflow.
+trigger lists are used. The sole approved exception is `resource-aware-execution`:
+set `disable-model-invocation: true` with no `opencode/autoinvoke` override and
+require deliberate human attachment in the body. On supported [OpenCode V2
+clients](https://opencode.ai/docs/skills/#loading), `@resource-aware-execution`
+loads the registered skill while the flag hides it from model discovery.
+Exact-ID loading is still possible and does not authorize advising without
+human invocation. Verify discovery and manual loading on the actual client;
+re-enabling model invocation requires separate approval.
 
 ## Responsibility boundaries
 

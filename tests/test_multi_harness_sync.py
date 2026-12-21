@@ -12,7 +12,7 @@ from unittest.mock import patch
 
 from agent_core import apply, sync
 from agent_core.targets import DEFAULT_HARNESS, HARNESSES, SKILL_ROOTS
-from test_agent_core import commit_all, initialize_repo, write_config, write_skill
+from test_agent_core import REPOSITORY_ROOT, commit_all, initialize_repo, write_config, write_skill
 
 
 class MultiHarnessSyncTests(unittest.TestCase):
@@ -47,6 +47,20 @@ class MultiHarnessSyncTests(unittest.TestCase):
         for other in HARNESSES:
             if other != "opencode":
                 self.assertFalse(self.target(other, "keep").exists())
+
+    def test_packages_tracked_nested_helper_in_fixture_skill(self):
+        helper_path = Path("scripts/livebench.py")
+        original = REPOSITORY_ROOT / "skills/resource-aware-execution" / helper_path
+        fixture = self.checkout / "skills/keep" / helper_path
+        fixture.parent.mkdir()
+        fixture.write_bytes(original.read_bytes())
+        commit_all(self.checkout, "package nested helper in fixture")
+
+        self.publish("opencode")
+
+        self.assertEqual((self.target("opencode", "keep") / helper_path).read_bytes(),
+                         original.read_bytes())
+        self.assertFalse(self.target("opencode", "resource-aware-execution").exists())
 
     def test_all_targets_safe_retirement_and_isolation(self):
         for harness in HARNESSES:

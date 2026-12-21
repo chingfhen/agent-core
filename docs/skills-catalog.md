@@ -10,8 +10,9 @@ updated: 2026-12-21
 
 `personal-skills.toml` is the authoritative list of skills published by `agent-core sync`. This catalogue is informational: being listed here **does not** install a skill. A removed shared-skill manifest entry retires unchanged fingerprint-owned native copies on the next successful sync of the selected harness; modified, unsafe and unmanaged copies are preserved.
 
-All canonical skills permit model invocation. Natural-language intent can activate
-request-only workflows; availability/loading does not authorize unrelated effects.
+Canonical skills permit model invocation except `resource-aware-execution`,
+which requires deliberate human attachment. Natural-language intent can activate
+other request-only workflows; availability/loading does not authorize unrelated effects.
 
 ## Selected — in `personal-skills.toml`
 
@@ -47,7 +48,7 @@ request-only workflows; availability/loading does not authorize unrelated effect
 
 | Skill | Reach for it when… | Note |
 | --- | --- | --- |
-| [resource-aware-execution](../skills/resource-aware-execution/SKILL.md) | Request work within a meaningful time, inference or spending constraint, or prepare for a likely interruption. | Request-led, quality-preserving resource allocation and continuity; no new spending, delegation or configuration authority. [Design and evidence](resource-aware-execution-framework.md); runtime effectiveness unverified. |
+| [resource-aware-execution](../skills/resource-aware-execution/SKILL.md) | Manually attach before substantial work for advice on a lead model/effort, useful worker routes and whether the resources can sustain verified completion. | Pre-execution advice; reuses an authorized private resource profile and LiveBench when useful. On supported OpenCode clients, attach with `@resource-aware-execution` once available. [Design and evidence](resource-aware-execution-framework.md); Mobile adoption and effectiveness unverified. |
 | [document-text-extraction](../skills/document-text-extraction/SKILL.md) | Explicitly extract a named PDF/image locally. | Temporary extraction only; independent of KB and `evidence-authoring`. |
 | [repo-audit](../skills/repo-audit/SKILL.md) | Request a dedicated whole-repository risk/bloat audit. | Specialized full-repo report, not routine code review. |
 | [ml-architecture-review](../skills/ml-architecture-review/SKILL.md) | Explicitly request focused ML architecture decision analysis. | Specialized investigation; separate from general technical options comparison. |

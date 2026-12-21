@@ -129,7 +129,7 @@ The canonical contract is [workspace configuration](docs/workspace-configuration
 - Use agent-builder-retrieve for selective discovery and agent-builder-sync for human-requested maintenance. Bare Session Handoff is read-only. Keep existing Python and Operations safeguards; explicit standing withdrawal stops reliance immediately and requests narrow owner maintenance within gates. Preserve employer confidentiality and do not transfer work material to personal storage.
 - Agent Core's canonical docs/ and tasks/ remain its explicitly owned steward surfaces. Existing PROJECT TASKS and KNOWLEDGE BASE blocks above are preserved legacy routing with updated activation cues; no automatic migration of this repository or external workspaces.
 - New independent workspaces use projects/<project>/{tasks,docs} from the first project; repos/ is the default excluded checkout location. Existing .work-context/ and code-coupled steward paths remain authoritative until explicitly migrated. Confirm actual destinations; initialize absent resources only with approval. Legacy relative bases and remote KB identity/ref remain authoritative.
-- All canonical skills permit model invocation. Natural-language activation does not broaden permissions.
+- Canonical skills permit model invocation except `resource-aware-execution`: it uses `disable-model-invocation: true` and requires deliberate human attachment. Re-enabling model invocation for this skill requires explicit approval. Natural-language activation does not broaden permissions.
 
 ### Memory Rules
 
