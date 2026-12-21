@@ -20,7 +20,7 @@ class Checkpoints(MemoryFixture):
                           "group": "Now"}}
 
     @unittest.skipUnless(os.name == "nt", "Windows temporary directory")
-    def test_windows_temp_replace_diagnostic(self):
+    def test_windows_temp_replace_preserves_access(self):
         import struct
         stage = self.task.parent / "staged"
         stage.write_bytes(b"saved")
@@ -46,7 +46,12 @@ class Checkpoints(MemoryFixture):
         self.assertTrue(store._windows_replacement_access(before, actual),
                         f"Security conversion: {a[:3]} -> {b[:3]}; "
                         f"ACE match positions: {[[j for j, y in enumerate(b[3]) if x == y] for x in a[3]]}")
-        
+        # A further edit still needs to be safe after inheritance conversion.
+        source = Scope(self.base).read("tasks/brief.md")
+        result = store.commit(Scope(self.base), [(source, b"saved again")])
+        self.assertEqual("complete", result["status"], result)
+        self.assertEqual(b"saved again", self.task.read_bytes())
+
     def test_crlf_bom_opaque_content_and_no_churn(self):
         self.task.write_bytes(b"\xef\xbb\xbf" + (TASK + "\nVendor: α\n").replace("\n", "\r\n").encode())
         self.index.write_bytes(self.index.read_bytes().replace(b"\n", b"\r\n"))
