@@ -2,7 +2,7 @@
 
 **File:** `tasks/2026-12/agent-builder/2026-12-19--memory-capture-and-consolidation.md`
 **Created:** 2026-12-19
-**Last Updated:** 2026-12-20
+**Last Updated:** 2026-12-21
 **Status:** Closed
 
 ## Current
@@ -13,9 +13,9 @@
 
 **Chosen Direction:** One inexpensive adaptive Sync, optional Quick cue, explicit narrow scopes. Human-triggered maintenance; task-first for continuity, selective autonomous learning, in-place updates to current authorities, append-biased evidence, separately scoped ingestion and demand-driven consolidation. Establish native behavior before adding deterministic write assistance.
 
-**Current State:** Source complete: routine root-only Sync, selected-source fidelity and coverage, selective consolidation, guarded task/index writes and native/GitHub recovery. Verified stale pair, CRLF/BOM and opaque text preservation, ambiguous index refusal, changed-anchor validation, interrupted saves/repair, contention and no-op. Independent review findings fixed. See [checkpoint comparison](#delivery-evidence).
+**Current State:** Source complete: routine root-only Sync, selected-source fidelity and coverage, selective consolidation, guarded task/index writes and native/GitHub recovery. Verified stale pair, CRLF/BOM and opaque text preservation, ambiguous index refusal, changed-anchor validation, interrupted saves/repair, contention and no-op. Independent review findings fixed. December 21 cross-platform stabilization resolved the Windows ACL verification and test-fixture defects; full Linux/Windows CI passes at `d3bc1ea`. See [checkpoint comparison](#delivery-evidence) and [cross-platform closeout](2026-12-10--capability-oriented-agent-builder.md#delivery-verification).
 
-**Closure:** Completed at source delivery on the human’s closeout cue. No next action in this revamp.
+**Closure:** Completed at source delivery and reaffirmed after the December 21 stabilization and final closeout cue. No next action in this revamp.
 
 **Verification limits:** Installed Sync and ingestion behavior, matched native/assisted agent usage, and guarded writes through a live GitHub route were outside closeout. Synthetic checkpoint and Git results are retained below.
 
