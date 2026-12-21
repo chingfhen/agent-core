@@ -45,22 +45,38 @@ class CheckpointTests(unittest.TestCase):
         stage.write_bytes(b"saved\r\n")
         original = store._access(self.task, self.task.lstat())
         staged = stage.lstat()
-        self.assertEqual(original, store._access(stage, staged))
+        self.assertTrue(store._stage_access_matches(original, store._access(stage, staged)))
         store._replace(stage, self.task)
         current = self.task.lstat()
         self.assertEqual(self.task.read_bytes(), b"saved\r\n")
         self.assertTrue(os.path.samestat(staged, current), "replacement identity changed")
         actual = store._access(self.task, current)
-        def parts(raw):
-            _, _, control, owner, group, sacl, dacl = struct.unpack_from("<BBHIIII", raw)
-            sid = lambda offset: raw[offset:offset + 8 + 4 * raw[offset + 1]] if offset else b""
-            acl = raw[dacl:dacl + struct.unpack_from("<H", raw, dacl + 2)[0]] if dacl else b""
-            return control, sid(owner), sid(group), acl
-        a, b = parts(original), parts(actual)
-        self.assertTrue(original == actual,
-                        f"descriptor comparison: length {len(original)}->{len(actual)}, "
-                        f"control {a[0]:x}->{b[0]:x}, owner/group/DACL equal "
-                        f"{tuple(x == y for x, y in zip(a[1:], b[1:]))}")
+        def details(raw):
+            _, _, control, _, _, _, dacl = struct.unpack_from("<BBHIIII", raw)
+            revision, _, _, count, _ = struct.unpack_from("<BBHHH", raw, dacl)
+            pos = dacl + 8
+            headers, bodies = [], []
+            for _ in range(count):
+                kind, flags, size = struct.unpack_from("<BBH", raw, pos)
+                headers.append((kind, flags, size))
+                bodies.append(raw[pos + 4:pos + size])
+                pos += size
+            return control, revision, headers, bodies
+        a, b = details(original), details(actual)
+        self.assertTrue(store._windows_replacement_access(original, actual),
+                        f"Security conversion: {a[:3]} -> {b[:3]}, "
+                        f"ACE payload equal: {[x == y for x, y in zip(a[3], b[3])]}")
+        # A change in an ACE's mask must not qualify as an inheritance conversion.
+        changed = bytearray(actual)
+        dacl = struct.unpack_from("<I", actual, 16)[0]
+        changed[dacl + 12] ^= 1
+        self.assertFalse(store._windows_replacement_access(original, bytes(changed)))
+        # The next edit of the same file must also work after conversion.
+        source = self.scope.read("tasks/month/first.md")
+        result = store.commit(self.scope, [(source, b"saved again\n")])
+        self.assertEqual(result["status"], "complete", result)
+        self.assertEqual(self.task.read_bytes(), b"saved again\n")
+
 
     def test_shared_root_serializes_distinct_tasks_and_stale_loser_cannot_land(self):
         other = self.root / "second.md"
