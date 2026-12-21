@@ -8,6 +8,8 @@
 
 ## Next
 
+- [Design Resource-Aware Execution](2026-12/skill-design/2026-12-21--design-resource-aware-execution.md) — Active · Next; resume collaborative design after usage reset; explore cross-provider delegation, quota resilience and resource tradeoffs; no implementation approved.
+
 - [Design Ambitious Thinking and Ambitious Execution](2026-12/playground/2026-12-16--design-ambitious-and-experimental-building.md) — Active · Two distinct portable skills approved in principle; develop contracts, direct execution/briefing, creative and execution autonomy; human review before production edits.
 
 - [Reliable multi-harness skill sync, safe retirement and session handoff](2026-12/skill-design/2026-12-10--retire-unused-skills.md) — Active · Sequence 1: source implementation delivered to main; Linux/Windows CI passed; next: separately authorized selected-harness adoption and fresh-session validation.
