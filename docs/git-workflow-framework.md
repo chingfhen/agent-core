@@ -21,7 +21,7 @@ decision, then continue elsewhere without looking up a branch or PR number.
 | Owner | Contract |
 | --- | --- |
 | **Git Stewardship** (`git-stewardship`, new) | Own task-relevant Git state and routine reconciliation, commits, pushes and evidence. Handle ordinary direct delivery end to end, including a straightforward missing permission question. |
-| **Git Workflow** (`git-branch-to-review`, retained ID) | Establish a consequential delivery arrangement, recover one when it materially changes, or manage a branch-to-review and integration lifecycle. Connect explicitly requested continuation to Agent Builder. |
+| **Git Workflow** (`git-workflow`) | Establish a consequential delivery arrangement, recover one when it materially changes, or manage a branch-to-review and integration lifecycle. Connect explicitly requested continuation to Agent Builder. |
 | **Agent Builder Retrieve** | Resolve missing workspace, task and authority context for the next action. Reuse adequate context; an exact target with clear instructions needs no task search. |
 | **Agent Builder Sync** | Own requested durable context and permission maintenance, including task meaning, navigation and guarded saves. Use at an explicit save boundary. Git delivery verifies publication at the separately authorized destination. |
 | **Agent Workspace Infra** | Own inventory, lifecycle, and deterministic readiness/sync helpers. Its results are evidence scoped to checkouts, refs and time. It cannot decide what to commit, reconcile intent or grant publication permission. |
@@ -34,13 +34,14 @@ change to `main`?”, needs no Workflow, Retrieve, Sync, or Grilling load merely
 to proceed. Reuse checks and task context already in the conversation. No
 generic orchestration, shared agreement format, or rule requiring both loads.
 
-Keep the human-facing names **Git Stewardship** and **Git Workflow**. Retaining
-`git-branch-to-review` preserves exact invocations and live guidance such as
-TripVerge's. “Use Git Workflow” remains a natural-language cue. On OpenCode V2,
-the exact manual forms are `@git-stewardship` and `@git-branch-to-review` when
-available. A cue repairs missed inspection, delivery or routing within existing
+Match the exact skill IDs to the human-facing names. On OpenCode V2, use
+`@git-stewardship` and `@git-workflow` once the new packages are installed.
+“Use Git Workflow” remains a natural-language cue. `git-branch-to-review`
+is the existing skill ID until rollout. The broader skill needs a name
+that covers direct and branch-only delivery as well as PR/MR review.
+A cue repairs missed inspection, delivery or routing within existing
 authority; naming a skill alone doesn't authorize Git/host writes or saving.
-Descriptions advertise jobs; they cannot guarantee selection. No AGENTS.md
+Descriptions advertise jobs; they cannot guarantee selection. No new AGENTS.md
 activation block, hook, or config change. Honor existing repository guidance,
 including stricter explicit-invocation, task-write and merge requirements.
 
@@ -249,6 +250,12 @@ guard or recovery condition is missing.
   optional memory CLI. Keep authority and success criteria near the trigger;
   put exceptional mechanics behind selective references. Preserve existing
   worktree, delete, provider and integration safeguards when refactoring.
+- Coordinate the rename with existing exact-ID references, including
+  TripVerge's. Reconcile those references through their owners with explicit
+  approval, preserving their policy. If a shared installation would strand
+  an affected workspace, defer that cutover. Account for Infra's Start-driven
+  skill refresh before changing the shared manifest on main. Use the existing
+  selected-harness retirement rules; no duplicate skill or assumed `@` alias.
 - Validate a routine positive, an unrelated near miss, a managed review and
   a recovery/authority failure before claiming improvement. In OpenCode V2,
   native discovery, explicit `@ID`, correct installed source and actual outcome
