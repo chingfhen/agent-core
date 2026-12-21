@@ -77,6 +77,62 @@ def _access(path: Path, info: os.stat_result):
     return info.st_uid, info.st_gid, stat.S_IMODE(info.st_mode), attrs
 
 
+def _windows_replacement_access(before: bytes, after: bytes) -> bool:
+    """Allow only the NTFS conversion to automatic inheritance on replacement.
+
+    ReplaceFileW can mark a legacy DACL as auto-inherited and mark existing
+    ACEs as inherited. Keep owner, group, ACE order, types, masks and SIDs,
+    and all other control/inheritance flags exact. This is a post-write
+    check for completed replacement; original pre-write checks stay exact.
+    """
+    if before == after:
+        return True
+    import struct
+
+    def parts(raw):
+        revision, reserved, control, owner, group, sacl, dacl = struct.unpack_from(
+            "<BBHIIII", raw)
+        if not (owner and group and dacl) or sacl:
+            raise ValueError
+        def sid(offset):
+            return raw[offset:offset + 8 + 4 * raw[offset + 1]]
+        acl_revision, _, size, count, _ = struct.unpack_from("<BBHHH", raw, dacl)
+        pos = dacl + 8
+        aces = []
+        for _ in range(count):
+            _, _, length = struct.unpack_from("<BBH", raw, pos)
+            if length < 4 or pos + length > dacl + size or pos + length > len(raw):
+                raise ValueError
+            aces.append(raw[pos:pos + length])
+            pos += length
+        return (revision, reserved, sid(owner), sid(group), acl_revision), control, aces
+
+    try:
+        old, old_control, old_aces = parts(before)
+        new, new_control, new_aces = parts(after)
+    except (ValueError, IndexError, struct.error):
+        return False
+    auto_inherited = 0x0400
+    inherited_ace = 0x10
+    return (
+        old == new
+        and not old_control & auto_inherited
+        and new_control == old_control | auto_inherited
+        and len(old_aces) == len(new_aces)
+        and all(a[0] == b[0] and a[2:] == b[2:]
+                and b[1] in (a[1], a[1] | inherited_ace)
+                for a, b in zip(old_aces, new_aces))
+    )
+
+
+def _stage_access_matches(expected, actual):
+    # A later checkpoint of an already converted Windows file may create a
+    # fresh sibling with the legacy form of the same DACL. It is still safe to
+    # stage only when the access entries are identical under that conversion.
+    return expected == actual or (
+        os.name == "nt" and _windows_replacement_access(actual, expected))
+
+
 def _replace(stage: Path, path: Path):
     if os.name == "nt":
         import ctypes
@@ -132,7 +188,7 @@ def _stage(scope, target):
                 os.fchmod(fd, mode)
             info = path.lstat()
             require(plain(info, False) and os.path.samestat(created, info)
-                    and _access(path, info) == target.access, "unsupported access")
+                    and _stage_access_matches(target.access, _access(path, info)), "unsupported access")
             stream.write(target.data)
             stream.flush()
             os.fsync(fd)
@@ -159,7 +215,8 @@ def _verify_stage(target):
     directory(str(path.parent))
     info = path.lstat()
     require(plain(info, False) and stamp(target.staged) == stamp(info)
-            and _access(path, info) == target.access and path.read_bytes() == target.data,
+            and _stage_access_matches(target.access, _access(path, info))
+            and path.read_bytes() == target.data,
             "staging verification failed")
 
 
@@ -171,11 +228,13 @@ def _observe(scope, root, target):
     require(current.path == source.path)
     info = current.path.lstat()
     require(plain(info, False))
-    access_ok = target.access is None or _access(current.path, info) == target.access
+    access = _access(current.path, info) if target.access is not None else None
+    access_ok = access == target.access
     if access_ok and stamp(target.original) == stamp(info) and current.raw == source.raw:
         state = "no_change" if target.data == source.raw else "not_written"
-    elif (target.attempted and access_ok and os.path.samestat(target.staged, info)
-          and current.raw == target.data):
+    elif (target.attempted and os.path.samestat(target.staged, info)
+          and current.raw == target.data
+          and (access_ok or (os.name == "nt" and _windows_replacement_access(target.access, access)))):
         state = "written"
     else:
         state = "unknown" if target.attempted else "conflict"
