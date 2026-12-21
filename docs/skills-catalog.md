@@ -47,6 +47,7 @@ request-only workflows; availability/loading does not authorize unrelated effect
 
 | Skill | Reach for it when… | Note |
 | --- | --- | --- |
+| [resource-aware-execution](../skills/resource-aware-execution/SKILL.md) | Request work within a meaningful time, inference or spending constraint, or prepare for a likely interruption. | Request-led, quality-preserving resource allocation and continuity; no new spending, delegation or configuration authority. [Design and evidence](resource-aware-execution-framework.md); runtime effectiveness unverified. |
 | [document-text-extraction](../skills/document-text-extraction/SKILL.md) | Explicitly extract a named PDF/image locally. | Temporary extraction only; independent of KB and `evidence-authoring`. |
 | [repo-audit](../skills/repo-audit/SKILL.md) | Request a dedicated whole-repository risk/bloat audit. | Specialized full-repo report, not routine code review. |
 | [ml-architecture-review](../skills/ml-architecture-review/SKILL.md) | Explicitly request focused ML architecture decision analysis. | Specialized investigation; separate from general technical options comparison. |
