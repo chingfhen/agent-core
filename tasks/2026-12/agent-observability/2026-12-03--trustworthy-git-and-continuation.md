@@ -2,7 +2,7 @@
 
 **File:** tasks/2026-12/agent-observability/2026-12-03--trustworthy-git-and-continuation.md
 **Created:** 2026-12-03
-**Last Updated:** 2026-12-20
+**Last Updated:** 2026-12-21
 **Priority:** Next
 **Status:** Active
 
@@ -16,7 +16,7 @@
 
 **Next Action:** Develop the agent-facing design, starting with the December 20 local-to-GitHub handoff below. Cover task-only edits as well as code delivery: establish the recipient's source and publication authority, verify visibility and reconcile overlapping work. Complete the remaining technical design and rollout proposal below before requesting production approval.
 
-**Re-entry condition:** The human explicitly resumed design on December 13. The [TripVerge migration pilot](https://github.com/chingfhen/agent-workspace-infra/blob/main/tasks/2026-12/terra/2026-12-13--migrate-tripverge-independent-context.md) now documents published independent context and live cross-branch OpenCode tests; normal Mobile entry remains unverified. The related [context continuity track](../agent-builder/2026-12-09--discover-project-context-across-branches.md) still needs reconciliation by its owner. Do not claim full Mobile acceptance or broad adoption from this evidence. Design may proceed; implementation and live rollout remain separately authorized.
+**Re-entry condition:** The human explicitly resumed design on December 13. The [TripVerge migration pilot](https://github.com/chingfhen/agent-workspace-infra/blob/main/tasks/2026-12/terra/2026-12-13--migrate-tripverge-independent-context.md) now documents published independent context and live cross-branch OpenCode tests; normal Mobile entry remains unverified. The related [context continuity track](../agent-builder/2026-12-09--discover-project-context-across-branches.md) is now closed for Agent Core on the documented cross-branch evidence. Do not claim full Mobile acceptance or broad adoption from this evidence. Design may proceed; implementation and live rollout remain separately authorized.
 
 **Permission boundary:** The December 13 agreement covers Git Workflow's future scoped authority to write delivery agreements to the task and commit/push those updates to the configured context repository's main. This is not general Agent Builder Sync authority, blanket application-main push permission, or authorization to bypass stricter repository or employer policy. The December 20 request covers reconciliation and this task/index update, not a standing grant. No production skill, docs, consumer AGENTS.md, installation, migration, or live trials. For future PR routes, integration may be explicitly authorized upfront or separately later; do not infer it from PR creation or skill invocation. Preserve unrelated changes.
 
