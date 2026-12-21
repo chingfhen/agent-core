@@ -6,9 +6,13 @@ updated: 2026-11-11
 
 # Git Workflow — Design and Operating Contract
 
-## Read First
+> **Historical contract.** The current design is the [Git Workflow framework](git-workflow-framework.md).
+> Apply the historical contract below only to the archived skill, not to the
+> current packages. Installed versions depend on the selected harness's last sync.
 
-- **Source:** [git-branch-to-review](../skills/git-branch-to-review/SKILL.md) is the behavior contract and is declared in `personal-skills.toml`. Source, harness publication, consumer-repository setup, and observed behavior are separate. The [original delivery task](../tasks/2026-11/git-workflow/2026-11-08__design-implement-and-validate-git-workflow.md) records historical validation, not validation of later revisions.
+## Previous operating contract
+
+- **Source:** [git-branch-to-review](../archive/skills/2026-12-21--git-branch-to-review/SKILL.md) was the behavior contract before the split. The [original delivery task](../tasks/2026-11/git-workflow/2026-11-08__design-implement-and-validate-git-workflow.md) records historical validation, not validation of later revisions.
 - **Audience:** Agent Core is personally owned and used by one human. The skill also respects repositories shared with colleagues, including projects using GitHub, GitLab, or Bitbucket. Repository and organizational policies take precedence.
 - **Core boundary:** New managed branches start only on explicit `git-branch-to-review` invocation. Clear authorized work and established defaults permit the normal package without a second ceremonial approval; ambiguous scope or effects require a decision. External branch adoption and new worktrees require explicit approval. **Integration into the target requires separate explicit human instruction; necessary target-to-managed-branch maintenance is agent-owned.**
 - **No universal branch requirement:** Ordinary engineering, discussions, and read-only reviews do not automatically enter this workflow. Starting a new managed branch is explicitly requested/approved; later references to a verified managed branch or linked PR/MR activate it when Git work is relevant.
@@ -48,7 +52,7 @@ Within that boundary, ordinary implementation, tests, scoped commits, publicatio
 2. After explicit invocation and a sufficiently clear approved package, create or select the branch in a safe existing checkout. A new worktree is an explicitly approved exception, recorded in the linked task before creation. Inspect actual branch/HEAD before edits and commits. The human is **not** expected to switch manually or manage the extra checkout.
 3. Implement and verify using existing engineering/domain practices. Stage only task-scoped changes; preserve unrelated work; inspect outgoing commits/diff before an approved push.
 4. Publish an authorized draft checkpoint after meaningful committed work when side effects are safe; link the accessible task unless the human opted out. A short finished change can proceed to review-ready state after required checks. Draft means work in progress, **not private**.
-5. Make the host PR/MR the human review surface using the [review format](../skills/git-branch-to-review/references/review-presentation.md): purpose, before/after, changes, material effects/risks, checks/gaps, task link and next action. Provide the actual clickable host URL and branch → target; do not hide consequences in the task.
+5. Make the host PR/MR the human review surface using the [historical review format](https://github.com/chingfhen/agent-core/blob/ed536d1096f444b1c1e7701529e671990e258813/skills/git-branch-to-review/references/review-presentation.md): purpose, before/after, changes, material effects/risks, checks/gaps, task link and next action. Provide the actual clickable host URL and branch → target; do not hide consequences in the task.
 6. Before marking ready for review, the agreed implementation and required pre-review checks must be complete, with important remaining limitations stated. Mark-ready is a host review state where supported; **not** a merge authorization or proof of acceptance.
 7. Review against agreed success criteria using the latest exact head commit and current target. Present passed/failed/missing checks, relevant before/after comparisons, regressions, meaningful risks, optional advisory ratings and a merge/revise/reject recommendation. Critical required gates cannot be overridden by a favorable rating.
 8. On explicit human merge approval, revalidate branch/head, mergeability, required checks and scope; stop if a material revision invalidates the decision. Merge only the authorized target/change and report the resulting integrated revision. Production deployment/release remains a separate boundary.
@@ -74,7 +78,7 @@ Worktree approval includes agent-owned reconciliation and safe retirement. Its t
 
 - No general-purpose verification skill is required for v1. Use relevant existing engineering, documentation, ML/evaluation, UI, infrastructure and project CI checks. Early acceptance criteria are human-approved at the consequential level; the agent chooses proportionate concrete checks, surfacing material changes or missing gates.
 - Commands such as `git status --short --branch`, `git remote -v`, `git fetch` (when permitted), `git branch --show-current`, `git diff`, `git log`, `git switch`, `git add <scoped-path>`, `git commit` and `git push` can form a *short verified-operation reference*, not a rigid script. Verify actual remote/local status and unknown push side effects before using commands. Separate provider adapters for GitHub PR, GitLab MR, and Bitbucket PR creation, readback and review states; do not assume any particular CLI/provider API, version, credential, or draft capability is present.
-- Reuse working authorized host access. When unavailable, the agent proposes a suitable provider tool for yes/no installation approval, performs permitted setup, and initiates interactive sign-in when possible; the human handles required browser authorization. Prefer `gh` for GitHub if a tool is needed. Policy and security boundaries apply; detailed setup and fallback rules live in the [provider reference](../skills/git-branch-to-review/references/providers.md).
+- Reuse working authorized host access. When unavailable, the agent proposes a suitable provider tool for yes/no installation approval, performs permitted setup, and initiates interactive sign-in when possible; the human handles required browser authorization. Prefer `gh` for GitHub if a tool is needed. Policy and security boundaries apply; detailed setup and fallback rules are in the [historical provider reference](https://github.com/chingfhen/agent-core/blob/ed536d1096f444b1c1e7701529e671990e258813/skills/git-branch-to-review/references/providers.md).
 - Skill instructions are an **agent-behavior boundary**, not permission enforcement. Actual authorization must also be consistent with host credentials, branch protections, repository policy, and (for employer repositories) approved use of tools and data.
 - No automatic subagent dependency, per-commit tag scheme, centralized branch registry, background bot, general release authority or new task-file metadata schema.
 
@@ -84,17 +88,12 @@ Worktree approval includes agent-owned reconciliation and safe retirement. Its t
 - Resume: “Continue `20261110-login-fix`.” Status, pause, revise, merge and close cues may likewise identify the branch. Legacy branches and task/PR references remain usable.
 - Before edits: expect the verified repository, checkout path, branch/target, HEAD, and allowed actions.
 - Review: expect a direct host link, exact revision, before/after, checks/gaps and a separate “merge [branch] into [target]” decision.
-- Configure defaults only on request using the skill's [routing contract](../skills/git-branch-to-review/references/routing.md). Source publication does not install a repository guidance block.
+- Configure defaults only on request using the [archived routing contract](../archive/skills/2026-12-21--git-branch-to-review/references/routing.md). Source publication does not install a repository guidance block.
 
-After separately approved integration into the clean canonical checkout, explicitly
-authorize publication to the chosen harness: `agent-core sync` for Pi,
-`agent-core sync --harness opencode`, or `agent-core sync --harness devin`.
-These publish the selected harness's declared resource set, not just this skill.
-Verify the installed copy and actual harness discovery in a fresh session. Do not
-hand-copy the candidate or infer installation from manifest membership. See the
-[operating manual](agent-core-operating-manual.md) for source validation and recovery.
+For current installation and verification commands, see the
+[operating manual](agent-core-operating-manual.md).
 
-[Acceptance scenarios](../tests/git-workflow-scenarios.md) distinguish static checks,
+[Original acceptance scenarios](https://github.com/chingfhen/agent-core/blob/ed536d1096f444b1c1e7701529e671990e258813/tests/git-workflow-scenarios.md) distinguish static checks,
 isolated Git trials, fresh-agent source-loading trials, and live host/harness tests.
 Documentation-backed provider procedures are not proof of live provider operation.
 

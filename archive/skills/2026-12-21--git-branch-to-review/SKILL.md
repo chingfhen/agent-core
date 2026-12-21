@@ -12,6 +12,10 @@ disable-model-invocation: false
 
 # Git Workflow
 
+Historical source. For current behavior see [Git Workflow](../../../skills/git-workflow/SKILL.md)
+and [Git Stewardship](../../../skills/git-stewardship/SKILL.md). The operational
+references below are pinned to the last pre-transition revision.
+
 Briefly acknowledge skills and supporting references actually loaded at the earliest supported opportunity, grouping acknowledgements where practical.
 
 Manage the approved branch, task and review request as one coherent delivery. The
@@ -76,7 +80,7 @@ Verify checkout/worktree, remote fetch AND push destinations, current branch/HEA
 target, working tree/index, unpublished commits, and unfinished Git operations.
 Inspect relevant branch/review/CI policy. Fetch only with permitted remote access;
 otherwise identify freshness as unverified. Detect matching work before proposing
-a duplicate. See [Git operations](references/git-operations.md) when selecting
+a duplicate. See [Git operations](https://github.com/chingfhen/agent-core/blob/ed536d1096f444b1c1e7701529e671990e258813/skills/git-branch-to-review/references/git-operations.md) when selecting
 commands or handling divergence, dirty trees, and worktrees.
 
 ## 2. Agree scope once
@@ -165,7 +169,7 @@ delegation permissions.
 For substantial/multi-session work, prefer an authorized push and **draft PR/MR
 after the first meaningful committed checkpoint**. Small work can open a normal
 PR/MR once review-ready. Confirm destination, outgoing commits/diff, and publication
-effects before pushing; use [provider operations](references/providers.md) for
+effects before pushing; use [provider operations](https://github.com/chingfhen/agent-core/blob/ed536d1096f444b1c1e7701529e671990e258813/skills/git-branch-to-review/references/providers.md) for
 host capabilities. Draft means unfinished, not private or free of CI effects.
 
 Every managed PR/MR, including a draft, must link an existing or new project task,
@@ -179,7 +183,7 @@ link. Preflight this before editing where possible. No new task schema or regist
 
 The task preserves the actual human approval, scope, branch/target, progress,
 checks/gaps, and next permitted action. The PR/MR links it and is the human's
-primary review surface. Use the concise format in [review presentation](references/review-presentation.md):
+primary review surface. Use the concise format in [review presentation](https://github.com/chingfhen/agent-core/blob/ed536d1096f444b1c1e7701529e671990e258813/skills/git-branch-to-review/references/review-presentation.md):
 purpose, before/after, changed areas, consequential effects/risks, verification and
 gaps, task link, state, and next action. Surface consequential changes in the PR,
 not only in the task. On revisions summarize what changed since the prior review.
@@ -250,7 +254,7 @@ branch. Verify the provider's actual merge strategy, including squash or rebase,
 rather than assuming ancestry proves equivalence. A checked-out branch
 may be switched away from only when safe and authorized; never force or discard.
 Guard both local and remote ref deletion against concurrent movement as described
-in [Git operations](references/git-operations.md); retain the affected ref if
+in [Git operations](https://github.com/chingfhen/agent-core/blob/ed536d1096f444b1c1e7701529e671990e258813/skills/git-branch-to-review/references/git-operations.md); retain the affected ref if
 safe atomic deletion or concurrent-writer exclusion cannot be established.
 Protect unmerged/closed work, unexpected commits, dirty or occupied checkouts, and
 external branches. On uncertainty or unavailable permission, retain and report

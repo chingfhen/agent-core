@@ -57,7 +57,8 @@ access. Useful operations (supply explicit `--repo` and exact identifiers):
   Explicit `--head` avoids implicit pushing/fork creation. `--dry-run` is NOT a
   safe read-only preflight: the CLI documents that it may push Git changes.
 - `gh pr ready <number> --repo <owner/repo>` changes readiness, not merge approval.
-- After explicit merge approval, use the allowed strategy and
+- With explicit integration authorization for the reviewed scope and target,
+  use the allowed strategy and
   `gh pr merge <number> --repo <owner/repo> --match-head-commit <reviewed-sha>`.
   Do not add `--admin`, `--auto`, or `--delete-branch` incidentally. Explicitly
   approved post-merge cleanup is a separate, guarded operation after merge readback.

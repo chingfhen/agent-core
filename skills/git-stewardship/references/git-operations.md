@@ -21,22 +21,27 @@ git diff --cached
 git log --oneline <target-ref>..HEAD
 ```
 
-Resolve remote identity, not merely the name `origin`. Inspect relevant config
-when multiple push URLs, refspecs, hooks or submodules could change the operation.
+Resolve the actual Git root/worktree and remote identity, not merely the name
+`origin`. Inspect relevant config when multiple push URLs, refspecs, hooks or
+submodules could change the operation.
 Status and Git operation state must show no unresolved merge/rebase/cherry-pick.
 An unborn/detached HEAD needs an explicit starting-point decision. A clean status
 does not prove exclusive access: honor known concurrent writers and recheck HEAD
 and changes before mutation. Do not invent a global locking system.
 
-With remote access permitted, `git fetch <remote>` refreshes tracking refs, not
-the working branch. Without it, distinguish cached refs from observed remote state.
-Use `git ls-remote --heads <remote> <exact-ref>` when exact remote presence matters.
+Use `git ls-remote --exit-code <remote> refs/heads/<branch>` to inspect the exact
+remote head without changing local refs. With permission to fetch and when commit
+objects are needed, use an explicit branch refspec if the tracking mapping omits
+it, e.g. `git fetch --no-tags --no-recurse-submodules <remote> refs/heads/<branch>`.
+Fetch does not update the working branch. Use the observed SHA rather than a
+cached tracking ref or assuming `FETCH_HEAD` still belongs to your fetch. Do not
+change tracking configuration just to inspect a missing branch.
 Local-only work on another machine cannot be found by searching this machine.
 
 ## Create or resume
 
-After explicit skill invocation establishes an approved, unambiguous work package,
-validate with `git check-ref-format --branch <branch>` and confirm no conflicting
+After the request or applicable grant establishes approved branch scope,
+validate with `git check-ref-format refs/heads/<branch>` and confirm no conflicting
 local/remote branch. Create from the observed base SHA with `git switch --no-track
 -c <branch> <base-sha>`; this avoids treating the target as the push upstream.
 
@@ -51,9 +56,13 @@ git log --oneline <remote-branch>..<local-branch>
 ```
 
 Expected remote-only continuation commits can be fast-forwarded after verifying
-their scope and authorship context. Unexpected commits or divergence need
-reconciliation; no automatic reset, pull merge, rebase, or force-push. A date or
-legacy suffix on another person's branch is not adoption approval.
+their scope and context. In a suitable authorized checkout use
+`git merge --ff-only --no-autostash --no-overwrite-ignore <observed-sha>`.
+Unexpected commits, dirty overlap or divergence require comparison against the
+common base and both current versions, including actual staged/working files.
+Preserve recovery material before retiring superseded changes. No automatic
+reset, stash, rebase or force-push. A date or legacy suffix on another person's
+branch is not adoption approval.
 
 Only after explicit worktree approval and the required task record, use
 `git worktree add <authorized-path> <branch>` when isolation is useful and
@@ -62,13 +71,13 @@ forcing the branch into a second one. Do not relocate the human's dirty work or
 run a second writer in the same checkout. Verify the actual new cwd/HEAD before
 edits; submodules and nested repositories need their own authorized scope.
 
-Necessary updates from the approved target into a managed branch are included in
-managed delivery, distinct from divergence on that branch's own remote tracking
-ref. Verify the fetched target SHA, clean/owned index and absence of another writer
+When the route permits it, update a managed branch from its approved base only
+as needed. This differs from same-branch divergence or integrating the feature
+into the base. Verify the SHA, clean/owned index and absence of another writer
 before a history-preserving merge. Resolve conflicts by established intent, test
-the combined result, and report the new head. Ask about unresolved product/authority
-choices, not routine conflict markers. Never rewrite history or discard edits to
-make an update work. Preserve unfinished resolution in the task if blocked.
+the combined result and report the new head. Ask about unresolved intent or
+authority, not routine conflict markers. Preserve an unfinished resolution and
+record it in a task only if separately authorized.
 
 ## Worktree retirement
 
@@ -84,7 +93,7 @@ to remove another checkout or delete a branch. Before `git worktree remove <path
   publish the record before removal and arrange a surviving location for closure.
   A detached HEAD is not disposable merely because it has no branch name.
 - Remove without force only when no needed files remain. Verify both the path and
-  `git worktree list --porcelain`, then close the task's cleanup obligation. On
+   `git worktree list --porcelain`, then record the cleanup if requested. On
   uncertainty retain the checkout and record the exact next action. Do not prune
   arbitrary registrations or make the human perform routine cleanup.
 
@@ -100,11 +109,12 @@ commits. If the remote branch exists, inspect everything in `<remote-branch>..HE
 not just the last commit. For a first push, inspect all history newly published
 relative to the approved base/target; check for unintended secrets/artifacts.
 
-Use an explicit destination/refspec, for example:
+Use the verified source SHA and exact ref. For a remote with one verified push
+destination, an example scoped non-forced update and readback are:
 
 ```text
-git push --set-upstream <remote> HEAD:refs/heads/<approved-branch>
-git ls-remote --heads <verified-push-url> refs/heads/<approved-branch>
+git push --no-mirror --no-follow-tags --recurse-submodules=no <remote> <reviewed-sha>:refs/heads/<approved-branch>
+git ls-remote --exit-code <verified-push-destination> refs/heads/<approved-branch>
 ```
 
 Recheck the local branch/HEAD immediately before push. Never rely on implicit
@@ -112,9 +122,13 @@ upstream configuration to select the write destination. Read back the actual pus
 destination, not the remote name's potentially different fetch URL. If multiple
 push URLs exist, each destination needs authorization and independent readback;
 do not silently publish to additional repositories. Use secure existing transport
-configuration without exposing credential-bearing URLs. Check readback against
-the intended SHA. On a rejected or uncertain push, inspect remote state
-and report what happened; do not retry with force or change the destination.
+configuration without exposing credential-bearing URLs. Prevent configured
+effects outside scope, including unintended push options. Check readback against
+the intended SHA or confirm ancestry if the remote has advanced. An ordinary
+fast-forward check does not enforce exact expected-head equality or expected
+absence on branch creation. Use a supported exact guard if required, or defer
+the write. On a rejected or uncertain push, inspect remote state before
+retrying; don't retry with force or change the destination.
 
 ## Recovery
 
@@ -123,10 +137,10 @@ PR or search source repository+branch+target before retrying a timed-out creatio
 an error may follow a successful remote mutation. Report existing work and the
 blocked step. Don't delete worktrees, branches, or local changes as cleanup without
 authorization. After verified merge, cleanup of the exact managed local/remote
-branches is allowed only under the explicitly approved package and the guarded
-conditions in the main skill. Protect against a branch moving between inspection
-and remote deletion: use a provider-supported expected-old-ref guard, or an
-atomic Git deletion lease bound to the verified merged head when supported and
+branches needs specific approval, verified integration for the merge strategy
+and no loss of unique work or needed continuation. Protect against movement
+between inspection and remote deletion with a provider-supported expected-old-ref
+guard or an atomic Git deletion lease bound to the verified merged head when supported and
 permitted. If an atomic guard is unavailable, retain the remote branch and report
 the limitation instead of an unguarded delete. For a local ref, first ensure no
 worktree or concurrent writer can use it, then use a supported atomic compare-and-

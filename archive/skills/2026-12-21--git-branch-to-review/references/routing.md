@@ -1,5 +1,8 @@
 # Optional repository routing
 
+Historical template. The current Git Workflow skill does not generate an
+AGENTS.md block; existing project-owned gates still apply.
+
 Read only for requested Git Workflow setup/refresh. This skill owns the
 GIT WORKFLOW marker pair in an explicitly confirmed repository's AGENTS.md.
 Setup is separate from branch approval, skill publication, and ordinary use.

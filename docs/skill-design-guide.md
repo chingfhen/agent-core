@@ -232,7 +232,7 @@ execution and consequential approval do not require standalone skills.
 | `project-tasks` | `manage-project-tasks` |
 | `project-docs` | `maintain-project-docs` |
 | `knowledge-base` | `maintain-knowledge-base` |
-| `git-workflow` | `git-branch-to-review` |
+| `git-branch-to-review` | `git-workflow` for consequential delivery and review; `git-stewardship` for routine Git (`git-workflow` was also the pre-rename ID in November 2026). |
 | `readability`, `improve-readability`, `human-readability` (review candidate) | `human-understanding` |
 | `learning` | `human-learning` |
 | `approval-gate`, `review-before-approval` | Retired; applicable authorization boundaries remain |

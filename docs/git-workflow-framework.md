@@ -6,10 +6,12 @@ updated: 2026-12-21
 
 # Git Workflow — Stewardship and Delivery Framework
 
-**Status: finalized design; implementation requires separate approval.** The
-[existing Git Workflow contract](git-workflow-design.md) and installed skills
-still govern today's operation. This design creates no standing grants and makes
-no changes to guidance, infrastructure, or installed skills.
+**Status: implemented in canonical source.** The
+[Git Stewardship](../skills/git-stewardship/SKILL.md) and
+[Git Workflow](../skills/git-workflow/SKILL.md) packages define actual behavior.
+Source, harness publication and model behavior are separate. The
+[older contract](git-workflow-design.md) is historical. This framework grants
+no standing permission.
 
 The agent owns routine Git from the first relevant freshness check through
 verified delivery. The human should be able to tell from a phone what the agent
@@ -107,7 +109,7 @@ unverified” when that is what the evidence supports. A scoped access failure
 blocks only work depending on the missing state.
 
 **When Git state conflicts.** Reuse [guarded Git
-operations](../skills/git-branch-to-review/references/git-operations.md).
+operations](../skills/git-stewardship/references/git-operations.md).
 Compare the common base, both relevant histories and actual staged/working
 changes. Distinguish working-tree overlap, divergence on the *same branch*,
 and base-to-feature updates. Choose safe history-preserving reconciliation
@@ -212,8 +214,8 @@ effects even if the user authorizes them together.
 
 ### Managed review and integration
 
-Reuse the existing [provider](../skills/git-branch-to-review/references/providers.md)
-and [review](../skills/git-branch-to-review/references/review-presentation.md)
+Reuse the [provider](../skills/git-workflow/references/providers.md)
+and [review](../skills/git-workflow/references/review-presentation.md)
 references. Use the PR/MR as the primary review surface; give purpose, scope,
 material effects and checks/gaps tied to the revision. Link permitted
 continuation context when useful. Draft a useful safe checkpoint for substantial

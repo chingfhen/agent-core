@@ -99,6 +99,7 @@ class WorkspaceContractTests(unittest.TestCase):
             ROOT / "docs/skills-catalog.md",
             ROOT / "docs/skill-design-guide.md",
             ROOT / "docs/git-workflow-design.md",
+            ROOT / "docs/git-workflow-framework.md",
             ROOT / "docs/agent-core-operating-manual.md",
             ROOT / "tests/workspace-workflow-scenarios.md",
             ROOT / "tests/knowledge-base-scenarios.md",
@@ -108,7 +109,7 @@ class WorkspaceContractTests(unittest.TestCase):
         ]
         for skill in ("agent-builder-retrieve", "agent-builder-sync", "manage-project-tasks", "maintain-project-docs", "maintain-knowledge-base",
                        "run-and-manage-python", "improve-agent-workflows", "workspace-setup",
-                       "git-branch-to-review", "learning-notebook", "blind-comparison"):
+                       "git-stewardship", "git-workflow", "learning-notebook", "blind-comparison"):
             files.extend((ROOT / "skills" / skill).rglob("*.md"))
         for source in files:
             # Fenced examples contain deliberately fictional workspace paths.
@@ -135,7 +136,6 @@ class WorkspaceContractTests(unittest.TestCase):
             "maintain-knowledge-base/references/routing.md": "KNOWLEDGE BASE",
             "run-and-manage-python/references/routing.md": "PYTHON ENVIRONMENTS",
             "improve-agent-workflows/SKILL.md": "AGENT LESSONS",
-            "git-branch-to-review/references/routing.md": "GIT WORKFLOW",
             "learning-notebook/SKILL.md": "LEARNING NOTEBOOKS",
         }
         for relative, marker in owners.items():

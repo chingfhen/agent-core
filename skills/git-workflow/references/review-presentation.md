@@ -29,7 +29,7 @@ migration, recovery and user-visible effects; say none identified when appropria
 Actual checks and results, failed or missing checks, and remaining uncertainty.
 
 ## Continuation
-Task: accessible task link, unless the human explicitly opted out.
+Task: accessible continuation link, when requested, available and permitted.
 State: work in progress / ready for human review; meaningful unfinished work.
 Next: branch-based cue for revision, pause, or explicitly approved merge.
 ```
@@ -42,8 +42,9 @@ ready, approved and merged; never present pending/queued integration as complete
 
 The agent's accompanying message is a short receipt: direct clickable PR/MR URL,
 source → target, head, before/after, checks/gaps, task reference, and explicit
-uncommitted/unpushed state. Suggest the host's **Files changed / Changes** view and
-branch-name cues such as “revise [branch]” or “merge [branch] into [target].”
+uncommitted/unpushed state. The host's **Files changed / Changes** view is
+available from that link. Accept ordinary task or PR references on resume;
+don't require the human to remember a branch name.
 Do not make the human inspect local Git state to understand the handoff. If task
 and PR have different audiences, link only what their access permits and do not
 copy restricted content. A branch-local task link must remain retrievable before
