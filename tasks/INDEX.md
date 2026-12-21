@@ -2,15 +2,14 @@
 
 ## Now
 
+- [Design trustworthy agent-managed Git delivery across harnesses](2026-12/agent-observability/2026-12-03--trustworthy-git-and-continuation.md) — Active · Highest priority among the three newly organized threads; finish technical design for remote freshness, conflict reconciliation, task agreement persistence (reconcile current Sync gates), and verified delivery; production approval pending.
+
 - [Synchronize Pi and OpenCode Shortcuts](2026-10/2026-10-28__synchronize-pi-opencode-shortcuts.md) — Active. Next action: test the trial model picker and agent-cycle bindings, F2/F3 and thinking visibility.
 
 ## Next
 
-- [Design Ambitious Thinking and Ambitious Execution](2026-12/playground/2026-12-16--design-ambitious-and-experimental-building.md) — Active · Two separate portable skills approved in principle; next: develop contracts, direct execution/briefing and autonomy boundaries; human review before production edits.
-- [Design and establish the Playground workspace](2026-12/playground/2026-12-16--design-playground-workspace.md) — Active · Architecture/stack direction approved; refine rapid prototyping guidance, naming, Git safeguards, isolation and mobile preview/lifecycle with Infra before provisioning.
-- [Equip the shared agent workspace for autonomous builds and verification](2026-12/playground/2026-12-16--equip-shared-agent-workspace.md) — Active · Workspace Infra owner; consolidate Exa MCP + Context7 and browser/tool readiness, recovery and verification; live provisioning requires approval.
+- [Design Ambitious Thinking and Ambitious Execution](2026-12/playground/2026-12-16--design-ambitious-and-experimental-building.md) — Active · Two distinct portable skills approved in principle; develop contracts, direct execution/briefing, creative and execution autonomy; human review before production edits.
 
-- [Design trustworthy agent-managed Git delivery across harnesses](2026-12/agent-observability/2026-12-03--trustworthy-git-and-continuation.md) — Active · Sequence 2: develop technical design and rollout proposal starting with remote handoff visibility and overlapping local/GitHub task edits. Production approval and Mobile acceptance pending.
 - [Reliable multi-harness skill sync, safe retirement and session handoff](2026-12/skill-design/2026-12-10--retire-unused-skills.md) — Active · Sequence 1: source implementation delivered to main; Linux/Windows CI passed; next: separately authorized selected-harness adoption and fresh-session validation.
 - [Introduce Adaptive Delegation](2026-12/delegation/2026-12-10--adaptive-implementation-delegation.md) — Active · Sequence 3: canonical source and research delivered on main; next: safe installed-copy retirement, separately authorized adoption and ordinary-use observation.
 - [Refine Grilling for high-value human decisions](2026-12/skill-design/2026-12-10--refine-grilling.md) — Active · Sequence 4: proactive selectable-question source delivered on main; next: observe harness adoption or authorize runtime validation.
@@ -21,7 +20,6 @@
 
 - [Redesign YAGNI around total simplicity](2026-12/skill-design/2026-12-10--redesign-yagni.md) — Active · Runtime-behavior refinement implemented on main; next: observe activation and decision behavior after harness adoption, or separately authorize representative validation.
 - [Improve System Operations through reusable operational capabilities](2026-12/system-operations/2026-12-10--capability-oriented-system-operations.md) — Active · Review real operational friction and reusable capabilities; preserve existing pilot and authorization boundaries.
-
 
 ## Later
 
