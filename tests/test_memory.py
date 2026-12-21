@@ -192,9 +192,9 @@ class ReadTests(MemoryFixture):
         def check():
             return self.call("validate", paths=["tasks/brief.md"], index="tasks/INDEX.md")["status"]
         self.assertEqual("complete", check())
-        self.index.write_text("## Later\n" + self.line)
+        self.index.write_text("## Later\n" + self.line, encoding="utf-8")
         self.assertEqual("incomplete", check())
-        self.index.write_text("## Now\n" + self.line + "\n" + self.line)
+        self.index.write_text("## Now\n" + self.line + "\n" + self.line, encoding="utf-8")
         self.assertEqual("incomplete", check())
         pkg = self.docs / "review-job"
         pkg.mkdir()
