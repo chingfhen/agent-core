@@ -6,8 +6,6 @@
 
 ## Next
 
-- [Redesign Resource-Aware Execution as a Personalized Execution Advisor](2026-12/skill-design/2026-12-21--redesign-resource-aware-execution-advisor.md) — Blocked · Local source verified; the skill is unselected. Await separate adoption approval to verify manual attachment, model discovery and uninvoked behavior on Mobile.
-
 - [Design Ambitious Thinking and Ambitious Execution](2026-12/playground/2026-12-16--design-ambitious-and-experimental-building.md) — Active · Two distinct portable skills approved in principle; develop contracts, direct execution/briefing, creative and execution autonomy; human review before production edits.
 
 - [Reliable multi-harness skill sync, safe retirement and session handoff](2026-12/skill-design/2026-12-10--retire-unused-skills.md) — Active · Sequence 1: source implementation delivered to main; Linux/Windows CI passed; next: separately authorized selected-harness adoption and fresh-session validation.

@@ -6,8 +6,8 @@
 
 ## Current
 
-**Priority:** Next
-**Status:** Blocked
+**Status:** Closed
+**Closure Reason:** Completed — source delivery, with Mobile adoption and representative-use validation explicitly deferred by the human.
 **Goal:** Help the human accomplish ambitious undertakings excellently and, preferably, without interruption by advising *before execution* on a feasible allocation of intelligence and available resources, using personal resource knowledge, benchmark evidence, actual workstation capabilities and cumulative execution experience. Avoid burdening the executor with an ongoing resource-optimization workflow.
 
 **Deliverables:**
@@ -20,13 +20,13 @@
 
 **Chosen Direction:** Interactive, request-only *pre-execution advisor*, not a continuous optimizer or a mandatory Ambitious Execution prerequisite. Optimize verified accomplished work, not cheap tokens. Prefer uninterrupted completion, with recoverability as a contingency; for planning assume each confirmed subscription begins with a full available allowance (including a fresh five-hour window where that is the actual provider constraint), unless contrary current evidence is supplied. Use LiveBench 2.0 as the preferred single external capability signal, direct local evidence when more relevant, and a short, practical list of eligible candidate models rather than global rankings. Main and subagent selection both belong in resource advice. The skill owns its one KB artifact and its packaged helper; Agent Builder still owns authorized persistence mechanics. Native harness and provider controls remain where they belong. Human explicitly wants **model-triggered invocation disabled for now**; they will manually invoke the skill separately before actual execution.
 
-**Current State:** The human approved the production redesign, the manual-only exception and one helper. The local implementation replaces the skill and framework in place, documents the private-profile workflow, and checks the source contract and nested package. The skill is still unselected. Source results are recorded in section 7; section 9 preserves the dated investigation. Mobile attachment, behavioral effectiveness, personal entitlements and independent meters remain unverified.
+**Outcome:** Commit `96a4ec3` implements the approved advisor, manual-only exception, framework and one packaged helper. Source checks and public smoke results are recorded in section 7. The skill remains unselected. The human accepted deferral of Mobile adoption and representative-use validation for closure; Mobile attachment, behavioral effectiveness, personal entitlements and independent meters remain unverified.
 
-**Next Action:** Obtain separate approval for delivery/adoption. On the actual OpenCode Mobile/Sprite setup, verify the intended copy loads via deliberate attachment, is absent from model discovery, and does not trigger during ordinary uninvoked work. Then validate the first-use workflow, confirmed route selection and reuse on representative work within separately approved scope.
+**Next Action:** None in this closed task. If the human later authorizes adoption, use the deferred Mobile checks in section 7.
 
-**Blockers:** Manifest selection and installation for Mobile validation are not authorized. If the actual client lacks a working manual attachment path, adoption remains pending. Neither source checks nor the human's prior cross-subscription dispatch report establish actual Mobile activation, separate allowances or recovery.
+**Deferred limitations:** Manifest selection, installation, Mobile validation and representative use have not been performed. If the actual client lacks a working manual attachment path, adoption remains pending. Source checks and the prior reported dispatch do not establish Mobile activation, separate allowances or recovery.
 
-**Permission Boundary:** The human authorized section 7 source implementation and verification, the named task and index update, and a local commit on `main`. Pushing the implementation, selecting or installing the skill, creating the private profile, provider/configuration changes and inference trials require separate approval. Ownership of profile content and scripts grants no independent write or spending authority.
+**Permission Boundary:** The human authorized source implementation, verification, task closure and push to `main`. Selecting or installing the skill, creating the private profile, provider/configuration changes and inference trials require separate approval. Ownership of profile content and scripts grants no independent write or spending authority.
 
 ## 1. Why replace rather than extend the existing skill?
 
@@ -128,7 +128,7 @@ Boundaries:
 - Ten deterministic LiveBench tests passed: all seven headers, exact ID and same-release joins, cost math, missing/zero/invalid data, duplicate IDs, required and optional failure behavior, bounded fetch handling, CLI and Python 3.10 syntax.
 - The bounded public smoke check verified the board's December 16 pin and compared `gpt-6.2-sol` and `deepseek-v4.1-flash-1214` in Coding and Long Agentic. The helper emitted four rows with the correct source/date, published notes and no warnings. Coding scores/counts/normalized USD matched the published assets at 77.8/22/2.506 and 67.3/22/0.437; Long Agentic matched at 63.6/18/6.406 and 45.8/18/1.899 (costs rounded).
 
-**Mobile acceptance after separate approval:** Check the actual Mobile/Sprite version and that `@resource-aware-execution` or a manual picker attaches the intended source, model discovery omits it, and ordinary uninvoked work does not trigger it. If there is no working manual path, keep adoption pending; re-enabling model discovery needs explicit approval. With covering permissions, check first-use questions, read-only discovery, compact lookup, operator model/effort selection versus actual worker override, and authorized profile creation/reuse. Validate only decision-changing worker dispatch under an explicitly approved probe; neither dispatch nor benchmarks establish separate billing or automatic recovery. Prefer a verified real undertaking followed by a similar advisory request. Keep the task open until acceptance or explicit deferral.
+**Mobile acceptance deferred by the human:** After separate approval, check the actual Mobile/Sprite version and that `@resource-aware-execution` or a manual picker attaches the intended source, model discovery omits it, and ordinary uninvoked work does not trigger it. If there is no working manual path, keep adoption pending; re-enabling model discovery needs explicit approval. With covering permissions, check first-use questions, read-only discovery, compact lookup, operator model/effort selection versus actual worker override, and authorized profile creation/reuse. Validate only decision-changing worker dispatch under an explicitly approved probe; neither dispatch nor benchmarks establish separate billing or automatic recovery. Prefer a verified real undertaking followed by a similar advisory request.
 
 ## 8. Source and behavior acceptance scenarios
 
