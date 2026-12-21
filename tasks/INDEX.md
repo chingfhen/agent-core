@@ -6,7 +6,7 @@
 
 ## Next
 
-- [Redesign Resource-Aware Execution as a Personalized Execution Advisor](2026-12/skill-design/2026-12-21--redesign-resource-aware-execution-advisor.md) — Active · Next; vet and refine the human-approved manual pre-execution advisor, skill-owned resource profile and lookup tools against the superseded design; production and adoption approval gates remain.
+- [Redesign Resource-Aware Execution as a Personalized Execution Advisor](2026-12/skill-design/2026-12-21--redesign-resource-aware-execution-advisor.md) — Active · Next; design reviewed, awaiting production approval for the manual advisor, one LiveBench helper and resource-profile workflow. Mobile adoption remains separate.
 
 - [Design Ambitious Thinking and Ambitious Execution](2026-12/playground/2026-12-16--design-ambitious-and-experimental-building.md) — Active · Two distinct portable skills approved in principle; develop contracts, direct execution/briefing, creative and execution autonomy; human review before production edits.
 
