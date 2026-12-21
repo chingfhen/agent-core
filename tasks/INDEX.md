@@ -2,7 +2,7 @@
 
 ## Now
 
-- [Design trustworthy agent-managed Git delivery across harnesses](2026-12/agent-observability/2026-12-03--trustworthy-git-and-continuation.md) — Active · Now; paired Git Stewardship + Git Workflow framework drafted with explicit persistence, scoped permission and start/end observability; human design review and separate production approval next.
+- [Design trustworthy agent-managed Git delivery across harnesses](2026-12/agent-observability/2026-12-03--trustworthy-git-and-continuation.md) — Active · Now; design finalized and implementation brief ready; explicit production-edit and source-delivery authorization next.
 
 - [Synchronize Pi and OpenCode Shortcuts](2026-10/2026-10-28__synchronize-pi-opencode-shortcuts.md) — Active. Next action: test the trial model picker and agent-cycle bindings, F2/F3 and thinking visibility.
 

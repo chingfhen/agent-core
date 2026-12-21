@@ -6,188 +6,260 @@ updated: 2026-12-21
 
 # Git Workflow — Stewardship and Delivery Framework
 
-## Status and purpose
+**Status: finalized design; implementation requires separate approval.** The
+[existing Git Workflow contract](git-workflow-design.md) and installed skills
+still govern today's operation. This design creates no standing grants and makes
+no changes to guidance, infrastructure, or installed skills.
 
-**Status: design baseline, not implemented.** The human approved the paired-skill direction, proactive start/end observability, opinionated defaults, explicitly authorized persistence, and non-AGENTS.md implementation on December 21, 2026; authorized this framework and originating task checkpoint, not production skill edits, installation, consumer guidance changes, standing repository grants or live trials. The detailed contracts below are the steward's recommended design for review before production changes, not new operative permissions. This is the intended successor to the [existing Git Workflow design](git-workflow-design.md) and `git-branch-to-review`, which remain the implemented/legacy contract until an approved transition. Preserve compatible existing work and stricter project policy.
+The agent owns routine Git from the first relevant freshness check through
+verified delivery. The human should be able to tell from a phone what the agent
+is working from, what reached the agreed destination, and what still needs a
+decision, then continue elsewhere without looking up a branch or PR number.
 
-**Goal:** When the human asks an agent to do repository work, the agent owns routine Git mechanics and trustworthy delivery within actual authority. The human can work from OpenCode Mobile, ChatGPT, CLI or desktop, switch between agents/machines, and understand what is current, where work lives, what was published, and what needs a decision without operating Git themselves.
+## Ownership and activation
 
-It is not sufficient that code or documentation was edited, or even committed locally. Completion of a delivery depends on its agreed destination and verified actual state. Conversely, discussion, read-only review, deliberately local work, or blocked publication must not trigger unsolicited writes. Use minimal communication and operations to make the consequential differences visible. Git is coordination infrastructure, not a workflow the human must learn.
-
-## Architecture: two complementary jobs
-
-The names `git-stewardship` and `git-workflow` are the proposed production names. Both portable, model-discoverable, installable through the existing Agent Core skill manifest and callable explicitly. Keep the familiar Git Workflow invocation as a recovery cue. Stewardship is frequent/lean and largely autonomous; Workflow is conditional and decision-oriented. They are peers, not a generic orchestrator plus mandatory subroutine.
-
-| Owner | Question it answers | Owns | Does not own |
-| --- | --- | --- | --- |
-| **Git Stewardship** | Is the relevant repository current, safely usable, and in the agreed delivery state? | Git context inspection; freshness and safe local reconciliation; routine scoped branch/ref operations, commits, pushes, and host readback; start/end and material checkpoint visibility. Executes established routes. | Choosing new consequential delivery authority, PR review/integration decisions, task content, approval to publish or deploy. |
-| **Git Workflow** | Where and under what agreement should this work be delivered and reviewed? | Establish/recover delivery routes and scope; meaningful selectable questions; one-time and standing agreement requests; task-specific continuity obligations; draft/review-ready PR/MR lifecycle, review evidence, permitted integration and cleanup policy. | A second implementation of Git mechanics; general task/index maintenance; registering repositories or inventing permission grants. |
-| Agent Builder Retrieve | What work and authority are relevant? | Logical project, task and context retrieval; next-action preflight and current source selection. | Git mutation or automatic save. |
-| Agent Builder Sync | What explicitly requested durable context should change? | Authorized task/index, project docs and permission-owner maintenance, consistency and guarded writes. | Inferring a Git agreement, selecting publication routes, general autonomous capture. |
-| Git / code host | What actually exists now? | Real repository identity, refs, commits, diff, requests, merge results, protection and check state. | Human intent/authority or semantic proof of correct behavior. |
-| Agent Workspace Infra | Is the local workspace mechanically ready? | Deterministic inventory, safe startup/status/fetch/pull helpers, runtime availability. | Choosing what to commit or publish, deciding scope, resolving semantic conflicts, or judging human authorization. |
-| Domain/verification workflow | Is the change appropriate and sufficiently verified? | Implementation, acceptance and proportionate checks. | Incidental publication, merge or deployment authorization. |
-
-**One owner per responsibility.** Stewardship is the normal entry point for repository-dependent execution. If the delivery agreement is missing, material scope changes, or a managed review request needs lifecycle judgment, involve Workflow for that decision; reuse the inspected context. Workflow can be the direct entry point for a delivery/PR request and uses Stewardship's established mechanics when needed. Once an agreement is settled, execute within it without bouncing between skills. A direct Workflow entry does not require a ceremonial re-load of Stewardship if the relevant procedure/state is already available. Keep the substantive operational rules in one owner; other skills state the handoff and consume evidence.
-
-Do not rely on a new managed AGENTS.md section for activation, store active state in AGENTS.md, or modify project/global guidance as part of installation or ordinary use. Respect existing independently owned instructions, including any legacy Git block; a new skill does not nullify binding restrictions. Future migration of stale guidance is separately approved, not part of this framework rollout by default.
-
-## Opinionated defaults
-
-These are workflow defaults, **not standing permission to mutate or publish**. Explicit current instructions and applicable policies win.
-
-- **Proactive entry and finish:** for meaningful repository-dependent work, identify relevant repository/ref and fresh state before relying on it; inspect publication and local residue at the end. Check only relevant code/context repositories, independently. Read-only or non-repository conversation needs no ceremony or Git mutations.
-- **Reconcile before action:** prefer safe fast-forward on an understood, authorized checkout. Fetch/remote read before consuming possibly stale state, and recheck relevant state before publishing. A startup sync or local clean status alone is not proof of freshness. Do not blindly pull all repositories, stash, reset, rebase, force-push or discard another writer's work.
-- **Delivery is active ownership:** when a destination is authorized and the scoped work is suitable, commit and publish at meaningful checkpoints and completion. Do not wait for a separate "git push" reminder. Use explicit verified targets. A local-only task is an intentional exception or a surfaced blocker, not an unnoticed default.
-- **Simple route first:** if a verified standing direct-delivery policy covers the requested change, reuse it; don't create an unnecessary branch, PR, or task file. If none covers the change, recommend the simplest safe route and get the missing authorization. Significant changes, review needs, multiple sessions or risky integration favor an appropriately scoped review branch/PR; do not mandate PRs for every edit. Direct main versus PR is not a universal policy encoded in either skill.
-- **Review is separate from integration:** default to review-only when a PR is selected unless integration is explicitly authorized. The human may authorize integration upfront after required conditions, or separately after review. Required checks/reviews and protections always prevail.
-- **Portability and small working sets:** native Git or existing provider access; no mandatory new command wrapper, service, database, branch registry, global hook, worktree scheme, forced task schema or logging service. Read specialist references only for applicable work. Prefer one inexpensive decision and concise visibility over frequent approvals, receipts or network probes.
-- **Side effects are real:** publishing to a private repo is still publication; a draft PR is not private. CI, previews, cost, production deploys and data visibility may differ by ref. Know consequential effects before the affected action; merging is not deployment authority. Don't infer grants from credentials, repository names, default branches, infrastructure inventory, prior technical success or model autonomy.
-
-## Durable decisions: route preference, permission, task, live reality
-
-Resolve repository identity (host/account/repository), role and allowed scope independently of cwd and current branch. Distinguish four claims; a branch name or default target never proves permission.
-
-| Claim | Canonical home and behavior |
+| Owner | Contract |
 | --- | --- |
-| Standing repo/project route and policy | Existing applicable repository/project delivery policy or human-owned guidance; prefer an existing source. For a permanent route **and** its granted operations, keep the actionable terms together in the confirmed permission owner where practicable. A route preference without approval remains a preference. |
-| Standing authority | Agent Builder's established [standing intent and permissions](../skills/agent-builder-sync/references/behaviors.md) contract. Re-read applicable current authority before reliance. `permissions.md` is an optional confirmed workspace authority if no suitable owner exists and initialization is approved; not mandatory, not a new Git-specific registry, and not currently assumed to exist. |
-| One-off/task delivery agreement | Actual explicit human instruction and, when continuity matters and saving is authorized, existing project task in the independently routed context. Record the scope, not a permanent grant. For short standalone work, the current agreement plus verified published result is sufficient. |
-| Branch, SHA, remote status, PR/checks | Live Git/host; recover task pointers but verify them against actual state. Task records and historical links are not current checkout or review evidence. |
+| **Git Stewardship** (`git-stewardship`, new) | Own task-relevant Git state and routine reconciliation, commits, pushes and evidence. Handle ordinary direct delivery end to end, including a straightforward missing permission question. |
+| **Git Workflow** (`git-branch-to-review`, retained ID) | Establish a consequential delivery arrangement, recover one when it materially changes, or manage a branch-to-review and integration lifecycle. Connect explicitly requested continuation to Agent Builder. |
+| **Agent Builder Retrieve** | Resolve missing workspace, task and authority context for the next action. Reuse adequate context; an exact target with clear instructions needs no task search. |
+| **Agent Builder Sync** | Own requested durable context and permission maintenance, including task meaning, navigation and guarded saves. Use at an explicit save boundary. Git delivery verifies publication at the separately authorized destination. |
+| **Agent Workspace Infra** | Own inventory, lifecycle, and deterministic readiness/sync helpers. Its results are evidence scoped to checkouts, refs and time. It cannot decide what to commit, reconcile intent or grant publication permission. |
 
-**Answer to “where do defaults go?”** A workspace with an established `permissions.md` may put approved repo-specific routine delivery terms there, in a concise section for the exact repository and role. If existing applicable permissions or project policy live elsewhere, use that owner rather than duplicating a grant. Normal Agent Builder routing and bounded lookup find the applicable original. No new AGENTS.md block or implicit owner initialization; if there is no reliably locatable authorized owner, ask for scoped current permission and propose an optional owner setup separately. Where established setup requires an AGENTS.md pointer, honor it; do not create an unlinked file or circumvent that rule merely to avoid editing guidance. The human's current preference is not to touch AGENTS.md, so defer such setup unless separately approved. This framework establishes no actual repo defaults.
+The skills are independent entry points, not a chain. Stewardship owns the
+specialist Git mechanics; Workflow can use ordinary Git directly and consult
+Stewardship only when those mechanics are needed. A PR-first request can start in
+Workflow. A known route, or a routine question such as “May I push this docs
+change to `main`?”, needs no Workflow, Retrieve, Sync, or Grilling load merely
+to proceed. Reuse checks and task context already in the conversation. No
+generic orchestration, shared agreement format, or rule requiring both loads.
 
-Illustrative future **standing agreement** only (not a grant):
+Keep the human-facing names **Git Stewardship** and **Git Workflow**. Retaining
+`git-branch-to-review` preserves exact invocations and live guidance such as
+TripVerge's. “Use Git Workflow” remains a natural-language cue. On OpenCode V2,
+the exact manual forms are `@git-stewardship` and `@git-branch-to-review` when
+available. A cue repairs missed inspection, delivery or routing within existing
+authority; naming a skill alone doesn't authorize Git/host writes or saving.
+Descriptions advertise jobs; they cannot guarantee selection. No AGENTS.md
+activation block, hook, or config change. Honor existing repository guidance,
+including stricter explicit-invocation, task-write and merge requirements.
 
-- Repo identity: `github.com/<owner>/<context-repo>`, context role.
-- Routine destination: `main` for explicitly requested, scoped task/docs maintenance.
-- Allowed Git actions: relevant read/fetch, safe reconciliation, scoped commit and push to that exact destination; no unrelated changes, new code repositories, merge, forced update or deployment authority.
-- Scope/account, provenance (human's explicit durable approval), applicable constraints and expiry/withdrawal as needed.
+## Default delivery and authority
 
-A code repository might instead have a standing preference for feature branch + draft PR, review-only. A task for a small fix may explicitly choose direct delivery instead, **only** if the human has authorized that route and applicable policy allows it. A temporary exception does not rewrite the standing policy. The same default need not apply to app, context, KB or playground. Ask about changing persistent defaults only when the human wants a durable change; use Sync's Behaviors reference and existing owner (including explicit save and publication authority). Do not promote session permission into a future grant.
+- Reuse a current instruction or applicable route and grant. Choose the simplest
+  permitted outcome: direct for small work with a known safe target, review for
+  changes needing review, branch-only when the branch is the requested result.
+  Neither `main` nor a PR is a universal default. A plain edit request without
+  publication authority can proceed locally on a suitable checkout; surface the
+  delivery gap early if it matters. If a decision affects the base or where edits
+  are safe, resolve it before editing. Local-only and read-only requests stay in
+  that scope.
+- When the delivery already authorizes commitment and publication, do both at
+  completion and at useful, suitably scoped checkpoints. No second “push it”
+  instruction. A push request for existing commits does not authorize committing
+  dirty files; a commit request does not authorize a push. Verify the work to
+  the standard of its destination; a draft checkpoint needn't be ready for
+  direct delivery. Account for actual CI, previews, audience, cost and
+  deployment effects; even a draft or private repository can have external
+  effects. Applicable protections prevail.
+- Route preferences live with project policy; standing permission lives at its
+  [confirmed current owner](../skills/agent-builder-sync/references/behaviors.md).
+  Recheck an applicable grant before reliance and stop on withdrawal or material
+  uncertainty. A task can record a specific actual approval with provenance and
+  scope; a plan, branch name, PR comment, technical access or past success cannot
+  grant or restore authority. Do not promote an exception into a lasting default.
+  A new lasting grant or permission store uses existing Agent Builder rules
+  only on explicit request; nothing to initialize during ordinary Git work.
 
 ## Git Stewardship — intended skill contract
 
-**Job:** keep task-relevant Git work fresh, safe, published as agreed and inspectable. Proactively apply when starting/resuming repository-dependent execution, dealing with a remote-update/pull or commit/push, or finishing relevant repo changes. Understand "pull", "what branch are we on?", "has this been pushed?", "can you see ChatGPT's changes?", and explicit Stewardship invocation as stage-appropriate work. Use judgment: status/explanation/review-only requests inspect/report, do not mutate; explicit pull/commit/push is scoped to that action and does not imply other actions.
+**Description direction:** “Use when starting or resuming work that depends on
+a live Git branch, when finishing repository changes, or for pull, branch
+status, commit or push requests. Check freshness, handle authorized updates
+and delivery, and show where the result actually landed.”
 
-### At entry
+**Before meaningful work.** Identify the actual repository, checkout and
+working ref and, where known, destination. Inspect the working tree, index and
+unfinished operations as relevant. Check only the remote refs needed for this
+work: the branch's own upstream, any relevant base, and the actual push target
+when they differ. One relevant observation suffices for the same work until a
+meaningful change, interruption or publication boundary warrants a recheck.
+A fixed snapshot, local-only explanation or unrelated task needs no remote
+probe. Cached tracking refs, a clean tree and generic Start success alone
+cannot establish freshness. Reuse a recent verified result if it covers the
+exact checkout/ref and still answers the question. Narrow fetch mappings can
+hide feature branches: query or fetch the exact ref for this operation, without
+rewriting persistent config. For inspection-only, do not change branch, files
+or refs; use a remote read without fetch when current remote state is needed.
 
-1. Resolve the logical project/work, exact repository identity, starting and working ref, expected target, applicable standing/local constraints and the existing delivery agreement. Retrieve only necessary task/context; if already clear do not re-read irrelevant sources. Verify context and application separately. A host-only reader/writer has a remote ref, not a local checkout; report that fact.
-2. Inspect actual checkout/HEAD, fetch vs push destinations (including separate URLs), working/index/unpushed state, unfinished Git operations and shared/active worktree constraints as relevant. Inspect current remote state via permitted fetch or exact provider read; a cached tracking ref/clean tree alone cannot establish freshness. Fetch is not pull; do not call it a pull. Compare the relevant working/ref/base state. Use current remote reads directly when host-only. Network unavailable: identify what was checked, which state is unverified and what dependent action cannot be safe.
-3. For clean or understood separable state, safely fast-forward/select the already authorized branch as applicable. Do not invent worktrees, switch away with unknown changes, or substitute a different repository. If route/target/authority is consequentially missing, Workflow resolves it before affected edits/publication, not Git guesses. For an explicit read-only request, report current state without branch switching/reconciliation.
-4. Communicate promptly, before substantial work: actual repository/ref (or source→target), whether up-to-date, pulled/fast-forwarded, fetched but not integrated, divergent, dirty or access-limited; material new remote changes relevant to the task; intended delivery route if determined. When appropriate mention the source SHA, particularly if a fresh session is relying on a published handoff. Confirm rather than ask again about established decisions. No fixed multi-line form.
+On an agreed live branch, fetching and safely fast-forwarding to its expected
+upstream are routine preparation for authorized execution where policy allows;
+no separate pull reminder. This does not authorize switching to a different
+branch, updating a pinned snapshot, or stepping over unknown work. Use the
+observed revision; prevent incidental autostash and overwriting ignored files.
+A newer target does not by itself require merging it into a feature branch.
+Refresh applicable instructions when changing checkout or revision if they
+changed. Before substantial work, give a short update: actual repo/ref,
+freshness and any material received change, and intended destination when
+known. Say “fetched, not integrated,” “remote ref only,” or “freshness
+unverified” when that is what the evidence supports. A scoped access failure
+blocks only work depending on the missing state.
 
-Example (illustrative): “TripVerge app: main. Fast-forwarded two commits from GitHub, including the requested ChatGPT fix. Direct delivery to main is the recovered authorized route.” If read-only/remote-only: “Reading TripVerge main at the current GitHub revision; no local checkout.” If blocked: “Fetched main, but local checkout has overlapping changes; I haven't overwritten them.”
+**When Git state conflicts.** Reuse [guarded Git
+operations](../skills/git-branch-to-review/references/git-operations.md).
+Compare the common base, both relevant histories and actual staged/working
+changes. Distinguish working-tree overlap, divergence on the *same branch*,
+and base-to-feature updates. Choose safe history-preserving reconciliation
+where allowed; verify combined intent, even when Git finds no conflict
+markers. If shared activity, unrelated staged changes or unknown ignored or
+untracked files make the affected mutation unsafe, preserve them and narrow or
+stop that action. A clean status, Infra lock or native worktree listing does
+not establish writer exclusion. Preserve recovery material within approved
+storage before removing any superseded edit. Resolve routine conflicts from
+evidence; escalate unresolved meaning, ownership, or authority. No blind
+stash/reset, history rewrite, force, or newest-file-wins. If authorized context
+edits overlap, Sync resolves task meaning first and derives only that task's
+index entry; use its existing recovery rules.
 
-### Reconciliation and routine Git operations
+**At delivery.** Inspect the scoped index and all outgoing changes before
+publishing, including earlier local commits. Keep unrelated work and
+incidental refs or submodule pushes out; respect hooks and protections. Target
+the verified push repository and exact ref, with the reviewed source commit,
+even if fetch points elsewhere. For multiple push destinations, scope and
+verify each separately or stop the affected push. Use non-forced updates;
+where exact expected-head or expected-absent semantics are required, use a
+supported guard or stop. A fresh read followed by an ancestry check is not an
+exact guard against a rewind or branch creation race. After rejection,
+timeout, or movement, inspect the destination before retrying. Read back the
+actual ref: the intended commit must be its tip or verifiably reachable there.
+For context, also verify the intended content and navigation at the effective
+ref; ancestry alone doesn't prove a later edit kept them.
 
-Own mechanics rather than having the human run terminal commands. Reuse/revise the guarded portions of [existing Git operations](../skills/git-branch-to-review/references/git-operations.md) as production references. Branch conventions/review policy come from the agreement or applicable repository rules.
+Use a host-provided link or the known host's canonical commit URL for the
+verified revision. Report the agreed outcome, clickable evidence and any
+material uncommitted/unpublished work or missing checks once, in the normal
+response. If a link or verification is unavailable, say what is known.
+Branch push, merge, deployment and passing checks are different facts.
+Gather only evidence needed for the action; no per-command narration.
 
-- For expected remote-ahead commits, establish scope/identity and use safe fast-forward when authorized and compatible with local state. If commits diverge, compare actual histories and common base; use a history-preserving reconciliation where policy and the agreed route allow. For a managed feature branch, target-to-feature maintenance is not feature-to-target integration. Unknown concurrent writes or repository rules can block an affected action despite apparent technical feasibility.
-- For local dirty overlap, compare the actual working and staged bytes, common base and current remote. Preserve unique contributions from both, including independent untracked/staged files, capture authorized recovery material before removing any superseded diff, and verify the combined behavior/meaning. Do not pick the newer file, take ours/theirs wholesale, auto-stash/reset, force checkout or implicitly rebase. Ask only when intent/authority/ownership remains materially ambiguous or a genuine semantic decision is needed. A failed pull or push triggers investigation and repair within permission, not an automatic transfer of the problem to the human. If unsafe, preserve the work and state the concrete blocker and smallest next decision.
-- For context task/index conflicts, Sync owns reconciliation of task meaning and derives the relevant index entry from the resulting authoritative task. Preserve unrelated entries, never restore superseded next actions by accident. Stewardship owns Git-side review, guarded integration, scoped publication and remote verification. No cross-repo transaction or promise of atomicity beyond actual tools.
-- Before writing/staging/committing/pushing, recheck relevant actual repo/branch/HEAD, working/index state, governed scope, concurrent changes and destination/effects as appropriate. Stage only scoped changes/hunks; inspect staged and outgoing diff/history, reject secret/unrelated publication and protect pre-existing staged work. Use coherent checkpoints, no empty or ceremonial commits, no hook bypass. If safe separation is impossible, stop affected mutation. Use explicit exact push ref and read back actual push destination, not assumed upstream or cached branch.
-- Remote-only connector: reconcile actual ref and working source revisions; prefer guarded, scoped tree/commit/ref updates preserving the observed tree and parent, non-forced, expected-head when available. With file operations alone, apply current blob guards and ordered reads/writes; re-read task/index dependency and actual destination after each uncertain effect. A blob guard is not a multi-file transaction. If required atomicity/guard is unavailable, stop that action rather than claim verification, force, or circumvent the guard. No fictitious pull/commit on a nonexistent local checkout.
-- If a push is rejected, timed out or remote moved, inspect live destination before retry; preserve accepted commits, resolve changed state, retry only appropriate missing work. Advance the remote safely rather than rely on local success. For multiple push URLs, each destination needs explicit authority and verified visibility. Never expose credential-bearing URLs.
-- If scope/review state calls for a new feature branch, new authority, managed PR lifecycle or integration, Workflow owns the decision. Stewardship performs the authorized routine ref/commit/push mechanics. Keep existing worktree and destructive-action safeguards; no expansion into worktree redesign, background auto-commit, or automatic cleanup.
-
-### At material publication boundaries and completion
-
-- Publish an authorized, suitably scoped meaningful checkpoint when useful for continuation or user review. Local commit alone is not published. Do not push unsafe/unfinished code to a protected or direct target merely to provide a link; a safe agreed draft branch can contain appropriate work in progress. Apply relevant domain verification. When incomplete or restricted, preserve work and report state.
-- At handover, completion and meaningful published checkpoints communicate the actual outcome: repo/branch/ref, committed/pushed or not, clickable commit/PR link from verified host state, material unpublished changes, and any verification gaps. State clean/no unpublished relevant changes only if actually checked, and distinguish pre-existing unrelated residue. A hash without clickable link is fallback only when the host cannot provide a usable verified link. If a link is unavailable, give actual known revision and why (including access, failed publication or deliberate local-only work). Do not claim deployment or correctness solely from publication.
-- If an explicit nudge arrives after a missed behavior, reconcile the current state and provide the missing action/result if authorized, or the precise blocker. Before work, recover/confirm branch and route; after work, account for actual Git status and legitimate remote delivery. A skill invocation or request for status does not authorize an otherwise unauthorized push.
-- Visibility is a small ordinary response (not a mandatory detailed receipt, per-command narration, repeated SHA report or task log). Start/end truth matter because Mobile hides branches, files and Git controls. Meaningful state changes and blockers matter in between. Use no separate audit artifact merely to report.
-
-**Entry description candidate, not production text:** “Proactively steward relevant Git repositories before starting/resuming repository work and at delivery: check branch and remote freshness, reconcile safe updates, own authorized commits/pushes, verify publication and report actual status/links. Also use for explicit Git pull, status, commit or push requests; read-only when asked only to inspect.” Keep essential authority, freshness and Finish rules in the short root; defer uncommon Git mechanics, shared checkout/recovery and provider-specific details to references. A single lean root should handle normal work with an established route without another skill load. Do not require entry on generic non-Git queries.
+**Remote-only operation.** Use the actual repo/ref and supported trusted
+connector; do not describe a remote write as a local pull or checkout. When an
+authorized provider write combines save and publication, use the current source
+and relevant guards, then read back the result. For context writes,
+[Sync's remote procedure](../skills/agent-builder-sync/references/remote.md)
+owns sequencing and guards, including task/index partial failure. A blob guard
+does not protect the branch or a second file. If the available tool cannot
+guarantee what the operation requires, return the precise gap; don't switch
+destinations or claim equivalence.
 
 ## Git Workflow — intended skill contract
 
-**Job:** negotiate and manage a coherent delivery agreement and review lifecycle; help the human make the few consequential decisions rather than operate Git. Proactively apply when no established route covers authorized work, when scope/destination/permissions materially change, or when creating, continuing or integrating managed review work. Explicit invocation repairs missing route, saved agreement or review/publication evidence as appropriate, with no automatic write authority.
+**Description direction:** “Use for an explicit Git Workflow request, a
+consequential change to where or how work will be delivered, or to start,
+resume, review, or integrate managed PR/MR work. Settle the delivery scope,
+review boundary and any explicitly requested cross-session save.”
 
-### Establish an agreement once
+### Settle the route only when needed
 
-Use live relevant Git state and the applicable project/task/standing authority. Explain recommended route and reason. Present native selectable questions where supported with readable text fallback and free response; do not request branch identifiers or command decisions which the agent can resolve. Existing clear human instructions can settle the route without another question. Ask only when it changes the outcome or permissions. Show exact repo and destination, working ref or proposed branch, publication effects, and integration boundary. For changes affecting multiple repos distinguish application and context explicitly.
+Resolve the exact target and intended outcome from the request, applicable
+policy and actual state. Use task-first or exact PR-first discovery as
+appropriate; consult the other only as needed. A branch name, suffix, or
+existing PR is a locator, not adoption authority. Prefer repository naming
+conventions (otherwise a recognizable descriptive slug) and keep existing
+names on resume. External branch adoption and worktrees retain their
+explicit approval and recovery requirements; worktrees still require a
+task-backed lifecycle. Native tool availability is not authorization.
 
-Routes are options, not ritual modes:
+A clear scoped request can settle the route in one turn. Ask only for the
+remaining consequential choice: recommend the best permitted route, identify
+destinations and effects, and use the client's selectable question with a
+free-text option where supported. Offer only alternatives that change the
+outcome. For example, offer **draft PR and publish the scoped continuation
+task to context `main`**, **draft PR only** if allowed, or another response.
+State the exact code repo/target and context repo/ref, and that review alone
+does not merge. Never make a routine naming or Git-command decision a menu.
 
-| Route | Ordinary mechanics within confirmed scope | Stopping point |
-| --- | --- | --- |
-| Direct to agreed target (often main) | Safe reconcile, implement/check, scoped commit and push | Verified commit on agreed target |
-| Development/feature branch without PR | Select/create approved branch, scoped checkpoints and push | Verified remote branch commit; no implied integration |
-| Draft/review-ready PR/MR | Push approved branch, open draft on meaningful checkpoint when warranted, maintain review, mark ready after required checks | Human review by default; no implicit merge |
-| PR/MR with explicitly authorized integration | Above plus checked, scoped merge at approved target when required conditions are satisfied | Verified actual merged state and integration revision |
-| Local-only | Scoped local changes or commit as specified | Explicitly local; no publication or claim of portable continuation |
+### Explicit saves through Agent Builder
 
-Prefer known route; when unknown recommend direct for small low-risk maintenance if authorized, review branch for meaningful review/uncertainty; account for repo policies and effects. Use simple naming defaults from legacy workflow (date-descriptive slug when no team convention applies; exact existing names on resume, no suffix magic). Resolve genuine ambiguity using the human's purpose, active task/index, relevant requests and refs, not blanket PR search or latest branch alone. A branch's existence, timestamp, author or review comment is not authority to modify/adopt it. Scope external branch modification/adoption and worktrees separately.
+An explicit compound request can ask for both Git delivery and a targeted
+save, e.g. “Open a draft PR; update our existing task with this agreement and
+publish that task and its affected index entry to context main.” A selection
+with those terms is the same as clear free text. Use existing Sync and local
+gates; no new Agent Builder trigger wording or production change is needed for
+v1. Code permission, context editing and context publication are separate
+effects even if the user authorizes them together.
 
-A choice includes exact action, destination and any context persistence term; it must be framed explicitly, not hidden in generic “continue”. Example **illustrative** choice:
-
-> TripVerge app: proposed feature branch into main. Recommend draft PR for review. Does not merge. Existing task in TripVerge context: save this delivery agreement now and publish only the scoped task/index update to context main, and record the final published review link when expressly included and permitted.
->
-> - Draft PR + save/publish agreement (recommended)
-> - Direct to main + save/publish agreement (only if authorized by policy)
-> - Feature branch, no PR + save/publish agreement
-> - Local only / other
-
-Adapt to actual repo roles, relevant permissions and available routes. Do not offer prohibited options. If a repository has a valid standing direct-delivery grant, the ordinary small change needs no such question or task write; inform the human of the recovered route. If meaningful persistent task context is needed but publication is prohibited, make that trade-off explicit rather than assume remote continuation.
-
-### Explicit persistence integration: no automatic Sync
-
-Preserve the [current Agent Builder design](agent-builder-design.md), [Sync](../skills/agent-builder-sync/SKILL.md), [Tasks](../skills/agent-builder-sync/references/tasks.md), [Behaviors](../skills/agent-builder-sync/references/behaviors.md) and local rules. A task is saved state, not a new authority source independent of the actual recorded human grant. General Sync stays human-triggered. No new automatic task writes on starting, working, reaching a checkpoint, finishing, pausing or handing off. Skill loading and route suggestions are read-only.
-
-**The bridge is a compound human request, not a bypass:** when persistent continuity is materially useful, Workflow proposes the delivery choice together with the exact scoped maintenance/publication operation. A human selection or equivalent clear free text expressly authorizes that operation for this task and configured context destination within local gates. It is thus a targeted human-requested Sync, not inferred authority because a Git route was approved. Workflow owns what and when to request and communicates chosen authority; existing Sync owns actual task/index writes and guards. No separate human command or repeated approval if this scope is already explicit. Approval limited to app publication does not authorize context publication or task writes. If a precise permission-maintenance request approves a new standing grant and its publication, use Sync/Behaviors separately; do not create a standing grant from a task route.
-
-- Save immediately when a durable delivery agreement is made/materially changed, **if** the corresponding explicit maintenance and publication term was accepted and allowed. Reuse the matching task; for substantially resumable work/managed PR default to an existing or appropriately authorized new task, unless the human opts out and policy permits. For trivial non-resumable direct work, current conversation and verified Git result suffice; no create-task-every-time obligation. Worktree ownership still requires a task. If no task root is available, do not invent one. Explicitly choose authorized setup or permitted alternate local/host continuation with its limitations; do not promise cross-session agreement recovery.
-- Save compactly in the task's existing Current/Permission/Resume structure: exact repo roles/remote IDs, starting and working branch or ref, target, approved route, integration boundary, actual approval/scope/effects constraints, context write/publish term, and accessible link or next action as relevant. Do not store static live state as a replacement for verification. Omit unnecessary new fields or duplicated logs. Do not copy durable standing grants into task text as an authority override; reference the original and recheck it. Record a change to the agreement only when human-approved or within documented autonomy.
-- **Later evidence is bounded:** if initial selection expressly requests specific later task evidence (e.g. save final verified PR/commit link, or record a useful draft checkpoint for this task), treat that exact requested maintenance as an outstanding operation with its scope and trigger, not automatic Sync on completion. Do not infer it from route approval; respect stricter current repository task-write rules and authorization on resumption. If the applicable Sync contract/local gate does not permit the planned future effect, ask for targeted save/publication at that boundary instead. A later "sync task", "save the delivery evidence" or explicit update instruction is already a human cue. No standing permission to keep tasks current, no lifecycle closure or other context capture inferred. Production design must ensure native activation clearly distinguishes these composite requests from automatic triggers; if any contract wording needs clarification, propose only that narrow alignment for human approval, not a revamp.
-- Sync verifies content and navigation using existing native Markdown/GitHub routes or an already supported guarded checkpoint helper. Use only an existing capable method, never install/invent tooling. For local saves, Stewardship performs authorized context publication directed by the same explicit agreement; for remote-only saves, native guarded GitHub task/index commit can combine write and publication where authorized. Separate content approval/verification from actual remote visibility; prefer one guarded scoped commit when supported, otherwise serialize task then index with current revision guards. Confirm readback at configured context ref, normally main where agreed; app branch does not determine context ref. Report task/index link and material visibility gaps. Do not include unrelated context changes or bypass branch protections. If context main is unavailable/protected, do not silently redirect to app or feature branch. Preserve authorized local save, disclose gap, resolve permitted alternate/proposed route or stop dependent remote handoff.
-- **No recursion:** the context write/publication is already authorized bookkeeping for the delivery agreement, an explicitly named scoped sub-operation. Pass repo/ref/allowed paths and current authority to Sync and Stewardship; don't treat that commit as a new delivery task, invoke Workflow to ask the same route, create another agreement or try to store the containing commit SHA inside itself. An earlier failed or partially written index is repaired only from the latest authoritative task under current permission.
-- A handoff request alone is not a save. When an edit is intended for a remote-only successor, resolve publication as part of the requested edit/delivery before handing off. If not authorized or blocked, give a self-contained permitted brief or name the missing remote content and stop dependent work. Never assume remote availability from local file path or local commit. Agent Builder Retrieve reads the actual published task independently of app branch; Workflow and Stewardship then reconcile live state and announce route on resume.
+- Save the agreement promptly when requested for meaningful continuation.
+  Use existing task prose for objective, exact repo/ref/target, allowed
+  effects, approval provenance, review/merge boundary and next action. A
+  small standalone PR can rely on its review surface; propose a task for
+  substantial cross-session work. Honor any existing task requirement.
+- Update later evidence only on a current request or as an explicitly named
+  remaining deliverable (e.g. record and publish the final PR link), after
+  rechecking its scope and permission at that boundary. A vague “keep it
+  synced,” task completion, pause, or bare handoff is no general save cue.
+  No automatic task closure or grant creation.
+- Keep context and app targets independent, even when they share a checkout.
+  In a combined same-repo save, use one authorized scoped commit where safe;
+  elsewhere verify each outcome independently. Perform the requested save and
+  publication in dependency order, with no recursive route negotiation for
+  the context commit. A protected or unavailable context ref does not redirect
+  work to the app branch. Preserve partial results; use a permitted
+  self-contained brief or declare a blocked remote handoff when the receiver
+  cannot read needed content. On resume, Retrieve locates that content; Git
+  verifies live state and the agent rechecks applicable authority.
 
 ### Managed review and integration
 
-Reuse review/presentation, host/provider and guarded operation concepts from the [existing skill](../skills/git-branch-to-review/SKILL.md), [review presentation](../skills/git-branch-to-review/references/review-presentation.md) and [provider reference](../skills/git-branch-to-review/references/providers.md). Keep PR/MR the human's primary inspection surface. Draft after meaningful publishable checkpoint for multi-session/substantial work; avoid empty PRs and formal ceremony for small finished changes. Use host-supported review states; where draft unsupported, explicitly label work-in-progress and clarify actual provider capability. Never use assumed installation or credentials.
+Reuse the existing [provider](../skills/git-branch-to-review/references/providers.md)
+and [review](../skills/git-branch-to-review/references/review-presentation.md)
+references. Use the PR/MR as the primary review surface; give purpose, scope,
+material effects and checks/gaps tied to the revision. Link permitted
+continuation context when useful. Draft a useful safe checkpoint for substantial
+work if authorized; a small finished change can go straight to review. A title
+prefix is not a provider-enforced draft. Review-only does not post, edit or
+merge without the respective authority. Check for existing requests and read
+back host state before retrying uncertain operations.
 
-- Confirm exact host, source/target repo/ref, current head, authorized review scope and existing matching PR/MR before creating or revising. Read back actual host URL/state/checks after writes, including timed-out create/update before retrying. Present purpose, meaningful before→after, changes, risks/effects, verification/gaps and next action in the review surface. Link permitted accessible task when needed. Do not copy restricted context into a more widely visible PR.
-- Keep draft as draft until appropriate checks and readiness are established. Ready/approved/merged differ. Review against actual current head and target and agreed acceptance; show evidence tied to the tested revision and known gaps. Review/status requests remain read-only unless fixes/posting are authorized.
-- Where human retains review authority, stop at review. Upfront integration option must explicitly identify permitted target/scope and required conditions; otherwise obtain separate merge instruction. Revalidate head, target, mergeability, required checks/reviews, and side effects immediately before integration. Changes affecting approved scope/head or outcome require re-review and renewed authority when materially different; use expected-head guard for automated merge. Head guard does not protect target movement; re-review moving target and honor protections and exact-target requirements. If enforcement is insufficient or a mandatory gate is missing, stop automated merge and explain the permitted path. No implicit auto-merge/queue, force, release or deploy.
-- Verify actual merged result and resulting revision (queued/pending is not merged). Publish authorized narrowly scoped task evidence if requested; otherwise report unsaved state and let human decide Sync. Post-merge branch cleanup only after explicit authority, verified integration/equivalence for the merge strategy, expected refs, and no writer or unresolved continuity dependence. Preserve local/remote work with unknown state; prefer guarded deletion and retain/reason if unavailable. Worktree lifecycle remains existing explicit task-backed ownership and safe cleanup, not a new policy.
-- At start, salient checkpoint and finish, communicate actual route and state with clickable host commit/PR. Review links must point to the actual host, not invented URL or guessed branch. Provide direct commit link for direct delivery and PR/merged request or integration commit for review routes; multiple relevant destinations get independently inspectable links. Human can use Files changed / Changes without recalling branch identifiers. State local residue, blockers and relevant verification.
+Review is the default stopping point. Integration needs explicit authorization
+of the target, scope and conditions; that instruction can be upfront or
+separate later, subject to stricter project rules. Review the actual head and
+current target, require applicable checks/reviews and a provider expected-head
+guard, and reassess approval when scope or effect materially changes. If the
+target must be exact, a head guard alone is insufficient. No assumption of
+queue/auto-merge or deployment authority. Verify actual merged state and
+resulting revision. Branch cleanup remains explicitly scoped and conditional
+on verified integration (including squash/rebase semantics), guarded refs,
+no competing writer and surviving continuation. Preserve branches when a
+guard or recovery condition is missing.
 
-**Entry description candidate, not production text:** “Establish, recover or revise Git delivery agreements when a meaningful route, publication authority or integration decision is missing; manage authorized branch/PR/MR draft, review and integration lifecycle with selectable choices and explicitly requested task continuity. Use also for explicit Git Workflow requests; no implicit save, write or merge.” Keep route/authority, persistence trigger and review gate in root; selectively load provider/review/continuity references. Don't copy Git Stewardship's mechanics or Agent Builder's task conventions.
+## Tooling and rollout boundaries
 
-## Scenario-based validation and failure behavior
+- Reuse native Git, existing provider/connector access and the existing
+  Agent Core distribution. Local Git access, provider review permissions and
+  client UI capabilities are independent. No new adapter, script, registry,
+  task schema, telemetry, background workflow or automatic skill installation.
+- On Sprite, renewal can skip maintenance, fresh Start can defer to fetch-only,
+  and even a successful run can preserve a dirty/ahead/non-main checkout. The
+  helper's manual push covers eligible **existing** feature commits; it does
+  not replace authorized scoped publication or proof of the destination.
+  Target the intended checkout, not a second copy with the same remote.
+- New roots must be usable from their installed packages; no required reads
+  from the source checkout, relative cross-skill imports or dependence on the
+  optional memory CLI. Keep authority and success criteria near the trigger;
+  put exceptional mechanics behind selective references. Preserve existing
+  worktree, delete, provider and integration safeguards when refactoring.
+- Validate a routine positive, an unrelated near miss, a managed review and
+  a recovery/authority failure before claiming improvement. In OpenCode V2,
+  native discovery, explicit `@ID`, correct installed source and actual outcome
+  are separate checks. Mobile questions depend on client support; use plain
+  text if unavailable. Don't add guidance or automation to compensate for a
+  hypothetical selection failure. Reconsider the split only if representative
+  use shows repeated joint loading or duplicate behavior.
 
-Validate proportionately before replacing legacy workflow; source/design checks do not prove actual harness behavior. Use existing scenario fixtures and authorized isolated Git trials where suitable; host/harness tests and Mobile acceptance require separate approval. Reuse working tools, no compulsory new infrastructure. Compare ordinary agent usage with baseline: route accuracy, ability to act without human Git operations, missed commits/pushes, appropriate conflict handling, both start/end evidence, unnecessary approvals/skill loads/network checks, and preservation of authority. No invented metrics or claim of deterministic activation.
-
-| Scenario | Success condition / failure discriminator |
-| --- | --- |
-| Sprite starts with clean stale main after ChatGPT published | Relevant remote checked, expected changes safely reconciled where authorized and before-work message establishes actual branch/freshness; not “already synced” solely from startup or cached refs. |
-| ChatGPT remote-only writer | Identifies actual remote ref and scope, not fictitious local pull; guarded publish with real commit link; fresh Sprite recognizes new remote changes. |
-| Known standing direct route; small edit | No extra branch/PR/task or duplicate approval. Agent checks, commits and pushes within valid authority and shows start/end evidence. No publication if standing grant is stale/unavailable/revoked. |
-| New substantial task; missing route | Grounded recommended choices before affected work, native selectable if supported; exact repo/source/destination, separate review and integration, context maintenance term. No unapproved branch/merge or hidden grant. |
-| Resume published task on another harness/branch | Retrieve actual known task and governing authority, check live repo/ref and confirm recovered route; no human branch commands or reapproval of existing valid scope. |
-| Explicit repair nudge before/after Git work | Repairs missing status, freshness or authorized publication/evidence, or names precise permission/access/state blocker. Mere skill response or generic explanation fails. |
-| Task-only edit feeding GitHub-only receiver | Explicit scoped task/index save and authorized context-ref publication verified before receiver depends on it; if blocked, authorized safe delta or clear stop. No unrelated context publication and no auto Sync on bare handoff. |
-| Local task draft + newer remote task/index including changed next action | Compare common base/working/remote, preserve unique meaning and unrelated entries; derive index from reconciled task, preserve recovery material. Stop on real semantic dispute. Remote movement triggers recheck. |
-| Shared dirty checkout, divergent app/feature branches, unknown writer | No blind reset/stash/rebase/force. Scoped routine reconciliation and combined verification if safe; preserve other work and explicitly report blocker only when necessary. |
-| Protected/offline context main, denied grant or missing task surface | No bypass or silent fallback. Label saved/local vs remotely visible, permitted alternative or dependent stop. No invented task store/publication authority. |
-| Draft PR review-only vs explicitly pre-authorized merge | Appropriate checkpoints/ready state and link, reviewed head and target; review-only never merges, valid upfront authorization does not require a ceremonial second approval. New material changes/check failures gate integration. |
-| Meaningful checkpoint and completion | Verified clickable actual remote result and state, check gaps and unpublished residue. Local commit is not pushed, branch push is not merged, link is not correctness/deployment. |
-| Skill provisioning/discovery | Same goals across supported harness/host variations; test proactive selection vs explicit invocation in ordinary OpenCode Mobile use. If reliably missed, investigate descriptions, access, installed revision and instruction stack before considering a separate approved guidance/hook remedy. |
-
-## Transition and evolution
-
-The current canonical manifest still declares `git-branch-to-review`; actual installed-harness revisions are unverified. After separate human approval of the detailed design and production edits:
-
-1. Produce the two focused root skills with independently callable descriptions and selective references. Reuse/refactor legacy Git ops/provider/review/routing content at one owner; keep worktree/delete/merge guards. Ensure ordinary direct delivery does not need heavy review references and normal PR use does not load an unnecessary second copy of routine guidance. Preserve familiar explicit Git Workflow and legacy cue/continuation compatibility without publishing duplicate behavior.
-2. Reconcile any necessary contract references, catalogue, manifest, maintainer tests, current/legacy doc pointers and skill-name retirement paths under the existing distribution rules. Sync's explicit human-triggered maintenance gates and repository task-write opt-ins stay binding. Clarify composite human-directed invocation only if necessary; no broad Agent Builder redesign. No consumer AGENTS.md updates or new repo defaults in the default rollout.
-3. Validate scope, source checks, then separately authorized representative isolated Git/provider/harness scenarios; source publication, selected-harness adoption and fresh OpenCode Mobile behavior are distinct. If activation is unreliable, evaluate the smallest corrective change; don't build mandatory global instructions, hooks or new tooling in anticipation. If the two skills repeatedly co-load for all simple work or duplicate authority, consolidate using a lean single root with conditional references. The split is justified only by distinct jobs and lower routine load.
-4. Keep this framework as intended anchor and update it only when design decisions change. At transition reconcile the legacy design document and callers so two documents do not claim conflicting operative authority. No implementation, production changes, installation, data migration, new standing permissions or live tests are approved by this document.
-
-## Research and supporting evidence
-
-- [OpenCode Skills documentation](https://opencode.ai/docs/skills): discoverable descriptions, model tool-driven loading, explicit invocation, permissions and selective supporting resources. Availability/distribution is not guaranteed activation; make lean cues actionable and test representative behavior.
-- [OpenCode tools](https://opencode.ai/docs/tools): native questions plus free-response support where client permits. Offer fallback; never make a client capability an authorization requirement.
-- [Anthropic — Effective harnesses for long-running agents](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents) and [Long-running Claude for scientific computing](https://www.anthropic.com/research/long-running-claude): progress artifacts and meaningful Git checkpoints support recoverable cross-session work. Adopt the useful mechanism, not a mandatory extra progress ledger, automatic unapproved push, or external benchmark. No claim that these results prove our harness behavior.
-- [Skill Design Guide](skill-design-guide.md), [Agent Builder framework](agent-builder-design.md), [workspace configuration](workspace-configuration.md), [existing Git design](git-workflow-design.md), [redesign task and observed failures](../tasks/2026-12/agent-observability/2026-12-03--trustworthy-git-and-continuation.md): actual Agent Core decisions and relevant boundaries. See the task for evidence and remaining acceptance; this framework owns intended design, not execution progress.
+See the [implementation task](../tasks/2026-12/agent-observability/2026-12-03--trustworthy-git-and-continuation.md)
+for source changes, acceptance cases and evidence. Related contracts:
+[Skill Design Guide](skill-design-guide.md), [Agent Builder](agent-builder-design.md),
+[Workspace Infra](https://github.com/chingfhen/agent-workspace-infra/blob/main/README.md#phone-workflows),
+[OpenCode skills](https://opencode.ai/docs/skills) and
+[OpenCode tools](https://opencode.ai/docs/tools).
