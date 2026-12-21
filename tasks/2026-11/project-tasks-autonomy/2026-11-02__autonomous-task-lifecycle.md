@@ -2,27 +2,19 @@
 
 **File:** `tasks/2026-11/project-tasks-autonomy/2026-11-02__autonomous-task-lifecycle.md`
 **Created:** 2026-11-02
-**Last Updated:** 2026-11-02
-**Priority:** Now
-**Status:** Active — original scope needs clarification
+**Last Updated:** 2026-12-21
+**Status:** Closed
 
 **Goal:** Make `project-tasks` operate as the human↔agent bridge: the agent manages the full task lifecycle (create, update, checkpoint, prioritize, close, index) autonomously and smoothly, while the human supervises without needing content-level judgment.
 **Why:** The human is a new joiner who cannot judge which tasks to open/close/prioritize — the agent holds the context (dumped into KB records). Gating lifecycle decisions on the human produces stale or absent tasks; the pilot on 2026-11-02 showed state living in the conversation until a wrap-up request, instead of in task files.
 **Deliverables:** (a) analysis of the current skill against the feedback below; (b) a proportionate design for autonomous lifecycle + reporting contract; (c) implementation where permitted — skill text changes need explicit human approval under the steward contract, so expect a proposal artifact plus any ungated config edits.
 **Success Bar:** A fresh session can resume any workstream by natural reference ("that eaip thing on the infinity ticket"), the agent maintains tasks from work-start (not wrap-up), closes/reprioritizes autonomously with visible reporting, and the human never has to answer "should we open/close this?" to keep the system working.
 
-**Current State:** The merged `project-tasks` skill now supports autonomous task
-creation, updates, reprioritization, and verified-Completed closure during a
-human-triggered maintenance pass, subject to local gates. See commits `9edb41c`,
-`e1ed3be`, and `5d8aa38`, merged in `22a5f01`. This is narrower than the original
-standing-autonomy ideas below; it does not authorize task maintenance throughout
-ordinary conversation. The original success bar has not been verified in a fresh
-session. Treat the original ideas as historical, not as an approved implementation plan.
+**Current State:** The historical project-tasks implementation supported agent-selected creation, updates, reprioritization and verified-Completed closure during human-triggered maintenance (commits `9edb41c`, `e1ed3be`, `5d8aa38`, merged in `22a5f01`). The approved [Agent Builder framework](../../../docs/agent-builder-design.md) and [Retrieve/Sync revamp closeout](../../2026-12/agent-builder/2026-12-10--capability-oriented-agent-builder.md) supersede that implementation and settle the former broader-autonomy question: the human controls save timing; within authorized maintenance the agent chooses appropriate task lifecycle changes. No execution-time or automatic durable bookkeeping.
 
-**Next Action:** Clarify whether any of the original broader outcome remains wanted
-or whether this task should be closed as superseded. Do not delegate the original
-proposal or infer approval for standing autonomous task writes. Publication and
-workspace adoption of the merged skill require separate verification.
+**Closure:** Superseded on the human's December 21 final Agent Builder closeout. The original standing-autonomy proposal is not approved, and its original fresh-session success bar was not established. The later framework is authoritative; no separate lifecycle redesign or acceptance remains scheduled here.
+
+## Historical feedback and proposals (not actionable)
 
 ## Human feedback (verbatim intent)
 
@@ -42,7 +34,7 @@ What didn't:
 3. **Closure/priority gates fail differently than designed.** My initial recommendation kept Cancelled/Superseded closures and Now/Next/Later changes human-gated — but the human's feedback shows gating on them doesn't work when they lack context to judge. Design must resolve this: the likely answer is *autonomous but loudly reported and reversible* (files stay at stable paths, reopening restores index entry — reversal is already cheap) rather than *ask first*.
 4. Autonomy matrix that mostly held: progress updates/INDEX/status flips/new-task creation = safe autonomous; deploy and approval actions must never be task-authorized (circular permission — "priority/status is not execution permission" stays).
 
-## Ideas to evaluate
+## Historical ideas evaluated or superseded
 
 - **Standing authorization line** in workspace `AGENTS.md` Behavior: pre-authorize task writes within active work scope, agent reports each write; removes the per-session trigger.
 - **Supervision model shift:** approval-before → review-after. Human supervises via a per-write report line + periodic digest, not by judging each operation. Reversibility of closes/moves is the safety property.
@@ -52,14 +44,14 @@ What didn't:
 - **Natural-language resolution:** strengthen the index → targeted-search → task path so vague references resolve reliably; ask only when materially different candidates remain.
 - **Human-attention field or equivalent:** surface genuinely human-owned items (approvals to chase, decisions only the human can make) in a way the human can scan without understanding internals.
 
-## Boundaries for the delegated agent
+## Historical boundaries for the delegated agent
 
 - `skills/` is hand-edited production source — propose skill changes; do not rewrite autonomously. Present a diff/proposal for human approval per the steward contract.
 - Ungated surfaces (e.g. a workspace AGENTS.md behavior line, prompts/, docs/) may be implemented directly if the human approves the design.
 - Do not weaken the core invariants: tasks are execution memory, not proof of state; status/priority ≠ execution permission; no secrets in task files; stable paths; INDEX as derived navigation.
 - Scope is the task lifecycle and its human interface — not KB, docs, or subagent spawning policy (link where relevant).
 
-## Resume Context
+## Historical context (retired skill paths and pilot references)
 
 - Skill under analysis: `skills/project-tasks/SKILL.md` (+ `references/handoff.md`, `references/routing.md`); published copy at `%APPDATA%\devin\skills\project-tasks\`.
 - Steward contract: `AGENTS.md` — roles, skill-edit gate, sync rules.
