@@ -69,7 +69,7 @@ class Checkpoints(MemoryFixture):
         with self.assertRaises(Refused):
             self.call("checkpoint", **req)
         self.assertEqual(TASK.encode(), self.task.read_bytes())
-        self.assertIn(self.line, self.index.read_text())
+        self.assertIn(self.line, self.index.read_text(encoding="utf-8"))
 
     def test_opaque_or_shared_index_entries_refuse_before_either_write(self):
         for line in (self.line + " · [other](other.md) — Active",
@@ -109,7 +109,7 @@ class Checkpoints(MemoryFixture):
             req["index"].update(old=None if old == "Closed" else self.line,
                                 group=group, new=None if remove else self.line)
             self.assertEqual("complete", self.call("checkpoint", **req)["status"])
-            self.assertEqual(int(not remove), self.index.read_text().count("brief.md"))
+            self.assertEqual(int(not remove), self.index.read_text(encoding="utf-8").count("brief.md"))
             self.assertTrue(self.task.exists())
 
     def test_interruption_independent_edit_then_index_only_retry(self):
@@ -128,16 +128,16 @@ class Checkpoints(MemoryFixture):
         req["edits"] = []
         self.task.write_text(self.task.read_text().replace("Await Finance.", "Await Board."))
         self.assertEqual("conflict", self.call("checkpoint", **req)["status"])
-        with self.index.open("a") as f:
+        with self.index.open("a", encoding="utf-8") as f:
             f.write("- [other](other.md)\n")
         req = self.request()
         req["edits"] = []
         req["index"]["new"] = self.line.replace("compare examples", "await Board")
         result = self.call("checkpoint", **req)
         self.assertEqual("no_change", result["effects"][0]["status"])
-        self.assertIn("await Board", self.index.read_text())
-        self.assertIn("other.md", self.index.read_text())
-        self.assertEqual(1, self.index.read_text().count("brief.md"))
+        self.assertIn("await Board", self.index.read_text(encoding="utf-8"))
+        self.assertIn("other.md", self.index.read_text(encoding="utf-8"))
+        self.assertEqual(1, self.index.read_text(encoding="utf-8").count("brief.md"))
 
 
 @unittest.skipUnless(runtime.fcntl and runtime._supported(), "Linux private runtime fixture")
