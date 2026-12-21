@@ -4,7 +4,22 @@
 **Created:** 2026-12-21
 **Last Updated:** 2026-12-21
 
+
 ## Current
+
+**Priority:** Next
+**Status:** Closed
+**Closure Reason:** Superseded (2026-12-21)
+**Superseded By:** [Redesign Resource-Aware Execution as a Personalized Execution Advisor](2026-12-21--redesign-resource-aware-execution-advisor.md)
+**Outcome:** The earlier design produced the original framework and production skill source on canonical main, with dated LiveBench/Sprite evidence. The human subsequently rejected the execution-time emphasis and approved a revised, manually invoked advisory and cumulative-learning direction. The replacement task owns all remaining design and delivery decisions. Source delivery of the former version did not establish live adoption or runtime effectiveness.
+**Next Action:** None in this task. Use the replacement task for review, implementation and any separately authorized runtime adoption/validation.
+**Permission Boundary:** This task is closed and grants no execution or maintenance authority. Prior investigation/plans below are preserved to inform the reviewing agent, not as current requirements, commands or approval. Consult the successor for current intent, permissions and scope.
+
+## Historical design and investigation plan (superseded; non-actionable)
+
+The following is retained for traceability and useful evidence. All statements about active work, approvals, deliverables, next actions and resume instructions below reflect the original task at the time of drafting, not the current state.
+
+### Historical Current (original draft state; superseded)
 
 **Priority:** Next
 **Status:** Active
@@ -151,4 +166,4 @@ These are behavior expectations for source review and, when authorized, represen
 - [Skills catalogue](../../../docs/skills-catalog.md), [personal manifest](../../../personal-skills.toml), [distribution contract](../../../docs/consumer-repo-enrollment.md) — only for approved canonical addition/adoption.
 - [Shared workspace tooling task](https://github.com/chingfhen/agent-workspace-infra/blob/main/tasks/2026-12/terra/2026-12-16--equip-shared-agent-workspace.md) — separately owned Infra surface; read only if an actual integration need emerges, not authority to edit.
 
-**Resume cue:** Sprite/OpenCode agent: act as steward and design lead; read the saved framework and current task, vet its foundations, investigate bounded evidence from the actual workspace and LiveBench, simplify or improve the technical design as warranted, and present the final minimum viable contract and approval gates. The task deliverables are the reviewed framework and its corresponding portable production skill. Do not confuse completion of the draft with delivery of the skill or live recovery. No paid trial or production changes without covering authority.
+**Historical resume cue (not actionable):** Sprite/OpenCode agent: act as steward and design lead; read the saved framework and current task, vet its foundations, investigate bounded evidence from the actual workspace and LiveBench, simplify or improve the technical design as warranted, and present the final minimum viable contract and approval gates. The task deliverables are the reviewed framework and its corresponding portable production skill. Do not confuse completion of the draft with delivery of the skill or live recovery. No paid trial or production changes without covering authority.
