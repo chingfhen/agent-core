@@ -6,7 +6,7 @@
 
 ## Next
 
-- [Design Resource-Aware Execution](2026-12/skill-design/2026-12-21--design-resource-aware-execution.md) — Active · Next; resume collaborative design after usage reset; explore cross-provider delegation, quota resilience and resource tradeoffs; no implementation approved.
+- [Design and Deliver Resource-Aware Execution](2026-12/skill-design/2026-12-21--design-resource-aware-execution.md) — Active · Next; framework draft saved; Sprite to vet, investigate LiveBench/native resource and recovery capabilities, refine the portable skill design, and obtain approval before production implementation.
 
 - [Design Ambitious Thinking and Ambitious Execution](2026-12/playground/2026-12-16--design-ambitious-and-experimental-building.md) — Active · Two distinct portable skills approved in principle; develop contracts, direct execution/briefing, creative and execution autonomy; human review before production edits.
 
