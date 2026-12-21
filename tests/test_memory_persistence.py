@@ -46,6 +46,13 @@ class Checkpoints(MemoryFixture):
         self.assertTrue(store._windows_replacement_access(before, actual),
                         f"Security conversion: {a[:3]} -> {b[:3]}; "
                         f"ACE match positions: {[[j for j, y in enumerate(b[3]) if x == y] for x in a[3]]}")
+        # An extra inherited entry must remain an exact duplicate.
+        if len(b[2]) > len(a[2]):
+            changed = bytearray(actual)
+            dacl = struct.unpack_from("<I", actual, 16)[0]
+            last = dacl + 8 + sum(header[2] for header in b[2][:-1])
+            changed[last + 4] ^= 1
+            self.assertFalse(store._windows_replacement_access(before, bytes(changed)))
         # A further edit still needs to be safe after inheritance conversion.
         source = Scope(self.base).read("tasks/brief.md")
         result = store.commit(Scope(self.base), [(source, b"saved again")])
@@ -161,8 +168,8 @@ class Checkpoints(MemoryFixture):
         req["edits"] = []
         self.task.write_text(self.task.read_text().replace("Await Finance.", "Await Board."))
         self.assertEqual("conflict", self.call("checkpoint", **req)["status"])
-        with self.index.open("a", encoding="utf-8") as f:
-            f.write("- [other](other.md)\n")
+        with self.index.open("ab") as f:
+            f.write(b"- [other](other.md)\n")
         req = self.request()
         req["edits"] = []
         req["index"]["new"] = self.line.replace("compare examples", "await Board")
