@@ -1,18 +1,17 @@
 # Task: Refine workflow discovery and handoff continuity
 
 **Created:** 2026-11-08
-**Last Updated:** 2026-11-08
-**Priority:** Now
-**Status:** Blocked — awaiting independent human review
+**Last Updated:** 2026-12-21
+**Status:** Closed
 
 **Goal:** Improve discovery without loaded maintenance skills, current-state consistency after handoffs, and support for non-coding work while preserving the existing workflow.
 **Deliverables:** Focused canonical skill/routing changes, aligned workspace documentation, comparative acceptance scenarios, and a committed review branch pushed to origin.
 **Success Bar:** Static checks pass; changes preserve human-controlled persistence timing and existing permission boundaries; the human can independently compare main with the candidate. Fresh-session behavioral improvement is not established by static checks.
-**Current State:** Candidate implemented, structurally checked, committed, and published on `refine/workflow-continuity`, based on `main` at `bce5d5b3de107346a49c2c8b800866b7f5888899`. Implementation commit `d1338041da109bba4491c39ecb9752adb0561cfc` was verified on origin. This checkpoint records delivery; independent comparative acceptance remains pending.
-**Next Action:** Human compares main with the review branch and supplies the independent rating/findings. A future agent may inspect and discuss the candidate; await direction before revisions, merge, or harness installation. Do not repeat implementation or treat publication as acceptance.
-**Blockers:** Human-owned comparative review is pending; clear through the user's review result and direction.
+**Current State:** The November candidate was implemented, structurally checked and published on `refine/workflow-continuity` (`d1338041`), based on `bce5d5b`. It depended on a retired separate-skill architecture. The human-approved December [Agent Builder revamp](../../2026-12/agent-builder/2026-12-10--capability-oriented-agent-builder.md) now delivers selective reader discovery, task-state reconciliation and read-only Session Handoff under the current Retrieve/Sync model, including synthetic prompted handoff evidence.
 
-## Approved direction and boundaries
+**Closure:** Superseded on the human's December 21 final Agent Builder closeout. The old candidate was not merged or independently rated; no comparative review, installation or further action is scheduled for that candidate. Current source- and adoption-evidence boundaries are owned by the revamp and its thread-continuity workstream.
+
+## Historical approved direction and boundaries (superseded)
 
 - Keep separate tasks, docs, KB, and lessons skills, stable paths, and current semantic/date organization.
 - Put reader discovery behavior in managed guidance and useful navigation, so retrieving context does not require maintenance-skill loading.
@@ -32,13 +31,13 @@
 - Synthetic comparison scenarios 18e–18i were added to the existing acceptance document. Actual fresh-session trials and comparative ratings remain pending and human-owned.
 - `git ls-remote` confirmed origin's review branch matched implementation commit `d1338041da109bba4491c39ecb9752adb0561cfc` after push. Main was not merged or modified; active harness skills were not installed from this branch.
 
-## Independent review entry points
+## Historical independent review entry points (no action)
 
 - [Compare main with the candidate](https://github.com/chingfhen/agent-core/compare/main...refine/workflow-continuity).
 - [Implementation commit](https://github.com/chingfhen/agent-core/commit/d1338041da109bba4491c39ecb9752adb0561cfc) — fixed candidate implementation for repeatable comparison with the recorded base.
 - Reader trials must use the candidate's routing cues; merely installing the skill does not change existing consumer AGENTS.md. Use synthetic workspaces rather than migrating real ones to conduct the comparison.
 
-## Resume context
+## Historical context (retired skill paths)
 
 - [Workspace contract](../../../docs/workspace-configuration.md) — routing, claim ownership, and coordinated handoff.
 - [Project Tasks](../../../skills/project-tasks/SKILL.md) and its routing/handoff references — primary continuation changes.
