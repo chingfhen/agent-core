@@ -39,6 +39,45 @@ class CheckpointTests(unittest.TestCase):
         self.assertEqual(set(self.root.iterdir()), {self.task.parent, self.index})
         self.assertEqual(set(self.task.parent.iterdir()), {self.task})
 
+    @unittest.skipUnless(os.name == "nt", "Windows replacement")
+    def test_windows_replace_preserves_staged_identity_and_access(self):
+        stage = self.task.parent / "staged"
+        stage.write_bytes(b"saved\r\n")
+        original = store._access(self.task, self.task.lstat())
+        staged = stage.lstat()
+        self.assertTrue(store._stage_access_matches(original, store._access(stage, staged)))
+        store._replace(stage, self.task)
+        current = self.task.lstat()
+        self.assertEqual(self.task.read_bytes(), b"saved\r\n")
+        self.assertTrue(os.path.samestat(staged, current), "replacement identity changed")
+        actual = store._access(self.task, current)
+        def details(raw):
+            _, _, control, _, _, _, dacl = struct.unpack_from("<BBHIIII", raw)
+            revision, _, _, count, _ = struct.unpack_from("<BBHHH", raw, dacl)
+            pos = dacl + 8
+            headers, bodies = [], []
+            for _ in range(count):
+                kind, flags, size = struct.unpack_from("<BBH", raw, pos)
+                headers.append((kind, flags, size))
+                bodies.append(raw[pos + 4:pos + size])
+                pos += size
+            return control, revision, headers, bodies
+        a, b = details(original), details(actual)
+        self.assertTrue(store._windows_replacement_access(original, actual),
+                        f"Security conversion: {a[:3]} -> {b[:3]}, "
+                        f"ACE payload equal: {[x == y for x, y in zip(a[3], b[3])]}")
+        # A change in an ACE's mask must not qualify as an inheritance conversion.
+        changed = bytearray(actual)
+        dacl = struct.unpack_from("<I", actual, 16)[0]
+        changed[dacl + 12] ^= 1
+        self.assertFalse(store._windows_replacement_access(original, bytes(changed)))
+        # The next edit of the same file must also work after conversion.
+        source = self.scope.read("tasks/month/first.md")
+        result = store.commit(self.scope, [(source, b"saved again\n")])
+        self.assertEqual(result["status"], "complete", result)
+        self.assertEqual(self.task.read_bytes(), b"saved again\n")
+
+
     def test_shared_root_serializes_distinct_tasks_and_stale_loser_cannot_land(self):
         other = self.root / "second.md"
         other.write_bytes(b"other")

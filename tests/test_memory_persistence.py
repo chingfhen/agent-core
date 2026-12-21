@@ -19,6 +19,46 @@ class Checkpoints(MemoryFixture):
                           "old": self.line, "new": self.line.replace("compare examples", "await Finance"),
                           "group": "Now"}}
 
+    @unittest.skipUnless(os.name == "nt", "Windows temporary directory")
+    def test_windows_temp_replace_preserves_access(self):
+        import struct
+        stage = self.task.parent / "staged"
+        stage.write_bytes(b"saved")
+        before = store._access(self.task, self.task.lstat())
+        self.assertTrue(store._stage_access_matches(before, store._access(stage, stage.lstat())))
+        staged = stage.lstat()
+        store._replace(stage, self.task)
+        current = self.task.lstat()
+        self.assertTrue(os.path.samestat(staged, current))
+        actual = store._access(self.task, current)
+        def details(raw):
+            _, _, control, _, _, _, dacl = struct.unpack_from("<BBHIIII", raw)
+            revision, _, _, count, _ = struct.unpack_from("<BBHHH", raw, dacl)
+            pos = dacl + 8
+            headers, bodies = [], []
+            for _ in range(count):
+                kind, flags, size = struct.unpack_from("<BBH", raw, pos)
+                headers.append((kind, flags, size))
+                bodies.append(raw[pos + 4:pos + size])
+                pos += size
+            return control, revision, headers, bodies
+        a, b = details(before), details(actual)
+        self.assertTrue(store._windows_replacement_access(before, actual),
+                        f"Security conversion: {a[:3]} -> {b[:3]}; "
+                        f"ACE match positions: {[[j for j, y in enumerate(b[3]) if x == y] for x in a[3]]}")
+        # An extra inherited entry must remain an exact duplicate.
+        if len(b[2]) > len(a[2]):
+            changed = bytearray(actual)
+            dacl = struct.unpack_from("<I", actual, 16)[0]
+            last = dacl + 8 + sum(header[2] for header in b[2][:-1])
+            changed[last + 4] ^= 1
+            self.assertFalse(store._windows_replacement_access(before, bytes(changed)))
+        # A further edit still needs to be safe after inheritance conversion.
+        source = Scope(self.base).read("tasks/brief.md")
+        result = store.commit(Scope(self.base), [(source, b"saved again")])
+        self.assertEqual("complete", result["status"], result)
+        self.assertEqual(b"saved again", self.task.read_bytes())
+
     def test_crlf_bom_opaque_content_and_no_churn(self):
         self.task.write_bytes(b"\xef\xbb\xbf" + (TASK + "\nVendor: α\n").replace("\n", "\r\n").encode())
         self.index.write_bytes(self.index.read_bytes().replace(b"\n", b"\r\n"))
@@ -69,7 +109,7 @@ class Checkpoints(MemoryFixture):
         with self.assertRaises(Refused):
             self.call("checkpoint", **req)
         self.assertEqual(TASK.encode(), self.task.read_bytes())
-        self.assertIn(self.line, self.index.read_text())
+        self.assertIn(self.line, self.index.read_text(encoding="utf-8"))
 
     def test_opaque_or_shared_index_entries_refuse_before_either_write(self):
         for line in (self.line + " · [other](other.md) — Active",
@@ -109,7 +149,7 @@ class Checkpoints(MemoryFixture):
             req["index"].update(old=None if old == "Closed" else self.line,
                                 group=group, new=None if remove else self.line)
             self.assertEqual("complete", self.call("checkpoint", **req)["status"])
-            self.assertEqual(int(not remove), self.index.read_text().count("brief.md"))
+            self.assertEqual(int(not remove), self.index.read_text(encoding="utf-8").count("brief.md"))
             self.assertTrue(self.task.exists())
 
     def test_interruption_independent_edit_then_index_only_retry(self):
@@ -128,16 +168,16 @@ class Checkpoints(MemoryFixture):
         req["edits"] = []
         self.task.write_text(self.task.read_text().replace("Await Finance.", "Await Board."))
         self.assertEqual("conflict", self.call("checkpoint", **req)["status"])
-        with self.index.open("a") as f:
-            f.write("- [other](other.md)\n")
+        with self.index.open("ab") as f:
+            f.write(b"- [other](other.md)\n")
         req = self.request()
         req["edits"] = []
         req["index"]["new"] = self.line.replace("compare examples", "await Board")
         result = self.call("checkpoint", **req)
         self.assertEqual("no_change", result["effects"][0]["status"])
-        self.assertIn("await Board", self.index.read_text())
-        self.assertIn("other.md", self.index.read_text())
-        self.assertEqual(1, self.index.read_text().count("brief.md"))
+        self.assertIn("await Board", self.index.read_text(encoding="utf-8"))
+        self.assertIn("other.md", self.index.read_text(encoding="utf-8"))
+        self.assertEqual(1, self.index.read_text(encoding="utf-8").count("brief.md"))
 
 
 @unittest.skipUnless(runtime.fcntl and runtime._supported(), "Linux private runtime fixture")
