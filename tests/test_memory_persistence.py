@@ -19,6 +19,34 @@ class Checkpoints(MemoryFixture):
                           "old": self.line, "new": self.line.replace("compare examples", "await Finance"),
                           "group": "Now"}}
 
+    @unittest.skipUnless(os.name == "nt", "Windows temporary directory")
+    def test_windows_temp_replace_diagnostic(self):
+        import struct
+        stage = self.task.parent / "staged"
+        stage.write_bytes(b"saved")
+        before = store._access(self.task, self.task.lstat())
+        self.assertTrue(store._stage_access_matches(before, store._access(stage, stage.lstat())))
+        staged = stage.lstat()
+        store._replace(stage, self.task)
+        current = self.task.lstat()
+        self.assertTrue(os.path.samestat(staged, current))
+        actual = store._access(self.task, current)
+        def details(raw):
+            _, _, control, _, _, _, dacl = struct.unpack_from("<BBHIIII", raw)
+            revision, _, _, count, _ = struct.unpack_from("<BBHHH", raw, dacl)
+            pos = dacl + 8
+            headers, bodies = [], []
+            for _ in range(count):
+                kind, flags, size = struct.unpack_from("<BBH", raw, pos)
+                headers.append((kind, flags, size))
+                bodies.append(raw[pos + 4:pos + size])
+                pos += size
+            return control, revision, headers, bodies
+        a, b = details(before), details(actual)
+        self.assertTrue(store._windows_replacement_access(before, actual),
+                        f"Security conversion: {a[:3]} -> {b[:3]}; "
+                        f"ACE match positions: {[[j for j, y in enumerate(b[3]) if x == y] for x in a[3]]}")
+        
     def test_crlf_bom_opaque_content_and_no_churn(self):
         self.task.write_bytes(b"\xef\xbb\xbf" + (TASK + "\nVendor: α\n").replace("\n", "\r\n").encode())
         self.index.write_bytes(self.index.read_bytes().replace(b"\n", b"\r\n"))
