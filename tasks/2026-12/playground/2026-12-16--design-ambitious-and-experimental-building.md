@@ -1,52 +1,59 @@
-# Task: Design ambitious and experimental building skills
+# Task: Design Ambitious Thinking and Ambitious Execution
 
 **File:** tasks/2026-12/playground/2026-12-16--design-ambitious-and-experimental-building.md
 **Created:** 2026-12-16
-**Last Updated:** 2026-12-16
+**Last Updated:** 2026-12-21
+
+## Current
+
 **Priority:** Next
 **Status:** Active
 
-**Goal:** Help the human and agents pursue substantially more valuable, ambitious outcomes when justified, and discover possibilities through working experiments, without changing the human's established skills-based collaboration workflow or increasing routine supervision, unnecessary scope, token consumption, or process.
+**Goal:** Give the human an optional way to pursue more valuable outcomes and entrust agents with complete undertakings without changing the established collaborative workflow, increasing routine supervision or encouraging overbuilding.
 
-**Deliverables:** A reviewable proposal for the smallest coherent portable skill set (candidate names `ambitious-building` and `experimental-building`), including concrete invocation triggers, distinct responsibilities, scope and permission boundaries, interaction with existing skills, short example transformations of real requests and proportionate adoption checks. Recommend one, two, an existing-skill extension, or no new skill if evidence warrants it. Subsequent approved skill implementation must reconcile the canonical manifest/catalogue, live references and tests under the steward contract; installation/adoption is separate.
+**Deliverables:** Design two independent, composable portable Agent Core skills, provisionally named `ambitious-thinking` and `ambitious-execution`. Define concrete techniques, invocation and permission boundaries, how they use existing skills and task context, direct execution and copy-ready executor briefing, and proportionate validation before approved implementation. Preserve the existing file path for continuity.
 
-**Success Bar:** A fresh agent can identify when creative expansion has meaningful marginal value, help the human formulate a stronger desired outcome, and then deliver appropriately ambitious authorized work without excessive requirements interrogation, task decomposition, unnecessary features, forced evaluations or wasted tokens. An experimental request produces an interactable working artifact where appropriate rather than a merely plausible design, while ordinary production and small engineering tasks remain efficient and unchanged. The human does not have to remember a special workflow to benefit.
+**Success Bar:** Ambitious Thinking identifies credible opportunities beyond the initial request (including deeper quality and cross-disciplinary approaches) without silently changing consequential human decisions. Ambitious Execution owns an entire authorized outcome, not just individual steps, and works resource-consciously through obstacles, feedback, integration, verification and delivery. The human can invoke either independently or combine them, without drafting a long prompt each time or having to manage routine decisions. Ordinary small tasks and normal collaborative workflows remain efficient and unchanged.
 
-**Chosen Direction:** Human supports exploring multiple complementary portable skills, and specifically likes separating ambition from experimental building. Names, exact division, activation and final skill text are not approved for production. Existing Agent Core workflow remains the default; C (a separate adaptive planning workflow) is dropped because Sync/Tasks already reconcile plans against evidence.
+**Chosen Direction:** Human explicitly approved two independent complementary ambition skills on December 21. Thinking and Execution may be designed together in this thread. Skill boundaries, instructions, integration and implementation remain to be agreed. Experimental Building as a third portable skill is not approved: the human questions its standalone value. Prefer rapid reversible prototyping guidance in the Playground workspace initially; revisit a portable skill only on concrete evidence of a recurring gap.
 
-**Current State:** Multi-turn design conversation established the motivation, examples and principles below. No skill source, manifest, harness configuration or code has been changed.
+**Current State:** Conceptual exploration only. The six-workstream Agent Builder revamp is closed at source delivery on main, so its current two-skill Retrieve/Sync model is the baseline. The user's successful delegation approach for that undertaking is a representative Ambitious Execution use case, not evidence of a new skill's effectiveness. No ambition skill source, manifest or harness configuration has been changed.
 
-**Next Action:** Resume with the current skill design guide, relevant skill files and practitioner sources. Develop candidate contracts and compare the boundaries against existing skills; present a concise recommendation for human review before any production edits.
+**Next Action:** Resume design with the current skill design guide, relevant existing skills and practitioner evidence; develop and challenge both candidate contracts, starting with execution or another human-selected focus. Compare explicit invocation, proactive opportunities, direct execution versus executor briefing, and optional native goal support. Present the smallest coherent design for human review before production edits.
 
-**Blockers:** None for design. Production skill changes, tests involving new environments, publication and live harness adoption need their own approval.
+**Blockers:** None for design. Production skill changes, live tests, publication and adoption require separate approval.
 
-## Permission boundary
-- This saved task is explicitly authorized on Agent Core main. Future work is design/read-only until implementation approval. No permission expansion, automatic sync, worker launch, spending, deployments or unrelated edits.
-- Human retains meaningful outcome/scope decisions; routine implementation details remain agent-owned. Respect existing Grilling constraint against interruptions during authorized autonomous execution.
+**Permission Boundary:** Task maintenance on canonical Agent Core main was requested. Design/read-only discussion does not authorize implementation, automatic Sync, worker launches, spending, deployments, production edits or live configuration. Actual human authority and stricter project rules prevail.
 
 ## Design to develop
-The human observes that strong agents may be capable of far more than they ask, but cannot be expected to know what is possible or review every technical detail. They want the agent to proactively propose opportunities and take on meaningful authorized outcomes. The human is productive and avoids overbuilding in ordinary engineering; this remains a strength. Playground should permit creative latitude and cheap reversible experiments, not unlimited spending or arbitrary complexity.
 
-Candidate 1 — Ambitious Building:
-- Portable across production, Playground and other suitable work. Find opportunity where the initial request undershoots achievable user value, quality, completeness or insight. Ambition may be deeper polish, speed, usefulness, or an entire coherent experience, not more features or a larger stack.
-- In collaboration, surface a compelling alternative or ask a small number of high-value selectable questions via Grilling only where preferences/authority matter. Existing Intent and Success owns refining human-owned goals; do not duplicate it or silently modify accepted scope.
-- During authorized execution, exercise initiative within the agreed outcome, permissions and cost bounds; no autonomous general scope expansion, unnecessary broad audits or mandatory extra worker/model calls. Propose consequential expansions separately.
-- Establish an appropriate stopping point and demonstrate material claims. For simple fixes, exact instructions, urgent tasks, routine maintenance, regulated/work constraints or already-sufficient scope, direct execution/no activation is valid. Resource-aware means consider total token use, retries and human interruption cost, not just output size.
+### Ambitious Thinking
+- Distinct job: discover better possibilities rather than simply completing the requested feature. Explore altitude (outcome behind the request), depth (specialist methods and exceptional quality), range (knowledge and methods from other domains), and speed/feasibility where relevant. Aim for higher value, not more features or complexity.
+- Example: instead of only implementing a TripVerge voting feature, explore how groups can reach decisions effortlessly. Voting may not be the best mechanism.
+- Collaborative exploration: propose compelling alternatives, let human decide material outcome changes; use Intent and Success, Technical Design and Grilling rather than duplicate their ownership.
+- Autonomous exploration is an optional separately granted creative latitude, especially in reversible experiments. Within a stated experiment purpose, the agent may select unconventional solutions when the human grants that authority. Keep creative authority distinct from execution autonomy; neither authorizes unrelated production edits or spending.
+- Outcome may be a stronger objective, enriched task brief or independently selected direction for authorized execution; not necessarily a prompt or artifact. Avoid mandatory checklists, gratuitous research and scope expansion.
 
-Candidate 2 — Experimental Building:
-- Portable experimental posture for reversible prototypes, divergent discovery (find possibilities) and convergent discovery (compare candidate experiences). Prioritize learning and working behavior; prefer representative synthetic data, isolated state and interactive artifacts when they help resolve uncertainty.
-- Build a convincing end-to-end slice or larger experiment when worthwhile; let the model choose how to build it, iterate and verify. Do not impose a mandatory plan, prototype, variants, phases, evaluator, demo recording or discard. Reuse suitable code or replace it when cheaper; preserve findings and decisions via existing authorized Agent Builder maintenance.
-- Use the same Grilling, Intent and Success, Technical Design, Adaptive Delegation, Agent Builder, frontend/code skills and ordinary execution. Different priorities, not a parallel workflow. Distinguish experiment from maintained production system, real from simulated integrations and actual evidence from claims.
-- Workspace-specific rules/tools belong in Playground guidance and Workspace Infra, not the portable skill.
+### Ambitious Execution
+- Distinct job: deliberately entrust a lead agent with owning a substantial coherent outcome across its implementation, iteration, integration, verification and delivery. It may use adaptive delegation, YAGNI, relevant technical/review skills, existing context retrieval and authorized continuity mechanisms, but subagents are neither necessary nor proof of ambition.
+- The Agent Builder revamp case: the human had already finalized six workstreams, entrusted Astra with their entire integrated implementation, authorized scoped publication and checkpoints, required actual verification and review, and forbade reopening settled design. This is ambitious execution without expanded creative authority.
+- Offer direct execution in the same session when context and authority suffice, or prepare a concise copy-ready mission for another executor when requested. Combine the reusable behavior with authoritative task context and actual user-specific constraints instead of generating a long generic prompt by default. Preserve precise delivery and exclusion boundaries; never manufacture authority.
+- Own routine decisions, resolve obstacles and continue to the agreed success bar when practical; ask only for genuine consequential unresolved human-owned decisions. Use feedback and appropriate tools; stop at diminishing returns, resource constraints or real blockers. Distinguish verified delivery from progress, and hand off safely when continuity is necessary. Honor human-triggered Sync and repository-specific gates; do not introduce automatic bookkeeping or a new project manager.
+- Investigate native harness goal support as a possible execution persistence aid. Verify actual available implementation, stop/budget behavior and fit; no dependency on `/goal`, no separate goal.md or custom orchestration unless evidence warrants. Task files retain objectives and decisions; they do not themselves cause execution to continue.
 
-## Compare and validate
-Use realistic cases: trivial production typo (no expansion), real TripVerge feature (offer one high-value opportunity, respect authorization), open-ended mobile game (ambitious autonomous build within environment), interactive voting design with uncertain taste (artifact beats long discussion), cost-sensitive low-risk fix (stop after adequate evidence). Compare ordinary agent, one combined skill, two independently triggered jobs, and existing-skill refinement. Explain actual distinct jobs rather than preferring skill count. Evaluate representative fresh sessions when separately authorized; observe unwanted scope, human prompts, useful outcome, token/time burden and fit with current guidance. No permanent evaluation system or numerical budget invented.
+### Boundaries and validation
+- Preserve separate creative and execution authority; examples include collaborative thinking + autonomous execution, fixed vision + autonomous execution, and explicitly delegated creative exploration + autonomous execution. Save meaningful choices in existing tasks only through authorized maintenance.
+- Compare against existing Intent and Success, Technical Design, Grilling, Adaptive Delegation, YAGNI and ordinary execution. Avoid redundant skills, forced worker use, evaluation systems, task decomposition and generic slogans.
+- Representative cases: trivial production typo (no extra work); TripVerge feature (valuable opportunity without unauthorized expansion); complete approved Agent Builder revamp (execution ownership); open-ended Playground app (creative autonomy only when granted); uncertain interaction design (build a reversible experiment where useful). Evaluate actual useful outcome, human supervision, correctness, unnecessary scope and total resource use when separately authorized.
+- Playground guidelines and shared tools are separately owned: [Playground workspace](2026-12-16--design-playground-workspace.md) and [shared tooling](2026-12-16--equip-shared-agent-workspace.md). Do not turn project-specific stack/provider/preview guidance into global portable skills. An experimental posture is useful, but a third skill is deferred pending evidence.
 
-## Resume context
-- [Skill design guide](../../../docs/skill-design-guide.md#guiding-principles) and [steward contract](../../../AGENTS.md) — canonical design and permission rules.
-- [Intent and Success](../../../skills/intent-and-success/SKILL.md), [Grilling](../../../skills/grilling/SKILL.md), [Technical Design](../../../skills/technical-design/SKILL.md), [Adaptive Delegation](../../../skills/adaptive-delegation/SKILL.md) — existing responsibilities, read as needed.
-- [Playground workspace design](2026-12-16--design-playground-workspace.md) — approved local architecture; [shared agent capabilities](2026-12-16--equip-shared-agent-workspace.md) — tool/environment ownership.
-- [Existing agent-led verification](../../2026-11/verification-design/2026-11-11__evaluate-agent-led-verification.md) — no compulsory evaluator; capability-first direction.
-- Research inputs: https://x.com/addyosmani/status/2132737146096353512 (Addy's Dec 15 article supplied by human: ambitious outcomes, self-play, interactive artifacts, minimal orchestration, repeatable checks, ask what was missing); https://openai.com/index/harness-engineering/ ; https://www.anthropic.com/research/harness-design-long-running-apps ; https://simonwillison.net/guides/agentic-engineering-patterns/hoard-things-you-know-how-to-do/ . Practitioner evidence is design input, not proof of skill effectiveness. Refresh material claims if necessary.
+## Resume Context
+### Required before developing the skill contracts
+- [Skill design guide](../../../docs/skill-design-guide.md) and [steward contract](../../../AGENTS.md) — canonical skill ownership/design and permission rules.
+- [Agent Builder design](../../../docs/agent-builder-design.md), [Retrieve](../../../skills/agent-builder-retrieve/SKILL.md), [Sync](../../../skills/agent-builder-sync/SKILL.md) — current continuity and human-controlled maintenance contract.
+- [Intent and Success](../../../skills/intent-and-success/SKILL.md), [Technical Design](../../../skills/technical-design/SKILL.md), [Grilling](../../../skills/grilling/SKILL.md), [Adaptive Delegation](../../../skills/adaptive-delegation/SKILL.md) — adjacent responsibilities, avoid duplication.
+### Conditional
+- [Agent-led verification](../../2026-11/verification-design/2026-11-11__evaluate-agent-led-verification.md) — capability-first direction; no compulsory evaluator.
+- Practitioner inputs: https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/ ; https://x.com/addyosmani/status/2132737146096353512 ; https://openai.com/index/harness-engineering/ ; https://www.anthropic.com/research/harness-design-long-running-apps ; https://simonwillison.net/guides/agentic-engineering-patterns/hoard-things-you-know-how-to-do/ . These are research inputs, not proof of proposed skill effectiveness; verify material claims when needed.
 
-**Resume cue:** Resume the Playground skill-design task in Agent Core; develop and challenge the candidate ambition/experimentation skills before implementation.
+**Resume cue:** Resume Ambitious Thinking and Ambitious Execution in Agent Core. Continue design before implementation, using the completed revamp as a concrete execution example.

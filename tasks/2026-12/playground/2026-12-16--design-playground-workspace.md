@@ -2,7 +2,7 @@
 
 **File:** tasks/2026-12/playground/2026-12-16--design-playground-workspace.md
 **Created:** 2026-12-16
-**Last Updated:** 2026-12-16
+**Last Updated:** 2026-12-21
 **Priority:** Next
 **Status:** Active
 
@@ -14,11 +14,15 @@
 
 **Chosen Direction:** Approved by the human: one private context repository and one independent code repository, standard workspace root, self-contained experiment directories, independent dependencies/configuration/state, no cross-experiment application coupling, broad web-oriented default stack with agent discretion, one active human preview initially, simple infrastructure sufficient for ambitious apps, shared machine tools rather than duplication. Exact repo names/remotes, naming/paths for local-only outputs, Git safeguards, preview routing and security implementation remain to be settled.
 
-**Current State:** Inspected Agent Core task tree and the previously inspected Infra README/inventory; no Playground task identified in Agent Core or registered Playground in that inventory. Existing TripVerge independent workspace pattern is the model. No repos provisioned or modified for Playground here. Live Sprite/OpenCode access, URL routing and browser tools have not been exercised.
+**Current State:** The Infra inventory at main inspected December 21 contains TripVerge plus the standalone admin repositories, but no Playground registration. No Playground provisioning or live preview evidence established. Earlier Sprite redundancy discussion compared Codex Cloud with Sprite and ultimately retained Sprite + OpenCode; Codex can be tried separately, not as a prerequisite.
 
-**Next Action:** Retrieve existing Playground discussion if accessible and reconcile with this brief. Inspect current Infra guidance, inventory, lifecycle scripts, supported Sprite/OpenCode interfaces and actual configuration with authorized read-only access. Develop the smallest coherent setup and present exact implementation/approval boundaries. Use shared capabilities task for common tool provisioning rather than duplicating it.
+**Next Action:** Refine the smallest Playground setup and workspace-local guidance, including rapid reversible building, opinionated defaults, running/exercising working previews and stopping when sufficient to learn. Inspect Infra guidance, inventory, lifecycle scripts and supported Sprite/OpenCode capabilities with authorized read-only access; present scoped implementation/provisioning proposal. Shared tooling remains the related but independent Infra outcome; no separate Experimental Building skill required for this design.
 
 **Blockers:** Exact remote creation/registration and live verification require confirmed authority and access. No new paid service, public endpoint, new private remote, runtime installation or live changes authorized merely by this task.
+
+## Workspace-local building posture (candidate)
+- Playground should make it easy to build fast, take creative initiative within the chosen objective and permissions, and learn by delivering something usable. Prefer reversible prototypes, representative synthetic data, lightweight implementation, interaction and feedback over elaborate plans. Be clear when external integrations are simulated. Avoid needless production architecture or features, without sacrificing meaningful safety, reproducibility and truthful verification.
+- This is a proposed local AGENTS.md instruction, not approved production skill text. Reuse the existing skills and optional Ambitious Thinking/Execution skills when available. Defer a distinct Experimental Building skill until actual use reveals a gap. No automatic changes to production code or external spending.
 
 ## Approved architecture and proposed conventions
 ```text
@@ -50,7 +54,7 @@
 ## Resume context
 - [Workspace Infra README](https://github.com/chingfhen/agent-workspace-infra/blob/main/README.md) and [inventory](https://github.com/chingfhen/agent-workspace-infra/blob/main/workspaces/repositories.json) — source authority for runtime, ownership and enrollment. Read current Infra AGENTS.md and actual scripts before any dependent action. Existing TripVerge migration is the pattern: https://github.com/chingfhen/agent-workspace-infra/blob/main/tasks/2026-12/terra/2026-12-13--migrate-tripverge-independent-context.md .
 - [Agent Builder Sync](../../../skills/agent-builder-sync/SKILL.md), [workspace reference](../../../skills/agent-builder-sync/references/workspace.md), [tasks reference](../../../skills/agent-builder-sync/references/tasks.md) — actual resource and registration constraints; use applicable references, not new parallel workflow.
-- [Shared capabilities task](2026-12-16--equip-shared-agent-workspace.md) and [skill design task](2026-12-16--design-ambitious-and-experimental-building.md) — distinct ownership.
+- [Shared capabilities task](2026-12-16--equip-shared-agent-workspace.md) and [skill design task](2026-12-16--design-ambitious-and-experimental-building.md) — distinct ownership; two portable ambition skills are being designed separately; a third experimental skill is deferred.
 - Native docs: https://docs.sprites.dev/working-with-sprites/ ; https://git-scm.com/docs/gitignore ; https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github ; https://docs.github.com/en/code-security/how-tos/secure-your-secrets/work-with-leak-prevention/push-protection-in-the-github-ui ; https://developers.openai.com/api/docs/guides/agents/sandboxes . Source docs are not live evidence.
 
 **Resume cue:** Resume Playground workspace design in Agent Core; reconcile with Infra and design secure, minimal mobile preview and Git safeguards before provisioning.
