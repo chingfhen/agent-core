@@ -6,7 +6,7 @@
 
 ## Next
 
-- [Consolidate Ambitious Execution](2026-12/playground/2026-12-16--design-ambitious-and-experimental-building.md) — Active · Single-skill consolidation approved in principle; absorb Adaptive Delegation and Resource-Aware Execution for OpenCode Mobile/Go; defer Ambitious Thinking. Design and migration review before production edits.
+- [Consolidate Ambitious Execution](2026-12/playground/2026-12-16--design-ambitious-and-experimental-building.md) — Active · Planner-first design anchor saved. Refine the remaining OpenCode Mobile, worker and lookup decisions in a fresh session; review migration before production edits.
 
 - [Reliable multi-harness skill sync, safe retirement and session handoff](2026-12/skill-design/2026-12-10--retire-unused-skills.md) — Active · Sequence 1: source implementation delivered to main; Linux/Windows CI passed; next: separately authorized selected-harness adoption and fresh-session validation.
 - [Introduce Adaptive Delegation](2026-12/delegation/2026-12-10--adaptive-implementation-delegation.md) — Active · Sequence 3: canonical source and research delivered on main; next: safe installed-copy retirement, separately authorized adoption and ordinary-use observation.

@@ -126,6 +126,18 @@ without invoking Grilling for routine execution permissions.
 
 The burden of proof is on a *new* skill, not on keeping the old skill untouched.
 
+### Design document and skill source
+
+For future skill work, prefer one living design document per capability alongside
+the skill or related skills that implement it. Use the document as the anchor
+for future revisions: preserve purpose, ownership, design decisions, rationale
+and meaningful limitations there. Keep executable guidance in `SKILL.md` and
+its supporting files; put open decisions, progress and adoption evidence in
+the existing task. Reuse an adequate design page where one exists. This is a
+preference for how to design and maintain skills, with no blanket migration of
+existing sources. [Ambitious Execution](ambitious-execution-design.md) is an
+example of a design anchor established before production authoring.
+
 ## Evidence-led selection of specialist engineering skills
 
 When adding a skill for a strong coding model, judge **marginal benefit over normal agent execution**, not the popularity of its repository or the number of best practices it contains. Use five questions alongside the job/ownership test above:
