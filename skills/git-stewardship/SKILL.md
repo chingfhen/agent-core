@@ -4,7 +4,7 @@ description: >
   Use when starting or resuming work that depends on a live Git branch,
   when finishing repository changes, or for pull, branch status, commit,
   or push requests. Check freshness, handle authorized Git updates and
-  delivery, and verify where the result landed.
+  delivery, resolve missing delivery decisions, and verify where the result landed.
 disable-model-invocation: false
 ---
 
@@ -15,8 +15,11 @@ Briefly acknowledge skills and supporting references actually loaded at the earl
 Own routine Git from the first relevant freshness check through verified
 delivery. Use `git-workflow` for consequential delivery choices or managed
 review, not for ordinary mechanics or a straightforward permission question.
-If explicitly invoked after a missed step, check current state and finish
-what is authorized or explain the specific blocker.
+A bare invocation requests active stewardship, including recovery of missed
+routine delivery, not merely a status report. Inspect the intended checkout,
+finish what is authorized, or offer the specific next decision needed. Honor
+an explicit status-only or local-only request; bare invocation is not a write
+grant.
 
 ## Before meaningful work
 
@@ -54,10 +57,33 @@ guarded publication, authorized worktrees or branch cleanup.
 Scope comes from the current request or an applicable, verified grant.
 Editing, committing, pushing and integrating are distinct effects. A commit
 request doesn't grant push; a push request for existing commits doesn't grant
-staging or committing dirty files. Ask only for the missing effect. Do safe
-local work if publication is not authorized and the checkout is suitable.
-When the route already authorizes commit and push, handle both without a
-reminder. Verify the work to the standard of its destination.
+staging or committing dirty files. Recover the applicable approval or current
+standing grant when delivery is expected. Resolve a missing delivery decision
+at the earliest useful point; do safe independent work while blocked. When
+the route already authorizes commit and push, handle both without a reminder.
+Verify the work to the standard of its destination.
+
+## Make the next action easy
+
+Own actionable findings through resolution, not just disclosure. If intended
+work is unpublished and delivery is safe but needs an approval, identify the
+outgoing commits or scoped changes, exact repo/ref, relevant effects and the
+recommended next action. Ask for the missing authority rather than waiting for
+the human to translate an ahead/dirty status into a Git command. For example,
+a clean `main` one reviewed commit ahead can offer **Push this commit to
+origin/main (recommended)** or **Keep it local for now**. If the target,
+contents or effects are uncertain, resolve the consequential ambiguity first.
+
+Prefer a native selectable question when a finite choice would save the human
+work. Discover available interactive question tools, use their actual schema,
+allow free response where supported, and give a concise plain-text choice if
+no suitable tool works. Do not load Grilling just to ask a routine permission
+question. Ask only about the unresolved decision, recommend the safest useful
+route, and avoid redundant questions or reconfirmation of already granted
+scope. A declined, deferred or explicitly read-only outcome stays unchanged;
+finish the authorized action and verify its result once the choice is made.
+
+## Verify publication
 
 Before publishing, inspect the scope in the index and **all** outgoing
 changes. Keep unrelated work and secrets out, respect hooks and protections, and
