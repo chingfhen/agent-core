@@ -1,12 +1,12 @@
 ---
 title: Resource-Aware Execution — Framework and Foundations
 description: Design and evidence for pre-execution advice on model effort, available capacity, and continuity, with learning from verified outcomes.
-updated: 2026-12-21
+updated: 2026-12-22
 ---
 
 # Resource-Aware Execution — Framework and Foundations
 
-**Accepted contract, 2026-12-21:** [Resource-Aware Execution](../skills/resource-aware-execution/SKILL.md) is a manually invoked, pre-execution advisor. The skill is retained and unselected. The [delivery task](../tasks/2026-12/skill-design/2026-12-21--redesign-resource-aware-execution-advisor.md) tracks verification and Mobile adoption. The former execution-time design is superseded; its [closed task](../tasks/2026-12/skill-design/2026-12-21--design-resource-aware-execution.md) and dated findings below preserve the investigation.
+**Accepted contract:** [Resource-Aware Execution](../skills/resource-aware-execution/SKILL.md) is a manually invoked, pre-execution advisor. It is selected in the [personal skills manifest](../personal-skills.toml) and installed by `agent-core sync` for the selected harness. The [delivery task](../tasks/2026-12/skill-design/2026-12-21--redesign-resource-aware-execution-advisor.md) records source verification and the deferred Mobile acceptance checks. The former execution-time design is superseded; its [closed task](../tasks/2026-12/skill-design/2026-12-21--design-resource-aware-execution.md) and dated findings below preserve the investigation.
 
 ## Purpose and invocation
 

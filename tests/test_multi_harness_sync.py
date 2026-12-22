@@ -48,19 +48,23 @@ class MultiHarnessSyncTests(unittest.TestCase):
             if other != "opencode":
                 self.assertFalse(self.target(other, "keep").exists())
 
-    def test_packages_tracked_nested_helper_in_fixture_skill(self):
-        helper_path = Path("scripts/livebench.py")
-        original = REPOSITORY_ROOT / "skills/resource-aware-execution" / helper_path
-        fixture = self.checkout / "skills/keep" / helper_path
-        fixture.parent.mkdir()
-        fixture.write_bytes(original.read_bytes())
-        commit_all(self.checkout, "package nested helper in fixture")
+    def test_packages_selected_resource_advisor_with_its_helper(self):
+        name = "resource-aware-execution"
+        source = REPOSITORY_ROOT / "skills" / name
+        fixture = self.checkout / "skills" / name
+        files = ("SKILL.md", "scripts/livebench.py")
+        (fixture / "scripts").mkdir(parents=True)
+        for path in files:
+            shutil.copyfile(source / path, fixture / path)
+        write_config(self.checkout, ["keep", name])
+        commit_all(self.checkout, "select resource advisor with nested helper")
 
         self.publish("opencode")
 
-        self.assertEqual((self.target("opencode", "keep") / helper_path).read_bytes(),
-                         original.read_bytes())
-        self.assertFalse(self.target("opencode", "resource-aware-execution").exists())
+        installed = self.target("opencode", name)
+        for path in files:
+            with self.subTest(path=path):
+                self.assertEqual((installed / path).read_bytes(), (source / path).read_bytes())
 
     def test_all_targets_safe_retirement_and_isolation(self):
         for harness in HARNESSES:

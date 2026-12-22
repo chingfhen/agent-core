@@ -1,7 +1,7 @@
 ---
 title: Skills Catalogue
 description: Human- and agent-readable map of Agent Core skills, invocation cues, and personal installation status.
-updated: 2026-12-21
+updated: 2026-12-22
 ---
 
 # Skills Catalogue
@@ -40,6 +40,7 @@ other request-only workflows; availability/loading does not authorize unrelated 
 | [human-understanding](../skills/human-understanding/SKILL.md) | Re-explain an unclear answer or make the agent's communication easier to understand, follow and use. | Bare invocation repairs the preceding substantive answer when applicable and sets a session preference; targeted requests stay local; no file edits or persistent preference implied. |
 | [reasoned-advocacy](../skills/reasoned-advocacy/SKILL.md) | Build or challenge a defensible position, evaluate counterarguments, or prepare for stakeholder questions. | Quick or Deep; reasoning and spoken defense, not implementation planning or automatic persistence. |
 | [blind-comparison](../skills/blind-comparison/SKILL.md) | Request an independent, anonymized comparison or ranking of alternatives. | Delegates to a reviewer; reports actionable findings and material limitations and may propose changes without silently implementing them. |
+| [resource-aware-execution](../skills/resource-aware-execution/SKILL.md) | Before substantial work, get advice on lead model and effort, useful worker routes, and whether the available resources can support verified completion. | Manual attachment only: use `@resource-aware-execution` on supported OpenCode clients after sync. Reuses an authorized private resource profile and LiveBench when useful. [Design and evidence](resource-aware-execution-framework.md). |
 | [grilling](../skills/grilling/SKILL.md) | Proactively enrich collaborative exploration, design and planning with high-value selectable questions; also "grill my plan". | Selective, adaptive questioning; native choice tools when suitable; no grilling during authorized autonomous execution or new approval gates. |
 | [yagni](../skills/yagni/SKILL.md) | Proactively assess suspected overengineering in technical solutions, execution plans or implementations; explicit YAGNI/simplification requests. | Contribute materially simpler alternatives, choose autonomously within delegated scope, preserve settled decisions and make selected alternatives visible. No extra approval gate. |
 | [humanize-spoken-output](../skills/humanize-spoken-output/SKILL.md) | Rewrite spoken scripts, narration, and interview answers naturally. | Content editing, not technical teaching. |
@@ -48,7 +49,6 @@ other request-only workflows; availability/loading does not authorize unrelated 
 
 | Skill | Reach for it when… | Note |
 | --- | --- | --- |
-| [resource-aware-execution](../skills/resource-aware-execution/SKILL.md) | Manually attach before substantial work for advice on a lead model/effort, useful worker routes and whether the resources can sustain verified completion. | Pre-execution advice; reuses an authorized private resource profile and LiveBench when useful. On supported OpenCode clients, attach with `@resource-aware-execution` once available. [Design and evidence](resource-aware-execution-framework.md); Mobile adoption and effectiveness unverified. |
 | [document-text-extraction](../skills/document-text-extraction/SKILL.md) | Explicitly extract a named PDF/image locally. | Temporary extraction only; independent of KB and `evidence-authoring`. |
 | [repo-audit](../skills/repo-audit/SKILL.md) | Request a dedicated whole-repository risk/bloat audit. | Specialized full-repo report, not routine code review. |
 | [ml-architecture-review](../skills/ml-architecture-review/SKILL.md) | Explicitly request focused ML architecture decision analysis. | Specialized investigation; separate from general technical options comparison. |
