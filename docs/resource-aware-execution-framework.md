@@ -1,12 +1,17 @@
 ---
 title: Resource-Aware Execution — Framework and Foundations
-description: Design and evidence for pre-execution advice on model effort, available capacity, and continuity, with learning from verified outcomes.
+description: Historical design and evidence for the retired Resource-Aware Execution advisor.
 updated: 2026-12-22
 ---
 
 # Resource-Aware Execution — Framework and Foundations
 
-**Accepted contract:** [Resource-Aware Execution](../skills/resource-aware-execution/SKILL.md) is a manually invoked, pre-execution advisor. It is selected in the [personal skills manifest](../personal-skills.toml) and installed by `agent-core sync` for the selected harness. The [delivery task](../tasks/2026-12/skill-design/2026-12-21--redesign-resource-aware-execution-advisor.md) records source verification and the deferred Mobile acceptance checks. The former execution-time design is superseded; its [closed task](../tasks/2026-12/skill-design/2026-12-21--design-resource-aware-execution.md) and dated findings below preserve the investigation.
+**Historical — superseded on 2026-12-22.** [Ambitious Execution](ambitious-execution-design.md)
+owns requested execution planning. The standalone advisor, manual-only exception
+and dedicated profile are retired. The [archived source](../archive/skills/2026-12-22--resource-aware-execution/SKILL.md)
+and [delivery task](../tasks/2026-12/skill-design/2026-12-21--redesign-resource-aware-execution-advisor.md)
+preserve the prior contract and its evidence. The sections below describe that
+former design, including deferred checks; they are historical only.
 
 ## Purpose and invocation
 
@@ -37,7 +42,7 @@ On human-requested review or covering Sync, compare the choice to completion and
 
 [LiveBench 2.0](https://livebench.ai/) is the preferred single external capability signal when a choice needs comparison. Use category fit and relevant local outcomes ahead of overall rank. Long Agentic exercises sustained multistage work with tools and changing requirements; Coding exercises bounded implementation with checkable correctness. Research measures evidence and synthesis; Design concerns produced documents, presentations and PDFs, not general UI/UX. Browser Use depends on actual interactive tool availability. Data Analysis and Reasoning exercise discrete problems. See the [methodology overview](https://blog.abacus.ai/blog/2026/11/06/livebench-2-0) and [benchmark harness](https://github.com/LiveBench/LiveBench).
 
-The [skill-owned helper](../skills/resource-aware-execution/scripts/livebench.py) uses verified Python 3.10+ and only the standard library. It takes repeatable `--category` and `--model` and an optional `--release YYYYMMDD`. The code pins a verified dated release and prints its date and source. It reads the official dated `table.csv`, `cost.csv` and `notes.json` via bounded HTTPS, with no redirects, credentials, project/profile payload or writes. It joins exact IDs within that release and emits only requested model/category pairs with scores, task counts, normalized cost and relevant published notes. Missing metrics are null; a missing score-table model is identified separately. An unusable score file fails; optional-asset errors give warnings alongside available scores. No older-release fallback or automatic discovery.
+The [archived helper](../archive/skills/2026-12-22--resource-aware-execution/scripts/livebench.py) uses verified Python 3.10+ and only the standard library. It takes repeatable `--category` and `--model` and an optional `--release YYYYMMDD`. The code pins a verified dated release and prints its date and source. It reads the official dated `table.csv`, `cost.csv` and `notes.json` via bounded HTTPS, with no redirects, credentials, project/profile payload or writes. It joins exact IDs within that release and emits only requested model/category pairs with scores, task counts, normalized cost and relevant published notes. Missing metrics are null; a missing score-table model is identified separately. An unusable score file fails; optional-asset errors give warnings alongside available scores. No older-release fallback or automatic discovery.
 
 The board's normalized USD cost is `(category cost total / task count) / (mean score / 100)` when defined. Partial credit affects this value; published zeroes can also represent unmeasurable tasks. Compare compatible configurations at comparable effort; qualify unmapped providers/variants. Benchmark cost, endpoint price and draw on a subscription are different measurements. Use relevant local evidence or a few authorized public rows if the helper is unavailable. Refresh the pin when newer official data could change real recommendations or repeated stale/unavailable lookups cause friction. No runtime scraping, registry, caching or monitoring is needed.
 
@@ -75,7 +80,7 @@ The installed OpenAPI spec advertised session model switching; [OpenCode models]
 | Owner | Job and boundary |
 | --- | --- |
 | Resource-Aware Execution | Pre-execution advice on lead, effort, worker routes, feasibility and continuity; owns the profile content and the packaged lookup. |
-| [Adaptive Delegation](../skills/adaptive-delegation/SKILL.md) | Actual native delegation decisions and mechanics, isolation, coordination, parent integration and accountability. |
+| [Adaptive Delegation (archived)](../archive/skills/2026-12-22--adaptive-delegation/SKILL.md) | Actual native delegation decisions and mechanics, isolation, coordination, parent integration and accountability. |
 | Agent Workspace Infrastructure | Provider setup, credentials, connectivity, enforced billing limits and harness configuration. |
 | [Agent Builder](agent-builder-design.md) | Context retrieval, authorized task and profile persistence and learning, and related handoff boundaries. |
 | Ambitious Thinking / Ambitious Execution | Discover valuable outcomes / pursue the full authorized outcome. Independently usable with or without the advisor. |

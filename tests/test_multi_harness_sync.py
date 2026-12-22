@@ -48,16 +48,18 @@ class MultiHarnessSyncTests(unittest.TestCase):
             if other != "opencode":
                 self.assertFalse(self.target(other, "keep").exists())
 
-    def test_packages_selected_resource_advisor_with_its_helper(self):
-        name = "resource-aware-execution"
+    def test_packages_selected_ambitious_execution_with_its_lookups(self):
+        name = "ambitious-execution"
         source = REPOSITORY_ROOT / "skills" / name
         fixture = self.checkout / "skills" / name
-        files = ("SKILL.md", "scripts/livebench.py")
-        (fixture / "scripts").mkdir(parents=True)
+        files = ("SKILL.md", "references/routes-and-lookups.md", "scripts/livebench.py",
+                 "scripts/go_catalog.py", "scripts/_public_https.py")
         for path in files:
-            shutil.copyfile(source / path, fixture / path)
+            destination = fixture / path
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(source / path, destination)
         write_config(self.checkout, ["keep", name])
-        commit_all(self.checkout, "select resource advisor with nested helper")
+        commit_all(self.checkout, "select Ambitious Execution with packaged lookups")
 
         self.publish("opencode")
 

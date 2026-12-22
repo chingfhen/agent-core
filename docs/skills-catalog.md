@@ -10,9 +10,9 @@ updated: 2026-12-22
 
 `personal-skills.toml` is the authoritative list of skills published by `agent-core sync`. This catalogue is informational: being listed here **does not** install a skill. A removed shared-skill manifest entry retires unchanged fingerprint-owned native copies on the next successful sync of the selected harness; modified, unsafe and unmanaged copies are preserved.
 
-Canonical skills permit model invocation except `resource-aware-execution`,
-which requires deliberate human attachment. Natural-language intent can activate
-other request-only workflows; availability/loading does not authorize unrelated effects.
+Canonical skills permit model discovery. Request-only workflows activate on an
+explicit human request or deliberate attachment; availability and loading do
+not authorize unrelated effects.
 
 All maintained skills should prefer [selectable questions](skill-design-guide.md#human-interaction-selectable-questions) for meaningful human decisions inside their own ownership, without adding approval gates or mandatory skill loads.
 
@@ -33,7 +33,7 @@ All maintained skills should prefer [selectable questions](skill-design-guide.md
 | [web-interface-review](../skills/web-interface-review/SKILL.md) | Audit a named interface or substantial interaction for accessibility, responsive behavior and honest states. | Evidence-based UI review; distinct from visual design, React implementation and general code review. |
 | [security-hardening](../skills/security-hardening/SKILL.md) | Implement or review sensitive trust boundaries, authorization, private data, uploads or agent mutations. | Scoped threat model and testable controls; no unauthorized security/configuration changes or blanket audit. |
 | [code-review-quality](../skills/code-review-quality/SKILL.md) | Review a code diff or PR for material bugs and change quality, especially before review or merge. | Risk-focused findings; no automatic edits, independent-review claims, or merge authority. |
-| [adaptive-delegation](../skills/adaptive-delegation/SKILL.md) | Proactively recognize worthwhile native subagent opportunities during authorized implementation; continue directly when unavailable or unhelpful. | Executor-owned strategy, conservative worker allocation, safe bounded handoff and parent integration; no planning mandate or new permission gate. Actual use visible as **Adaptive Delegation:**. |
+| [ambitious-execution](../skills/ambitious-execution/SKILL.md) | Explicitly request “Apply Ambitious Execution” or deliberately attach it to a substantial engineering goal, draft or existing task. | Planner chooses lead, worthwhile exact-route assignments or direct execution, fallback and early proof. No automatic pass during design or implementation. [Design](ambitious-execution-design.md). |
 | [git-stewardship](../skills/git-stewardship/SKILL.md) | Start or resume work on a live Git branch, handle routine Git or finish authorized delivery. | Freshness, reconciliation and verified delivery; active recovery and selectable missing-delivery decisions. Honors read-only scope; no implied publication authority. |
 | [git-workflow](../skills/git-workflow/SKILL.md) | Settle a consequential delivery choice or manage a PR/MR. | Explicit integration and context saves; ordinary Git doesn't require this skill. |
 | [human-learning](../skills/human-learning/SKILL.md) | Learn a concept, understand a mechanism, debrief a change, or invite ongoing teaching. | Builds transferable understanding; Learn (default), Quick for limited time, Foundations for substantial difficulty; request/related follow-ups or invited scope. Explanation-led, no imposed active learning or automatic persistence. |
@@ -42,7 +42,6 @@ All maintained skills should prefer [selectable questions](skill-design-guide.md
 | [human-understanding](../skills/human-understanding/SKILL.md) | Re-explain an unclear answer or make the agent's communication easier to understand, follow and use. | Bare invocation repairs the preceding substantive answer when applicable and sets a session preference; targeted requests stay local; no file edits or persistent preference implied. |
 | [reasoned-advocacy](../skills/reasoned-advocacy/SKILL.md) | Build or challenge a defensible position, evaluate counterarguments, or prepare for stakeholder questions. | Quick or Deep; reasoning and spoken defense, not implementation planning or automatic persistence. |
 | [blind-comparison](../skills/blind-comparison/SKILL.md) | Request an independent, anonymized comparison or ranking of alternatives. | Delegates to a reviewer; reports actionable findings and material limitations and may propose changes without silently implementing them. |
-| [resource-aware-execution](../skills/resource-aware-execution/SKILL.md) | Before substantial work, get advice on lead model and effort, useful worker routes, and whether the available resources can support verified completion. | Manual attachment only: use `@resource-aware-execution` on supported OpenCode clients after sync. Reuses an authorized private resource profile and LiveBench when useful. [Design and evidence](resource-aware-execution-framework.md). |
 | [grilling](../skills/grilling/SKILL.md) | Proactively enrich collaborative exploration, design and planning with high-value selectable questions; also "grill my plan". | Selective, adaptive questioning; native choice tools when suitable; no grilling during authorized autonomous execution or new approval gates. |
 | [yagni](../skills/yagni/SKILL.md) | Proactively assess suspected overengineering in technical solutions, execution plans or implementations; explicit YAGNI/simplification requests. | Contribute materially simpler alternatives, choose autonomously within delegated scope, preserve settled decisions and make selected alternatives visible. No extra approval gate. |
 | [humanize-spoken-output](../skills/humanize-spoken-output/SKILL.md) | Rewrite spoken scripts, narration, and interview answers naturally. | Content editing, not technical teaching. |
@@ -57,6 +56,8 @@ All maintained skills should prefer [selectable questions](skill-design-guide.md
 
 ## Superseded — retained source for comparison and rollback, not selected
 
+`adaptive-delegation` and `resource-aware-execution` were replaced on 2026-12-22 by [Ambitious Execution](../skills/ambitious-execution/SKILL.md). The predecessor packages are archived ([Adaptive Delegation](../archive/skills/2026-12-22--adaptive-delegation/SKILL.md), [Resource-Aware Execution](../archive/skills/2026-12-22--resource-aware-execution/SKILL.md)); their IDs are historical. Ordinary executor judgment and parent verification still apply. Installed retirement and Mobile adoption are separate from source cutover.
+
 The former [`agent-builder` skill](../archive/skills/2026-12-12--agent-builder/SKILL.md) and the earlier `manage-project-tasks`, `maintain-project-docs`, `maintain-knowledge-base`, `improve-agent-workflows`, `project-scripts`, `run-and-manage-python`, and `workspace-setup` are replaced by Agent Builder Sync. Use current Retrieve/Sync names and capabilities; retired names are historical references, not invocation aliases. Their source remains recoverable in the repository; do not install or invoke them alongside the replacement. Selected-harness sync retires exact fingerprint-owned installed predecessors; existing workspace resources are not migrated automatically.
 
 ## Archived — not active
@@ -65,7 +66,7 @@ Historical sources live in `archive/skills/`, named by retirement date:
 
 - Replaced on 2026-12-21: [git-branch-to-review](../archive/skills/2026-12-21--git-branch-to-review/SKILL.md) → `git-workflow` and `git-stewardship`. Use the new exact IDs after harness adoption; the former ID is not an invocation alias.
 
-- Replaced on 2026-12-13: [delegate-implementation](../archive/skills/2026-12-13--delegate-implementation/SKILL.md) → [adaptive-delegation](../skills/adaptive-delegation/SKILL.md). Execution-owned, opportunistic and resource-conscious; the mandatory planning contract is superseded. Canonical rename is distinct from installed retirement: the next selected-harness sync retires unchanged owned native copies; actual harness adoption remains separate. Do not install or invoke both.
+- Replaced on 2026-12-13: [delegate-implementation](../archive/skills/2026-12-13--delegate-implementation/SKILL.md) → `adaptive-delegation` (since superseded by Ambitious Execution). The mandatory planning contract was retired.
 
 - Replaced on 2026-12-12: [action-clarity](../archive/skills/2026-12-12__action-clarity-SKILL.md) and [Agent Builder Next prompt](../archive/skills/2026-12-12__agent-builder-sync-next-prompt.md) → [session-handoff](../skills/session-handoff/SKILL.md). One read-only end-of-session skill, with a human-facing briefing and copy-ready agent prompt by default.
 - Retired on 2026-12-12: [review-before-approval](../archive/skills/2026-12-12__review-before-approval-SKILL.md), [commit-changes](../archive/skills/2026-12-12__commit-changes-SKILL.md) and [create-markdown-diagrams](../archive/skills/2026-12-12__create-markdown-diagrams-SKILL.md). Ordinary approval judgment, safe Git execution and useful diagramming remain available without dedicated skills. The next selected-harness sync retires unchanged owned native copies.

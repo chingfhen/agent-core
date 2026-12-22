@@ -81,7 +81,7 @@ For discussion save the current question, settled reasoning, open choice, decisi
 
 ## Execution strategy
 
-[Adaptive Delegation](../../adaptive-delegation/SKILL.md) owns proactive, resource-conscious native subagent use during authorized implementation. Task planning does not require a worker decision or assignment. The executing agent may choose in-scope delegation within existing permissions and resource boundaries; preserve explicit narrower task restrictions, independent approval gates and parent accountability. Save consequential actual outcomes or deviations when authorized through ordinary task maintenance, not mandatory worker plans or receipts.
+Use Ambitious Execution only on the human's request to improve a consequential lead, worker, fallback or verification decision. Task planning does not require a worker assignment or planner pass. The executing agent retains in-scope judgment within existing permissions and resource boundaries; preserve explicit narrower task restrictions, independent approval gates and parent accountability. Save consequential decisions, actual outcomes or deviations only under ordinary task-write authority.
 
 ## Maintenance and closeout
 

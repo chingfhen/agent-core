@@ -12,7 +12,7 @@ skills = [
     "web-interface-review",
     "security-hardening",
     "code-review-quality",
-    "adaptive-delegation",
+    "ambitious-execution",
     "git-stewardship",
     "git-workflow",
     "human-learning",
@@ -21,7 +21,6 @@ skills = [
     "human-understanding",
     "reasoned-advocacy",
     "blind-comparison",
-    "resource-aware-execution",
     "grilling",
     "yagni",
     "humanize-spoken-output"

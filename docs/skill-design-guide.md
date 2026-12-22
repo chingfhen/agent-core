@@ -165,15 +165,12 @@ Canonical skills are model-discoverable by default. Select their action trigger 
 - **Request-only operation:** A voluntary mode or consequential action requires human intent, expressed naturally or through a harness shortcut. State that boundary in description/instructions rather than hiding the skill from the model.
 - **Reference material:** No invocation needed; place it under `docs/` or a skill-local `references/` file, not in a redundant skill.
 
-Keep `disable-model-invocation` false or absent and include the model when explicit
-trigger lists are used. The sole approved exception is `resource-aware-execution`:
-set `disable-model-invocation: true` with no `opencode/autoinvoke` override and
-require deliberate human attachment in the body. On supported [OpenCode V2
-clients](https://opencode.ai/docs/skills/#loading), `@resource-aware-execution`
-loads the registered skill while the flag hides it from model discovery.
-Exact-ID loading is still possible and does not authorize advising without
-human invocation. Verify discovery and manual loading on the actual client;
-re-enabling model invocation requires separate approval.
+Keep `disable-model-invocation` false or absent and include the model when
+explicit trigger lists are used. [Ambitious Execution](../skills/ambitious-execution/SKILL.md)
+is discoverable and request-only: a human can request it by name or deliberately
+attach it on a supported client. Its description and body gate activation;
+loading is not authority to execute. Verify discovery and invocation behavior
+on the actual client during separately authorized adoption.
 
 ## Responsibility boundaries
 

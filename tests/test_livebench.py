@@ -4,16 +4,17 @@ import csv
 from io import BytesIO, StringIO
 import json
 from pathlib import Path
-from types import ModuleType
+import sys
 import unittest
 from unittest.mock import MagicMock, call, patch
 from urllib.error import HTTPError, URLError
 
 
-HELPER = Path(__file__).resolve().parents[1] / "skills/resource-aware-execution/scripts/livebench.py"
+SCRIPTS = Path(__file__).resolve().parents[1] / "skills/ambitious-execution/scripts"
 # Loading the helper must not create bytecode inside the tracked skill payload.
-livebench = ModuleType("livebench")
-exec(compile(HELPER.read_bytes(), str(HELPER), "exec"), livebench.__dict__)
+with patch.object(sys, "path", [str(SCRIPTS), *sys.path]), patch.object(sys, "dont_write_bytecode", True):
+    import _public_https
+    import livebench
 
 CATEGORIES = ("long_agentic", "reasoning", "coding", "browser", "data_analysis", "research", "design")
 RELEASE = "20261106"
@@ -160,6 +161,15 @@ class LiveBenchTests(unittest.TestCase):
             self.assertEqual(out.getvalue(), "")
             self.assertIn(f"/{livebench.DEFAULT_RELEASE}/table.csv: HTTP 404", err.getvalue())
 
+    def test_explicit_release_failure_never_fetches_the_pin(self):
+        arguments = ["--category", "coding", "--model", MODEL, "--release", RELEASE]
+        with patch.object(livebench, "fetch_asset", side_effect=ValueError("HTTP 404")) as fetch:
+            with redirect_stdout(StringIO()) as out, redirect_stderr(StringIO()) as err:
+                self.assertEqual(livebench.main(arguments), 1)
+        fetch.assert_called_once_with(SOURCE, "table.csv")
+        self.assertEqual(out.getvalue(), "")
+        self.assertIn(f"/{RELEASE}/table.csv: HTTP 404", err.getvalue())
+
     def test_cli_success_outputs_only_json(self):
         with patch.object(livebench, "fetch_asset", side_effect=lambda _, name: assets_for()[name]):
             with redirect_stdout(StringIO()) as out, redirect_stderr(StringIO()) as err:
@@ -172,12 +182,18 @@ class LiveBenchTests(unittest.TestCase):
         response.status = 200
         response.headers = {"Content-Length": "4"}
         response.read.return_value = b"text"
-        with patch.object(livebench, "build_opener") as build:
+        with patch.object(_public_https, "build_opener") as build:
             opener = build.return_value
             opener.open.return_value.__enter__.return_value = response
             self.assertEqual(livebench.fetch_asset(SOURCE, "table.csv"), "text")
-            opener.open.assert_called_once_with(SOURCE + "table.csv", timeout=livebench.ASSET_TIMEOUT)
-            response.read.assert_called_once_with(livebench.MAX_ASSET_BYTES + 1)
+            opener.open.assert_called_once()
+            request = opener.open.call_args.args[0]
+            self.assertEqual(request.full_url, SOURCE + "table.csv")
+            self.assertEqual(request.get_method(), "GET")
+            self.assertIsNone(request.data)
+            self.assertEqual(dict(request.header_items()), {"User-agent": "AgentCore-AmbitiousExecution/1.0"})
+            self.assertEqual(opener.open.call_args.kwargs, {"timeout": _public_https.ASSET_TIMEOUT})
+            response.read.assert_called_once_with(_public_https.MAX_ASSET_BYTES + 1)
             self.assertIsNone(build.call_args.args[0].redirect_request(
                 None, None, 302, "", {}, "https://example.invalid/"))
 
@@ -185,7 +201,7 @@ class LiveBenchTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "incomplete response"):
                 livebench.fetch_asset(SOURCE, "table.csv")
             response.headers = {}
-            response.read.return_value = b"x" * (livebench.MAX_ASSET_BYTES + 1)
+            response.read.return_value = b"x" * (_public_https.MAX_ASSET_BYTES + 1)
             with self.assertRaisesRegex(ValueError, "size limit"):
                 livebench.fetch_asset(SOURCE, "table.csv")
             for error, message in (
@@ -198,13 +214,14 @@ class LiveBenchTests(unittest.TestCase):
                     with self.assertRaisesRegex(ValueError, message):
                         livebench.fetch_asset(SOURCE, "table.csv")
 
-        with patch.object(livebench, "Thread") as worker, patch.object(livebench, "Future") as future:
+        with patch.object(_public_https, "Thread") as worker, patch.object(_public_https, "Future") as future:
             result = future.return_value.result
-            result.side_effect = livebench.FutureTimeoutError()
+            result.side_effect = _public_https.FutureTimeoutError()
             with self.assertRaisesRegex(ValueError, "request timed out"):
                 livebench.fetch_asset(SOURCE, "table.csv")
             self.assertTrue(worker.call_args.kwargs["daemon"])
-            result.assert_called_once_with(timeout=livebench.ASSET_TIMEOUT)
+            result.assert_called_once_with(timeout=_public_https.ASSET_TIMEOUT)
 
     def test_helper_parses_on_python_310(self):
-        ast.parse(HELPER.read_text(encoding="utf-8"), feature_version=(3, 10))
+        for name in ("livebench.py", "_public_https.py"):
+            ast.parse((SCRIPTS / name).read_text(encoding="utf-8"), feature_version=(3, 10))

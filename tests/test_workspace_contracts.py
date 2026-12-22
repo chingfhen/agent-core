@@ -80,22 +80,30 @@ class WorkspaceContractTests(unittest.TestCase):
                      "python", "docs", "knowledge-base", "scripts", "migration", "todo"):
             self.assertIn(f"(references/{name}.md)", source)
 
-    def test_canonical_model_invocation_has_one_manual_only_exception(self):
-        manual_only = ROOT / "skills/resource-aware-execution/SKILL.md"
-        self.assertTrue(manual_only.is_file())
+    def test_canonical_skills_allow_model_discovery(self):
         for source in (ROOT / "skills").glob("*/SKILL.md"):
             frontmatter = source.read_text(encoding="utf-8").split("---", 2)[1]
             with self.subTest(skill=source.parent.name):
-                if source == manual_only:
-                    flags = re.findall(r"(?m)^disable-model-invocation:[ \t]*(\S+)[ \t]*$", frontmatter)
-                    self.assertEqual(flags, ["true"])
-                    self.assertNotIn("opencode/autoinvoke", frontmatter)
-                    continue
                 self.assertNotRegex(frontmatter, r"(?m)^disable-model-invocation:\s*true\s*$")
                 self.assertNotRegex(frontmatter, r"opencode/autoinvoke:\s*false\b")
                 triggers = re.search(r"(?m)^triggers:[^\n]*(?:\n[ \t]+[^\n]*)*", frontmatter)
                 if triggers:
                     self.assertRegex(triggers.group(), r"\bmodel\b")
+
+    def test_ambitious_execution_is_request_only_and_replaces_both_predecessors(self):
+        name = "ambitious-execution"
+        selected = set(load_skill_names(ROOT / "personal-skills.toml"))
+        self.assertIn(name, selected)
+        text = (ROOT / "skills" / name / "SKILL.md").read_text(encoding="utf-8")
+        _, frontmatter, body = text.split("---", 2)
+        self.assertIn("Use only when the human explicitly requests Ambitious Execution", frontmatter)
+        self.assertIn("Ordinary implementation and collaborative design do not trigger it", frontmatter)
+        self.assertIn("Apply only on an explicit human request", body)
+        for predecessor in ("adaptive-delegation", "resource-aware-execution"):
+            with self.subTest(predecessor=predecessor):
+                self.assertNotIn(predecessor, selected)
+                self.assertFalse((ROOT / "skills" / predecessor / "SKILL.md").exists())
+                self.assertTrue((ROOT / "archive/skills" / f"2026-12-22--{predecessor}" / "SKILL.md").is_file())
 
     def test_workflow_references_resolve(self):
         files = [
@@ -106,6 +114,7 @@ class WorkspaceContractTests(unittest.TestCase):
             ROOT / "docs/skills-catalog.md",
             ROOT / "docs/skill-design-guide.md",
             ROOT / "docs/resource-aware-execution-framework.md",
+            ROOT / "docs/ambitious-execution-design.md",
             ROOT / "docs/git-workflow-design.md",
             ROOT / "docs/git-workflow-framework.md",
             ROOT / "docs/agent-core-operating-manual.md",
@@ -114,12 +123,11 @@ class WorkspaceContractTests(unittest.TestCase):
             ROOT / "tests/git-workflow-scenarios.md",
             ROOT / "tasks/INDEX.md",
             ROOT / "tasks/2026-10/2026-10-29__skill-owned-agents-sections.md",
-            ROOT / "tasks/2026-12/skill-design/2026-12-21--redesign-resource-aware-execution-advisor.md",
         ]
         for skill in ("agent-builder-retrieve", "agent-builder-sync", "manage-project-tasks", "maintain-project-docs", "maintain-knowledge-base",
                        "run-and-manage-python", "improve-agent-workflows", "workspace-setup",
                        "git-stewardship", "git-workflow", "learning-notebook",
-                       "blind-comparison", "resource-aware-execution"):
+                       "blind-comparison", "ambitious-execution"):
             files.extend((ROOT / "skills" / skill).rglob("*.md"))
         for source in files:
             # Fenced examples contain deliberately fictional workspace paths.

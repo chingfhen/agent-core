@@ -6,10 +6,9 @@ updated: 2026-12-22
 
 # Ambitious Execution — Design
 
-**Status:** The single-skill design is finalized for implementation. Production
-source, canonical delivery, Mobile adoption and real-work validation are
-separate stages. The [consolidation task][task] owns the implementation brief,
-dated observations and evidence of progress.
+**Status:** Implemented in the [Ambitious Execution skill](../skills/ambitious-execution/SKILL.md).
+Source delivery, Mobile adoption and real-work validation are separate stages.
+The [consolidation task][task] records acceptance evidence and adoption state.
 
 ## Objective and trigger
 
@@ -163,11 +162,12 @@ router or required worker probe.
 
 ## Replacement and adoption
 
-Keep this document as the design anchor. The short `SKILL.md` and selectively
+This document is the design anchor. The short `SKILL.md` and selectively
 loaded guidance own planner-facing instructions; scripts implement lookups.
-Canonical delivery replaces `adaptive-delegation` and
-`resource-aware-execution` with the one selected skill. Archive both
-predecessors and preserve historical evidence. Ordinary execution retains
+The one selected skill replaces `adaptive-delegation` and
+`resource-aware-execution`; both predecessors are archived in the
+[catalogue](skills-catalog.md#superseded--retained-source-for-comparison-and-rollback-not-selected).
+Ordinary execution retains
 in-scope judgment, narrower task constraints, native permission checks and
 parent accountability without an automatic planning pass. No provider or
 harness configuration is part of the skill migration.
