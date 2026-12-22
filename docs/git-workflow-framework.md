@@ -1,7 +1,7 @@
 ---
 title: Git Workflow — Stewardship and Delivery Framework
 description: Intended cross-harness framework for routine Git stewardship, human-controlled delivery, mobile-friendly observability, and authorized continuity.
-updated: 2026-12-21
+updated: 2026-12-22
 ---
 
 # Git Workflow — Stewardship and Delivery Framework
@@ -22,7 +22,7 @@ decision, then continue elsewhere without looking up a branch or PR number.
 
 | Owner | Contract |
 | --- | --- |
-| **Git Stewardship** (`git-stewardship`, new) | Own task-relevant Git state and routine reconciliation, commits, pushes and evidence. Handle ordinary direct delivery end to end, including a straightforward missing permission question. |
+| **Git Stewardship** (`git-stewardship`, new) | Own task-relevant Git state and routine reconciliation, commits, pushes and evidence. Handle ordinary direct delivery end to end, including proactive selectable resolution of a straightforward missing permission. |
 | **Git Workflow** (`git-workflow`) | Establish a consequential delivery arrangement, recover one when it materially changes, or manage a branch-to-review and integration lifecycle. Connect explicitly requested continuation to Agent Builder. |
 | **Agent Builder Retrieve** | Resolve missing workspace, task and authority context for the next action. Reuse adequate context; an exact target with clear instructions needs no task search. |
 | **Agent Builder Sync** | Own requested durable context and permission maintenance, including task meaning, navigation and guarded saves. Use at an explicit save boundary. Git delivery verifies publication at the separately authorized destination. |
@@ -41,8 +41,12 @@ Match the exact skill IDs to the human-facing names. On OpenCode V2, use
 “Use Git Workflow” remains a natural-language cue. `git-branch-to-review`
 is the existing skill ID until rollout. The broader skill needs a name
 that covers direct and branch-only delivery as well as PR/MR review.
-A cue repairs missed inspection, delivery or routing within existing
-authority; naming a skill alone doesn't authorize Git/host writes or saving.
+A bare Stewardship invocation requests active inspection and recovery of
+outstanding intended delivery, not a passive status-only response. Complete
+what is authorized or offer the concrete missing decision. A cue repairs
+missed inspection, delivery or routing within existing authority; naming a
+skill alone doesn't authorize Git/host writes or saving. Explicit read-only
+and local-only boundaries remain binding.
 Descriptions advertise jobs; they cannot guarantee selection. No new AGENTS.md
 activation block, hook, or config change. Honor existing repository guidance,
 including stricter explicit-invocation, task-write and merge requirements.
@@ -73,6 +77,11 @@ including stricter explicit-invocation, task-write and merge requirements.
   grant or restore authority. Do not promote an exception into a lasting default.
   A new lasting grant or permission store uses existing Agent Builder rules
   only on explicit request; nothing to initialize during ordinary Git work.
+- Agent Core approved personal capability implementation is a project-specific
+  example: its [steward contract](../AGENTS.md) owns canonical source, manifest,
+  catalogue and distribution readiness; its [standing permission owner](../permissions.md)
+  establishes the narrow approved route to `main`. Do not apply this grant to
+  other repositories or to unapproved skill changes, live adoption or task saves.
 
 ## Git Stewardship — intended skill contract
 
@@ -123,6 +132,21 @@ evidence; escalate unresolved meaning, ownership, or authority. No blind
 stash/reset, history rewrite, force, or newest-file-wins. If authorized context
 edits overlap, Sync resolves task meaning first and derives only that task's
 index entry; use its existing recovery rules.
+
+**Proactive decision resolution.** An actionable ahead/dirty status is not a
+satisfactory handoff when intended delivery remains unfinished. Recover the
+applicable grant and finish scoped delivery automatically if authorized. If
+an otherwise safe action needs permission, inspect and summarize the exact
+outgoing work, repo/ref and relevant effects, and offer a native selectable
+choice with a recommended action and a defer/local option. For example, on
+bare Stewardship invocation with a clean main one reviewed commit ahead and
+no covering grant, offer to push the identified commit to the verified main
+or keep it local. Respect explicit read-only requests. Discover the supported
+question tool; fall back to concise plain-text choices when needed. Do not
+load Grilling or Workflow merely to ask this question, ask again after a
+covering decision, or promote a choice into standing authority. For unclear
+scope or consequences, resolve the meaningful ambiguity before offering an
+unsafe write. See the shared [skill design preference](skill-design-guide.md#human-interaction-selectable-questions).
 
 **At delivery.** Inspect the scoped index and all outgoing changes before
 publishing, including earlier local commits. Keep unrelated work and
