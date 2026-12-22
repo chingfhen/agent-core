@@ -19,6 +19,11 @@ is the better decisions it makes about the work, model routes, delegation and
 verification; a rewritten task is not a required output. If the task is small
 or its plan already addresses the consequential decisions, add nothing.
 
+The name describes how the skill supports execution of an already ambitious
+task; it does not mean making the task itself more ambitious. Work within the
+agreed goal and scope. Better allocation, earlier checks and stronger evidence
+serve that goal, rather than adding features or expanding it without approval.
+
 `ambitious-execution` is model-discoverable and request-only. An explicit
 request such as “Apply Ambitious Execution to this task” or a deliberate
 attachment starts a planning pass. A large task alone, ordinary implementation
