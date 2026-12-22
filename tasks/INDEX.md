@@ -6,10 +6,9 @@
 
 ## Next
 
-- [Consolidate Ambitious Execution](2026-12/playground/2026-12-16--design-ambitious-and-experimental-building.md) — Active · Design finalized and pressure-tested read-only on TripVerge; fresh session to implement and verify the canonical replacement on explicit request. Mobile adoption remains separate.
+- [Consolidate Ambitious Execution](2026-12/playground/2026-12-16--design-ambitious-and-experimental-building.md) — On Hold · Source cutover verified on `main`; resume with separate authorization for OpenCode Mobile adoption, then validate on authorized real work.
 
 - [Reliable multi-harness skill sync, safe retirement and session handoff](2026-12/skill-design/2026-12-10--retire-unused-skills.md) — Active · Sequence 1: source implementation delivered to main; Linux/Windows CI passed; next: separately authorized selected-harness adoption and fresh-session validation.
-- [Introduce Adaptive Delegation](2026-12/delegation/2026-12-10--adaptive-implementation-delegation.md) — Active · Sequence 3: canonical source and research delivered on main; next: safe installed-copy retirement, separately authorized adoption and ordinary-use observation.
 - [Refine Grilling for high-value human decisions](2026-12/skill-design/2026-12-10--refine-grilling.md) — Active · Sequence 4: proactive selectable-question source delivered on main; next: observe harness adoption or authorize runtime validation.
 
 - [Introduce System Operations and cumulative operational knowledge](2026-12/system-operations/2026-12-05--introduce-system-operations.md) — Active · System Operations. Source published on main; next: human-started selected-harness pilot and fresh-session operational knowledge reuse validation. Installation/migration not performed.

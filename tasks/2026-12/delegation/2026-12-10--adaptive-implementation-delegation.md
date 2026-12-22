@@ -2,25 +2,26 @@
 
 **File:** `tasks/2026-12/delegation/2026-12-10--adaptive-implementation-delegation.md`
 **Created:** 2026-12-10
-**Last Updated:** 2026-12-13
-**Priority:** Next
-**Status:** Active
+**Last Updated:** 2026-12-22
+**Status:** Closed
+
+**Closure Reason:** Superseded by [Consolidate Ambitious Execution](../playground/2026-12-16--design-ambitious-and-experimental-building.md). The canonical cutover was verified on `main` at [1e84148](https://github.com/chingfhen/agent-core/commit/1e84148c5062a3428c8dbf4e27ec995544f3b9ae); the standalone Adaptive Delegation rollout ended before installed adoption.
 
 **Goal:** Improve implementation productivity through intelligent, resource-conscious native subagent use, without human orchestration, unnecessary interruptions, or disproportionate quota consumption. Completing the user's actual task remains primary.
 
-**Deliverables:** Rebranded `adaptive-delegation` skill and optional reference; reconciled Agent Builder task contract, catalogue and manifest; archived former source; accepted design rationale and KB research record; static verification completed. Safe installed-copy retirement/adoption and real-world observation remain pending.
+**Deliverables:** The `adaptive-delegation` skill and reference, Agent Builder task contract, catalogue and manifest reconciliation, archived former source, design rationale and KB research record were delivered and statically verified. The unperformed installed adoption and behavior checks no longer belong to this task.
 
 **Success Bar:** An executing agent proactively recognizes material opportunities and delegates only when the expected incremental benefit warrants the cost. It uses minimal effective workers, adapts to actual implementation state, continues directly when unsupported or unhelpful, retains parent accountability, and exposes actual delegation with a consistent lightweight cue. Planning remains free of compulsory delegation decisions. No new orchestration infrastructure, unapproved costs, overlapping writers, approval ceremony or unnecessary reporting. Source delivery is distinguishable from installed adoption and observed effectiveness.
 
 **Chosen Direction:** Human approved adaptive execution-owned delegation and the name `adaptive-delegation` on 2026-12-13. Conservative one-worker default with justified expansion; research-informed heuristics authored into the skill; native cross-harness capabilities only; two layers of observability. Preserve scope, resource and permission boundaries. Detailed implementation plan below.
 
-**Current State:** Canonical source delivered directly on main in [2d1bfed](https://github.com/chingfhen/agent-core/commit/2d1bfed67a162b801c96cfec6f75838a73bbeb1a); KB research captured and indexed in [3ec8087](https://github.com/chingfhen/knowledge-base/commit/3ec808717a7288a5f8e3e308aeb2bb6e741b7ae1). Static checks and main readback verified the new skill, reference, manifest selection, archived byte-identical originals, Agent Builder reconciliation and docs. Installed retirement and live behavioral efficacy remain unverified.
+**Current State:** Original source delivered on `main` in [2d1bfed](https://github.com/chingfhen/agent-core/commit/2d1bfed67a162b801c96cfec6f75838a73bbeb1a); KB research was indexed in [3ec8087](https://github.com/chingfhen/knowledge-base/commit/3ec808717a7288a5f8e3e308aeb2bb6e741b7ae1). The source and reference are now archived byte-for-byte and deselected. Installed state and live efficacy were not verified.
 
-**Next Action:** Complete the separate safe automatic skill-retirement workstream (or authorize a bounded safe migration), then explicitly authorize selected-harness adoption and observe ordinary substantial implementation. Do not publish both active installed copies or reopen the approved design without material evidence.
+**Next Action:** None for this closed task. The successor owns separately authorized Mobile adoption, checking retirement or preservation of the predecessor copies, and observing useful real work.
 
-**Blockers:** Existing sync does not prune deselected skills. Clean installed adoption depends on verified retirement of the former copy; no installation, worker launches or runtime trial performed. Behavioral and quota effects remain unvalidated.
+**Residual checks:** General safe retirement is now [delivered](../skill-design/2026-12-10--retire-unused-skills.md). A selected-harness sync can retire unchanged fingerprint-owned copies and preserves modified or unowned copies. No installed state, runtime behavior or quota effects were established by this cutover.
 
-## 1. Accepted intent and rationale
+## 1. Historical intent and rationale
 
 The November 18 and November 24 designs addressed observed underutilization by introducing worker approval and eventually shifting the entire strategy to planning. This made opportunities deliberately visible but restricted adaptation: the planner has less implementation evidence, and executors are forbidden to exploit unplanned opportunities. The user now wants autonomy analogous to Grilling and YAGNI: the capability should create value without requiring the human to remember it, choose workers or supervise ordinary allocation decisions.
 
@@ -31,9 +32,9 @@ The November 18 and November 24 designs addressed observed underutilization by i
 - Human retains authority over consequential resource, scope and security boundaries; execution strategy within ordinary authorized work is agent-owned. Remove per-task worker design and per-worker conversational approval as general prerequisites, not independent permissions or explicitly narrower historical approvals.
 - The user's ChatGPT Plus quota and other constrained model allowances matter. More tokens may be justified by worthwhile quality, speed or context isolation, but invisible sustained consumption without commensurate benefit is a failure.
 
-## 2. Accepted production contract (design rationale)
+## 2. Historical production contract (design rationale)
 
-Keep the root concise, self-sufficient for ordinary execution, and use a supporting reference only for unusually complex decomposition, coordination or model selection. The production skill and optional reference now own the executable guidance; the following preserves approved design rationale and scope.
+The original contract kept the root concise and self-sufficient for ordinary execution, with a supporting reference for complex decomposition, coordination or model selection. The following preserves the original design rationale and scope.
 
 ### Opportunity heuristics
 
@@ -67,7 +68,7 @@ Preserve the existing universal skill-load acknowledgement, grouped where approp
 
 When actual delegation occurs, use the consistent cue **Adaptive Delegation:** with a short natural description of what was delegated and why; at relevant completion convey the actual contribution/results, significant failure or fallback if useful. Model or usage may be included when readily available and meaningful; no mandatory telemetry, receipt format beyond the stable cue, separate report, repeated no-delegation explanations, or new task fields. Do not imply a proposed or failed launch succeeded.
 
-## 3. Delivery and remaining work
+## 3. Original delivery and cutover
 
 **Source delivery (2026-12-13):** [2d1bfed](https://github.com/chingfhen/agent-core/commit/2d1bfed67a162b801c96cfec6f75838a73bbeb1a) on main implements the execution-owned skill and optional reference, replaces its manifest entry, archives the two old files byte-identically, and replaces the mandatory planning/worker receipt contract in Agent Builder Tasks. The skill catalogue and Agent Builder design doc reflect the new ownership; the Skill Design Guide preserves the author/executor distinction. Manifest retains 24 selected skills, with every selected root present. No new runtime code, dependency, orchestration or budget registry.
 
@@ -75,11 +76,11 @@ When actual delegation occurs, use the consistent cue **Adaptive Delegation:** w
 
 **Verification performed:** staged-content consistency checks and direct main readback confirmed both observability layers, conservative allocation and direct fallback, absence of the old active production source, manifest replacement, all 24 selected roots, preservation of explicit task restrictions and legacy gates, removal of the old task strategy, archive SHA identity, catalogue and docs integration, and KB navigation. This is static source verification; scenario expectations below have not been executed in a live harness. No Python/runtime code changed, so no engineering suite was run.
 
-**Remaining:** safe installed-copy retirement is a separate active workstream. The actual sync engine still lacks generic deselection pruning; do not use manifest deselection as proof of removal. Do not install the renamed skill alongside a conflicting old installed copy. Complete or explicitly authorize a safe migration/retirement mechanism; preserve modified/unowned resources and other harnesses. Then on explicit authorization adopt in a selected harness and evaluate actual usefulness through normal development. No installation, configuration or worker launch in this delivery.
+**Deferred at original delivery:** Safe automatic retirement had not yet been delivered when adoption was deferred. Both the retirement mechanism and the later canonical Ambitious Execution replacement are now delivered. Standalone rollout was superseded before adoption; this record confers no installation authority.
 
-## 4. Verification and adoption
+## 4. Historical source scenarios and deferred adoption
 
-Source-level review should cover representative scenarios (not a required paid benchmark):
+The original source-level review used these representative expectations:
 
 | Scenario | Expected behavior |
 | --- | --- |
@@ -94,7 +95,7 @@ Source-level review should cover representative scenarios (not a required paid b
 | Skill loaded, no worker launched / actual worker used | Existing load acknowledgement / consistent Adaptive Delegation cue; no false utilization claim. |
 | Existing task with explicit no-worker or other narrower authority | Preserve that restriction; new default is not retroactive approval. |
 
-For adoption, prefer ordinary user-directed development (especially substantial TripVerge work on OpenCode) rather than a dedicated benchmark. Observe actual activation and utilization, useful outcomes, human interruptions, failures/fallbacks, elapsed time and quota/model usage where exposed. Compare against experience with ordinary direct execution; no precise causal or savings claim without comparable evidence. If frequent irrelevant workers, unexpectedly fast quota depletion, degraded quality or passivity occurs, investigate actual traces and adjust/retire based on observed causes. Separate canonical source delivery, installed adoption and actual behavioral efficacy. A representative runtime trial or installation is separately authorized; do not launch workers simply to prove this task.
+The original adoption proposal favored ordinary user-directed development over a dedicated benchmark and distinguished activation, useful contribution, human interruptions, fallback, and any exposed usage. These observations were deferred and were not made for Adaptive Delegation. Use the successor's acceptance conditions for any future authorized validation.
 
 ## 5. Research context for the skill author
 
@@ -111,14 +112,14 @@ Prior discussion and existing skill references identify these promising sources;
 
 The human approved the design and task capture on 2026-12-13, then explicitly instructed implementation and writing the skill into main. This authorized the scoped canonical production/manifest/Agent Builder/docs delivery, planned private KB capture and this task/index checkpoint. No approval was given for consumer migration, installed-copy cleanup, live worker launch, paid experiment, provider/configuration change or unrelated work. Existing narrower permissions prevail. New default delegation strategy in the skill is not a retroactive grant for explicitly restricted tasks or new spending.
 
-## Resume context
+## Historical context
 
-- [Current Adaptive Delegation skill](../../../skills/adaptive-delegation/SKILL.md) and [complex-execution reference](../../../skills/adaptive-delegation/references/delegation-design.md) — current behavior authority.
-- [Safe skill retirement](../skill-design/2026-12-10--retire-unused-skills.md) — prerequisite for clean installed rename; verify actual sync implementation and permissions before adoption.
+- [Archived Adaptive Delegation skill](../../../archive/skills/2026-12-22--adaptive-delegation/SKILL.md) and [complex-execution reference](../../../archive/skills/2026-12-22--adaptive-delegation/references/delegation-design.md) — prior behavior.
+- [Safe skill retirement](../skill-design/2026-12-10--retire-unused-skills.md) — delivered ownership-safe reconciliation, independent of live adoption.
 - [Steward guidance](../../../AGENTS.md), [Skill Design Guide](../../../docs/skill-design-guide.md), [Agent Builder Sync](../../../skills/agent-builder-sync/SKILL.md) and [Tasks reference](../../../skills/agent-builder-sync/references/tasks.md) — maintenance and authority.
 - [Manifest](../../../personal-skills.toml), [skills catalogue](../../../docs/skills-catalog.md), [Agent Builder design](../../../docs/agent-builder-design.md) — current source integration and rationale.
 - [Archived former skill](../../../archive/skills/2026-12-13--delegate-implementation/SKILL.md) and [November planning-owned design](../../2026-11/delegation/2026-11-24__make-delegation-a-planning-decision.md) — historical only.
 - [Research KB record](https://github.com/chingfhen/knowledge-base/blob/main/knowledge-base/records/2026-12/agent-workflows/2026-12-13--adaptive-delegation-research.md) — evidence, source limitations and practical implications.
 - [Minimal skill observability](../agent-observability/2026-12-03--validate-minimal-skill-observability.md) — activation vs actual utilization and validation.
 
-**Resume cue:** Adaptive Delegation source is delivered on main. Resume after safe retirement support is available; obtain explicit selected-harness adoption scope, confirm old copy retirement and observe ordinary execution. Do not repeat implementation or manufacture worker deployment to prove utilization.
+**Continuation:** Use [Consolidate Ambitious Execution](../playground/2026-12-16--design-ambitious-and-experimental-building.md) for the successor's separately authorized adoption.
