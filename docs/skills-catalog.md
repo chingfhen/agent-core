@@ -14,6 +14,8 @@ Canonical skills permit model invocation except `resource-aware-execution`,
 which requires deliberate human attachment. Natural-language intent can activate
 other request-only workflows; availability/loading does not authorize unrelated effects.
 
+All maintained skills should prefer [selectable questions](skill-design-guide.md#human-interaction-selectable-questions) for meaningful human decisions inside their own ownership, without adding approval gates or mandatory skill loads.
+
 ## Selected — in `personal-skills.toml`
 
 | Skill | Reach for it when… | Boundary |
@@ -32,7 +34,7 @@ other request-only workflows; availability/loading does not authorize unrelated 
 | [security-hardening](../skills/security-hardening/SKILL.md) | Implement or review sensitive trust boundaries, authorization, private data, uploads or agent mutations. | Scoped threat model and testable controls; no unauthorized security/configuration changes or blanket audit. |
 | [code-review-quality](../skills/code-review-quality/SKILL.md) | Review a code diff or PR for material bugs and change quality, especially before review or merge. | Risk-focused findings; no automatic edits, independent-review claims, or merge authority. |
 | [adaptive-delegation](../skills/adaptive-delegation/SKILL.md) | Proactively recognize worthwhile native subagent opportunities during authorized implementation; continue directly when unavailable or unhelpful. | Executor-owned strategy, conservative worker allocation, safe bounded handoff and parent integration; no planning mandate or new permission gate. Actual use visible as **Adaptive Delegation:**. |
-| [git-stewardship](../skills/git-stewardship/SKILL.md) | Start or resume work on a live Git branch, handle routine Git or finish authorized delivery. | Freshness and reconciliation, scoped Git writes, start/end evidence. No implicit publication. |
+| [git-stewardship](../skills/git-stewardship/SKILL.md) | Start or resume work on a live Git branch, handle routine Git or finish authorized delivery. | Freshness, reconciliation and verified delivery; active recovery and selectable missing-delivery decisions. Honors read-only scope; no implied publication authority. |
 | [git-workflow](../skills/git-workflow/SKILL.md) | Settle a consequential delivery choice or manage a PR/MR. | Explicit integration and context saves; ordinary Git doesn't require this skill. |
 | [human-learning](../skills/human-learning/SKILL.md) | Learn a concept, understand a mechanism, debrief a change, or invite ongoing teaching. | Builds transferable understanding; Learn (default), Quick for limited time, Foundations for substantial difficulty; request/related follow-ups or invited scope. Explanation-led, no imposed active learning or automatic persistence. |
 | [learning-notebook](../skills/learning-notebook/SKILL.md) | Create, find, open, or extend a guided learning notebook. | Owns notebook routing and discovery; uses human-learning and Agent Builder's Python contract for teaching and the shared personal environment. |
