@@ -1,7 +1,7 @@
 ---
 title: Skill Design Guide
 description: Canonical criteria for designing, invoking, consolidating, publishing, and retiring Agent Core skills.
-updated: 2026-12-21
+updated: 2026-12-22
 ---
 
 # Skill Design Guide
@@ -84,6 +84,37 @@ design synthesis, not individually validated research findings. Apply them
 as a lens for future design and targeted reviews; adoption does not authorize
 a wholesale rewrite of existing skills or a harness migration, nor establish
 improved runtime behavior.
+
+## Human interaction: selectable questions
+
+**Accepted human preference (2026-12-22):** Every maintained Agent Core skill,
+current or future, should reduce the human's cognitive and interaction cost by
+owning its actionable findings through the next meaningful decision. When
+human input is needed within a skill's own authority boundary, prefer a
+native selectable question over a passive status report or requiring the
+human to invent the next command. Design the decision point into the owning
+skill and its applicable references, following [Grilling's question design](../skills/grilling/SKILL.md)
+without invoking Grilling for routine execution permissions.
+
+- Investigate first; explain the concrete choice and effects, give credible
+  options and a grounded recommendation where appropriate. Prefer one focused
+  question, group only independent choices when useful, and support free-text
+  alternatives where the host permits. Discover actual native question tools
+  and follow their schemas; fall back to concise plain-text choices if they
+  are unavailable or unsuitable. Use open discussion for genuinely open-ended
+  questions.
+- Ask proactively at the decision point rather than reporting a blocker that
+  the human must interpret. A Git status showing an unpublished commit should
+  lead to authorized delivery or a specific scoped push/defer choice, not
+  mere disclosure. Ask only for the missing authority or judgment, not as a
+  routine approval ritual; do not manufacture decisions, expand permissions,
+  disrupt autonomous work or reopen settled choices.
+- This is a shared design/maintenance convention, not a new execution skill,
+  mandatory reference load or global harness setting. Encode compact cues in
+  relevant existing skill decision points during targeted maintenance and in
+  new skills when authored; avoid blindly copying a question procedure into
+  non-interactive skills. Git Stewardship is the first incident-driven update;
+  check actual behavior rather than assuming the guide changes installed skills.
 
 ## Before creating a skill
 
@@ -208,7 +239,7 @@ A skill can be **retained but uninstalled** when it is useful rarely. Don't dele
 
 ## Catalogue versus installation
 
-For additions and retirement, make one explicit publication decision in the shared `personal-skills.toml` and reconcile the existing catalogue (selected, retained or superseded). Check active relative references and invocation cues; archive rather than install retired source. Run `python -m unittest discover -s tests -v` during canonical development; repository CI also checks the manifest/catalogue, names and links. Do not add per-harness manifests or retirement lists for shared skills. Normal sync reconciles unchanged fingerprint-owned native retirements only in the chosen harness; source changes are not proof of live adoption.
+For additions and retirement, reconcile the shared `personal-skills.toml` and existing catalogue (selected, retained or superseded) as part of delivery. Human-approved personal skill implementations select the skill by default; explicitly source-only, retained/unselected or deferred selection does not change manifest membership. The steward owns verified canonical delivery under the applicable [standing permissions](../permissions.md), including supporting files and relevant checks, not just local implementation. Check active relative references and invocation cues; archive rather than install retired source. Run `python -m unittest discover -s tests -v` during canonical development; repository CI also checks the manifest/catalogue, names and links. Do not add per-harness manifests or retirement lists for shared skills. Normal sync reconciles unchanged fingerprint-owned native retirements only in the chosen harness; source changes are not proof of live adoption.
 
 - `docs/skills-catalog.md` is the **discovery map**: purpose, trigger, scope, and status of retained skills.
 - `skills/<name>/SKILL.md` is the **behavior source**.
@@ -217,7 +248,7 @@ For additions and retirement, make one explicit publication decision in the shar
 
 Use these statuses in the catalogue: **Selected in the manifest**, **Retained but not selected**, and **Archived (historical)**. Selection alone does not establish installation or current harness availability.
 
-The manifest reflects skills the human actively uses **or deliberately wants available to their agents**. Occasional skills may remain dormant. Do not infer manifest membership automatically.
+The manifest reflects skills the human actively uses **or deliberately wants available to their agents**. Occasional skills may remain dormant. Do not infer manifest membership from source presence or auto-select unrelated skills. Verify the intended source and manifest on the canonical remote, distinguish distribution readiness from actual selected-harness installation and fresh-session behavior.
 
 ### Skill naming migration
 
