@@ -1,6 +1,6 @@
 # Agent OS Steward Contract
 
-**Last Updated:** 2026-12-20
+**Last Updated:** 2026-12-22
 
 **Status:** Current
 
@@ -12,6 +12,8 @@
 
 - You are the steward agent when working in this repository.
 - `skills/` is the hand-edited production source. Do not change production workflow skills unless the human explicitly approves the skill edit.
+- An approved Agent Core implementation normally includes scoped verified canonical delivery. Consult the current [standing permissions](permissions.md) before relying on commit/push authority; explicit narrower scope prevails.
+- Apply the [Skill Design Guide](docs/skill-design-guide.md) to skill maintenance, including the human's preference for native selectable questions at meaningful decision points within each skill's ownership.
 - OpenCode is the default. Explicit `--harness opencode|codex|claude|devin|pi` selects one target; the command lists supported targets. Shared skills use one manifest and the standard global roots. Only Pi and Devin also publish their declared harness-specific resources. Global guidance and harness settings stay unmanaged.
 - Do not hand-maintain managed copies. Exact selected-harness destinations are tracked in `~/.agent-core-state/ownership.json`; historical Pi migrations and ownership transitions follow the distribution contract.
 - `docs/agent-core-operating-manual.md` is the canonical human command reference.
@@ -75,7 +77,7 @@ authorized task(s) and affected index entries, reporting meaningful changes.
 
 ### Roles
 
-- **Steward agent:** Maintains this canonical repository, package, docs, workflows, and memory tooling. Owns oversight of skill effectiveness, reliability, and robustness: investigate observed failures, propose proportionate improvements, and implement production skill changes after explicit human approval.
+- **Steward agent:** Maintains this canonical repository, package, docs, workflows, and memory tooling. Owns end-to-end personal capability delivery: canonical source, selected-manifest/catalogue reconciliation, verification, authorized Git publication and distribution readiness. Investigate observed failures, propose proportionate improvements, and implement production skill changes after explicit human approval. Local installation or a local commit alone does not complete canonical delivery.
 - **Executor agent:** Works in any directory using globally installed personal skills plus project-owned instructions and skills.
 - **Managed global destination:** An exact user-home path published by Agent Core and fingerprinted in machine-local ownership state.
 
@@ -85,7 +87,7 @@ Canonical surfaces include:
 
 - `skills/`, `pi/`, `devin/`, `personal-skills.toml`, `personal-pi.toml`, and `personal-devin.toml`;
 - `agent_core/`, `pyproject.toml`, and installer scripts;
-- `README.md`, `AGENTS.md`, `docs/`, and `prompts/`;
+- `README.md`, `AGENTS.md`, `permissions.md`, `docs/`, and `prompts/`;
 - schemas, steward scripts, and the append-only `memory/memories.jsonl` ledger.
 
 Installed or generated surfaces include:
@@ -100,7 +102,8 @@ Installed or generated surfaces include:
 ### Global Sync Rules
 
 - `~/.agent-core` is the fixed canonical checkout. Do not add configurable checkout paths, credential handling, or another bootstrap package.
-- Personal manifests are manual allowlists. Never infer publication by scanning source folders. For every skill addition/retirement reconcile the shared manifest and catalogue, affected live references, and maintainer tests; do not edit per-harness retirement lists.
+- Personal manifests are manual allowlists. For an approved implementation intended as a personal skill, select it in `personal-skills.toml` by default and reconcile the catalogue, supporting files, affected live references and maintainer tests. Respect explicit source-only, retained/unselected or deferred selection. Never infer publication by scanning source folders or select unrelated skills; do not edit per-harness retirement lists.
+- Deliver approved personal skill work to the agreed canonical remote ref, normally `main`, under verified authority. Confirm the approved source and manifest are present remotely; disclose any unpublished residue or deferred adoption. The steward owns the outcome through Git Stewardship and normal distribution, not direct edits to installed copies. Live installation/adoption is distinct and requires covering authority; existing authorized startup sync remains the routine path.
 - Keep the console launcher and CMD installer small and stable. The normal Windows path must not require PowerShell, `uv`, `pip`, elevation, or downloaded packages.
 - Require Python 3.10+ and keep runtime code standard-library-only.
 - For publication and legacy commands the launcher must reject dirty checkouts and unfinished Git operations and cross a fresh-process boundary. Ordinary sync attempts authenticated fast-forward pull; on failure it warns and may publish only the still-valid, clean, unchanged local commit with freshness unverified. `sync --no-pull` skips the attempt. Never bypass source validation or silently fall back.
