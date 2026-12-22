@@ -1,6 +1,6 @@
 # Agent Core Human Operating Manual
 
-**Last Updated:** 2026-12-14
+**Last Updated:** 2026-12-22
 
 **Status:** Current
 
@@ -140,7 +140,7 @@ dir "%USERPROFILE%\.config\opencode\skills"
 
 ## Publish A Personal Skill
 
-A skill is published only when it is committed under `skills/` and listed in `personal-skills.toml`.
+A skill is eligible for distribution when its committed source and supporting files are under `skills/` and it is selected in `personal-skills.toml`. Canonical delivery additionally requires verification at the agreed remote ref. A local copy or local-only commit is not durable shared delivery. The [steward contract](../AGENTS.md) owns this lifecycle; the [standing permissions](../permissions.md) cover scoped approved implementation delivery, not automatic new skill edits or live installation.
 
 ### Add or update the source
 
@@ -169,20 +169,21 @@ skills = [
 ]
 ```
 
-The list is manual. Not every repository skill is necessarily personal.
+The list is manual. For an approved personal skill implementation, select it and reconcile the catalogue by default; source-only, retained and explicitly deferred selection remain exceptions. Not every repository skill is necessarily personal.
 
 ### Commit and publish
 
 ```cmd
 cd /d "%USERPROFILE%\.agent-core"
 git status --short
-git add "skills\<skill-name>" personal-skills.toml
+git add "skills\<skill-name>" personal-skills.toml docs/skills-catalog.md
 git commit -m "Publish <skill-name> as a personal skill"
 git push origin main
-agent-core sync
 ```
 
-Agent Core refuses ignored, untracked, missing, linked, or uncommitted files inside configured sources.
+For authorized selected-harness adoption, run `agent-core sync` separately.
+
+Before publishing, verify all scoped changes and checks, including any additional affected files; verify the actual remote commit after pushing. Run normal `agent-core sync` for the chosen harness only when adoption is authorized, and verify its reported source and actual installed/discoverable version as appropriate. Agent Core refuses ignored, untracked, missing, linked, or uncommitted files inside configured sources.
 
 Removing a shared skill from the manifest retires its unchanged recorded native copy on the next successful sync of that harness. Modified/unsafe copies and unknown unmanaged skills remain untouched, and known conflicts are reported. Declared agents/prompts retain their existing explicit contracts; guarded named migrations are documented in the [distribution contract](consumer-repo-enrollment.md). Update the shared manifest and catalogue; run maintainer checks before publishing. No separate prune command.
 
