@@ -6,7 +6,6 @@
 
 ## Next
 
-- [Support one safe Agent Core checkout on the engineering workspace](2026-12/skill-design/2026-12-23--single-checkout-skill-distribution.md) — Active · Investigate safe committed-source distribution compatible with one durable clone; finalize after workspace architecture direction and obtain approval before changes.
 
 - [Consolidate Ambitious Execution](2026-12/playground/2026-12-16--design-ambitious-and-experimental-building.md) — On Hold · Source cutover verified on `main`; resume with separate authorization for OpenCode Mobile adoption, then validate on authorized real work.
 

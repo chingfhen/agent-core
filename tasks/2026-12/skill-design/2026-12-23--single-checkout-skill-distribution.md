@@ -2,12 +2,12 @@
 
 **File:** tasks/2026-12/skill-design/2026-12-23--single-checkout-skill-distribution.md
 **Created:** 2026-12-23
-**Last Updated:** 2026-12-23
+**Last Updated:** 2026-12-25
 
 ## Current
 
 **Priority:** Next
-**Status:** Active
+**Status:** Closed — Cancelled (design superseded; not implemented)
 
 **Goal:** The rebuilt Sprite/OpenCode workspace should have one durable Agent Core Git checkout that can serve as the human's development checkout and trusted skill-distribution source without compromising reliably published canonical skills or losing local development work.
 
@@ -15,17 +15,17 @@
 
 **Success Bar:** On the agreed topology, one persistent Agent Core clone suffices. The selected harness receives the intended approved committed canonical skill payload; dirty/uncommitted, unpublished or unapproved feature-branch work never silently becomes global behavior. Development can continue without losing changes or disrupting other agents; status and freshness are observable, failures preserve last-good install and recovery is straightforward. Existing one-target-only multi-harness sync, explicit selection, ownership/fingerprint safety, retirement, transaction/recovery, canonical publication and support for existing Windows/Linux and Pi/Devin/Codex/Claude/OpenCode consumers are preserved or changed only with explicitly accepted compatibility decisions. No second independently maintained clone, hand-maintained installed copies, or hidden parallel source of authority.
 
-**Chosen Direction:** On December 23 the human explicitly changed the previous preference for separate trusted and development clones: one will do. A single durable checkout on Sprites 2 is the requirement, not a chosen technical implementation and not a request to remove either existing checkout today. Keep the current fixed ~/.agent-core and guarded clean-main contract operative until approved replacement. Distinguish a Git clone from necessary derived installed skill copies and temporary staging. Do not weaken provenance or approval to save a directory.
+**Chosen Direction:** On December 25 the human finalized the existing cross-machine installation contract: retain `~/.agent-core/` as the dedicated canonical clean-main distribution/CLI checkout on every consumer machine; keep `~/workspace/agent-core/` as the ordinary, independent development checkout on Sprite. Only development machines need the second clone. The December 23 one-clone direction is superseded. A temporary committed worktree could isolate publication from dirty development files, but would introduce trusted-launcher/source-path, transaction, recovery and cross-harness compatibility changes without meaningful operational benefit. No custom checkout path, symlink or staging distributor is needed.
 
-**Current State:** Infra currently maintains ~/.agent-core as trusted distribution checkout and ~/workspace/agent-core as development checkout. Agent Core docs and implementation deliberately constrain canonical sync to approved committed content and fixed source, with safeguards for dirty/non-main or unfinished states. The current five-harness distribution redesign is source-delivered; its existing task retains outstanding adoption/validation. A different filesystem arrangement has not yet been designed or tested.
+**Current State:** The December 25 final rebuild review inspected the current bootstrap, sync engine and Infra wrapper/catalog integration: the canonical path is fixed; Infra validates origin/main, branch, worktree safety and freshness before invoking publication; the development checkout is independently enrolled. The human clarified the fixed path is a deliberate portable installation convention. Existing implementation remains unchanged, and there is no prerequisite Agent Core redesign for Sprites 2. This task was cancelled, not delivered or runtime-tested.
 
-**Next Action:** Once the architecture discussion establishes the intended workspace topology (or an earlier explicit request for read-only investigation), inspect the current Bootstrap/CLI/source-selection/distribution implementation, tests and contracts. Compare simple safe approaches (e.g. using one canonical checkout with guarded sync or consuming a verified committed revision without relying on dirty working files), and identify behavior differences, threat/failure cases and migration costs. Recommend the smallest sound option and obtain approval before edits. If source changes aren't needed, explain the evidence and issue the minimal Infra integration contract; don't create infrastructure merely to satisfy a task.
+**Next Action:** None for this task. Proceed with [Sprites 2 rebuild](https://github.com/chingfhen/agent-workspace-infra/blob/main/tasks/2026-12/terra/2026-12-23--sprites-2-workspace-rebuild.md) using the unchanged [Agent Core distribution contract](../../../docs/consumer-repo-enrollment.md). Any future distribution redesign requires an actual evidenced problem and new approval.
 
-**Blockers:** Read-only investigation is possible; final design depends on the [workspace context architecture discussion](https://github.com/chingfhen/agent-workspace-infra/blob/main/tasks/2026-12/terra/2026-12-23--workspace-context-architecture.md). No integration/replacement or live adoption until approved design, appropriate source delivery and separately authorized rebuild.
+**Blockers:** None for the cancelled task. Ordinary canonical publication and fresh Sprite adoption remain subject to existing integration and acceptance gates in their owning tasks.
 
-**Permission Boundary:** Only task and index creation/publication was approved here. Do not edit skills, source, manifests, docs, installed copies, permissions, repo configuration or live Sprite; do not remove/relocate either current clone, discard local files, create/switch branches or publish source without applicable authorization. Honor Agent Core's steward rules and explicit skill-edit gates; keep trusted source and distribution unchanged until approved cutover.
+**Permission Boundary:** December 25 documentation-only cancellation and index reconciliation authorized; do not edit production skills/source/manifests, change installed state, relocate either clone, publish implementation or provision live resources. Prior design questions below are historical, non-actionable.
 
-## Design and acceptance questions
+## Historical design and acceptance questions (superseded; do not execute)
 
 - What exactly does the current installer and sync command trust (origin, canonical revision, local branch/cleanliness, selected manifest, checkout path)? What happens during development on feature branch, dirty main, unpublished commits, interrupted Git operations, concurrent installs or an unavailable remote? Distinguish actual code behavior from intended contracts.
 - How do we prove which committed revision and selected payload is installed, preserve one-target-only reconciliation, safe retirement and recovery, and avoid stale or unapproved skill behavior? A new checkout arrangement alone is not evidence of safe sync. Consider offline/failure semantics without weakening existing protections.
@@ -33,7 +33,7 @@
 - Form a bounded regression matrix: approved committed main sync, modified/dirty workspace, unpublished/feature-branch source, concurrent/interrupted sync, exact harness selection, existing install/retirement, failure preserving last-good copies, expected source freshness/receipts, clean rebuild bootstrap, and preservation of independent data. Reuse existing tests and representative validation; no generalized distributor rewrite. Clearly distinguish tests in source CI from actual new Sprite and fresh-session evidence.
 - Inspect both legacy checkouts only if specifically authorized during migration; identify unique commits/untracked/ignored data and recovery before any eventual retirement. No destructive cleanup as part of this design task.
 
-## Resume Context
+## Historical review references (not a resume assignment)
 
 ### Required before design
 - [Agent Core AGENTS.md](../../../AGENTS.md), [permissions](../../../permissions.md), [operating manual](../../../docs/agent-core-operating-manual.md), [README](../../../README.md) — current canonical/source/sync contract and gates. Inspect actual implementation, manifest and tests linked there.
