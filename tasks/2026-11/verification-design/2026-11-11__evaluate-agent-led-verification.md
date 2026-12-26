@@ -1,138 +1,99 @@
-# Task: Evaluate agent-led verification and failure discovery
+# Task: Design agent-led Verification and Code Review and Quality
 
 **File:** `tasks/2026-11/verification-design/2026-11-11__evaluate-agent-led-verification.md`
 **Created:** 2026-11-11
-**Last Updated:** 2026-12-16
+**Last Updated:** 2026-12-26
+
+## Current
+
 **Priority:** Next
 **Status:** Active
 
-**Goal:** Establish whether capability-oriented agent-led verification would materially improve the human's actual workflows, and, if justified, determine the smallest way to let agents independently establish credible evidence and correct in-scope failures.
+**Goal:** Make delegated engineering work more trustworthy without proportionally increasing human supervision, AI usage or administrative overhead. Establish a lightweight, reusable verification capability that demonstrates intended behavior, discovers and corrects defects, maintains useful checks across sessions, and selectively uses independent review.
 
-**Why:** The human often has to lead efforts to run the product, find failure cases, and establish whether an agent's changes actually work. They want bounded, managed initiative comparable to their other core workflows. On 2026-12-10 the human reported not yet understanding how agent-led verification fits into or benefits their current workflow, but authorized revisiting this task on the agent's recommendation. The estimated 9.5/10 opportunity score is a design judgment, not demonstrated value.
+**Deliverables:** A human-understandable design for the Verification capability and its relationship to the existing Code Review and Quality skill; a clear activation/ownership/authority model, proposed revisions to existing skills and the Agent Core design philosophy, project verification discovery and maintenance conventions, a proportionate adoption/pilot plan, and explicit acceptance evidence. Production implementation is a later separately approved action.
 
-**Deliverables:** An evidence-grounded, human-reviewable recommendation: chosen ownership model, activation and stop conditions, boundaries, a concrete Tripverge pilot, and success criteria. If the human subsequently approves implementation, record its exact authorized scope before editing production skills or consumer projects.
+**Success Bar:** The human can explain what invokes the capability, its inputs/outputs and role in their workflow, who owns verification and test health, what can be delegated, what requires human judgment, and how to tell real successful behavior from superficial green checks. After separately authorized implementation/adoption, representative work should produce relevant reproducible evidence, correct discovered in-scope defects, disclose unverified claims, reuse/maintain existing checks, and use independent review when justified without excessive cost or manual prompting. No claim of behavioral improvement from skill authoring alone.
 
-**Success Bar:** The human can judge what the capability adds beyond ordinary execution and current guidance, who remains accountable, what causes it to run, what it may change, when it stops, and how a real feature would demonstrate its value. A polished skill file alone is not the desired outcome.
+**Chosen Direction:** Approved direction from the 2026-12-25/26 discussion: capability-first, risk-proportionate end-to-end verification with programmatic checks, agent self-verification/correction, and selective independent AI review. Leading design is one new proactive Verification skill alongside the existing Code Review and Quality skill (review their joint design and refine/consolidate only if justified), reusing Agent Builder and Workspace Infra under distinct ownership. The human explicitly approved codebase-owned executable tests and adapting to existing conventions. The exact design, human interaction model, approval/delegation policy and implementation remain unresolved.
 
-**Chosen Direction:** Capability-first direction reaffirmed 2026-12-16. Human approves pursuing shared agent-accessible browser and research tooling in the existing Sprite environment, subject to scoped provisioning approval; no dedicated evaluator, formal evaluation workflow or verification skill selected. Whether this task merits further skill design remains unresolved.
+**Current State:** This resumes the existing November thread rather than creating a duplicate. No verification skill, reviewer deployment, consumer test changes, runtime probe, tooling installation or pilot has been executed by this discussion. Existing skills and public research support a plausible direction, not demonstrated benefit. Shared tooling ownership was transferred to Workspace Infra; actual availability on the intended Sprite/OpenCode route must be checked before relying on it.
 
-**Current State:** No verification skill, consumer guidance, runtime instrumentation, or pilot has been implemented by this work. The former engineering skill has been retired; its archived instructions are historical evidence, not current execution ownership. The main agent and applicable guidance remain responsible for ordinary delivery and verification. Tripverge's inspected docs describe intended behavior; no working application or browser-testing setup was established in this assessment.
+**Next Action:** In a fresh session retrieve this task and relevant sources, apply Technical Design Explore (and Intent and Success selectively if requested for remaining intent), teach the human practically as needed, and settle the consequential design and preference decisions below before presenting the smallest recommended design for approval. Use selectable questions when meaningful, one at a time; propose opinionated defaults after investigation rather than a generic questionnaire.
 
-**Next Action:** Coordinate with the [shared agent capabilities task](../../2026-12/playground/2026-12-16--equip-shared-agent-workspace.md), which owns tool/readiness design and eventual authorized demonstration. Revisit the need for additional verification behavior only when actual human checking burden or representative results show a gap beyond ordinary execution and those capabilities. Do not launch a separate evaluator pilot by default. A human-started discussion may still explore the value using current evidence. Use `technical-design` when requested.
+**Blockers:** None for read-only discovery and collaborative design. Production skill edits, cross-repo changes, provisioning, spending, reviewer dispatch, live adoption and verification trials require their own applicable authority; do not assume them from this task.
 
-**Blockers:** None for discussion/read-only investigation. Implementation is gated on the human selecting and approving a direction; missing runtime capability must be established rather than assumed.
+**Permission Boundary:** On 2026-12-26 the human requested Agent Builder Sync task continuity, reusing an existing task if present and including Code Review and Quality. This is task/index-only documentation and authorization to continue design discussion. It is not approval for production skill edits, standing grants, autonomous reviewer deployment, installation, spending, external access, PR posting/approval/merge, scheduling, consumer code changes, or changes to the canonical Skill Design Guide itself. Record and request approval of exact implementation scope when ready. Existing permissions and project rules prevail. Do not reopen unrelated Agent Builder redesign or human teaching workflows.
 
-## Permission and delegation
+## Resume Context
 
-- Working repository for skill design: `C:\Users\tanch\.agent-core`. Follow its `AGENTS.md` before action. The human explicitly requested this task/index write and delegation brief.
-- This is a handoff to another session, not an instruction to spawn a subagent now or a scheduled job. No agent has been launched by saving it.
-- The next session may read and discuss relevant local sources and maintain this task when asked to resume/manage it. Production skill edits, Tripverge changes, tools/infrastructure installation, spending, internet exposure, deployment, Git publication, and harness sync require their own explicit scope approval.
-- The human deferred acting on the broader critique of their memory/governance skills. Do not reopen a general simplification or policy cleanup under this task.
-- Human teaching is a separate capability. Its approved revision is recorded in [the learning task](../learning-design/2026-11-11__strengthen-learning-teaching-method.md). Do not make verification responsible for assessing or proving human understanding.
+### Required before design
+- [Agent Core steward contract](../../../AGENTS.md) and [standing permissions](../../../permissions.md) — ownership and explicit approval boundaries.
+- [Skill Design Guide](../../../docs/skill-design-guide.md) — existing philosophy, marginal benefit, activation, scope, ownership, and evidence; strengthen, do not indiscriminately rewrite.
+- [Code Review and Quality](../../../skills/code-review-quality/SKILL.md) — existing diff review capability and current independent-review/permission boundary; part of this design, not a separate unrelated project.
+- [Ambitious Execution](../../../skills/ambitious-execution/SKILL.md) — current request-only delegation/resource principles; routine Verification must not silently activate it or bypass its route/authority conditions.
+- [Agent Builder Retrieve](../../../skills/agent-builder-retrieve/SKILL.md), [Sync](../../../skills/agent-builder-sync/SKILL.md), and [workspace skill maintenance](../../../skills/agent-builder-sync/references/workspace-skills.md) — existing discovery and explicitly authorized maintenance; avoid a parallel capability registry or automatic Sync.
+- [Technical Design](../../../skills/technical-design/SKILL.md) — explore and develop consequential options when requested.
 
-## Update — 2026-12-16
+### Conditional
+- [Git Stewardship](../../../skills/git-stewardship/SKILL.md), [Git Workflow](../../../skills/git-workflow/SKILL.md) — delivery, PR review and merge gates; do not conflate verification with authority to integrate.
+- [Web Interface Review](../../../skills/web-interface-review/SKILL.md), [Security Hardening](../../../skills/security-hardening/SKILL.md) — reuse applicable specialist knowledge without automatically spawning specialist agents.
+- [System Operations](../../../skills/system-operations/SKILL.md) — operational gap investigation and bounded human-assisted action, not a competing verification workflow.
+- [Shared workspace capabilities — canonical Infra task](https://github.com/chingfhen/agent-workspace-infra/blob/main/tasks/2026-12/terra/2026-12-16--equip-shared-agent-workspace.md) — shared tool readiness; old [Agent Core coordination task](../../2026-12/playground/2026-12-16--equip-shared-agent-workspace.md) was closed as superseded. Retrieve current Infra evidence when tooling matters; do not duplicate or assume completion.
+- [Prior verification task snapshot](https://github.com/chingfhen/agent-core/blob/38283cd6c3da9f09e70e6cd3cfb500d004a62c81/tasks/2026-11/verification-design/2026-11-11__evaluate-agent-led-verification.md) — preserves November/December historical rationale, conditional TripVerge examples and prior constraints. Earlier no-new-skill/hold-until-gap posture is superseded for design discussion by the human's current request, not by implementation or runtime evidence.
 
-Following discussion of agent coaching, Addy Osmani's *How I use Claude Code to build apps* (https://x.com/addyosmani/status/2132737146096353512), OpenAI harness engineering and the planned Playground, the human explicitly wants agents to use/evaluate their own work with less human intervention. They do not currently see sufficient personal value in sophisticated independent evaluation. The practical direction is shared browser/tool capabilities, realistic synthetic fixtures, reproducible execution, relevant tests/logs and selective review through existing Adaptive Delegation. No evaluator agent, scoring service, mandatory formal verification or new skill is approved. The [Playground design](../../2026-12/playground/2026-12-16--design-playground-workspace.md) and [shared agent capabilities](../../2026-12/playground/2026-12-16--equip-shared-agent-workspace.md) tasks own local preview and shared runtime work respectively; do not duplicate them here. No live trial or tool installation has been performed. This task's original proposal and conditional TripVerge pilot remain useful evidence, not a currently authorized implementation plan.
+## Why this work matters
 
-## Capability-first reframing (2026-12-10)
+The human is a solo developer using Sprite/OpenCode (and other harnesses) with limited plan quotas; optimize for useful work, not elaborate orchestration. Agents already generate and run many tests without prompting. The human does not know whether those tests are meaningful, reused, or maintained across sessions, and often cannot tell what a reported green suite actually proves. The missing capability is ownership and reliable evidence, not generic teaching of unit testing.
 
-Apply the [approved guiding principles](../../../docs/skill-design-guide.md#guiding-principles). The human has not committed to another skill or even established that this problem warrants work now. Start with concrete examples: an agent implementing a TripVerge approval flow may need a supported browser, reproducible run command, synthetic identities, accessible API responses and a read-only way to inspect saved state. Having these means the agent can choose its own checks, rather than ask the human to run the application and inspect results. A mocked UI or green test does not prove actual persistence or authorization. The example is illustrative, not a verified current TripVerge feature or a mandatory pilot.
+Boris Cherny's workflow screenshots started this discussion: enable agents to exercise actual software, correct their own mistakes, and use review/feedback loops. Lauren Tan's work added codebase-as-memory, executable constraints and project-specific verification creation/upkeep. The human wants to understand the system rather than just have a sophisticated skill implemented blindly.
 
-Identify the human's actual checking burden and relevant constraints first; the appropriate pilot may be smaller or in another authorized workflow. Compare the baseline (ordinary capable agent with existing tests/tools) with targeted provision of missing capabilities. Evaluate whether the human has to lead failure discovery, whether important claims are independently evidenced, whether errors are corrected within scope, and whether the additional work pays for itself. Prefer reusable project-owned run/test/inspection paths where useful, not a mandatory verification report or new infrastructure. Only recommend a new skill if a distinctive missing behavior remains. The earlier proposal below is useful design input, not an approved workflow.
+The central distinction:
+- Agent Builder's outcome is continuity: organize, retrieve and authorize maintenance of durable workspace context and capabilities.
+- Verification's outcome is correctness/evidence: establish whether a real engineering outcome works and maintain the verification mechanisms needed to establish it.
+- Code Review and Quality's outcome is critical examination of an actual change for meaningful defects. A second self-review prompt is not independent review; use fresh judgment when justified.
 
-## Problem and prior proposal
+**Inputs:** intended task/outcome and contracts, actual code/revision/diff and environment, existing project tests/checks/run paths, relevant context and approved capabilities.
+**Outputs:** evidence tied to intended behavior and actual revision, in-scope corrections/rechecks, useful maintained tests or verification capability where warranted, prioritized review findings when requested/selected, and honest residual uncertainty. There is no mandatory new artifact or report for every change.
 
-The practical gap is not another instruction to "run tests." It is agent ownership of the path from a behavior claim to evidence, including recognizing when the environment cannot reveal a relevant failure. The proposed loop is:
+## Accepted design direction and constraints
 
-**Claim → realistic failure hypothesis → exercise → observation → diagnosis → in-scope correction → repeatable check.**
+1. **Programmatic verification**: use existing tests, linters, type/build checks and runtime checks where relevant. Prefer reproducible, reusable regression protection for meaningful behavior; do not equate test count with coverage or quality. The model chooses the appropriate tests. Reuse, maintain and improve touched checks; flag duplicate, obsolete, brittle, slow/flaky or weak assertions when observed. Avoid full-suite audits every task, gratuitous custom tests, test deletion to manufacture green results, and new conventions overriding compatible team practices.
+2. **Self-verification and correction**: derive relevant evidence from original intent, not the implementation's own assumptions. Provide early checks for decisive risks, exercise actual behavior where feasible, observe failures, diagnose and correct in scope, recheck. Not merely spend extra reasoning at the end. A screenshot does not prove persistence; a mock does not prove real host compatibility; a successful command does not prove the intended outcome.
+3. **Independent review**: use one capable fresh reviewer selectively for meaningful risk (e.g. authorization, substantial app or infrastructure changes) rather than multiple specialists by default. Reviewer gets original intent, exact revision/diff, affected contracts, evidence and relevant context; reports concrete defects and verification gaps, not generic nits. The lead evaluates/fixes legitimate findings, reruns affected checks and remains accountable. Code Review and Quality is explicitly in scope for design/refinement; distinguish review from automated checks, remediation, PR status checks and integration approval.
+4. **Project ownership**: executable tests, fixtures, scripts and CI belong with the relevant codebase/revision (respect existing team standards and data boundaries; default conventions only when absent). Project-specific run/drive/observe/cleanup documentation or a small verify skill may be useful if discovery otherwise costs repeated work. Reuse existing paths, commands and skills first. Context repo may hold useful pointers, operational knowledge and lessons, not a mirrored test inventory. Private/personal or employer context must not leak into shared code or personal storage.
+5. **Proactive capability gaps**: discover actual capability/access before reporting missing evidence; solve in scope, or hand the human a specific proposed, bounded action with benefit, cost and consequence. Workspace Infra owns shared provisioning; Agent Builder owns explicitly authorized durable project/workspace context or skill maintenance. No autonomous new registry, folder hierarchy, skill creation, installs or publication on every task.
+6. **General Agent Core stance (accepted in principle, not yet persisted to guide)**: prefer durable code/API design, stronger types/invariants, executable constraints and feedback to repeated prose where practical; use skills for ownership, discovery, judgment and continuity, not generic expertise models already possess. Code is a form of memory, but types do not prove runtime/external facts; prose is still needed for rationale, intent, preferences and decisions requiring judgment. Prefer simplest mechanism, no blanket formal methods or custom lint rules for every mistake. Strengthen the existing guide through targeted approved maintenance rather than revamp all skills.
+7. **Risk, costs and autonomy**: YAGNI; preserve current permission boundaries. No dedicated review subscription, multi-reviewer fleet, custom orchestration platform, mandatory PRs, autonomous merges, scheduled maintenance or formal proof framework as default. Prefer one accountable lead, programmatic checks liberally when useful, AI judgment selectively, and minimal human attention. Verify actual harness route and quota authority before dispatch; no silent paid fallback.
 
-Observability is supporting infrastructure: logs, request traces, state inspection, browser behavior, or another useful signal. It cannot alone establish correctness. A screenshot can show UI state without proving persistence; a mocked host can exercise a contract without proving real-host compatibility; a green test can miss the defect it claims to protect against.
+## Consequential and preference decisions for the next discussion
 
-### Candidate responsibilities
+Investigate and recommend rather than treating these as a mandatory checklist. The human explicitly wants to explore **how they fit into the picture** (compare Agent Builder Retrieve/Sync): which things they should trigger themselves versus which run autonomously. Do not pre-decide full autonomy.
 
-1. Derive consequential claims from approved user outcomes and contracts, rather than reverse-engineering acceptance from the new implementation.
-2. Select realistic failure paths by consequence, likelihood, and uncertainty. Do not expand into exhaustive hypothetical breakage.
-3. Discover the run/check/inspection path. Within an approved implementation scope, establish the smallest missing fixture, check, or diagnostic capability needed for the feature. Surface larger work instead of silently taking it on.
-4. Exercise the actual relevant behavior and inspect state/results; diagnose failures and fix in-scope causes without making the human lead every step.
-5. Retain meaningful reproducible regression protection where it earns its cost. Not every exploratory experiment becomes a permanent test.
-6. Report what was actually established and residual uncertainty; stop when adequate scoped evidence exists or a specific blocker prevents it.
+- **Human-facing interaction:** What is the ordinary user experience when implementing a task? Should Verification activate automatically, have explicit `verify`/review or maintenance entry points, support a standalone read-only check, offer a human-requested test-health audit, or use existing skills? When should the agent proactively seek a decision? What concise evidence summary is enough to understand results without reading 200 test names? When can the human skip/defer/adjust depth? Separate human acceptance/approval from evidence.
+- **Skill boundary and activation:** Compare the leading separate proactive Verification + existing Code Review and Quality architecture against minimal existing-skill extensions or a consolidated entry with references. Preserve one coherent job per skill; justify a new skill beyond ordinary agent execution. What triggers meaningful verification, when does it begin (early, during, before delivery), how does it stop, when is review-only appropriate, and how do we prevent cross-skill invocation loops or unnecessary context overhead? Review and revise Code Review and Quality jointly where warranted. Design a reliable activation/discovery path; skill availability does not prove invocation.
+- **Persistence and test health:** Decide the simplest convention for locating current tests/run commands, when genuine project-specific scripts/docs/skills add value, and when maintenance is triggered (touched changes, observed drift/failures, explicit audit). Distinguish obsolete documentation from product regression; don't weaken verified expectations. What may an executor maintain under normal code scope vs require human-approved Agent Builder Sync, project skill ownership, broad refactor or deletion? Consider existing team-owned tests and differing languages, no universal folder mandate. Clarify where pointers live and how to avoid duplicate/stale inventories.
+- **Evidence and provisioning:** What demonstrates correctness for small docs, CLI/infra, UI/API/data paths and higher-risk features? Prefer direct observations and existing checks, protect production/real user data; verify test isolation, cleanup and state freshness. When evidence is missing, what is an acceptable fallback, material blocker or concrete provisioning proposal? Which project-specific and shared capabilities actually exist on current Sprite? Use Infra's live task/evidence (not assumed access).
+- **Delegation and review:** Is independent reviewer on demand, risk-triggered, PR-triggered, or some combination? Which portions (test design/adequacy, independent behavior exercise, review, suite maintenance investigation) can be delegated, with lead accountability, fresh context, bounded access, exact revision and isolated instances? Decide when one reviewer is worthwhile, whether to reuse existing general subagent or a dedicated read-only role, how reviewer findings are reconciled/rechecked, how to handle unavailable quota/harness, and whether user wants standing, scoped delegation authority. Ambitious Execution is request-only; reuse its principles or extract shared bounded guidance if justified without secretly activating it. No subagent launch approved by this design discussion.
+- **Delivery:** How local verification/review and existing CI/PR checks complement one another, which failures block a completion claim vs merge eligibility, and how to preserve explicit PR approval/merge/deploy authority. Do not require PRs for Playground or minor local tasks; no automatic approval/merge under this task.
+- **Validation and value:** Choose a small representative authorized pilot (e.g. a real Sprite startup/infrastructure change or TripVerge/Playground user flow), compare ordinary execution using existing capabilities with the proposed route, and establish observable indicators of useful findings, fewer human interventions, evidence quality, reuse/maintenance and cost. No blanket benchmark or large speculative platform; use planned Agent Observability if/when available and permitted. Determine what the human needs to see before approving implementation/adoption. A real-session trial is separate from source/manifest checks.
 
-### Ownership hypothesis to challenge
+## Research references and design inspiration
 
-- The main agent owns delivery and final completion under applicable guidance. It cannot shed verification accountability because another skill was not loaded.
-- A separate skill could own evidence planning and failure-discovery execution while using the same agent and existing tools.
-- Relevant verification should shape substantial runtime work early enough to avoid an untestable design, then continue through completion. Trivial changes retain lightweight checks.
-- Existing project tasks preserve real unfinished gaps; established project docs can hold settled run/inspection instructions under their own authorization. No new verification registry, mandatory report for every change, or competing task system.
-- `human-learning` may explain the consequential mechanism using the same evidence at an invited debrief. It neither certifies software nor measures the human.
+Use originals selectively. Recheck changing product/model claims against authoritative sources; do not treat internal vendor case studies as proof of transferable quality or cost. Do not install or copy Pstack wholesale; adapt only useful ideas within our architecture.
 
-## Decisions the next session must resolve
+- Boris Cherny's [December 23 2026 workflow thread](https://x.com/bcherny/status/2135821781680509089) — user supplied screenshots; project-specific verification, tools, automated review/remediation and outcome-driven autonomy. Previous conversation found corroborating copies, not direct live X authentication. Focus on practical ideas rather than unverified headline or model claims.
+- [OpenAI harness engineering](https://openai.com/index/harness-engineering/) — code/test/CI as durable source, executable architectural checks, browser/observability feedback, self/independent review and ongoing cleanup. Experimental team report, not universal productivity guarantee.
+- [Anthropic effective harnesses for long-running agents](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents) and [harness design for long-running apps](https://www.anthropic.com/research/harness-design-long-running-apps) — real application behavior, self-checks, evaluator, shared success criteria; full-harness experiments can be substantially more expensive than solo execution. Avoid copying their architecture uncritically.
+- [Anthropic Code Review](https://claude.com/resources/articles/code-review) and [Give Claude a feedback loop](https://academy.claude.com/courses/ai-native-sdlc-playbook/give-claude-a-feedback-loop) — review findings backed by evidence; separate code review from behavior verification, remediation and integration authority.
+- [Lauren Tan — All Code Is Slop (Except Mine)](https://ai.engineer/talks/O_zcc6Xl12g-all-code-is-slop-except-mine) — inverse trust pyramid: codebase/API/type design and static checks, runtime/formal verification, then prose and human review. Code as memory: recurring mistakes can be prevented by better APIs/types or detected via tests/lint, instead of repeated verbal reminders. Stronger types do not prove real runtime state or external actions.
+- Pstack reference implementations: [create-verification-skill](https://github.com/cursor/plugins/blob/main/pstack/skills/create-verification-skill/SKILL.md) discovers existing project setup and demonstrates how to launch, drive, observe and clean up the real application; [maintain-verification-skill](https://github.com/cursor/plugins/blob/main/pstack/skills/maintain-verification-skill/SKILL.md) distinguishes documentation/tool drift from product regression and coordinates read-only investigation/live verification. [Pstack overview](https://github.com/cursor/plugins/blob/main/pstack/README.md) includes formal verification creation/upkeep; defer TLA+/Lean until a concrete property warrants it. Consider adapting repo discovery, proof/evidence standards and selective upkeep, not daily exhaustive feature maps, parallel reviewers by default or Cursor-specific paths.
+- [OpenCode agents](https://opencode.ai/docs/agents/) and [skills](https://opencode.ai/docs/skills/) — native fresh child sessions and skill discovery; documentation does not prove the intended live route, permissions, model or subscription. Confirm current harness capabilities later.
 
-Resolve evidence first and ask one consequential question at a time; do not begin with a large questionnaire.
+## Pilot and stop conditions
 
-1. Does the missing behavior require a distinct reusable skill, or a focused change to execution guidance and project setup? Compare outcomes and triggers, not just overlapping steps.
-2. What is the smallest useful activation rule that gives initiative without running a broad audit for every edit? Does explicit invocation also support standalone investigation with no repair authority?
-3. What observation-enabling work falls inside feature implementation, and what requires a separately approved infrastructure or privacy decision?
-4. What counts as sufficient evidence for each relevant type of change? Distinguish static checks, unit/integration tests, browser behavior, real external hosts, and production-only claims.
-5. How will a new session discover the agreed obligation and reusable checks without the human remembering a special command? Skill publication, consumer guidance, and executable checks are distinct adoption steps.
+Previous November assessment suggested a synthetic TripVerge edit/approval path with persisted state, stale revision denial, failure feedback and authorization checks as a conditional example. Keep as an option, not mandatory. A simpler authorized real task may be better. Use synthetic test data, scoped local checks and a safe isolated environment. Verify meaningful behavior and, when feasible, prove a new regression check detects its target defect as well as passing after a correction. Never probe live production or external systems without covering permission. No cost or tool provisioning implied.
 
-The prior Git workflow task excluded creating a general verification skill **within that Git workflow project**. Read its scope accurately; it neither authorizes this new proposal nor establishes a global prohibition against discussing it.
+Stop design after the human can understand and approve a coherent minimal direction (including their own role and permissions). Maintain the task when requested; implementation and representative run/adoption need separate approval. No execution, review dispatch, policy changes, skill edits or environment changes were performed in this task-only checkpoint.
 
-## Proposed Tripverge pilot — conditional on approval
-
-Consumer repository: `C:\Users\tanch\Documents\Github\tripverge`. Read its current `AGENTS.md`, `docs/product.md`, `docs/architecture.md`, `docs/mvp.md`, and actual implementation before proposing changes. The inspected architecture names Next.js, FastAPI, Supabase, private Blob files, and assistant-facing domain operations; these are intended directions, not runtime evidence.
-
-Use one small synthetic-data edit flow. The first slice should have a reproducible start path, deterministic sample data, a way to inspect relevant errors and saved state, and rerunnable checks. Match claims to what is actually implemented:
-
-| Claim | Candidate evidence |
-| --- | --- |
-| An accepted edit persists | Save, independently reload/read, and inspect the resulting state. |
-| Stale proposals cannot overwrite new revisions | Two clients read a revision; the second conflicting update cannot replace the first accepted update. Check the atomic compare/write boundary. |
-| Failed saves are represented honestly | Exercise a controlled save failure; the UI must not show false saved success. |
-| Trip/evidence authorization is enforced, once implemented | Use distinct synthetic identities and inspect denial without data leakage at the backend. |
-| Both actual surfaces share authoritative state, once available | Demonstrate a real supported host and website using the same state. Local mocks do not establish real-host support. |
-
-Product invariants also include approval tied to a revision, independent activity/booking states, and attached evidence not implying verified reservations. Select the relevant ones for the actual feature rather than making all of them first-slice requirements.
-
-Use synthetic data and scoped local failure injection only when authorized. Keep private travel data, secrets, and booking identifiers out of fixtures, screenshots, and telemetry. Do not infer internet exposure, external accounts, paid observability, production fault injection, or security changes from a verification request.
-
-### How to establish the proposal earns its place
-
-After authorized implementation/adoption, a fresh session should handle a meaningful feature request without the human separately saying "test it": identify consequential failure risk, use an observation path, investigate failures, and provide reproducible evidence. Distinguish a real fresh-session trial from the author's self-review.
-
-For an important new check, demonstrate that it detects its target failure when feasible—for example, failure against a known defect and success after the fix in an isolated authorized test context. Never weaken expected behavior merely to make the suite pass.
-
-At a natural checkpoint ask whether the human still had to lead discovery, whether another session can reproduce the evidence, and whether the workflow created unnecessary work. No separate evaluation service or costly multi-agent setup is assumed.
-
-## Stop conditions and anti-goals
-
-- Proactive means initiative during authorized work, not an always-on monitor or background scheduling.
-- Do not construct a telemetry platform, exhaustive test catalogue, new approval chain, or compulsory report before a concrete need exists.
-- Reuse existing checks and tools; do not assume browser automation is available or install dependencies blindly.
-- Bound retries and exploration by a changing diagnostic hypothesis. Preserve failed or missing evidence honestly.
-- Distinguish implementation completion, verification coverage, and human acceptance. No self-certification or independent-review claim from a second prompt to the same agent.
-- No generalized skill/memory redesign, automatic teaching assessment, cloud provisioning, or Tripverge architecture pivot under this discussion.
-
-## Context and evidence for resumption
-
-Read first:
-- [Approved guiding principles](../../../docs/skill-design-guide.md#guiding-principles) — capability-first design and minimum necessary prescription.
-- [Agent Core guidance](../../../AGENTS.md) — canonical ownership and explicit edit/publication gates.
-- [Skill design guide](../../../docs/skill-design-guide.md) — burden of proof for a separate skill and standalone scope.
-- [Former engineering skill](../../../archive/skills/2026-11-11__engineering-SKILL.md) — historical delivery and verification proposal evidence, not active guidance; inspect current execution guidance separately.
-- [Human Learning](../../../skills/human-learning/SKILL.md) — separate teaching responsibility, only if relevant.
-- [Git workflow task](../git-workflow/2026-11-08__design-implement-and-validate-git-workflow.md) — only if resolving the prior scoped exclusion or delivery ownership.
-
-Use the absolute Tripverge paths above for product-specific decisions; do not treat this summary as canonical product authority. No Tripverge files were changed by this handoff.
-
-Prior assessment consulted these public sources; refresh consequential/tool-specific claims if reused:
-- [OpenAI harness engineering](https://openai.com/index/harness-engineering) — vendor experience with executable environments, browser/log visibility, and enforced invariants; not a transferable productivity guarantee.
-- [Anthropic long-running agents](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents) — incremental progress and end-to-end checks; historical model-specific guidance.
-- [Anthropic harness design](https://www.anthropic.com/research/harness-design-long-running-apps) — evaluator and harness tradeoffs; does not justify an expensive multi-agent default.
-
-The human uses OpenCode and reported roughly S$30/month for a ChatGPT subscription, calling it Pro. The earlier assessment suggested it may be Plus; exact tier, connection, allowances, and billing route were not verified. Treat this as a soft budget constraint, not proof of access to any tool or model.
-
-## Handoff verification
-
-Read back this task and checked relative links and authority consistency on 2026-11-11. The task preserves an actionable discussion/investigation step, unresolved design, and the approval boundary before implementation. This was an author review, not an independent fresh-session trial. No verification-skill implementation, model trial, browser run, or new research is claimed by creating this task. No additional KB/docs/agent-lessons persistence is needed for this bounded proposal: unresolved design remains here; the teaching behavior belongs in its canonical skill.
-
-**Resume cue:** "Resume the agent-led verification design task in Agent Core. Help me understand where it actually benefits my workflow, explore capability-first alternatives, and recommend whether it is worth pursuing before implementing anything."
+**Resume cue:** "Resume the Verification and Code Review and Quality design in Agent Core. Apply Agent Builder Retrieve and Technical Design Explore. Help me settle the consequential workflow, ownership and human-interaction decisions, using Boris Cherny and Lauren Tan/Pstack as reference material and YAGNI. Do not implement yet."
