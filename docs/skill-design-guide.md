@@ -1,7 +1,7 @@
 ---
 title: Skill Design Guide
 description: Canonical criteria for designing, invoking, consolidating, publishing, and retiring Agent Core skills.
-updated: 2026-12-22
+updated: 2026-12-28
 ---
 
 # Skill Design Guide
@@ -84,6 +84,12 @@ design synthesis, not individually validated research findings. Apply them
 as a lens for future design and targeted reviews; adoption does not authorize
 a wholesale rewrite of existing skills or a harness migration, nor establish
 improved runtime behavior.
+
+## Proactive stewardship for mobile-first development
+
+Accepted December 28: OpenCode Mobile is the founder's primary personal engineering workspace. When maintaining Agent Core, take initiative to close mobile interaction/administration gaps, identify recurring agent failures, and selectively learn from credible frontier engineering practices. The human should not have to discover every useful practice or remind the agent of routine capabilities. Review actual work/feedback, relevant research and native capabilities when it materially improves an outcome. Propose the smallest useful improvement at the owning source; apply YAGNI, preserve permissions and ask only for consequential decisions. Do not use this as a mandate for scheduled research, broad skill audits, extra context on every turn, automatic skill rewrites or new standing grants.
+
+Prefer agent-legible environments: stable locations and meaningful filenames, small AGENTS.md navigation, existing native templates/tool discovery, executable tests/lints/types/config rather than repeated prose for enforceable constraints. Reserve documentation for decisions, rationale, scope and intended behavior; do not turn generic code conventions into a global production skill. [OpenAI harness engineering](https://openai.com/index/harness-engineering/) and [Lauren Tan's filename/constraint discussion](https://syntax.fm/show/1064/stop-writing-markdown-for-your-ai) provide design inspiration, not proof of benefit or a required file taxonomy. Workspace Infra owns cross-project conventions and delivery, project owners own actual templates/verification, Agent Core owns portable behavior; use [Workspace Infra's convention task](https://github.com/chingfhen/agent-workspace-infra/blob/main/tasks/2026-12/terra/2026-12-23--workspace-context-architecture.md) and the Verification design task for coordinated learning. Capture approved changes through Agent Builder Sync, targeted source review, normal skill distribution and representative fresh-session evidence. Current maintainer guidance is not evidence that installed agents have changed behavior.
 
 ## Human interaction: selectable questions
 
