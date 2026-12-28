@@ -2,7 +2,7 @@
 
 **File:** `tasks/2026-11/verification-design/2026-11-11__evaluate-agent-led-verification.md`
 **Created:** 2026-11-11
-**Last Updated:** 2026-12-26
+**Last Updated:** 2026-12-28
 
 ## Current
 
@@ -41,6 +41,10 @@
 - [System Operations](../../../skills/system-operations/SKILL.md) — operational gap investigation and bounded human-assisted action, not a competing verification workflow.
 - [Shared workspace capabilities — canonical Infra task](https://github.com/chingfhen/agent-workspace-infra/blob/main/tasks/2026-12/terra/2026-12-16--equip-shared-agent-workspace.md) — shared tool readiness; old [Agent Core coordination task](../../2026-12/playground/2026-12-16--equip-shared-agent-workspace.md) was closed as superseded. Retrieve current Infra evidence when tooling matters; do not duplicate or assume completion.
 - [Prior verification task snapshot](https://github.com/chingfhen/agent-core/blob/38283cd6c3da9f09e70e6cd3cfb500d004a62c81/tasks/2026-11/verification-design/2026-11-11__evaluate-agent-led-verification.md) — preserves November/December historical rationale, conditional TripVerge examples and prior constraints. Earlier no-new-skill/hold-until-gap posture is superseded for design discussion by the human's current request, not by implementation or runtime evidence.
+
+## December 28 design input: agent-legible executable constraints
+
+Founder wants persistent adoption of useful frontier harness-engineering practices, not recurring manual reminders. Lauren Tan's [Syntax #1064](https://syntax.fm/show/1064/stop-writing-markdown-for-your-ai) discusses marking performance-sensitive source files with a filename convention and using lint rules to forbid costly allocations; useful pattern is *visible semantics plus deterministic enforcement*, not a required .hot suffix. [OpenAI's harness engineering](https://openai.com/index/harness-engineering/) describes discoverable documentation and mechanically checked repository contracts. Evaluate this as part of existing verification design: meaningful native filename/directory semantics can route checks; prefer conventional existing types/lints/tests and enforceable codebase-owned rules where they address a real risk. Preserve project-owned tools and approval/cost constraints, no always-on audits, generic boilerplate or speculative new lint framework. Workspace Infra owns shared conventions and Playground prototype pilot under its [context architecture task](https://github.com/chingfhen/agent-workspace-infra/blob/main/tasks/2026-12/terra/2026-12-23--workspace-context-architecture.md); [Workspace Integration](https://github.com/chingfhen/agent-workspace-infra/blob/main/tasks/2026-12/terra/2026-12-28--workspace-integration.md) later provides actual OpenCode evidence. Do not make either a prerequisite for the migration or claim that naming/checks alone verify product behavior. Human authorized task/docs capture only; no new skill, check, reviewer or deployment.
 
 ## Why this work matters
 
