@@ -2,7 +2,7 @@
 
 **File:** `tasks/2026-11/task-execution-service/2026-11-05__design-trustworthy-cross-project-executor.md`
 **Created:** 2026-11-05
-**Last Updated:** 2026-11-09
+**Last Updated:** 2026-12-28
 **Priority:** Later
 **Status:** On Hold
 
@@ -11,6 +11,8 @@
 **Why:** The human values **one comprehensible pipeline**, auditability, traceability, bounded permissions, local continuation, and low interactive-session token costs. KB capture should stay lightweight while background agents autonomously maintain synthesized knowledge. Avoid building a second task manager, duplicate dispatch infrastructure, or mandatory human review of routine KB synthesis.
 
 **Current State:** Direction discussed on 2026-11-04–09; **the unified queue/dispatch design remains unresolved and earlier concrete proposals did not satisfy the human**. No Sprite, dispatcher, queue, worker, credentials, background KB process or audit integration has been deployed or verified. Intentionally on hold for a fresh discussion, not for implementation.
+
+**December 28 continuation dependency:** The founder approved a consolidated, narrower [Workspace Integration task](https://github.com/chingfhen/agent-workspace-infra/blob/main/tasks/2026-12/terra/2026-12-28--workspace-integration.md), deferred until Sprites 2 migration is proven. That task owns initial private GitHub-based on-demand session inspection, followed by explicitly approved OpenCode task dispatch over the same request/receipt contract; no implementation or live proof yet. Reuse that work as the prerequisite if this broader background KB-synthesis thread is later resumed. The older queue/dispatcher alternatives below remain historical design questions for broader unattended work; do not start a second task-dispatch system or prioritize automated KB synthesis as first pilot. No added queue, database, background worker, production skill edit or job/cost authority is inferred.
 
 **Chosen Direction (principles, not technical design):** **One persistent Sprite, OpenCode primary, globally synced Agent Core skills and one unified durable job queue/execution/audit foundation**, with distinct scoped authority per workload. GitHub Actions is the proposed trigger to wake Sprite when KB records change; its transport and the queue location are undecided. Keep task and Git permissions authoritative, preserve local continuation, and avoid full FirstMate-style orchestration. **Do not treat Sprite SQLite, GitHub Actions-as-queue, a particular wake endpoint, or separate pipelines as selected.**
 
@@ -36,7 +38,7 @@
 5. Is **KB synthesis/background maintenance the best first proof of the unified delegation service**, or does it require a small prerequisite proof of generic queue/executor behavior? Give a reasoned phased plan, not a premature implementation.
 6. What cheaper model/provider and private-data boundary is acceptable for unattended maintenance, and how should uncertain corrections fail safely?
 
-**Next permitted action:** On explicit human resumption, read this brief and the sources below, then discuss and compare genuinely different unified architectures, choose a leading design with clear trade-offs, and seek human approval **before** implementation, account changes, cloud spending, model authentication or skill edits. Do not create the infrastructure simply because this task is saved.
+**Next permitted action:** After Workspace Integration's initial read and dispatch acceptance, and only on explicit human resumption of this broader KB thread, read its current design/evidence and this brief. Decide whether extending the existing contract to unattended KB synthesis justifies additional durable queue/retry/authority mechanisms; seek human approval **before** implementation, account changes, cloud spending, model authentication or skill edits. Do not create the infrastructure simply because this task is saved.
 
 **Deliverables for the next planning round:**
 - A **unified job/queue/dispatch contract** that works for both KB synthesis and approved project delegation, with clear ownership of pending state, execution status, results and audit evidence.
@@ -58,9 +60,9 @@
 - Prefer a small registry + file-based attempt store; no mandatory database, vector search, fleet scheduler, or default LLM supervisor. Keep Sprite asleep when idle, with job-aware active-work hold for actual executions.
 - **No implementation, new repository, provider sign-in, cost, custom MCP, cloud provisioning, modifying production skills, merge or deployment permitted in this deferred task.**
 
-**Next Action (permitted only when human resumes):** Start with the 2026-11-09 unified-pipeline questions above, especially **what constitutes one job and where the queue lives**. Develop a genuinely satisfactory architecture for KB synthesis as a first workload alongside project delegation, then seek design approval before proposing any implementation. Do not implement merely because this task exists.
+**Next Action (permitted only when human resumes):** After the consolidated Workspace Integration pilot, reuse its proven design and evaluate the remaining 2026-11-09 questions for the additional unattended KB workload. The first workload is now session inspection, then approved task dispatch, not background synthesis. Seek separate design and implementation approval. Do not implement merely because this task exists.
 
-**Blockers / Human Attention:** User deliberately paused because earlier concrete queue/transport recommendations were unsatisfactory. Unified job/queue semantics, wake/dispatch protocol, audit retention, failure recovery, security, real OpenCode skill/session verification, provider cost and Sprite execution lifecycle remain untested. Sprite has not been provisioned. Explicit design and implementation approvals are separate.
+**Blockers / Human Attention:** User deliberately paused because earlier concrete queue/transport recommendations were unsatisfactory. Unified job/queue semantics, wake/dispatch protocol, audit retention, failure recovery, security, real OpenCode skill/session verification, provider cost and Sprite execution lifecycle remain untested. No dedicated executor service or replacement Sprites 2 instance had been provisioned at the last relevant checkpoint; existing Sprite 1 is a separate working environment. Explicit design and implementation approvals are separate.
 
 ## Resume Context
 - Fresh KB-memory design source: `chingfhen/knowledge-base` `main:knowledge-base/records/2026-11/agent-workflows/2026-11-09--anthropic-components-of-agent-memory-and-dreaming.md` — fast capture, independent KB and eventual background dreaming. The present task advances that concept but has not implemented it.
