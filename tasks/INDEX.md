@@ -6,7 +6,9 @@
 
 ## Next
 
-- [Publish portable Agent Core global context alongside skills](2026-12/skill-design/2026-12-29--portable-global-context-distribution.md) — Active · Direction accepted; after Sprites 2 migration, design minimal selected-harness portable contribution and Infra composition; separate implementation/adoption approval.
+- [Publish portable Agent Core global context alongside skills](2026-12/skill-design/2026-12-29--portable-global-context-distribution.md) — Active · Coordinated Sprites 2 source prepared locally, including executable retrieval cue; review/publication and runtime adoption pending after migration; standalone distribution follow-up remains.
+
+- [Make Agent Builder memory executable by default where it helps](2026-12/agent-builder/2026-12-30--executable-agent-builder-memory.md) — Active · After migration, assess existing helper, resource routing, selective reference retrieval, task integrity and actual usage; design before broader implementation.
 
 
 - [Consolidate Ambitious Execution](2026-12/playground/2026-12-16--design-ambitious-and-experimental-building.md) — On Hold · Source cutover verified on `main`; resume with separate authorization for OpenCode Mobile adoption, then validate on authorized real work.
