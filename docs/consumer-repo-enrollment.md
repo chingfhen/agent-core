@@ -17,6 +17,14 @@
 - Per-harness ownership and a guarded transaction protect unrelated resources. Global guidance, credentials, settings and extensions remain user-owned. Existing named migrations have narrower fail-closed safety.
 - Human commands: [operating manual](agent-core-operating-manual.md).
 
+## Planned extension: portable owned global guidance (December 29)
+
+The human accepted extending Agent Core resource sync to publish a compact portable Agent Core context contribution alongside skills, so fresh sessions opened directly inside arbitrary project/code folders can discover shared workflows without repeated AGENTS.md boilerplate. This is **design direction, not the current publication contract**. Skills-only sync, exact ownership-state rules and unmanaged global guidance/settings still apply until separately approved implementation and adoption. Prior global/AGENTS.md publication was retired to avoid coupling office and personal instructions; do not reinstate it wholesale.
+
+Agent Core owns content and safe selected-harness publication of only its explicitly approved portable contribution (identity, activation/role cues and selected skill discovery as applicable). Infra owns native OpenCode composition/readiness on Sprite, including environment-specific navigation and tool guidance. Other environments may intentionally adopt portable guidance without Infra, private workspace/KB paths, or personal/employer material. Each owner has a distinct source and destination; preserve user/harness guidance and permission/config settings. Prefer existing committed-source sync, exact fingerprint/ownership tracking and native mechanisms; no redundant full skill list, project-specific content, secrets, destructive overwrite or duplicate registry. Evaluate native support and explicit adoption/opt-in, including standalone registration without overriding user settings. Verify source, installed/reference state and actual fresh-session use separately.
+
+Follow [portable global context task](https://github.com/chingfhen/agent-core/blob/main/tasks/2026-12/skill-design/2026-12-29--portable-global-context-distribution.md) and [Infra architecture](https://github.com/chingfhen/agent-workspace-infra/blob/main/tasks/2026-12/terra/2026-12-23--workspace-context-architecture.md). Not a Sprites 2 cutover dependency; no source, runtime or skill changes authorized by this documentation.
+
 ## Scope and publication layout
 
 Canonical source is selected by `personal-skills.toml` (`skills/<name>/SKILL.md` plus its supporting files), `personal-pi.toml` (Pi agents/templates) and `personal-devin.toml` (Devin agents).
