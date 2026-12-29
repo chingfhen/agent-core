@@ -6,6 +6,8 @@
 
 ## Next
 
+- [Publish portable Agent Core global context alongside skills](2026-12/skill-design/2026-12-29--portable-global-context-distribution.md) — Active · Direction accepted; after Sprites 2 migration, design minimal selected-harness portable contribution and Infra composition; separate implementation/adoption approval.
+
 
 - [Consolidate Ambitious Execution](2026-12/playground/2026-12-16--design-ambitious-and-experimental-building.md) — On Hold · Source cutover verified on `main`; resume with separate authorization for OpenCode Mobile adoption, then validate on authorized real work.
 
