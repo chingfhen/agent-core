@@ -8,9 +8,17 @@ disable-model-invocation: false
 
 Briefly acknowledge skills actually loaded. Help the human understand what happens next and confidently transfer the work without needing to read or edit the handoff prompt.
 
-“Hand off the task” names a subject, not a save. Use available context or selective read-only retrieval without persistent caches or logs. No routine save question. Only when explicitly combined with maintenance, establish the actual save result first, even if partial. Brief once. No extra Sync, publication, transfer, dispatch, execution or probing another account. This skill works independently.
+“Hand off the task” names a subject, not a save. Use available context or selective read-only retrieval without persistent caches or logs. No routine save question except material loss risk. Only when explicitly combined with maintenance, establish the actual save result first, even if partial. Brief once. No extra Sync, publication, transfer, dispatch, execution or probing another account. This skill works independently.
 
 Identify the immediate next steps, their owners (human, agent or other parties), dependencies and any material approval, access or verification gaps. Distinguish proposed from approved, saved from unsaved, published from local-only, and completed from verified. Recommend the next move where useful; do not invent work or make the human coordinate actions the agent can handle.
+
+## Durable delivery and authority
+
+For material existing or planned work, state in both outputs the verified durable destination (e.g. Git repo/ref and commit or review link), or the intended destination and unresolved decision. A saved task does not establish source delivery. Identify unpublished work, its known location and access limits; never assume temporary files survive or are accessible to the receiver.
+
+If the destination or delivery authority is unresolved, label it undecided and instruct the next agent to resolve it before substantial work risks being stranded. For Git work, direct it to Git Stewardship to establish the delivery route and obtain only missing approval (consider an authorized review branch when main is gated). If the existing work is at risk of loss before handoff, surface the specific preservation decision to the human now. This is not permission to save or publish.
+
+Carry forward verified human restrictions with their actual scope and dependencies. Distinguish publication, integration and live adoption. An absent or pending grant is not a new human decision prohibiting publication: identify the missing approval, its owner and the next permitted action. Explicit local-only, read-only and deferred decisions remain binding; stop only dependent work.
 
 Return both sections every time:
 
