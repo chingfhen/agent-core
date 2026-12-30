@@ -164,6 +164,8 @@ Choose a literal, memorable name that makes the job and relevant scope clear to 
 
 Avoid internal implementation terminology that the human would never naturally reach for. A name is a user interface, not just a directory.
 
+**Executable verifiers.** Name new or deliberately renamed executable proof helpers `verify-<target>.<extension>` (for example, `verify-preview.sh` or `verify-git-delivery.py`). Keep the scripts with the repository that owns the checked capability, not in a central verification framework. Skills retain names for their broader jobs and may invoke the verifier; do not create a skill for every check. Prefer an inexpensive read-only command with a real, concise receipt, nonzero exit on failed or unavailable evidence, and explicit limits. Reuse existing checks and preserve established callers rather than mass-renaming working interfaces.
+
 The YAML `description` should say **when to use it** and distinguish it from nearest neighbors. Avoid long synonym lists or claims that it governs every task.
 
 Canonical skills are model-discoverable by default. Select their action trigger deliberately:
