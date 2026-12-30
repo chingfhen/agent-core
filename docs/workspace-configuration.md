@@ -60,6 +60,10 @@ Default proposals only:
 
 Use projects/<project>/ from the first project. Add peers, not a relocation. No empty collections or competing indexes required. Preserve uppercase INDEX.md, legacy paths, independent skills and existing archive/knowledge-base and notebook locations. Record verified aliases, repository identity, role and durable checkout paths in routing; zero, many or shared repos are valid. Resolve shared checkouts by subject, not cwd. Registration grants no mutation or transfer authority.
 
+## Optional portable global context
+
+Agent Core owns the compact [portable workflow contribution](../global-context.md). It contains no environment-specific paths or personal knowledge. Workspace Infra can explicitly adopt it from verified canonical main on Sprites 2; standalone native skills-only sync remains unchanged. Preserve project instructions and user-owned settings; verify real fresh-session behavior separately.
+
 ## Task Continuity and Deliverables
 
 Retrieve owns next-action preflight; execution and completion do not save. On human-requested Sync the root covers routine checkpoints. Use [tasks.md](../skills/agent-builder-sync/references/tasks.md) for creation, substantial authoring and lifecycle. One stable file per independently resumable thread, including discussions. Keep Current and action-specific Required/Conditional Resume context first. The unfinished index preserves priority, state and next action/re-entry; closed files stay discoverable. Select Brief/Standard/Detailed as useful. Neither a plan nor priority grants authority.
