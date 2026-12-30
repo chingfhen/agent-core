@@ -1,7 +1,7 @@
 ---
 title: Skills Catalogue
 description: Human- and agent-readable map of Agent Core skills, invocation cues, and personal installation status.
-updated: 2026-12-22
+updated: 2026-12-30
 ---
 
 # Skills Catalogue
@@ -36,7 +36,7 @@ All maintained skills should prefer [selectable questions](skill-design-guide.md
 | [ambitious-execution](../skills/ambitious-execution/SKILL.md) | Explicitly request “Apply Ambitious Execution” or deliberately attach it to a substantial engineering goal, draft or existing task. | Planner chooses lead, worthwhile exact-route assignments or direct execution, fallback and early proof. No automatic pass during design or implementation. [Design](ambitious-execution-design.md). |
 | [git-stewardship](../skills/git-stewardship/SKILL.md) | Start or resume work on a live Git branch, handle routine Git or finish authorized delivery. | Freshness, reconciliation and verified delivery; active recovery and selectable missing-delivery decisions. Honors read-only scope; no implied publication authority. |
 | [git-workflow](../skills/git-workflow/SKILL.md) | Settle a consequential delivery choice or manage a PR/MR. | Explicit integration and context saves; ordinary Git doesn't require this skill. |
-| [human-learning](../skills/human-learning/SKILL.md) | Learn a concept, understand a mechanism, debrief a change, or invite ongoing teaching. | Builds transferable understanding; Learn (default), Quick for limited time, Foundations for substantial difficulty; request/related follow-ups or invited scope. Explanation-led, no imposed active learning or automatic persistence. |
+| [human-learning](../skills/human-learning/SKILL.md) | Learn a concept, understand a mechanism, debrief a change, invite ongoing teaching, or explicitly request Socratic tutoring. | Learn (default), Quick for limited time, Foundations for substantial difficulty, [Socratic](../skills/human-learning/references/socratic-mode.md) for explicit opt-in guided mastery. Announces selected and available modes at activation; no compulsory assessment outside Socratic or automatic persistence. |
 | [learning-notebook](../skills/learning-notebook/SKILL.md) | Create, find, open, or extend a guided learning notebook. | Owns notebook routing and discovery; uses human-learning and Agent Builder's Python contract for teaching and the shared personal environment. |
 | [resolve-human-blockers](../skills/resolve-human-blockers/SKILL.md) | The agent cannot progress without access, authentication, approval, or a human decision. | Give the human a precise action and resume; not general preflight. |
 | [human-understanding](../skills/human-understanding/SKILL.md) | Re-explain an unclear answer or make the agent's communication easier to understand, follow and use. | Bare invocation repairs the preceding substantive answer when applicable and sets a session preference; targeted requests stay local; no file edits or persistent preference implied. |

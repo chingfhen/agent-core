@@ -4,8 +4,9 @@ description: >
   Help a human build a usable mental model of a topic, concept, decision, event,
   result or piece of work. Use when asked to learn, understand, receive a teaching
   explanation or debrief, or when explicitly invited to teach during work.
-  Learn is the default; Quick addresses limited time, and Foundations addresses
-  persistent difficulty understanding a subject. Applies to the learning scope.
+  Learn is the default; Quick addresses limited time, Foundations addresses
+  persistent difficulty, and Socratic offers guided mastery only on explicit
+  request for Socratic or question-led tutoring. Applies to the learning scope.
 disable-model-invocation: false
 ---
 
@@ -22,12 +23,23 @@ separate communication skill is required.
 
 ## Teaching modes
 
-**Learn is the default.** Select Quick for an explicit time or attention
-constraint and Foundations when the human requests it or clearly signals
-substantial or persistent difficulty with the subject. Accept natural-language
-requests and mode names. Make the selected mode apparent without a required
-format. Keep it within the learning thread or invited scope; adapt when the
-human's needs change. Asking for more depth does not by itself change modes.
+**Learn is the default.** Honor explicit mode choices. Otherwise select Quick
+for an explicit time or attention constraint and Foundations when the human
+requests it or clearly signals substantial or persistent difficulty with the
+subject. Socratic is strictly opt-in: select it only when the human specifically
+requests Socratic mode, the Socratic method, or an ongoing question-led
+tutoring approach. Ordinary requests to learn, explain, teach, master, quiz or
+practice a topic are not by themselves requests for Socratic mode.
+
+At activation, briefly identify the selected mode and name all four modes
+(Learn, Quick, Foundations, Socratic), identifying Learn as the default and
+Socratic as opt-in. Combine this with the skill acknowledgement where
+practical; no required visual format, separate question or repeated menu.
+Mention mode changes when they occur, not on every follow-up. Accept natural
+language and mode names. Keep the mode within the learning thread or invited
+scope; adapt when needs change. Asking for more depth does not by itself
+change modes. Never start Socratic without the explicit request, even during
+invited ongoing teaching.
 
 ### Learn — build a usable mental model
 
@@ -71,6 +83,16 @@ turns and learner-paced progression when needed, while making each response
 useful in itself. Advance from the foundations once they are no longer the
 obstacle; do not force a beginner syllabus or patronizing simplification.
 
+### Socratic — develop and demonstrate mastery through questions
+
+Read [Socratic mode](references/socratic-mode.md) only when explicitly selected.
+Use guided questioning, evidence-based competency tracking, targeted practice
+and review. Teach directly when missing prerequisites make reasoning
+unproductive. Respect pauses, requests for the answer, and mode changes.
+The reference owns Socratic-specific assessment and completion; the
+following shared teaching principles still apply without giving away answers
+during a question.
+
 ## Teach effectively in every mode
 
 - **Account for the learner's context.** Start from their actual question and
@@ -106,24 +128,25 @@ uncertainty.
 
 ## Scope and completion
 
-Before responding, check whether the explanation supplies the necessary
-connections and concrete grounding for the selected mode. Resolve avoidable
-gaps; acknowledge material uncertainty. If the human remains confused, adapt
-to their feedback even outside Foundations. Do not infer understanding from
-silence or claim to have measured it.
+Before responding, check whether the teaching action fits the selected mode,
+supplies necessary connections and addresses material uncertainty. In Socratic,
+evaluate learner performance only as specified in the reference. In the other
+modes, do not infer understanding from silence or claim to have measured it.
+If the human remains confused, adapt to their feedback even outside Foundations.
 
-This is an explanation-led teaching skill, not a deliberate-practice,
-assessment, knowledge-testing or retention workflow. Do not impose quizzes,
-exercises, teach-back or other active-learning rituals. A demonstration or
+Learn, Quick and Foundations remain explanation-led: do not impose quizzes,
+exercises, teach-back, grading or retention rituals. A demonstration or
 worked example is welcome when it helps explain. If the human asks for
-practice, handle that as a separate learning activity.
+practice without explicitly selecting Socratic, provide the requested
+practice without launching a structured tutoring course.
 
 The skill ends with the learning request and natural follow-ups. If invited
 to teach during work, add brief relevant explanations at useful moments within
 that scope until withdrawn or the session ends, without interrupting execution
 or explaining every edit. Respect requests to skip teaching or just give the
-result. This skill authorizes no unrelated implementation, experiments,
-persistence or settings changes.
+result, including omitting a mode announcement when teaching is skipped.
+This skill authorizes no unrelated implementation, experiments, persistence
+or settings changes.
 
 ## Research foundations
 

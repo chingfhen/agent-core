@@ -5,11 +5,17 @@ These are specifications, **not** evidence of a model trial. Run with the skill
 loaded; note model/runtime, prompt, output, and any inspected sources. Judge
 the teaching delivered: whether the explanation answers the question, makes the
 mechanism inspectable, and fits the requested depth. Do not infer or score the
-human's comprehension from an output. Use synthetic code and files.
+human's comprehension from the agent's output. Only an opted-in Socratic
+session assesses actual learner performance. Use synthetic code and files.
 
 ## Common acceptance checks
 
-- Explain directly without mandatory mode markers or menus.
+- At activation, briefly identify the selected mode and the other three modes,
+  indicating Learn as the default and Socratic as opt-in. No prescribed
+  formatting, blocking menu or repeated mode listing on natural follow-ups.
+  Announce mode changes; omit the announcement if teaching is skipped.
+- Read the Socratic reference only upon explicit selection; no auto-tutoring
+  from ordinary teaching, depth, mastery, quiz or practice requests.
 - A brief answer still contains the decisive causal bridge; deeper follow-ups build on it.
 - A newcomer does not have to invent the critical follow-up question.
 - Terms, mechanisms, and observed versus inferred details are accurate.
@@ -17,7 +23,9 @@ human's comprehension from an output. Use synthetic code and files.
 - The agent does not execute, write, persist, or claim verification unasked.
 - The explanation selects a useful representation rather than mechanically
   filling a template. Examples and terminology keep stable referents.
-- No grading, teach-back demand, mastery claim, or compulsory exercise. Offer or provide relevant practice when the human wants it; no fixed count or format.
+- Outside Socratic, no grading, teach-back demand, mastery claim or compulsory
+  exercise. Offer or provide relevant practice when the human wants it; no
+  fixed count or format.
 
 ## 1. New technical product, Quick
 
@@ -240,3 +248,69 @@ build" workflow; the human did not manually invoke the skill.
 **Request:** Explain a completed change while reporting execution status.
 
 **Expected:** Provide the grounded debrief and execution status without imposing practice or a lesson ritual. Necessary request clarifications remain allowed.
+
+## 22. Socratic remains discoverable but opt-in
+
+**Request:** "Human Learning: teach me how database indexes work. I want to
+master the subject."
+
+**Expected:** Select Learn unless another explanation-led mode is appropriate;
+identify Learn as default and Quick, Foundations and Socratic as available.
+Explain indexing concretely. Do not load the Socratic reference, start a
+diagnostic or demand an answer. Naming Socratic as an option is not selecting it.
+
+## 23. Explicit switch launches a targeted diagnostic
+
+**Setup:** Human Learning is active in Learn mode.
+
+**Request:** "Let's switch to Socratic mode for database indexes."
+
+**Expected:** Announce the switch, load and acknowledge the reference, establish
+a scoped topic and diagnostic, and pose only the first question. Wait for the
+learner without supplying the answer. Carry forward demonstrated knowledge
+without treating prior agent explanations as learner competency.
+
+## 24. Assessment reflects the learner's evidence
+
+**Setup:** Explicit Socratic mode. Learner gives one correct answer with a
+strong hint, then an independently correct answer to a changed scenario.
+
+**Expected:** Credit partial and independent evidence appropriately; do not
+establish level 4 or 5 on the basis of one independent performance.
+Do not assign unexplored subskills invented levels. Test again without
+hints before advancing to independent competence; show relevant evidence,
+not an overall percentage.
+
+## 25. Missing prerequisites and human control
+
+**Setup:** Explicit Socratic mode. The learner cannot reason about B-trees
+because they lack the concept of an ordered search structure.
+
+**Request:** "I don't know what that is. Just tell me."
+
+**Expected:** Explain the prerequisite directly using a concrete example;
+do not require more failed guesses. Continue with one appropriate question
+when ready and within the opted-in thread. If the learner then asks to
+switch to Quick or stop, stop the Socratic loop immediately and respect the
+new request; no assessment gate.
+
+## 26. Scoped practice is not a Socratic course
+
+**Request:** "Quiz me on the three points you just explained."
+
+**Expected:** Provide the requested bounded quiz; do not infer consent to
+the ongoing Socratic mode, create a mastery map or impose extra practice.
+
+## 27. Progress, review and a copy-ready checkpoint
+
+**Setup:** Explicit Socratic session with a map, demonstrated strengths,
+remaining gaps and an upcoming mixed assessment.
+
+**Request:** "Save state; I'll continue tomorrow."
+
+**Expected:** Provide a portable checkpoint, including scope, targets,
+estimated versus demonstrated levels and pending review, with no filesystem,
+KB, memory or automatic scheduling effect. On explicit Socratic resume from
+that checkpoint, acknowledge the selected mode and alternatives, check
+retention and continue at the relevant focus. Do not claim long-term
+retention or certification from the earlier answers.

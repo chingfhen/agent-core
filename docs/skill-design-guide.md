@@ -1,7 +1,7 @@
 ---
 title: Skill Design Guide
 description: Canonical criteria for designing, invoking, consolidating, publishing, and retiring Agent Core skills.
-updated: 2026-12-28
+updated: 2026-12-30
 ---
 
 # Skill Design Guide
@@ -309,7 +309,8 @@ The 2026-12-01 redesign distinguishes comprehension of agent communication
 (`human-understanding`, session-scoped by default) from building a transferable
 mental model (`human-learning`, request-scoped or explicitly invited ongoing
 teaching). Readability, brevity and presentation are means, not success metrics.
-Do not restore retired editing procedures or teaching modes merely for feature parity; ordinary authorized artifact workflows retain editing ownership. The 2026-12-05 Human Learning refinement deliberately adds Learn (default), Quick (time/attention constraints) and Foundations (substantial difficulty), with distinct teaching objectives rather than rigid output formats. Active learning and deliberate practice remain separate; [ab48bbc](https://github.com/chingfhen/agent-core/commit/ab48bbce1fb019f6b57bb0157ba2ce72cdc05c07) delivered the source, not measured teaching effectiveness.
+Do not restore retired editing procedures or teaching modes merely for feature parity; ordinary authorized artifact workflows retain editing ownership. The 2026-12-05 Human Learning refinement deliberately adds Learn (default), Quick (time/attention constraints) and Foundations (substantial difficulty), with distinct teaching objectives rather than rigid output formats. Active learning and deliberate practice were kept separate in that refinement; [ab48bbc](https://github.com/chingfhen/agent-core/commit/ab48bbce1fb019f6b57bb0157ba2ce72cdc05c07) delivered the source, not measured teaching effectiveness.
+On 2026-12-30, the human approved adding [Socratic mode](../skills/human-learning/references/socratic-mode.md) rather than a separate mastery skill. Its shared learning objective justifies selective loading within Human Learning, while its sustained questioning and evidence-based progression require explicit opt-in. All four modes are made visible at activation, including the selected mode and default; ordinary learning stays explanation-led. No automatic learner persistence or review scheduling. The new mode's runtime effectiveness is not yet validated.
 The 2026-12-04 refinement treats bare invocation after an unclear answer as a
 request for immediate conversational repair as well as ongoing clarity. It restores
 plain, non-mannered prose and emphasizes the agent-human context gap, consistent
