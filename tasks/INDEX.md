@@ -2,7 +2,7 @@
 
 ## Now
 
-- [Prevent context loss and verify durable execution delivery](2026-12/agent-builder/2026-12-30--prevent-context-loss-and-verify-durable-delivery.md) — Active · Urgent reliability investigation: diagnose stranded context at completion/handoff, compare low-friction durable delivery and verification mechanisms; design and permissions decisions pending, no implementation approved.
+- [Prevent context loss and verify durable execution delivery](2026-12/agent-builder/2026-12-30--prevent-context-loss-and-verify-durable-delivery.md) — Active · Urgent post-cutover reliability investigation; specific Trail Vote residue published and phone acceptance cleared, systemic cause unresolved. Diagnose completion/handoff, compare low-friction durable delivery/proof, seek design/permission decisions; no implementation approved.
 
 - [Synchronize Pi and OpenCode Shortcuts](2026-10/2026-10-28__synchronize-pi-opencode-shortcuts.md) — Active. Next action: test the trial model picker and agent-cycle bindings, F2/F3 and thinking visibility.
 
