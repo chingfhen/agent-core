@@ -1,8 +1,9 @@
 # Design executable delivery contracts
 
 **Priority:** Now
-**Status:** Active
+**Status:** Closed — Completed
 **Created:** 2026-12-31
+**Closed:** 2026-12-31
 **Permission:** Human explicitly requested this audit task, skill design, implementation and canonical Agent Core delivery. No live harness changes, actual Sync/Git contract implementation, or unrelated worktree policy changes.
 
 ## Goal
@@ -30,6 +31,10 @@ Let the human approve reusable, cheap and inspectable outcome contracts whose me
 - [Executable Agent Builder memory](../agent-builder/2026-12-30--executable-agent-builder-memory.md) — existing implementation investigation, not superseded.
 - [Preview verifier example](https://github.com/chingfhen/agent-workspace-infra/blob/ddf47b555d2063c77879a3bf36f9077846e5c793/scripts/verify-preview.sh) — concrete code-as-memory mechanism with a bounded proof.
 
-## Next action
+## Outcome and verification
 
-Develop the skill, compare adjacent skill ownership and reuse options, implement approved source and verify/publish it. Keep ordinary tasks and actual workflow execution outside the new skill's activation scope.
+Implemented [Delivery Contract Design](https://github.com/chingfhen/agent-core/blob/8fa2f2185791f1bed661ca722f24787c6a7f0a30/skills/delivery-contract-design/SKILL.md), with the [living design rationale](https://github.com/chingfhen/agent-core/blob/8fa2f2185791f1bed661ca722f24787c6a7f0a30/docs/delivery-contract-design.md). Selected the personal skill in the shared manifest, reconciled the catalogue, and linked the authoring skill from the existing verifier convention in the Skill Design Guide. No new central verifier service, runtime dependency, mandatory schema, or additional execution gate.
+
+Canonical source [commit `8fa2f2185791`](https://github.com/chingfhen/agent-core/commit/8fa2f2185791f1bed661ca722f24787c6a7f0a30) was fast-forward published to Agent Core main, and all five changed files read back byte-for-byte at main. Pre-publication consistency checks established matching manifest/catalogue skill sets, unique IDs, skill name, and existence of affected Markdown targets. The existing [Agent Core checks run 52961055546](https://github.com/chingfhen/agent-core/actions/runs/52961055546) passed on **Linux and Windows** (`python -m unittest discover -s tests -v` on both). The full suite ran in CI, not on a local checkout; remote-only publication produced no local or unpublished scoped changes.
+
+The requested skill-source work is complete. No live harness was installed or changed; fresh-session activation and actual contract-authoring effectiveness are unvalidated. No individual Sync, Git delivery, PR, worktree or other workflow contract was implemented. Those remain with their existing owners/tasks, under separate authority. Normal adopted-harness use can supply representative evidence for future refinement.
