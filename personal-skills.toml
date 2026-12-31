@@ -5,6 +5,7 @@ skills = [
     "session-handoff",
     "intent-and-success",
     "technical-design",
+    "delivery-contract-design",
     "fastapi-practices",
     "mcp-tool-development",
     "react-nextjs-practices",

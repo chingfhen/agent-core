@@ -1,7 +1,7 @@
 ---
 title: Skills Catalogue
 description: Human- and agent-readable map of Agent Core skills, invocation cues, and personal installation status.
-updated: 2026-12-30
+updated: 2026-12-31
 ---
 
 # Skills Catalogue
@@ -26,6 +26,7 @@ All maintained skills should prefer [selectable questions](skill-design-guide.md
 | [session-handoff](../skills/session-handoff/SKILL.md) | Request a handoff or next-agent prompt. | Read-only human next steps and copy-ready assignment. If also saving, brief from the actual result. |
 | [intent-and-success](../skills/intent-and-success/SKILL.md) | "Help me refine this idea/intent", "let’s define success", or challenge an incomplete goal together. | Request-led intent discovery, preference formation and observable success definition; no automatic persistence, implementation or verification. |
 | [technical-design](../skills/technical-design/SKILL.md) | Explore and compare technical directions, or develop a chosen design. | Request-led; Explore (default) and Develop (also “deepen”) selectively load their references. No automatic deep dive, reopening approved work, or execution. |
+| [delivery-contract-design](../skills/delivery-contract-design/SKILL.md) | Design or revise a recurring outcome contract with a cheap, recognizable executable proof. | Human-approved contract terms; one `verify-` entry point, actual evidence, bounded failure. No routine execution gate or new framework. [Design](delivery-contract-design.md). |
 | [fastapi-practices](../skills/fastapi-practices/SKILL.md) | Implement or review actual FastAPI routes, Pydantic models, dependencies, and endpoint contracts. | Version-matched framework patterns; no framework upgrade, automatic dependency changes, or blanket refactor. |
 | [mcp-tool-development](../skills/mcp-tool-development/SKILL.md) | Build or review agent-facing MCP tools and host integration. | Tool usability, typed contracts, consent, failure behavior and actual host evidence; no implied deployment or registration. |
 | [react-nextjs-practices](../skills/react-nextjs-practices/SKILL.md) | Write or review React/Next.js code with relevant data, state, rendering and bundle considerations. | Focused rules, not the full performance checklist; preserves project cache/security decisions. |
