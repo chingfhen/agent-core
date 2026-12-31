@@ -49,8 +49,10 @@ delegated routine implementation decisions do not need repeat approval.
 
 For every executable contract provide **one recognizable entry point:
 `verify-<outcome>.<extension>`** in the owning repository. Give its exact
-path and invocation. The entry point can call existing code, tests or services;
-it need not contain everything. Reuse working helpers and callers rather than
+path and invocation, and expose required inputs through its normal usage
+interface so execution does not require loading this authoring skill. The
+entry point can call existing code, tests or services; it need not contain
+everything. Reuse working helpers and callers rather than
 mass-renaming. Choose the native, simplest suitable runtime: shell for simple
 Unix checks, Python for portable or structured logic, PowerShell (`.ps1`)
 for Windows-native checks, or the project's existing language/toolchain.
@@ -72,9 +74,14 @@ checks. Keep dependencies and output small.
 
 ## Proof and delivery
 
-Generate the compact receipt from observed execution, not a model's invented
-status. Identify the contract's checked subject/target, result, actual evidence
-and material limitations; include other fields only if useful for that contract.
+**The executable entry point (or a helper it calls) must generate its own
+compact receipt directly from observed execution.** Design the receipt as part
+of the contract. The executing agent runs the approved invocation and presents
+the generated receipt; it does not construct or invent one, and need not load
+this authoring skill. If the executable cannot run, report the actual invocation
+failure, not a fabricated receipt. Identify the contract's checked
+subject/target, result, actual evidence and material limitations; include other
+fields only if useful for that contract.
 Provide an exact versioned verifier source link/path and real run output,
 tool/CI result or accessible evidence reference tied to the checked outcome.
 A source link alone proves neither invocation nor success. Do not use a

@@ -38,7 +38,10 @@ if the skill does not improve real authoring behavior.
 
 A **contract** specifies the outcome and required observable conditions.
 A **verifier** checks those conditions on actual state. A **receipt** exposes
-the observed outcome, proof and limits. The receipt's structure, a file
+the observed outcome, proof and limits. The executable itself (or a helper
+it invokes) generates this receipt; the executing agent invokes and presents
+it without reconstructing it. The authoring skill is not an execution-time
+dependency. The receipt's structure, a file
 name, a commit link or a keyword alone is not proof. The selected mechanism
 can be an existing authoritative check, a small verifier or a composed
 operation plus verification. A linter is sufficient only if structure itself
@@ -82,7 +85,9 @@ Source checks establish names, catalogue, distribution readiness and links,
 not real skill effectiveness. In an authorized representative authoring
 session, observe whether the agent proposes a small owner-local entry point,
 distinguishes schema checks from substantive proof, preserves human timing
-and approval, and runs meaningful passing and failing cases once implemented.
+and approval, designs an executable that emits its own receipt without an
+execution-time authoring-skill load, and runs meaningful passing and failing
+cases once implemented.
 A false success (wrong subject/revision, missing evidence or an invented
 receipt) is more serious than a concise blocked result. Prefer the actual
 usage and evidence over a benchmark ritual. Live harness installation and
