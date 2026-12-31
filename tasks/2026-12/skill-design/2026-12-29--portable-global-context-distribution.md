@@ -2,12 +2,12 @@
 
 **File:** tasks/2026-12/skill-design/2026-12-29--portable-global-context-distribution.md
 **Created:** 2026-12-29
-**Last Updated:** 2026-12-30
+**Last Updated:** 2026-12-31
 
 ## Current
 
-**Priority:** Next
-**Status:** Active — Sprites 2 owner-contribution source implementation prepared locally; coordinated review/publication and runtime adoption pending. Standalone publication remains a post-migration follow-up.
+**Priority:** Later
+**Status:** On Hold — Sprites 2 portable owner contribution published and provisioned; standalone selected-harness distribution is deferred until needed.
 
 **Goal:** Agents opening any appropriate project or nested code folder know Agent Core's purpose, portable workflow/skill affordances and activation without repeated global guidance in project AGENTS.md. Deliver reliable capabilities for current personal and future approved work environments, with strict personal/employer separation.
 
@@ -17,13 +17,13 @@
 
 **Chosen Direction:** December 29 user accepted Agent Core ownership of portable global content and safe distribution; Workspace Infra owns native OpenCode composition/deployment/readiness for Sprites, including its own inventory-derived navigation/tool context. KB owns compact reviewed discovery/safety metadata; Infra supplies environment-specific paths, Agent Builder owns recall/persistence. Prefer explicit approved source/manifest and version/fingerprint via existing sync transaction; derive compact capability cues where useful. Prior global guidance retired to avoid coupling office/personal context; do not restore old global/AGENTS.md wholesale. Research minimal native OpenCode path and standalone adoption model, preserve skills-only behavior for unselected/unsupported targets. No global project/task/KB dumps or duplicated project boilerplate.
 
-**Current State:** Existing [distribution contract](../../../docs/consumer-repo-enrollment.md) expressly leaves global guidance/settings unmanaged; README records retirement of former global guidance because office/personal context was coupled. Native skills deployed successfully on Sprites 2. The approved coordinated **source-only** implementation was prepared locally (not published or deployed): Agent Core's root `global-context.md` and KB's separate contribution are read from known approved main by Infra's guarded Sprites 2 refresh, with separate content-addressed installed files and native instruction references. Existing standalone skills-only sync is unchanged. December 30 added the human-approved concise cue to prefer `agent-core memory` for substantial local retrieval while preserving simple/native/remote routes and existing safe invocation rules. The broader [executable Agent Builder improvement](../agent-builder/2026-12-30--executable-agent-builder-memory.md) is a distinct follow-up.
+**Current State:** Agent Core's root [global-context.md](../../../global-context.md) is published on canonical main at [b16ed8d](https://github.com/chingfhen/agent-core/commit/b16ed8dcbd1e6ad1cf2d2114dd9401035214ad78), including the approved executable-memory retrieval cue. Infra [39214d0](https://github.com/chingfhen/agent-workspace-infra/commit/39214d0178337b57e8781a0545f011159dc17482) provisions verified committed owner fragments and generated capability/navigation instructions via native OpenCode config. [Start #83](https://github.com/chingfhen/agent-workspace-infra/actions/runs/52971405785) verified the exact Agent Core source and skill catalogs at neutral, project and nested code roots; the shared catalog check reached MCP connection-state evaluation after the required native instruction references passed, but Context7 was pending. Actual fresh/resumed agent use is organic; Infra owns any remaining operational readiness. The [distribution contract](../../../docs/consumer-repo-enrollment.md) and standalone skills-only sync remain unchanged. The broader [executable Agent Builder improvement](../agent-builder/2026-12-30--executable-agent-builder-memory.md) remains distinct.
 
-**Next Action:** Preserve existing local coordinated source changes and verify scoped publication/review authority. After migration passes, complete coordinated review and deployment acceptance (owner contributions before Infra; no live change inferred). For standalone installations, separately design minimal approved selected-harness contribution with existing sync/ownership machinery, privacy/opt-in and conflict/failure/retirement tests; no broad redesign.
+**Next Action:** No further standalone foundation work is required for Sprite product development. When needed for another explicitly approved harness, design the smallest selected-harness contribution with existing sync/ownership machinery; verify opt-in, isolation, conflicts, retirement and behavior. Do not create a second distribution mechanism or preload personal context.
 
-**Blockers:** Coordinated source publication/review and runtime adoption not yet approved or verified; standalone distribution implementation remains open. Migration does not depend on this.
+**Blockers:** Standalone distribution has no current adopter requirement. Actual agent behavior remains to be verified in genuine use; shared Sprite MCP readiness belongs to Infra.
 
-**Permission Boundary:** December 29 docs/tasks Sync approved for publication; subsequent source-only coordinated implementation and December 30 retrieval cue approved. December 30 task checkpoint/index and related new task explicitly authorized to publish to Agent Core main; broader source publication, merge and live adoption remain separate. No live settings, credentials or employer resources changed. Preserve fixed clean `~/.agent-core`, selected-harness and transaction guarantees and existing permission gates.
+**Permission Boundary:** December 31 scoped direct canonical publication and Sprite adoption approved; no standalone sync changes, employer deployment, auth changes or broader Agent Core reliability work authorized by this task. Preserve fixed clean canonical source and existing selected-harness/transaction safeguards.
 
 ## Resume Context
 

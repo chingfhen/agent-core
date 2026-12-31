@@ -1,7 +1,7 @@
 ---
 title: Workspace Configuration
 description: Current persistent-workspace routing, continuity, maintenance and migration contract.
-updated: 2026-12-20
+updated: 2026-12-31
 ---
 
 # Workspace Configuration
@@ -59,6 +59,10 @@ Default proposals only:
 ```
 
 Use projects/<project>/ from the first project. Add peers, not a relocation. No empty collections or competing indexes required. Preserve uppercase INDEX.md, legacy paths, independent skills and existing archive/knowledge-base and notebook locations. Record verified aliases, repository identity, role and durable checkout paths in routing; zero, many or shared repos are valid. Resolve shared checkouts by subject, not cwd. Registration grants no mutation or transfer authority.
+
+## Optional portable global context
+
+Agent Core owns the compact [portable workflow contribution](../global-context.md). It contains no environment-specific paths or personal knowledge. Workspace Infra adopts it from verified canonical main on Sprites 2; standalone native skills-only sync remains unchanged. Preserve project instructions and user-owned settings; verify real fresh-session behavior separately.
 
 ## Task Continuity and Deliverables
 

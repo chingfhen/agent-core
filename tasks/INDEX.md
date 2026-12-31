@@ -8,7 +8,6 @@
 
 ## Next
 
-- [Publish portable Agent Core global context alongside skills](2026-12/skill-design/2026-12-29--portable-global-context-distribution.md) — Active · Coordinated Sprites 2 source prepared locally, including executable retrieval cue; review/publication and runtime adoption pending after migration; standalone distribution follow-up remains.
 
 - [Make Agent Builder memory executable by default where it helps](2026-12/agent-builder/2026-12-30--executable-agent-builder-memory.md) — Active · After migration, assess existing helper, resource routing, selective reference retrieval, task integrity and actual usage; design before broader implementation.
 
@@ -26,6 +25,8 @@
 - [Improve System Operations through reusable operational capabilities](2026-12/system-operations/2026-12-10--capability-oriented-system-operations.md) — Active · Review real operational friction and reusable capabilities; preserve existing pilot and authorization boundaries.
 
 ## Later
+
+- [Publish portable Agent Core global context alongside skills](2026-12/skill-design/2026-12-29--portable-global-context-distribution.md) — On Hold · Sprite portable context published and provisioned; standalone selected-harness distribution deferred until needed.
 
 - [Provision an on-demand OpenCode Sprite and harden Agent Builder](2026-11/sprite-workspace/2026-11-29--provision-opencode-sprite-and-harden-agent-builder.md) — On Hold · Infra implementation delivered separately; residual Agent Builder-specific improvement only on concrete evidence and human request.
 
