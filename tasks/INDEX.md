@@ -2,7 +2,7 @@
 
 ## Now
 
-- [Prevent context loss and verify durable execution delivery](2026-12/agent-builder/2026-12-30--prevent-context-loss-and-verify-durable-delivery.md) — Active · Urgent post-cutover reliability investigation; Trail Vote residue recovered; Sprite 1 receipts expose dirty KB/Infra checkouts and unknown Infra worktree purposes. Diagnose completion/handoff and worktree lifecycle management, compare low-friction durable delivery/proof, seek design/permission decisions; no implementation approved.
+- [Prevent context loss and verify durable execution delivery](2026-12/agent-builder/2026-12-30--prevent-context-loss-and-verify-durable-delivery.md) — Active · Design the Agent Builder Sync contract first (canonical destination, verified remote publication and executable-generated receipt); then code delivery and safe worktree lifecycle. Contract-design skill delivered; concrete implementation/permission decisions pending.
 
 - [Synchronize Pi and OpenCode Shortcuts](2026-10/2026-10-28__synchronize-pi-opencode-shortcuts.md) — Active. Next action: test the trial model picker and agent-cycle bindings, F2/F3 and thinking visibility.
 
