@@ -1,7 +1,7 @@
 ---
 title: Skill Design Guide
 description: Canonical criteria for designing, invoking, consolidating, publishing, and retiring Agent Core skills.
-updated: 2026-12-31
+updated: 2027-01-02
 ---
 
 # Skill Design Guide
@@ -202,6 +202,48 @@ Usability/routing instructions should stay small; put less frequent procedures
 behind skill-local references so each skill's core job remains prominent.
 
 A new mode within one skill is preferable to a second skill when the **goal is the same** and only depth, timing, or presentation changes. Name available modes clearly and use a sensible default.
+
+### Runtime-first skill design
+
+**Accepted 2027-01-02.** Optimize the root skill for the common execution
+path, not the uncommon work of creating, configuring or maintaining the
+capability. Keep one portable skill when these are modes of the same job;
+do not create separate authoring and execution skills solely because their
+timing differs. Choose the default based on the actual frequent use, not a
+universal rule that every skill must execute something.
+
+- The root carries the default trigger, essential prerequisites and authority
+  boundaries, concise action/decision rules and the actual completion check.
+  Make explicit modes discoverable in the root and description. Put infrequent,
+  substantial authoring, configuration, maintenance or advanced procedures in
+  named skill-local references, loaded only for their applicable mode.
+  Keep mandatory before-action gates visible in the root; do not move them
+  behind a reference merely to shorten it.
+- A default delivery or execution mode uses existing capabilities, not automatic
+  design, initialization, publication or maintenance. A creation or materially
+  changing mode remains explicit/authorized where it changes the contract,
+  costs, permissions or durable resources. Keep independently useful skills
+  separate when their goals or authority boundaries differ (e.g. Retrieve
+  versus Sync).
+- Move predictable mechanics to owned executables with usable invocation/help;
+  keep project-specific facts, contracts and locations at the project owner.
+  Design the actual invocation binding when authoring a reusable capability:
+  identify who calls it, when, from where, with what inputs/authority, and how
+  failure and proof are consumed. Prefer an existing deterministic workflow
+  or enforced boundary where practical; otherwise a lean runtime skill and
+  existing scoped guidance can route the call. Skill discovery is not proof of
+  invocation, and a prose cue is not an enforced gate.
+- Do not preload authoring detail, add a registry or hook merely for this
+  pattern, or duplicate shared guidance in each project. Preserve native
+  harness versatility and conventional paths. Verify the appropriate default,
+  explicit alternative, near miss and actual outcome proportionately;
+  static source checks establish structure, not model behavior.
+
+Apply this pattern when creating or materially refining a skill where it
+reduces repeated context and activation overhead (the Delivery Contract
+skill is the initial application). Existing concise single-job skills or
+working executable workflows need no change merely for consistency. No
+blanket skill rewrite, new global instruction block or recurring agent check.
 
 Avoid binding general behavior to one environment unless the skill is intentionally environment-specific (e.g., Windows `uv`). State exclusions where cross-environment use could be harmful.
 
