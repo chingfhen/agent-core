@@ -74,7 +74,7 @@ Use known task or index then bounded search across dates and aliases; read the a
 
 ## Coordinated Handoff and Closeout
 
-Pause alone stops. Bare handoff briefs read-only, without persistent helper state. Explicit Sync plus handoff saves within scope, verifies actual results and then briefs once with essential inaccessible differences. Explicit closeout preserves unfinished obligations; close Completed only with required verification. “Task only” includes necessary navigation, subject to local gates. No implicit execution, delegation, migration or publication.
+Pause alone stops. Bare handoff briefs read-only, without persistent helper state. Explicit Sync plus handoff saves within scope, verifies actual results and then briefs once with essential inaccessible differences. Explicit closeout preserves unfinished obligations; close Completed only with required verification. “Task only” includes necessary navigation, subject to local gates. No implicit execution, delegation or migration. Explicit Sync includes routine scoped context publication only to established authorized personal context destinations; see the [Sync contract](../skills/agent-builder-sync/SKILL.md) for authority and verification.
 
 ## Optional human-facing aids
 

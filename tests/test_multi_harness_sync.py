@@ -68,6 +68,25 @@ class MultiHarnessSyncTests(unittest.TestCase):
             with self.subTest(path=path):
                 self.assertEqual((installed / path).read_bytes(), (source / path).read_bytes())
 
+    def test_packages_sync_contract_with_owning_skill(self):
+        name = "agent-builder-sync"
+        source = REPOSITORY_ROOT / "skills" / name
+        fixture = self.checkout / "skills" / name
+        files = ("SKILL.md", "references/remote.md", "scripts/verify-sync.py")
+        for path in files:
+            destination = fixture / path
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(source / path, destination)
+        write_config(self.checkout, ["keep", name])
+        commit_all(self.checkout, "select Sync with packaged verifier")
+
+        for harness in HARNESSES:
+            with self.subTest(harness=harness):
+                self.publish(harness)
+                installed = self.target(harness, name)
+                for path in files:
+                    self.assertEqual((installed / path).read_bytes(), (source / path).read_bytes())
+
     def test_all_targets_safe_retirement_and_isolation(self):
         for harness in HARNESSES:
             self.publish(harness)

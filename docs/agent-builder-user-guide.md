@@ -43,7 +43,7 @@ workspace/                      # context root and usual launch point
 
 Reaching a milestone, pausing, or finishing ordinary work doesn’t automatically save memory. At a useful stopping point, say “Sync” and check the receipt: what changed, where it was saved, and what’s still missing. “Quick Sync” prioritizes obvious essentials; “Sync the docs and task” tells the agent which owners matter for this pass.
 
-Think of three separate states. **Chat** holds the current conversation. **Saved context** can be reopened by sessions with access to those files. **Published context** can be read at the approved remote ref by agents with access there. If another machine or a GitHub-only agent needs your latest checkpoint, explicitly authorize publication and have the agent verify the remote result. The terminal command `agent-core sync` refreshes installed skills; it doesn’t publish your workspace notes.
+Think of three separate states. **Chat** holds the current conversation. **Saved context** can be reopened by sessions with access to those files. **Published context** can be read at the approved remote ref by agents with access there. For established authorized personal context destinations, “Sync” includes routine scoped commit/push and verification. Say “Sync locally only” to keep the save local; new or restricted destinations still require authorization. For Git-backed Sync, check the generated receipt with published paths and verified commit link (remote-only access reports actual remote evidence and any local verification gap). The terminal command `agent-core sync` refreshes installed skills; it doesn’t publish your workspace notes.
 
 ## When you need more detail
 

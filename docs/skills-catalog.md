@@ -21,7 +21,7 @@ All maintained skills should prefer [selectable questions](skill-design-guide.md
 | Skill | Reach for it when… | Boundary |
 | --- | --- | --- |
 | [agent-builder-retrieve](../skills/agent-builder-retrieve/SKILL.md) | Find prior context or reusable methods; resume work or discussions. | Selective reads and next-action preflight. No execution bookkeeping. |
-| [agent-builder-sync](../skills/agent-builder-sync/SKILL.md) | Human-requested context and capability maintenance. | Routine checkpoints, selective specialists, scoped standing withdrawal and necessary authorized Python maintenance. |
+| [agent-builder-sync](../skills/agent-builder-sync/SKILL.md) | Human-requested context and capability maintenance. | Routine checkpoints, bundled scoped Git delivery verifier, selective specialists, scoped standing withdrawal and necessary authorized Python maintenance. |
 | [system-operations](../skills/system-operations/SKILL.md) | Investigate or operate a system, test an endpoint, obtain a runnable operational command, or show the current operational model. | Required relevant model/authority retrieval; direct authorized execution or paced human-assisted execution; no automatic context writes. Agent Builder owns explicit Operations sync. |
 | [session-handoff](../skills/session-handoff/SKILL.md) | Request a handoff or next-agent prompt. | Read-only human next steps and copy-ready assignment. If also saving, brief from the actual result. |
 | [intent-and-success](../skills/intent-and-success/SKILL.md) | "Help me refine this idea/intent", "let’s define success", or challenge an incomplete goal together. | Request-led intent discovery, preference formation and observable success definition; no automatic persistence, implementation or verification. |
