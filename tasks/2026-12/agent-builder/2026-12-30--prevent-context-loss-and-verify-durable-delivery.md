@@ -33,7 +33,7 @@
 - **Portability:** favor normal Git and existing helpers (including guarded multi-file saves); compare remote-only GitHub connector affordances and alternatives when a full checkout is unavailable. Do not make GitHub, PRs, or a particular branch scheme a universal requirement. A code-delivery PR/MR with revision and test evidence is a useful default candidate, not a fixed taxonomy; deployment and other outcomes may require different proof.
 - **Worktrees:** consider explicit deterministic creation/ownership/retirement policies, native OpenCode lifecycle mechanisms and existing tooling. Multiple worktrees can be useful; unexplained or stranded unique changes are the problem. No unapproved cleanup or automatic isolation policy yet.
 
-The general [Delivery Contract Design skill](../../../skills/delivery-contract-design/SKILL.md) is now canonical selected source; [closed skill-design audit](../skill-design/2026-12-31--design-executable-delivery-contracts.md) records implementation and verification. No Sync/Git delivery or worktree contract from this investigation has been implemented yet. The next decision is the least-complex credible Sync design, not another general contract framework.
+The general [Delivery Contract skill (Create mode)](../../../skills/delivery-contract/SKILL.md) is now canonical selected source; [closed skill-design audit](../skill-design/2026-12-31--design-executable-delivery-contracts.md) records implementation and verification. No Sync/Git delivery or worktree contract from this investigation has been implemented yet. The next decision is the least-complex credible Sync design, not another general contract framework.
 
 ## Triggering incident — evidence and limits
 
@@ -84,7 +84,7 @@ This is independently continuable from the executable-memory thread: that effort
 ## Resume Context
 
 ### Required before diagnosis/design
-- [Delivery Contract Design](../../../skills/delivery-contract-design/SKILL.md) and [design rationale](../../../docs/delivery-contract-design.md) — apply the approved authoring mechanism to Sync first; actual execution-time proof and receipt must come from the executable, not this skill.
+- [Delivery Contract (Create mode)](../../../skills/delivery-contract/SKILL.md) and [design rationale](../../../docs/delivery-contract-design.md) — apply the approved authoring mechanism to Sync first; actual execution-time proof and receipt must come from the executable, not this skill.
 - [Technical Design](../../../skills/technical-design/SKILL.md) — Explore/Develop for proportionate backend, authority, interfaces and failure tradeoffs.
 - [Agent Builder Sync](../../../skills/agent-builder-sync/SKILL.md), [Tasks](../../../skills/agent-builder-sync/references/tasks.md), [Remote saves](../../../skills/agent-builder-sync/references/remote.md) — current capture, closure, conflict, permission and remote verification rules.
 - [Git Stewardship](../../../skills/git-stewardship/SKILL.md) — current start/finish ownership, missing approval and publication mechanics.

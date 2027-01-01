@@ -164,7 +164,7 @@ Choose a literal, memorable name that makes the job and relevant scope clear to 
 
 Avoid internal implementation terminology that the human would never naturally reach for. A name is a user interface, not just a directory.
 
-**Executable verifiers.** Name new or deliberately renamed executable proof helpers `verify-<outcome>.<extension>` (for example, `verify-preview.sh` or `verify-git-delivery.py`). Keep the scripts with the repository that owns the checked capability, not in a central verification framework. Skills retain names for their broader jobs and may invoke the verifier; do not create a skill for every check. Prefer an inexpensive read-only command with a real, concise receipt, nonzero exit on failed or unavailable evidence, and explicit limits. Reuse existing checks and preserve established callers rather than mass-renaming working interfaces. For designing or materially revising a reusable delivery contract, use [Delivery Contract Design](../skills/delivery-contract-design/SKILL.md); ordinary checks do not trigger that authoring skill.
+**Executable verifiers.** Name new or deliberately renamed executable proof helpers `verify-<outcome>.<extension>` (for example, `verify-preview.sh` or `verify-git-delivery.py`). Keep the scripts with the repository that owns the checked capability, not in a central verification framework. Skills retain names for their broader jobs and may invoke the verifier; do not create a skill for every check. Prefer an inexpensive read-only command with a real, concise receipt, nonzero exit on failed or unavailable evidence, and explicit limits. Reuse existing checks and preserve established callers rather than mass-renaming working interfaces. Use [Delivery Contract](../skills/delivery-contract/SKILL.md) for delivery of an outcome covered by an established contract; explicitly requested creation or material revision uses its selective Create reference. Ordinary tests and already-enforced workflow checks require no extra skill activation.
 
 The YAML `description` should say **when to use it** and distinguish it from nearest neighbors. Avoid long synonym lists or claims that it governs every task.
 
@@ -318,6 +318,7 @@ execution and consequential approval do not require standalone skills.
 
 | Former name | Current source name |
 | --- | --- |
+| `delivery-contract-design` | `delivery-contract` (Delivery default; Create on explicit request) |
 | `ease-into-work`, `action-clarity` | `session-handoff` (end-of-session briefing and prompt) |
 | `define-success` | `intent-and-success` |
 | `design-options`, `tech-design-options` | `technical-design` (Explore) |

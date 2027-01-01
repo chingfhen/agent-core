@@ -1,7 +1,7 @@
 ---
 title: Skills Catalogue
 description: Human- and agent-readable map of Agent Core skills, invocation cues, and personal installation status.
-updated: 2026-12-31
+updated: 2027-01-02
 ---
 
 # Skills Catalogue
@@ -26,7 +26,7 @@ All maintained skills should prefer [selectable questions](skill-design-guide.md
 | [session-handoff](../skills/session-handoff/SKILL.md) | Request a handoff or next-agent prompt. | Read-only human next steps and copy-ready assignment. If also saving, brief from the actual result. |
 | [intent-and-success](../skills/intent-and-success/SKILL.md) | "Help me refine this idea/intent", "let’s define success", or challenge an incomplete goal together. | Request-led intent discovery, preference formation and observable success definition; no automatic persistence, implementation or verification. |
 | [technical-design](../skills/technical-design/SKILL.md) | Explore and compare technical directions, or develop a chosen design. | Request-led; Explore (default) and Develop (also “deepen”) selectively load their references. No automatic deep dive, reopening approved work, or execution. |
-| [delivery-contract-design](../skills/delivery-contract-design/SKILL.md) | Design or revise a recurring outcome contract with a cheap, recognizable executable proof. | Human-approved contract terms; one `verify-` entry point, actual evidence, bounded failure. No routine execution gate or new framework. [Design](delivery-contract-design.md). |
+| [delivery-contract](../skills/delivery-contract/SKILL.md) | Deliver/verify an outcome covered by an existing contract, or explicitly request contract creation or revision. | Delivery (default) invokes the applicable verifier and presents its generated receipt; [Create](../skills/delivery-contract/references/create.md) only on explicit request. No new grant, duplicate routine check or contract framework. [Design](delivery-contract-design.md). |
 | [fastapi-practices](../skills/fastapi-practices/SKILL.md) | Implement or review actual FastAPI routes, Pydantic models, dependencies, and endpoint contracts. | Version-matched framework patterns; no framework upgrade, automatic dependency changes, or blanket refactor. |
 | [mcp-tool-development](../skills/mcp-tool-development/SKILL.md) | Build or review agent-facing MCP tools and host integration. | Tool usability, typed contracts, consent, failure behavior and actual host evidence; no implied deployment or registration. |
 | [react-nextjs-practices](../skills/react-nextjs-practices/SKILL.md) | Write or review React/Next.js code with relevant data, state, rendering and bundle considerations. | Focused rules, not the full performance checklist; preserves project cache/security decisions. |
@@ -56,6 +56,8 @@ All maintained skills should prefer [selectable questions](skill-design-guide.md
 | [ml-architecture-review](../skills/ml-architecture-review/SKILL.md) | Explicitly request focused ML architecture decision analysis. | Specialized investigation; separate from general technical options comparison. |
 
 ## Superseded — retained source for comparison and rollback, not selected
+
+The authoring-only `delivery-contract-design` was replaced on 2027-01-02 by [Delivery Contract](../skills/delivery-contract/SKILL.md), with delivery as the default and the authoring procedure in the explicit Create reference. The [previous source](../archive/skills/2027-01-02--delivery-contract-design/SKILL.md) is historical; normal selected-harness sync retires unchanged owned native copies.
 
 `adaptive-delegation` and `resource-aware-execution` were replaced on 2026-12-22 by [Ambitious Execution](../skills/ambitious-execution/SKILL.md). The predecessor packages are archived ([Adaptive Delegation](../archive/skills/2026-12-22--adaptive-delegation/SKILL.md), [Resource-Aware Execution](../archive/skills/2026-12-22--resource-aware-execution/SKILL.md)); their IDs are historical. Ordinary executor judgment and parent verification still apply. Installed retirement and Mobile adoption are separate from source cutover.
 
