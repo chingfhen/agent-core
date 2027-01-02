@@ -2,11 +2,19 @@
 
 ## Now
 
+- [Establish Improve Skill for cumulative skill improvement](2027-01/skill-design/2027-01-03--improve-skill.md) — Skill Design · Active; approved direction; next: develop targeted maintenance/evidence convention and use Delivery Contract as first case.
+
 - [Prevent context loss and verify durable execution delivery](2026-12/agent-builder/2026-12-30--prevent-context-loss-and-verify-durable-delivery.md) — Active · Sync verifier published; consolidated Git Workflow and bundled delivery verifier source checkpoint; next: real task delivery and independent remote handoff validation. New worktrees prohibited; lifecycle deferred.
 
 - [Synchronize Pi and OpenCode Shortcuts](2026-10/2026-10-28__synchronize-pi-opencode-shortcuts.md) — Active. Next action: test the trial model picker and agent-cycle bindings, F2/F3 and thinking visibility.
 
 ## Next
+
+- [Separate Python/uv execution ownership and provision shared verifier runtime](2027-01/agent-builder/2027-01-03--separate-python-uv-and-provision-verifiers.md) — Agent Builder / Infra · Active; next: refine independent runtime-first skill/root and provision shared verifier runtime after scoped approval.
+
+- [Make delivery contract authoring reliably match the actual environment](2027-01/skill-design/2027-01-03--harden-delivery-contract-authoring.md) — Skill Design / Infra · Active; next: strengthen Create mode, repair actual native preview proof, rerun original Playground run when authorized.
+
+- [Refine Ambitious Execution for practical subscription-backed delegation](2027-01/delegation/2027-01-03--refine-ambitious-execution-delegation.md) — Delegation · Active; next: simplify maintained model profiles and useful Go worker execution; live dispatch/billing proof pending.
 
 
 - [Make Agent Builder memory executable by default where it helps](2026-12/agent-builder/2026-12-30--executable-agent-builder-memory.md) — Active · After migration, assess existing helper, resource routing, selective reference retrieval, task integrity and actual usage; design before broader implementation.
