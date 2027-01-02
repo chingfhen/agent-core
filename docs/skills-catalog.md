@@ -35,8 +35,7 @@ All maintained skills should prefer [selectable questions](skill-design-guide.md
 | [security-hardening](../skills/security-hardening/SKILL.md) | Implement or review sensitive trust boundaries, authorization, private data, uploads or agent mutations. | Scoped threat model and testable controls; no unauthorized security/configuration changes or blanket audit. |
 | [code-review-quality](../skills/code-review-quality/SKILL.md) | Review a code diff or PR for material bugs and change quality, especially before review or merge. | Risk-focused findings; no automatic edits, independent-review claims, or merge authority. |
 | [ambitious-execution](../skills/ambitious-execution/SKILL.md) | Explicitly request “Apply Ambitious Execution” or deliberately attach it to a substantial engineering goal, draft or existing task. | Planner chooses lead, worthwhile exact-route assignments or direct execution, fallback and early proof. No automatic pass during design or implementation. [Design](ambitious-execution-design.md). |
-| [git-stewardship](../skills/git-stewardship/SKILL.md) | Start or resume work on a live Git branch, handle routine Git or finish authorized delivery. | Freshness, reconciliation and verified delivery; active recovery and selectable missing-delivery decisions. Honors read-only scope; no implied publication authority. |
-| [git-workflow](../skills/git-workflow/SKILL.md) | Settle a consequential delivery choice or manage a PR/MR. | Explicit integration and context saves; ordinary Git doesn't require this skill. |
+| [git-workflow](../skills/git-workflow/SKILL.md) | Context-sensitive Git stewardship: refresh, branch decisions, code delivery, review and recovery. | Routine Git in the root; selective branch/reconciliation/provider references; early selectable choices, task-linked route checkpoint and bundled delivery verifier. No new worktrees or implied publication/merge authority. |
 | [human-learning](../skills/human-learning/SKILL.md) | Learn a concept, understand a mechanism, debrief a change, invite ongoing teaching, or explicitly request Socratic tutoring. | Learn (default), Quick for limited time, Foundations for substantial difficulty, [Socratic](../skills/human-learning/references/socratic-mode.md) for explicit opt-in guided mastery. Announces selected and available modes at activation; no compulsory assessment outside Socratic or automatic persistence. |
 | [learning-notebook](../skills/learning-notebook/SKILL.md) | Create, find, open, or extend a guided learning notebook. | Owns notebook routing and discovery; uses human-learning and Agent Builder's Python contract for teaching and the shared personal environment. |
 | [resolve-human-blockers](../skills/resolve-human-blockers/SKILL.md) | The agent cannot progress without access, authentication, approval, or a human decision. | Give the human a precise action and resume; not general preflight. |
@@ -57,6 +56,8 @@ All maintained skills should prefer [selectable questions](skill-design-guide.md
 
 ## Superseded — retained source for comparison and rollback, not selected
 
+`git-stewardship` was consolidated into [Git Workflow](../skills/git-workflow/SKILL.md) on 2027-01-02. Its useful behavior is now the root's default; the previous package is archived and unchanged owned copies retire on normal harness sync.
+
 The authoring-only `delivery-contract-design` was replaced on 2027-01-02 by [Delivery Contract](../skills/delivery-contract/SKILL.md), with delivery as the default and the authoring procedure in the explicit Create reference. The [previous source](../archive/skills/2027-01-02--delivery-contract-design/SKILL.md) is historical; normal selected-harness sync retires unchanged owned native copies.
 
 `adaptive-delegation` and `resource-aware-execution` were replaced on 2026-12-22 by [Ambitious Execution](../skills/ambitious-execution/SKILL.md). The predecessor packages are archived ([Adaptive Delegation](../archive/skills/2026-12-22--adaptive-delegation/SKILL.md), [Resource-Aware Execution](../archive/skills/2026-12-22--resource-aware-execution/SKILL.md)); their IDs are historical. Ordinary executor judgment and parent verification still apply. Installed retirement and Mobile adoption are separate from source cutover.
@@ -67,7 +68,7 @@ The former [`agent-builder` skill](../archive/skills/2026-12-12--agent-builder/S
 
 Historical sources live in `archive/skills/`, named by retirement date:
 
-- Replaced on 2026-12-21: [git-branch-to-review](../archive/skills/2026-12-21--git-branch-to-review/SKILL.md) → `git-workflow` and `git-stewardship`. Use the new exact IDs after harness adoption; the former ID is not an invocation alias.
+- Replaced on 2026-12-21: [git-branch-to-review](../archive/skills/2026-12-21--git-branch-to-review/SKILL.md) → Git Workflow and Git Stewardship. Consolidated on 2027-01-02: [git-stewardship](../archive/skills/2027-01-02--git-stewardship/SKILL.md) → `git-workflow`. Previous IDs are historical, not invocation aliases; installed retirement occurs through normal selected-harness sync.
 
 - Replaced on 2026-12-13: [delegate-implementation](../archive/skills/2026-12-13--delegate-implementation/SKILL.md) → `adaptive-delegation` (since superseded by Ambitious Execution). The mandatory planning contract was retired.
 

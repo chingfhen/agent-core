@@ -126,7 +126,7 @@ class WorkspaceContractTests(unittest.TestCase):
         ]
         for skill in ("agent-builder-retrieve", "agent-builder-sync", "manage-project-tasks", "maintain-project-docs", "maintain-knowledge-base",
                        "run-and-manage-python", "improve-agent-workflows", "workspace-setup",
-                       "git-stewardship", "git-workflow", "learning-notebook",
+                       "git-workflow", "learning-notebook",
                        "blind-comparison", "ambitious-execution"):
             files.extend((ROOT / "skills" / skill).rglob("*.md"))
         for source in files:
@@ -146,6 +146,21 @@ class WorkspaceContractTests(unittest.TestCase):
                         slugs = [re.sub(r"[^\w\- ]", "", h.lower()).replace(" ", "-")
                                  for h in headings]
                         self.assertIn(anchor, slugs)
+
+    def test_git_workflow_consolidation(self):
+        selected = set(load_skill_names(ROOT / "personal-skills.toml"))
+        self.assertIn("git-workflow", selected)
+        self.assertNotIn("git-stewardship", selected)
+        self.assertFalse((ROOT / "skills/git-stewardship").exists())
+        self.assertTrue((ROOT / "archive/skills/2027-01-02--git-stewardship/SKILL.md").is_file())
+        root = ROOT / "skills/git-workflow"
+        source = (root / "SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("Do not create new worktrees", source)
+        for name in ("branch-lifecycle", "reconcile-and-recover", "review-and-integration",
+                     "providers/github", "providers/gitlab", "providers/bitbucket"):
+            self.assertIn(f"(references/{name}.md)", source)
+            self.assertTrue((root / "references" / f"{name}.md").is_file())
+        self.assertTrue((root / "scripts/verify-git-delivery.py").is_file())
 
     def test_owner_templates_have_one_balanced_section(self):
         owners = {

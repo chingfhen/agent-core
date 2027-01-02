@@ -2,7 +2,7 @@
 
 ## Now
 
-- [Prevent context loss and verify durable execution delivery](2026-12/agent-builder/2026-12-30--prevent-context-loss-and-verify-durable-delivery.md) — Active · Design the Agent Builder Sync contract first (canonical destination, verified remote publication and executable-generated receipt); then code delivery and safe worktree lifecycle. Contract-design skill delivered; concrete implementation/permission decisions pending.
+- [Prevent context loss and verify durable execution delivery](2026-12/agent-builder/2026-12-30--prevent-context-loss-and-verify-durable-delivery.md) — Active · Sync verifier published; consolidated Git Workflow and bundled delivery verifier source checkpoint; next: real task delivery and independent remote handoff validation. New worktrees prohibited; lifecycle deferred.
 
 - [Synchronize Pi and OpenCode Shortcuts](2026-10/2026-10-28__synchronize-pi-opencode-shortcuts.md) — Active. Next action: test the trial model picker and agent-cycle bindings, F2/F3 and thinking visibility.
 

@@ -87,6 +87,35 @@ class MultiHarnessSyncTests(unittest.TestCase):
                 for path in files:
                     self.assertEqual((installed / path).read_bytes(), (source / path).read_bytes())
 
+    def test_consolidated_git_package_and_owned_retirement(self):
+        name = "git-workflow"
+        source = REPOSITORY_ROOT / "skills" / name
+        fixture = self.checkout / "skills" / name
+        write_skill(self.checkout, "git-stewardship", "previous")
+        write_config(self.checkout, ["keep", "git-stewardship"])
+        commit_all(self.checkout, "select predecessor")
+        for harness in HARNESSES:
+            self.publish(harness)
+        files = ("SKILL.md", "scripts/verify-git-delivery.py",
+                 "references/branch-lifecycle.md", "references/reconcile-and-recover.md",
+                 "references/review-and-integration.md", "references/providers/github.md",
+                 "references/providers/gitlab.md", "references/providers/bitbucket.md")
+        for path in files:
+            destination = fixture / path
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(source / path, destination)
+        shutil.rmtree(self.checkout / "skills/git-stewardship")
+        write_config(self.checkout, ["keep", name])
+        commit_all(self.checkout, "consolidate Git skill")
+        for harness in HARNESSES:
+            with self.subTest(harness=harness):
+                result = self.publish(harness)
+                self.assertIn("git-stewardship", [p.name for p in result.removed])
+                self.assertFalse(self.target(harness, "git-stewardship").exists())
+                installed = self.target(harness, name)
+                for path in files:
+                    self.assertEqual((installed / path).read_bytes(), (source / path).read_bytes())
+
     def test_all_targets_safe_retirement_and_isolation(self):
         for harness in HARNESSES:
             self.publish(harness)
