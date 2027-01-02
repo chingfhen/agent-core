@@ -114,7 +114,13 @@ without invoking Grilling for routine execution permissions.
   lead to authorized delivery or a specific scoped push/defer choice, not
   mere disclosure. Ask only for the missing authority or judgment, not as a
   routine approval ritual; do not manufacture decisions, expand permissions,
-  disrupt autonomous work or reopen settled choices.
+  disrupt autonomous work or reopen settled choices. When a covering decision
+  is already established, surface the actual selected route and material
+  deviations at the useful boundary instead of asking again. For decisions
+  that must survive sessions, include a narrow existing-task checkpoint in
+  the approval when warranted; retain authority provenance, scope and stopping
+  point through Sync. Do not create a task or ledger solely for decisions,
+  retain transient status, or turn ordinary invocation into automatic capture.
 - This is a shared design/maintenance convention, not a new execution skill,
   mandatory reference load or global harness setting. Encode compact cues in
   relevant existing skill decision points during targeted maintenance and in
@@ -162,7 +168,7 @@ Prefer narrowly activated, version-compatible, outcome-specific guidance and exe
 
 Choose a literal, memorable name that makes the job and relevant scope clear to a human deciding when to use it. Prefer explicit, plain-language wording over brevity or an internal implementation detail; keep the name as concise as that clarity permits. For example, `technical-design` names the broader job of exploring and developing technical solutions; its description distinguishes it from intent discovery and code structure. Keep useful familiar shorthand as an invocation cue when appropriate, rather than requiring it in the name.
 
-Avoid internal implementation terminology that the human would never naturally reach for. A name is a user interface, not just a directory.
+Avoid internal implementation terminology that the human would never naturally reach for. A name is a user interface, not just a directory. Name a combined capability for the end-to-end user-facing job rather than a narrower stage or desired agent behavior: Git Workflow owns Git stewardship without requiring a separate stewardship skill.
 
 **Executable verifiers.** Name new or deliberately renamed executable proof helpers `verify-<outcome>.<extension>` (for example, `verify-preview.sh` or `verify-git-delivery.py`). Keep the scripts with the repository that owns the checked capability, not in a central verification framework. Skills retain names for their broader jobs and may invoke the verifier; do not create a skill for every check. Prefer an inexpensive read-only command with a real, concise receipt, nonzero exit on failed or unavailable evidence, and explicit limits. Reuse existing checks and preserve established callers rather than mass-renaming working interfaces. Use [Delivery Contract](../skills/delivery-contract/SKILL.md) for delivery of an outcome covered by an established contract; explicitly requested creation or material revision uses its selective Create reference. Ordinary tests and already-enforced workflow checks require no extra skill activation.
 
@@ -207,18 +213,31 @@ A new mode within one skill is preferable to a second skill when the **goal is t
 
 **Accepted 2027-01-02.** Optimize the root skill for the common execution
 path, not the uncommon work of creating, configuring or maintaining the
-capability. Keep one portable skill when these are modes of the same job;
-do not create separate authoring and execution skills solely because their
-timing differs. Choose the default based on the actual frequent use, not a
-universal rule that every skill must execute something.
+capability. Keep one portable skill when these are modes or stages of the
+same job; do not create separate skills solely because timing differs. Choose the
+default based on actual frequent use, not a universal rule that every skill
+must execute something.
 
+- **Context-sensitive stages versus explicit modes.** When one ongoing job
+  has different natural entry points (refresh, planning, execution, recovery,
+  delivery), infer the appropriate action from current intent and actual
+  validated state; a bare invocation should have a useful safe default.
+  Natural narrowing takes precedence and must not trigger unrelated later
+  stages. Use named modes when the user must deliberately select a different
+  behavior, not merely because specialist steps require a reference.
+  Separate invocation, intent and permission; make deliberately unsupported
+  or deferred consequential operations explicit non-goals.
 - The root carries the default trigger, essential prerequisites and authority
   boundaries, concise action/decision rules and the actual completion check.
-  Make explicit modes discoverable in the root and description. Put infrequent,
-  substantial authoring, configuration, maintenance or advanced procedures in
-  named skill-local references, loaded only for their applicable mode.
-  Keep mandatory before-action gates visible in the root; do not move them
-  behind a reference merely to shorten it.
+  Make explicit modes discoverable in the root and description. Name
+  specialist references for a coherent executable job and give each a precise
+  positive loading trigger (action, relevant state or explicit request) and,
+  when ambiguity matters, a near miss that should not load it. These are
+  selectively loaded subprocedures, not independently activated skills.
+  Keep ordinary execution self-contained in the root, with human-decision
+  cues, cheap observability, critical gates and failure/verification behavior
+  visible before action. Split genuinely provider-specific material so routine
+  work does not preload unrelated procedures.
 - A default delivery or execution mode uses existing capabilities, not automatic
   design, initialization, publication or maintenance. A creation or materially
   changing mode remains explicit/authorized where it changes the contract,
@@ -232,7 +251,15 @@ universal rule that every skill must execute something.
   failure and proof are consumed. Prefer an existing deterministic workflow
   or enforced boundary where practical; otherwise a lean runtime skill and
   existing scoped guidance can route the call. Skill discovery is not proof of
-  invocation, and a prose cue is not an enforced gate.
+  invocation, and a prose cue is not an enforced gate. A portable skill-owned
+  verifier and its supported assets belong in its installed package, not a
+  maintainer checkout the executor may lack. Bind proof at the agreed delivery
+  boundary; replace the readback the agent would otherwise do rather than
+  adding a parallel verification ritual. Reuse the owning workflow's
+  independently established proof across cooperating skills instead of
+  duplicating checks or authority. Generate the receipt mechanically, expose
+  its limits, and report partial/unsupported evidence rather than inventing
+  a pass. Trivial status requests need no delivery verifier.
 - Do not preload authoring detail, add a registry or hook merely for this
   pattern, or duplicate shared guidance in each project. Preserve native
   harness versatility and conventional paths. Verify the appropriate default,
@@ -240,9 +267,17 @@ universal rule that every skill must execute something.
   static source checks establish structure, not model behavior.
 
 Apply this pattern when creating or materially refining a skill where it
-reduces repeated context and activation overhead (the Delivery Contract
-skill is the initial application). Existing concise single-job skills or
-working executable workflows need no change merely for consistency. No
+reduces repeated context and activation overhead. Delivery Contract is the
+initial explicit-mode application; the [Git Workflow consolidation](git-workflow-framework.md)
+is a stage-sensitive example: one root handles ordinary refresh and delivery,
+loads branch/recovery/review/provider procedures only at their triggers, and
+bundles a delivery verifier. Its [source revision](https://github.com/chingfhen/agent-core/commit/bffed24d56e84cd70b45e7fafb9a9d4fa3e812db)
+passed [Linux/Windows CI](https://github.com/chingfhen/agent-core/actions/runs/53250127218),
+including local Git, mocked review and all five harness packaging/retirement
+fixtures. This establishes source/fixture and distribution readiness, not
+actual runtime invocation, authenticated review behavior or reduced token use.
+Existing concise single-job skills or working executable workflows need no
+change merely for consistency. No
 blanket skill rewrite, new global instruction block or recurring agent check.
 
 Avoid binding general behavior to one environment unless the skill is intentionally environment-specific (e.g., Windows `uv`). State exclusions where cross-environment use could be harmful.
@@ -293,6 +328,9 @@ When overlap appears:
 4. Archive superseded skill sources with recoverable history; remove active copies.
 5. Reconcile the catalogue and installation manifest.
 6. Verify there are no dangling active references or broken declared skill paths.
+   For package changes, exercise distribution of the actual nested references
+   and verifier assets and safe retirement of an unchanged owned predecessor,
+   where relevant. Do not conflate these fixtures with live harness adoption.
 
 A skill can be **retained but uninstalled** when it is useful rarely. Don't delete useful specialized capabilities simply to reach a numeric target.
 
@@ -379,9 +417,12 @@ authority for actual behavior; the catalogue maps current invocation and scope.
 
 Before shipping or revising a skill, ask:
 - Would the human know **when to reach for it**, from its name alone?
-- Would an agent activate it for the right task, not unrelated ones?
+- Would an agent activate it for the right task, not unrelated ones? Would
+  a bare invocation and natural narrowing work at different relevant stages
+  without loading unused specialist procedures?
 - Would two retained skills disagree about who owns the same action?
-- Does its completion criterion make success distinguishable from confidence?
+- Does its completion criterion make success distinguishable from confidence,
+  using existing evidence rather than duplicated checks or reporting ceremony?
 - Could this be a small mode, a reference, or an edit to an existing skill?
 - Will a future maintenance change require editing only **one authoritative source**?
 
